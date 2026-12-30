@@ -1,7 +1,7 @@
 // Crosses, altar and the image of the Virgin of the Marshes. Original pieces,
 // smooth and carved by hand; no copy of any existing image.
 import * as T from 'three';
-import {builder} from './marsh-assets.js?v=151';
+import {builder} from './marsh-assets.js?v=153';
 const V=(...a)=>new T.Vector3(...a),mat=(color,roughness=.85,o={})=>new T.MeshStandardMaterial({color,roughness,...o});
 // A soft body along a path: [x, y, z, half width, half depth].
 export function tube(path,{n=18,m=10,fold=null}={}){

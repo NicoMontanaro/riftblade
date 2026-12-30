@@ -11,22 +11,26 @@ def target(n,w):
     for l in open(MH+n+'.target'):
         if l[0]=='#' or not l.strip():continue
         a=l.split();V[int(a[0])]+=w*np.array(list(map(float,a[1:4])))
-WOMAN=os.environ.get('BODY')=='mujer'
+# BODY=chico builds chico.glb: a child of about nine, always dressed. It is modelled KID
+# times larger, on the adult joints, and the game draws it at that scale.
+KID=.74 if os.environ.get('BODY')=='chico' else 0
+WOMAN=os.environ.get('BODY') in('mujer','chico')
 SHAPE=(('caucasian-female-young',1),('universal-female-young-averagemuscle-averageweight',1),('female-young-averagemuscle-averageweight-idealproportions',.5),('female-mincup',.6)) if WOMAN else (('caucasian-male-young',1),('universal-male-young-averagemuscle-averageweight',.55),('universal-male-young-maxmuscle-averageweight',.45),('male-young-averagemuscle-averageweight-idealproportions',.5))
+if KID:SHAPE=(('caucasian-female-child',.5),('caucasian-male-child',.5),('universal-male-child-averagemuscle-averageweight',1),('female-child-averagemuscle-averageweight-idealproportions',.3),('male-child-averagemuscle-averageweight-idealproportions',.3))
 for n,w in SHAPE:target(n,w)
 skel=json.load(open(MH+'default.mhskel'));wj=json.load(open(MH+'default_weights.mhw'))['weights']
 J=lambda n,e='head':V[skel['joints'][skel['bones'][n][e]]].mean(0)
 JOINTS=['body','head','armL','foreL','armR','foreR','thighL','shinL','thighR','shinR','footL','footR','pelvis','handL','handR','toeL','toeR']
 # Fingers: finger 1 is the thumb; every phalanx is a bone, bound with the hand open.
 FINGERS=[f'f{i}{q}{k}' for k in 'LR' for i in range(1,6) for q in (1,2,3)];JOINTS+=FINGERS;JI={n:i for i,n in enumerate(JOINTS)}
-S=.1025
+S=.1025/(KID or 1)
 # Game joints in the bind pose. The game's L is the character's right (-x).
 G={'body':(0,0,0),'pelvis':(0,1.02,0),'head':(0,1.56,0)}
 for s,k in ((-1,'L'),(1,'R')):
     G['arm'+k]=(s*.205,1.45,0);G['fore'+k]=(s*.283,1.192,-.004);G['hand'+k]=(s*.299,.932,.021)
     G['thigh'+k]=(s*.112,1.02,0);G['shin'+k]=(s*.131,.550,.004);G['foot'+k]=(s*.140,.130,-.018);G['toe'+k]=(s*.146,.034,.112)
 G={k:np.array(v,float) for k,v in G.items()}
-print('hombro natural',(S*abs(J('upperarm01.L')[0])).round(4));SH=.162
+print('hombro natural',(S*abs(J('upperarm01.L')[0])).round(4));SH=.178 if KID else .162
 if WOMAN:                                    # narrower shoulders, same limbs
     for k in G:
         if k.startswith(('arm','fore','hand')):G[k][0]-=np.sign(G[k][0])*(.205-SH)
@@ -115,6 +119,7 @@ def normals(P,F):
     return N/np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-12)
 PIECES=[]
 CIVIL=('body.head','body.arms','body.hands','body.legs','eyes','brows','top.','bottom.','shoes.','head.gorra','head.gorro','kit.cinto','hair.')
+if KID:CIVIL=('body.head','body.arms','body.hands','body.legs','eyes','brows','top.remera','top.chomba','top.buzo','bottom.jean','bottom.bermuda','shoes.running','shoes.tenis','head.gorra','hair.')
 def piece(name,P,jw,vt,F,tris=None,err=.02,inflate=0,N=None):
     if WOMAN and not name.startswith(CIVIL):return
     if N is None:N=normals(P,F)
@@ -130,7 +135,7 @@ def piece(name,P,jw,vt,F,tris=None,err=.02,inflate=0,N=None):
 def garment(name,folder,tris=None,err=.02,inflate=0,edit=None,keep=None,shoe=False):
     P,w,vt,F=clothes(folder);P=pose(P,w);jw=w@Q
     if edit:P,jw=edit(P,jw,F)
-    if WOMAN and name.startswith('top.'):    # cloth hangs over the chest instead of clinging to it
+    if WOMAN and not KID and name.startswith('top.'):    # cloth hangs over the chest instead of clinging to it
         k=np.clip((P[:,2]-.01)/.03,0,1)*np.clip((P[:,1]-1.12)/.06,0,1)*np.clip((1.44-P[:,1])/.05,0,1)*np.clip((.15-np.abs(P[:,0]))/.03,0,1);s=smooth(P.copy(),F,60,.5);s[:,2]+=.012;P=P*(1-k[:,None])+s*k[:,None]
     if shoe:                                 # sole on the ground, ankle fixed
         low=P[:,1].min();y=np.clip((G['footL'][1]-P[:,1])/(G['footL'][1]-low),0,1);P[:,1]-=y*low
@@ -141,7 +146,7 @@ bv,bt,BF=load_obj(MH+'base.obj');BP=pose(V,W);BJ=W@Q;BF=[f for f in BF if f[0]==
 part=lambda ok:[f for f in BF if all(ok(q[0]-1) for q in f[1])]
 arm=BJ[:,[JI['armL'],JI['foreL'],JI['armR'],JI['foreR'],JI['handL'],JI['handR']]].sum(1);hand=BJ[:,[JI[n] for n in ['handL','handR']+FINGERS]].sum(1);arm=arm+BJ[:,[JI[n] for n in FINGERS]].sum(1)
 # The woman's body has no torso at all: only head and neck exist above the clothes.
-piece('body.head',BP,BJ,bt,part(lambda i:BP[i,1]>(1.462 if WOMAN else 1.33) and arm[i]<(.08 if WOMAN else .55) and (not WOMAN or abs(BP[i,0])<.105)),5200,.008,N=BNn)
+piece('body.head',BP,BJ,bt,part(lambda i:BP[i,1]>(1.462 if WOMAN else 1.33) and arm[i]<(.08 if WOMAN else .55) and (not WOMAN or abs(BP[i,0])<.105 or KID and BP[i,1]>1.53)),5200,.008,N=BNn)
 piece('body.arms',BP,BJ,bt,part(lambda i:arm[i]>.5 and hand[i]<.98),1500,.01,N=BNn)
 piece('body.hands',BP,BJ,bt,part(lambda i:hand[i]>.02 and BP[i,1]<1.0),4200,.006,N=BNn)
 piece('body.legs',BP,BJ,bt,part(lambda i:BP[i,1]<.75 and BP[i,1]>.085 and arm[i]<.1),1200,.01,N=BNn)
@@ -303,6 +308,6 @@ js=dict(asset=dict(version='2.0',generator='Riftblade build_agent.py'),scene=0,s
 while len(buf)%4:buf.append(0)
 j=json.dumps(js,separators=(',',':')).encode();j+=b' '*(-len(j)%4)
 os.makedirs(OUT,exist_ok=True)
-open(OUT+('/mujer.glb' if WOMAN else '/agent.glb'),'wb').write(struct.pack('<III',0x46546c67,2,28+len(j)+len(buf))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(buf),0x4e4942)+buf)
+open(OUT+('/chico.glb' if KID else '/mujer.glb' if WOMAN else '/agent.glb'),'wb').write(struct.pack('<III',0x46546c67,2,28+len(j)+len(buf))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(buf),0x4e4942)+buf)
 print('tri',total,'KB',(len(j)+len(buf))//1024)
 for p in PIECES:print(p['name'],p['pos'].min(0).round(3),p['pos'].max(0).round(3))

@@ -774,6 +774,19 @@ Siguiente propuesto: V93, máquinas grandes con partes que se rompen, zonas por 
 - Referencias: Jaguar (Rexio) figura en registros oficiales argentinos; que ARCA hiciera yuxtapuestas sale sólo de foros. Los modelos son inspirados, no réplicas medidas.
 - Pendiente: balance de los dos tiros con partidas reales.
 
+## V153 (entregada)
+
+- `pulperia.js` (lugar, horarios, tratos) y `pulperia-props.js`; en `game.js`, `updatePub`. Tratos en `save.world.fair.pulperia`.
+- `kids.js`: juego de la mancha y corrida a una casa probada caminando. Viven en `state.kids`, nunca en `friends` ni `foes`. `agent/chico.glb` y `pelo-chico.glb` se generan con `BODY=chico` en `art/agent`; se modelan a 1/.74 y `childPose` los anima en su escala.
+- `guitar.js`, pose `p.strum` y `ambience.around` (sonidos con lugar). Audio: `art/build_v153_audio.sh`.
+
+## V152 (entregada)
+
+- `town.js`: qué se levanta por nivel, dónde entra (`plan`, con 1 m libre alrededor) y cómo se pone y se saca (`apply`, reversible). `town-props.js` lo dibuja. En `game.js`: `syncTowns`, `updateTown`, `fairMenu`.
+- `war.put` guarda en cada adorno sus cajas (`own`), para poder limpiarlo. `renderer.recity` rehace sólo el decorado.
+- `save.world.fair` y `hearth` pasan por `normalizeWorld` (los fogones apagados o prendidos se perdían al recargar).
+- Después: ver juntos el juego con amigos (servidor, dos jugadores primero).
+
 ## V151 (entregada)
 
 - `returned.js` (sin importaciones, para no cerrar un ciclo con `territory`): rescatados en `save.world.saved`. Partidas anteriores: se deducen de `jailed`. `gatherSaved` y `savedMenu` en `game.js`.

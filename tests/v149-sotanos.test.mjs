@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,createActor,tickActor,blocked,lineClear,freshSave} from '../dist/extraction/world.js?v=151';import * as U from '../dist/extraction/under.js?v=151';import * as C from '../dist/extraction/cellars.js?v=151';
-import {burrow,trail,forget} from '../dist/extraction/burrow.js?v=151';import {normalizeWorld,places} from '../dist/extraction/territory.js?v=151';import * as R from '../dist/extraction/rumor.js?v=151';import {worldHit} from '../dist/extraction/camera.js?v=151';
+import {mapData,createActor,tickActor,blocked,lineClear,freshSave} from '../dist/extraction/world.js?v=153';import * as U from '../dist/extraction/under.js?v=153';import * as C from '../dist/extraction/cellars.js?v=153';
+import {burrow,trail,forget} from '../dist/extraction/burrow.js?v=153';import {normalizeWorld,places} from '../dist/extraction/territory.js?v=153';import * as R from '../dist/extraction/rumor.js?v=153';import {worldHit} from '../dist/extraction/camera.js?v=153';
 const S=mapData({}).solids,F=-U.DOWN,gate=S.find(b=>b.plug==='celda'),home=gate.y,cell=o=>{gate.y=o?-50:home;forget(S)},[G]=[C.JAIL.gate],jail=U.places.find(p=>p.id==='calabozo'),store=U.places.find(p=>p.id==='bodega');
 const world=()=>{const s=freshSave();normalizeWorld(s);s.world.clock=100;return s.world};
 const reach=(p,x,z)=>{const s=p.shafts[0];return burrow.route(S,s.x,s.foot,x,z).length>0};

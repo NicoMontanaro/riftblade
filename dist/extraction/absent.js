@@ -1,9 +1,9 @@
 // A guard who is not at his post is missed. After a while a mate goes to look
 // for him: a body in plain sight raises the alarm, a hidden one leaves a man
 // alone, away from the others, who shrugs and walks back. Rules only.
-import {lineClear} from './world.js?v=151';
-import {unaware} from './stealth.js?v=151';
-import {rouse} from './enemies.js?v=151';
+import {lineClear} from './world.js?v=153';
+import {unaware} from './stealth.js?v=153';
+import {rouse} from './enemies.js?v=153';
 export const MISS={wait:[24,36],near:34,look:4.6,give:34,eyes:10,most:2};
 const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),apart=(a,b)=>Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a)));
 const man=e=>e.enemy&&!['dog','mortar'].includes(e.craft)&&e.role!=='machine';

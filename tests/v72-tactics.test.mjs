@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createActor,lineClear,lowerBy,bodyTop,tickActor} from '../dist/extraction/world.js?v=151';
-import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=151';
-import {firingSpot,underFire} from '../dist/extraction/tactics.js?v=151';
-import {traceShot} from '../dist/extraction/camera.js?v=151';
-import {lobAt,tickGrenade,BLAST} from '../dist/extraction/grenades.js?v=151';
+import {createActor,lineClear,lowerBy,bodyTop,tickActor} from '../dist/extraction/world.js?v=153';
+import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=153';
+import {firingSpot,underFire} from '../dist/extraction/tactics.js?v=153';
+import {traceShot} from '../dist/extraction/camera.js?v=153';
+import {lobAt,tickGrenade,BLAST} from '../dist/extraction/grenades.js?v=153';
 const dt=1/60;
 const seeded=s=>()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0)/4294967296;
 function scene(spots,solids,{p=createActor(0,-6),seconds=20,seed=3,each,grenades=[],...actions}={}){

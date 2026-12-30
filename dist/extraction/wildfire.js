@@ -1,12 +1,12 @@
 // Fire in the straw. It walks from patch to patch with the wind, stops at
 // water, roads and bare ground, and dies with the rain. What burned stays black
 // until it grows again. Rules only: wildfire-props.js draws it.
-import {X0,Z0,NX,NZ,noise,depthAt} from './relief.js?v=151';
-import {sheltered,zones} from './expanse.js?v=151';
-import {campSites} from './camps.js?v=151';
-import {beds} from './stealth.js?v=151';
-import {sites} from './chapels.js?v=151';
-import {CAMP} from './safehouse.js?v=151';
+import {X0,Z0,NX,NZ,noise,depthAt} from './relief.js?v=153';
+import {sheltered,zones} from './expanse.js?v=153';
+import {campSites} from './camps.js?v=153';
+import {beds} from './stealth.js?v=153';
+import {sites} from './chapels.js?v=153';
+import {CAMP} from './safehouse.js?v=153';
 export const CELL=2,W=Math.ceil(NX/CELL),H=Math.ceil(NZ/CELL),LIFE=11,HEAL=1500,RANGE=36,MOST=64,KEEP=700,BITE=.045;
 // The gusts always come from the same side, as the drawn grass shows.
 export const WIND=[.87,.49];

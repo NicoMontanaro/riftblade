@@ -53,16 +53,18 @@ export function campFires(scene,sites,wrecks=[]){
  const sv=document.createElement('canvas');sv.width=sv.height=64;{const g=sv.getContext('2d'),a=g.createRadialGradient(32,32,2,32,32,31);a.addColorStop(0,'rgba(120,118,112,.55)');a.addColorStop(1,'rgba(120,118,112,0)');g.fillStyle=a;g.fillRect(0,0,64,64)}
  const puff=new T.CanvasTexture(sv),light=new T.PointLight(0xff9440,0,11,1.7);light.position.y=.9;scene.add(light);
  const spots=sites.flatMap(c=>c.props.filter(p=>p[0]==='Camp_Fire'||p[0]==='Camp_Barrel').map(p=>({id:c.id,x:c.x+p[1],z:c.z+p[2],y:p[0]==='Camp_Barrel'?.74:.10,group:null}))).concat(wrecks.map(w=>({...w,wreck:true,y:1.15,group:null})));
- for(const s of spots){
+ const mount=s=>{
   s.group=new T.Group();s.group.position.set(s.x,s.y,s.z);s.flames=[];s.smoke=[];
   for(let i=0;i<5;i++){const m=new T.Sprite(new T.SpriteMaterial({map:flame,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}));m.center.set(.5,.08);s.flames.push(m);s.group.add(m)}
   for(let i=0;i<5;i++){const m=new T.Sprite(new T.SpriteMaterial({map:puff,transparent:true,depthWrite:false}));s.smoke.push(m);s.group.add(m)}
-  scene.add(s.group);
- }
+  scene.add(s.group);return s;
+ };
+ spots.forEach(mount);const towns=new Map();
  return function update(state,time,p){
+  for(const f of state.townFires||[])if(!towns.has(f.id)){const s=mount({id:f.id,x:f.x,z:f.z,y:.10,town:true});towns.set(f.id,s);spots.push(s)}
   let best=null,near=24;
   for(const s of spots){
-   const camp=state.camps?.find(c=>c.id===s.id),lit=s.wreck||s.id==='base'||state.mode==='raid'&&(camp?.burning??(camp?.occupied||camp?.cleared)),d=Math.hypot(s.x-p.x,s.z-p.z);s.group.visible=!!lit&&d<62;if(!s.group.visible)continue;
+   const camp=state.camps?.find(c=>c.id===s.id),lit=s.town?state.mode==='raid'&&state.townFires?.find(f=>f.id===s.id)?.burning:s.wreck||s.id==='base'||state.mode==='raid'&&(camp?.burning??(camp?.occupied||camp?.cleared)),d=Math.hypot(s.x-p.x,s.z-p.z);s.group.visible=!!lit&&d<62;if(!s.group.visible)continue;
    if(d<near){near=d;best=s}
    s.flames.forEach((m,i)=>{const a=i*2.4,f=.5+.5*Math.sin(time*(7.3+i*1.9)+i*4+s.x);m.position.set(Math.cos(a)*.10*(i>0),0,Math.sin(a)*.10*(i>0));m.scale.set(.34+.07*f,.52+.30*f+(i?0:.20),1);m.material.rotation=.09*Math.sin(time*(3.1+i)+i);m.material.opacity=.62+.28*f});
    s.smoke.forEach((m,i)=>{const t=(time*.21+i/5)%1;m.position.set(.35*t*Math.sin(time*.4+i)+.55*t*t,.75+3.1*t,.25*t);m.scale.setScalar(.35+1.35*t);m.material.opacity=.42*Math.min(1,t*5)*(1-t)});

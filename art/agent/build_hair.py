@@ -12,6 +12,7 @@ exec(setup)
 # --- cuts and long beards made of hair cards --------------------------------
 CUTS=(('hair.corto','hair/short01',2600),('hair.clasico','hair/short02',3000),('hair.costado','hair/short03',3000),('hair.peinado','hair/short04',3000),('hair.colita','hair/ponytail01',4200),('beard.completa','clothes/grinsegold_beard_sigmund_wip',None),('beard.larga','clothes/rehmanpolanski_beard_viking',4200))
 if WOMAN:CUTS=(('hair.colita','hair/ponytail01',4200),('hair.trenza','hair/braid01',4200),('hair.largo','hair/long01',4200))
+if KID:CUTS=(('hair.corto','hair/short01',2600),('hair.costado','hair/short03',2600))+CUTS
 for name,folder,tris in CUTS:
     P,w,vt,F=clothes(folder);P=pose(P,w);jw=np.zeros((len(P),len(JOINTS)));jw[:,JI['head']]=1
     if name=='hair.colita':
@@ -22,10 +23,12 @@ for name,folder,tris in CUTS:
     if WOMAN and name in('hair.colita','hair.trenza'):piece(name+'-baja',P,jw,vt,[f for f in F if all(P[q[0]-1,1]<1.700 for q in f[1])],tris,.012)
 # --- strands grown from the skin ---------------------------------------------
 CZ=.030;Y0,Y1=1.535,1.815;ROWS=5
+# On a child the same lines are drawn with the head brought to adult size.
+HP=(BP-[0,1.45,0])*(KID/.95 if KID else 1)+[0,1.45,0]
 ang=lambda P:np.arctan2(P[:,0],P[:,2]-CZ)
-ear=np.clip((np.abs(BP[:,0])-.0745)/.004,0,1)*np.clip((.070-BP[:,2])/.012,0,1)*np.clip((BP[:,1]-1.615)/.012,0,1)*np.clip((1.712-BP[:,1])/.008,0,1)*np.clip((BP[:,2]+.030)/.012,0,1)
+ear=np.clip((np.abs(HP[:,0])-.0745)/.004,0,1)*np.clip((.070-HP[:,2])/.012,0,1)*np.clip((HP[:,1]-1.615)/.012,0,1)*np.clip((1.712-HP[:,1])/.008,0,1)*np.clip((HP[:,2]+.030)/.012,0,1)
 def grow(name,ok,heights,drop):
-    F=part(ok);A=ang(BP);U0=A/(2*np.pi)+.5;V0=(BP[:,1]-Y0)/(Y1-Y0)
+    F=part(ok);A=ang(HP);U0=A/(2*np.pi)+.5;V0=(HP[:,1]-Y0)/(Y1-Y0)
     allP=[];allN=[];allJ=[];uv=[];G2=[];n=len(BP)
     for r,h in heights:
         off=len(uv);seen={}
@@ -41,7 +44,7 @@ def grow(name,ok,heights,drop):
         k=np.array([0,-drop*h,0]);allP.append(BP+BNn*h+k);allN.append(BNn);allJ.append(BJ)
     piece(name,np.vstack(allP),np.vstack(allJ),np.array(uv),G2,N=np.vstack(allN))
 head_only=arm<.05
-skull=lambda i:head_only[i] and BP[i,1]>1.585 and ear[i]<.4 and BP[i,1]>(1.735 if abs(ang(BP[i:i+1])[0])<.70 else 1.700 if abs(ang(BP[i:i+1])[0])<1.05 else 1.585)
+skull=lambda i:head_only[i] and HP[i,1]>1.585 and ear[i]<.4 and HP[i,1]>(1.735 if abs(ang(HP[i:i+1])[0])<.70 else 1.700 if abs(ang(HP[i:i+1])[0])<1.05 else 1.585)
 jaw=lambda i:head_only[i] and 1.540<BP[i,1]<1.715 and BP[i,2]>.022 and ear[i]<.4 and abs(ang(BP[i:i+1])[0])<1.75
 grow('hair.base',skull,[(0,.0005)],0);grow('hair.rapado',skull,[(1,.0012),(2,.0021),(3,.0030),(4,.0039)],.2)
 grow('beard.base',jaw,[(0,.0005)],0);grow('beard.corta',jaw,[(1,.0015),(2,.0029),(3,.0043),(4,.0057)],.5)
@@ -52,7 +55,9 @@ for p in PIECES:
 def grey(path,name,s=512,gain=.72,con=1.0):
     a=np.asarray(Image.open(X+path).convert('RGBA').resize((s,s),Image.LANCZOS),float)/255;l=a[...,:3]@np.array([.3,.59,.11]);m=a[...,3]>.4;v=np.median(l[m]);l=np.clip(((l/v-1)*con+1)*gain,.10,1)
     l[~m&(a[...,3]<.05)]=gain*.8;o=np.dstack([l,l,l,a[...,3]]);Image.fromarray((o*255).astype('u1')).save(f'{OUT}/{name}.webp',quality=84,method=6,exact=True)
-exec('# '+pack.replace("'/agent.glb'","'/pelo.glb'").replace("'/mujer.glb'","'/pelo-mujer.glb'"))
+if KID:PIECES[:]=[p for p in PIECES if p['name']!='hair.rapado' and not p['name'].startswith('beard')]
+exec('# '+pack.replace("'/chico.glb'","'/pelo-chico.glb'").replace("'/agent.glb'","'/pelo.glb'").replace("'/mujer.glb'","'/pelo-mujer.glb'"))
+if KID:sys.exit()
 if WOMAN:
     for n,p in (('trenza','braid01/braid01'),('largo','long01/long01')):grey('hair/'+p+'_diffuse.png','pelo-'+n)
     sys.exit()

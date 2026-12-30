@@ -2,7 +2,7 @@
 // a place to reach and hold; it only counts when the operator gets out alive.
 // When the last stage falls the occupiers return stronger and it starts over.
 export const HOLD=6,REACH=2.3;
-import {at as onMap} from './layout.js?v=151';
+import {at as onMap} from './layout.js?v=153';
 const at=(id,x,z,label,y=0)=>onMap({id,x,z,y,label});
 export const stages=[
  {name:'Dejarlos sordos',text:'Saboteá las dos antenas que coordinan a los ocupantes.',goals:[at('radio-07',-62.6,-57,'Antena del puesto de radio'),at('radio-cuartel',-77.6,-118.5,'Antena del cuartel')],reward:{metal:8,circuits:6,supplies:4}},

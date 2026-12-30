@@ -1,7 +1,7 @@
-import {withinSweep} from './sword-motion.js?v=151';
-import {lowerBy,lineClear,damage} from './world.js?v=151';
+import {withinSweep} from './sword-motion.js?v=153';
+import {lowerBy,lineClear,damage} from './world.js?v=153';
 // Shared timing for visual poses and hit windows; melee never uses a firearm ray.
-import {SLASH} from './timing.js?v=151';
+import {SLASH} from './timing.js?v=153';
 export const AMBUSH=2.6;
 export function meleeTargets(p,foes,solids){
  const fx=Math.sin(p.yaw),fz=-Math.cos(p.yaw);

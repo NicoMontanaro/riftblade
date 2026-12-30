@@ -1,11 +1,11 @@
-import {waiting} from './stables.js?v=151';
-import {places} from './territory.js?v=151';
-import {verdict,hues,zoneDanger} from './danger.js?v=151';
-import {campSites} from './camps.js?v=151';
-import {beds} from './stealth.js?v=151';
-import {bounds} from './frontier.js?v=151';
-import {sample,NX,NZ,X0,Z0,DEEP} from './relief.js?v=151';
-import {refugeStations,refugeGate} from './safehouse.js?v=151';
+import {waiting} from './stables.js?v=153';
+import {places} from './territory.js?v=153';
+import {verdict,hues,zoneDanger} from './danger.js?v=153';
+import {campSites} from './camps.js?v=153';
+import {beds} from './stealth.js?v=153';
+import {bounds} from './frontier.js?v=153';
+import {sample,NX,NZ,X0,Z0,DEEP} from './relief.js?v=153';
+import {refugeStations,refugeGate} from './safehouse.js?v=153';
 // The radar turns with the player, like a compass in the hand; the big map stays
 // north-up. Tactical atlas: one cached raster for static geometry, then live markers.
 const groundColors={earth:'#3a4039',trail:'#77715f',paving:'#626963',asphalt:'#393f43',concrete:'#87908b',wood:'#6d6556',marble:'#8b8a7d',roadPaint:'#a6a7a0',ochre:'#b2a17b',cobble:'#7d7a72',gravel:'#6f6d64',soil:'#5a4a39',water:'#4a7286'};
@@ -92,7 +92,7 @@ export function createTacticalMap(){
   for(const [t,x,z] of [['N',0,-1],['E',1,0],['S',0,1],['O',-1,0]]){const a=W/2+(x*cs+z*sn)*(R-11),b=H/2+(-x*sn+z*cs)*(R-11);ctx.font=(t==='N'?'900 19px':'800 14px')+' system-ui';ctx.lineWidth=5;ctx.strokeStyle='#142126';ctx.strokeText(t,a,b);ctx.fillStyle=t==='N'?'#ff8b73':'#f4f8ef';ctx.fillText(t,a,b)}
   ctx.textBaseline='alphabetic';player(ctx,W/2,H/2,0,13);
  }
- function full(canvas,state,regions,extracts,all=false){let ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,cx=(bounds.minX+bounds.maxX)/2,cz=(bounds.minZ+bounds.maxZ)/2,scale=Math.min((W-16)/(bounds.maxX-bounds.minX),(H-16)/(bounds.maxZ-bounds.minZ)),placed=[];background(ctx,W,H,cx,cz,scale,state.data);let pt=(x,z)=>[W/2+(x-cx)*scale,H/2+(z-cz)*scale];ctx.font='700 12px system-ui';ctx.textAlign='center';for(let r of [...regions].reverse()){const place=placeByName[r.name];if(!all&&!place&&r.name!=='CAMPAMENTO')continue;const risk=place?zoneDanger[place.id]:0,own=!!risk&&!!state.world?.places[place.id].free,label=(own?'⚑ ':'')+r.name+(risk&&!own&&all?' · '+risk:'');let [x,y]=pt(r.x,r.z),w=ctx.measureText(label).width+10;x=Math.max(w/2+2,Math.min(W-w/2-2,x));
+ function full(canvas,state,regions,extracts,all=false){let ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,cx=(bounds.minX+bounds.maxX)/2,cz=(bounds.minZ+bounds.maxZ)/2,scale=Math.min((W-16)/(bounds.maxX-bounds.minX),(H-16)/(bounds.maxZ-bounds.minZ)),placed=[];background(ctx,W,H,cx,cz,scale,state.data);let pt=(x,z)=>[W/2+(x-cx)*scale,H/2+(z-cz)*scale];ctx.font='700 12px system-ui';ctx.textAlign='center';for(let r of [...regions].reverse()){const place=placeByName[r.name];if(!all&&!place&&r.name!=='CAMPAMENTO'&&!r.name.startsWith('PULPER'))continue;const risk=place?zoneDanger[place.id]:0,own=!!risk&&!!state.world?.places[place.id].free,label=(own?'⚑ ':'')+r.name+(risk&&!own&&all?' · '+risk:'');let [x,y]=pt(r.x,r.z),w=ctx.measureText(label).width+10;x=Math.max(w/2+2,Math.min(W-w/2-2,x));
   // Names step aside instead of covering each other.
   for(const step of [0,18,-18,36,-36,54,-54]){if(!placed.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2&&Math.abs(q[1]-y-step)<18)){y+=step;break}}placed.push([x,y,w]);ctx.fillStyle='#182725df';ctx.fillRect(x-w/2,y-10,w,18);ctx.fillStyle=place&&state.world?.attack?.id===place.id?'#ff8a6b':own?'#8fd0f5':risk?hues[verdict(risk,state.p.rank||1)]:'#e4e9de';ctx.fillText(label,x,y+3);}for(let [x,z] of [[refugeGate.x,refugeGate.z],...(state.missions?.active?.captive?.freed?extracts:[])]){let [a,b]=pt(x,z);extract(ctx,{x:a,y:b,off:false},6)}
  if(all)for(const c of state.camps||[]){if(!c.occupied||c.cleared)continue;const s=campSites.find(v=>v.id===c.id),[x,y]=pt(s.x,s.z);ctx.save();ctx.translate(x,y);ctx.fillStyle='#d9553f';ctx.strokeStyle='#182725';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(9,7);ctx.lineTo(-9,7);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}

@@ -51,3 +51,7 @@ V145 weapons (armas.glb). All were simplified, re-posed and re-textured for the 
 - IGA Coach Gun: "IGA Coach Gun" by Vinrax, https://opengameart.org/content/iga-coach-gun-weapon, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 - CC0 1.0: Detective Special, AKM and rifle scope (LonesomeDucky); M4A1 (nisu); double barrel shotgun (Jean PFP); bolt action rifle, service pistol and machete (Poly Haven).
 Full list of sources: art/FREE-ASSETS.md
+
+V153 guitar (audio/guitarra.m4a): "Exploration" by johnclark, https://opengameart.org/content/exploration-0, CC0. Re-arranged from its own two parts.
+V153 children (audio/chicos.m4a, audio/risa.m4a): "Children in the Garden of Plants" (1003) and "Laughter of Children" (1660), Joseph SARDIN, https://bigsoundbank.com, CC0. Trimmed and filtered.
+V153 child body and hair (agent/chico.glb, agent/pelo-chico.glb): MakeHuman base mesh with the caucasian-female-child, caucasian-male-child, universal-male-child and child ideal proportions targets (CC0), dressed with the same garments and haircuts credited above.

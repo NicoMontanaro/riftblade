@@ -1,8 +1,8 @@
 // The way back. What the operator carries is worth something to others, his
 // boots leave tracks, and somebody knows how to read them. Water wipes the
 // tracks out, and a load can be hidden in the bush to come back for it.
-import {isBag} from './bond.js?v=151';
-import {gear,blank,STACK} from './inventory.js?v=151';
+import {isBag} from './bond.js?v=153';
+import {gear,blank,STACK} from './inventory.js?v=153';
 const units=l=>Object.values(l||{}).reduce((n,v)=>n+v,0),price={common:4,rare:14,epic:28};
 export const worth=run=>(run?.cargo||[]).reduce((n,c)=>n+units(c.loot)+(c.gear?price[gear[c.gear]?.rarity]||4:0)+(c.mod?16:0),0);
 export const tiers=[0,24,55,95],names=['LIVIANA','TENTADORA','VALIOSA','UN TESORO'];

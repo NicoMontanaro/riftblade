@@ -1,8 +1,9 @@
-import {inWoods} from './monte.js?v=151';
-import {insideRefuge} from './safehouse.js?v=151';
-import {populateParaje,parajeSector,parajeLoot,parajeStreetLoot} from './paraje.js?v=151';
-import {bossPoint} from './encounters.js?v=151';
-import {frontierSector,frontierFoes,frontierLoot,frontierExits,outerFoes,outerLoot,outerExits,populateFrontier} from './frontier.js?v=151';
+import {NAME as PULPERIA,inside as atPulperia} from './pulperia.js?v=153';
+import {inWoods} from './monte.js?v=153';
+import {insideRefuge} from './safehouse.js?v=153';
+import {populateParaje,parajeSector,parajeLoot,parajeStreetLoot} from './paraje.js?v=153';
+import {bossPoint} from './encounters.js?v=153';
+import {frontierSector,frontierFoes,frontierLoot,frontierExits,outerFoes,outerLoot,outerExits,populateFrontier} from './frontier.js?v=153';
 // Everything the province holds: who stands where, what can be found, and the
 // way each part of the map is called.
 export const district={
@@ -11,6 +12,7 @@ export const district={
  loot:[...parajeLoot,...frontierLoot,...parajeStreetLoot,...outerLoot],
 };
 export function districtSector(x,z){
+ if(atPulperia(x,z))return PULPERIA;
  if(inWoods(x,z))return insideRefuge(x,z)?'CAMPAMENTO':'MONTE CERRADO';
  return parajeSector(x,z)||frontierSector(x,z)||'PARAJE LA ESTACIÓN';
 }

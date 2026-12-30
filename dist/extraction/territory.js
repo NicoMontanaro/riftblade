@@ -2,22 +2,22 @@
 // places that change hands, and an occupier who never stops coming back.
 // Freeing everything is not an ending: it raises the tide and brings a great
 // offensive. Pure rules over the save; game.js spawns bodies from the events.
-import {normalizeSaved} from './returned.js?v=151';
-import {normalizeHabits} from './habits.js?v=151';
-import {spend} from './inventory.js?v=151';
-import {normalizeRoads,normalizeColumn} from './convoy.js?v=151';
-import {zones} from './expanse.js?v=151';
-import {normalizeStash,normalizeHunters} from './trail.js?v=151';
+import {normalizeSaved} from './returned.js?v=153';
+import {normalizeHabits} from './habits.js?v=153';
+import {spend} from './inventory.js?v=153';
+import {normalizeRoads,normalizeColumn} from './convoy.js?v=153';
+import {zones} from './expanse.js?v=153';
+import {normalizeStash,normalizeHunters} from './trail.js?v=153';
 // Where the cloth is after hoisting for some seconds: the old one comes down
 // during the first half and ours goes up during the second. Never past the top.
 export function mastAt(time=0){const f=Math.max(0,Math.min(1,time/RAISE));return {height:1.4+5.9*Math.abs(1-f*2),ours:f>.5}}
 export const RAISE=5,REACH=2.6,MAST=4.5,TOP=5;
-import {spot} from './layout.js?v=151';
-import {normalizeRumor} from './rumor.js?v=151';
-import {normalizeStuds} from './stables.js?v=151';
-import {normalizeHorse} from './horse.js?v=151';
-import {normalizeBoats} from './canoe.js?v=151';
-import {normalizeLaunch} from './launch.js?v=151';
+import {spot} from './layout.js?v=153';
+import {normalizeRumor} from './rumor.js?v=153';
+import {normalizeStuds} from './stables.js?v=153';
+import {normalizeHorse} from './horse.js?v=153';
+import {normalizeBoats} from './canoe.js?v=153';
+import {normalizeLaunch} from './launch.js?v=153';
 export const posts=Object.fromEntries(Object.entries({pueblo:[0,-144],cuartel:[-99,-148],puerto:[103,-156],estancia:[-101,-32],barrio:[105,-40],fuerte:[0,-207],colonia:[-239,-96],casco:[198,-47],fluvial:[192,-153]}).map(([k,p])=>[k,spot(...p)]).concat([['obraje',[-135,97]],['arrocera',[156,86]],['astillero',[20,204]]]));
 export const places=zones.filter(z=>posts[z.id]).map(z=>({id:z.id,name:z.name,level:z.level,x:posts[z.id][0],z:posts[z.id][1],zone:z}));
 export const placeOf=id=>places.find(p=>p.id===id);
@@ -33,7 +33,7 @@ export function normalizeWorld(save){
  const s=w.sortie,sortie=s&&[s.x,s.y,s.z,s.health].every(Number.isFinite)&&s.health>0&&s.run?.equipped&&Array.isArray(s.run.cargo)?s:null;
  // Saves from before the province grew keep their place next to each building.
  if(w.map!==2)for(const o of [pack,sortie])if(o)[o.x,o.z]=spot(o.x,o.z);
- save.world={map:2,clock,places:own,dead:timers(w.dead),taken:timers(w.taken),camps:timers(w.camps),under:timers(w.under),jailed:Math.round(num(w.jailed,0,99)),saved:normalizeSaved(w.saved,clock,Math.round(num(w.jailed,0,99))),attack,next:num(w.next,0,clock+1200,clock+420),queue:(Array.isArray(w.queue)?w.queue:[]).filter(id=>own[id]).slice(0,3),tide:Math.round(num(w.tide,0,20)),pack:pack?.items.length?pack:null,stash:normalizeStash(w.stash),hunters:normalizeHunters(w.hunters,clock),sortie,boats:normalizeBoats(w.boats),horse:normalizeHorse(w.horse,clock),studs:normalizeStuds(w.studs,clock),launch:normalizeLaunch(w.launch,clock)};save.world.road=normalizeRoads(w.road,save.world);save.world.habits=normalizeHabits(w.habits);save.world.rumor=normalizeRumor(w.rumor,save.world);return save;
+ save.world={map:2,clock,places:own,dead:timers(w.dead),taken:timers(w.taken),camps:timers(w.camps),under:timers(w.under),jailed:Math.round(num(w.jailed,0,99)),saved:normalizeSaved(w.saved,clock,Math.round(num(w.jailed,0,99))),attack,next:num(w.next,0,clock+1200,clock+420),queue:(Array.isArray(w.queue)?w.queue:[]).filter(id=>own[id]).slice(0,3),tide:Math.round(num(w.tide,0,20)),pack:pack?.items.length?pack:null,stash:normalizeStash(w.stash),hunters:normalizeHunters(w.hunters,clock),sortie,boats:normalizeBoats(w.boats),horse:normalizeHorse(w.horse,clock),studs:normalizeStuds(w.studs,clock),launch:normalizeLaunch(w.launch,clock),hearth:obj(w.hearth),fair:obj(w.fair)};save.world.road=normalizeRoads(w.road,save.world);save.world.habits=normalizeHabits(w.habits);save.world.rumor=normalizeRumor(w.rumor,save.world);return save;
 }
 export const freed=w=>places.filter(p=>w.places[p.id].free);
 export const day=w=>1+Math.floor(w.clock/1800),epoch=w=>Math.floor(w.clock/1800);

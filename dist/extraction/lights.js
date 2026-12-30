@@ -1,9 +1,9 @@
 // Lights of the night: the player's torch, the beams of the patrols, the lamps
 // of the streets and of the places that are free again.
 import * as T from 'three';
-import {lowerBy} from './world.js?v=151';
-import {places} from './territory.js?v=151';
-import {torchOn,carriesLight} from './weather.js?v=151';
+import {lowerBy} from './world.js?v=153';
+import {places} from './territory.js?v=153';
+import {torchOn,carriesLight} from './weather.js?v=153';
 export function createLights(scene){
  const gv=document.createElement('canvas');gv.width=gv.height=64;{const c=gv.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.12,'rgba(255,255,255,.75)');g.addColorStop(.4,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,64,64)}
  const glowMap=new T.CanvasTexture(gv),lantern=new T.PointLight(0xffb45f,0,17,1.6);scene.add(lantern);
@@ -22,7 +22,8 @@ export function createLights(scene){
      b.visible=true;const y=e.visualYaw??e.yaw;b.position.set(e.x+Math.sin(y)*.36,e.y+1.33-lowerBy(e),e.z-Math.cos(y)*.36);b.rotation.set(-.10,Math.PI-y,0,'YXZ');if(n>=16)break}
    for(;n<beams.length;n++)beams[n].visible=false;
    let k=0,best=null,close=26;const lamp=(m,x,z)=>{const d=Math.hypot(x-p.x,z-p.z);if(d<close){close=d;best=m}};if(dark>.35){for(const [x,y,z] of posts)if(Math.hypot(x-p.x,z-p.z)<70){const m=lampAt(k++);m.visible=true;m.position.set(x,y,z);m.scale.setScalar(1.5);lamp(m,x,z)}
-    for(const v of places)if(state.world?.places[v.id].free&&Math.hypot(v.x-p.x,v.z-p.z)<90){const m=lampAt(k++);m.visible=true;m.position.set(v.x+.3,2.6,v.z);m.scale.setScalar(1.9);lamp(m,v.x,v.z)}}
+    for(const v of places)if(state.world?.places[v.id].free&&Math.hypot(v.x-p.x,v.z-p.z)<90){const m=lampAt(k++);m.visible=true;m.position.set(v.x+.3,2.6,v.z);m.scale.setScalar(1.9);lamp(m,v.x,v.z)}
+    for(const [x,y,z] of state.townLamps||[])if(Math.hypot(x-p.x,z-p.z)<70){const m=lampAt(k++);m.visible=true;m.position.set(x,y,z);m.scale.setScalar(.9);lamp(m,x,z)}}
    // Lamps under a roof burn at any hour; those below ground only show from below.
    let own=0;if(state.mode==='raid')for(const [x,y,z] of state.lamps||[]){if(y<0?p.y>-.6:p.y<-.6)continue;const d=Math.hypot(x-p.x,z-p.z);if(d>34)continue;const m=lampAt(k++);m.visible=true;m.position.set(x,y,z);m.scale.setScalar(y<0?.8:1.3);if(d<close||!best){close=d;best=m;own=1}}
    const glow=own||Math.min(1,dark*1.4);for(;k<lamps.length;k++)lamps[k].visible=false;warm.opacity=.85*glow;

@@ -1,29 +1,30 @@
-import {catchLadder,tickLadder} from './ladders.js?v=151';
-import {parries} from './habits.js?v=151';
-import {stops,wear} from './shield.js?v=151';
-import {gap} from './danger.js?v=151';
-import {plantBeds} from './stealth.js?v=151';
-import {settleLoot,growGrass} from './context.js?v=151';
-import {district} from './district.js?v=151';
-import {populateUnder,loot as cellarLoot} from './under.js?v=151';
-import {bottomAt,basin,wading,wadePace} from './relief.js?v=151';
-import {FLOAT} from './river.js?v=151';
-import {populateEsteros,settle} from './esteros.js?v=151';
-import {populateWar} from './war.js?v=151';
-import {windowAhead,tickPass} from './windows.js?v=151';
-import {advanceAim} from './cover.js?v=151';
-import {registerImpact,tickReaction} from './reaction.js?v=151';
-import {CLIMB,HANG,climbs,tryHang,trySlam,land} from './moves.js?v=151';
-import {populateStables} from './stables.js?v=151';
-import {populateBase} from './safehouse.js?v=151';
-import {populateChapels} from './chapels.js?v=151';
-import {populateMonte} from './monte.js?v=151';
-export {modules,canBuild,build} from './safehouse.js?v=151';
-import {armOf,gapOf,cool} from './cadence.js?v=151';
-import {DASH_TIME,SLIDE_TIME,CANCEL_TIME,AIR_DASH_TIME,groundResponse,movementProfile,bufferAction} from './mobility.js?v=151';
-import {SLASH} from './timing.js?v=151';
-import {populateDistrict} from './district.js?v=151';
-import {populateWeathering} from './weathering.js?v=151';
+import {catchLadder,tickLadder} from './ladders.js?v=153';
+import {parries} from './habits.js?v=153';
+import {stops,wear} from './shield.js?v=153';
+import {gap} from './danger.js?v=153';
+import {plantBeds} from './stealth.js?v=153';
+import {settleLoot,growGrass} from './context.js?v=153';
+import {district} from './district.js?v=153';
+import {populateUnder,loot as cellarLoot} from './under.js?v=153';
+import {bottomAt,basin,wading,wadePace} from './relief.js?v=153';
+import {FLOAT} from './river.js?v=153';
+import {populateEsteros,settle} from './esteros.js?v=153';
+import {populateWar} from './war.js?v=153';
+import {windowAhead,tickPass} from './windows.js?v=153';
+import {advanceAim} from './cover.js?v=153';
+import {registerImpact,tickReaction} from './reaction.js?v=153';
+import {CLIMB,HANG,climbs,tryHang,trySlam,land} from './moves.js?v=153';
+import {populateStables} from './stables.js?v=153';
+import {populateBase} from './safehouse.js?v=153';
+import {populatePulperia} from './pulperia.js?v=153';
+import {populateChapels} from './chapels.js?v=153';
+import {populateMonte} from './monte.js?v=153';
+export {modules,canBuild,build} from './safehouse.js?v=153';
+import {armOf,gapOf,cool} from './cadence.js?v=153';
+import {DASH_TIME,SLIDE_TIME,CANCEL_TIME,AIR_DASH_TIME,groundResponse,movementProfile,bufferAction} from './mobility.js?v=153';
+import {SLASH} from './timing.js?v=153';
+import {populateDistrict} from './district.js?v=153';
+import {populateWeathering} from './weathering.js?v=153';
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const norm=(x,z)=>{let d=Math.max(.0001,Math.hypot(x,z));return [x/d,z/d]};
 export function freshSave(){return {stock:{metal:4,circuits:1,supplies:2},built:{workshop:false,clinic:false,bunker:false},runs:0,extractions:0}}
@@ -44,7 +45,7 @@ export function mapData(levels={}){
  const B=(x,y,z,w,h,d,m,solid=false,ry=0)=>{let o={x,y,z,w,h,d,m,ry,solid};items.push(o);if(solid)solids.push(o);return o}
  const cover=(x,z,y=0)=>{B(x,y+.61,z,1.55,1.22,1.35,'wood',true);for(let s of [-1,1]){B(x+s*.65,y+.61,z,.12,1.26,1.4,'metal');B(x,y+.20,z+s*.69,1.6,.13,.07,'metal');B(x,y+1.0,z+s*.69,1.6,.12,.07,'metal')}};
  populateDistrict(B,cover,decor,signs);populateEsteros(B,cover,decor,signs);populateWeathering(decor);settle(decor,items,solids);populateWar(B,decor,signs,solids,items);plantBeds(decor);
- populateStables(B,decor,signs);populateMonte(B,decor);populateChapels(B,decor);const barriers=populateBase(B,decor,levels);
+ populateStables(B,decor,signs);populateMonte(B,decor);populateChapels(B,decor);populatePulperia(B,decor,signs);const barriers=populateBase(B,decor,levels);
  // What can be found leans on something, and tall grass grows by the camps.
  const keep=[...district.foes,...district.exits,district.spawn],loot=settleLoot(district.loot,{B,decor,solids,items,keep});growGrass({decor,solids,items,keep:[...keep,...loot]});populateUnder(B,decor,items);loot.push(...cellarLoot);
  // Hanging cloth: nobody sees or shoots through it, anybody walks through it.

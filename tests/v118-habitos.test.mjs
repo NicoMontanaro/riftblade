@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as h from '../dist/extraction/habits.js?v=151';import {damage} from '../dist/extraction/world.js?v=151';import {carriesLight} from '../dist/extraction/weather.js?v=151';
+import * as h from '../dist/extraction/habits.js?v=153';import {damage} from '../dist/extraction/world.js?v=153';import {carriesLight} from '../dist/extraction/weather.js?v=153';
 const repeat=(x,seen,n)=>{const all=[];for(let i=0;i<n;i++)all.push(...h.learn(x,seen));return all};
 test('hace falta insistir para que aprendan, y se avisa una sola vez por escalón',()=>{const x=h.freshHabits();assert.equal(repeat(x,{cabeza:true},4).length,0);const news=repeat(x,{cabeza:true},40);assert.deepEqual(news.map(n=>n.level),[1,2]);assert.deepEqual(h.known(x).map(k=>k.kind),['cabeza'])});
 test('cambiar de estilo hace que lo olviden y aprendan otra cosa',()=>{const x=h.freshHabits();repeat(x,{cabeza:true},40);repeat(x,{machete:true},60);assert.equal(x.level.cabeza,0);assert.equal(x.level.machete,2)});

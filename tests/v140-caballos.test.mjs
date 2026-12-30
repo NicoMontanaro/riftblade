@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,freshSave} from '../dist/extraction/world.js?v=151';import {normalizeWorld} from '../dist/extraction/territory.js?v=151';
-import {stables,stallOf,placeOf,claim,waiting} from '../dist/extraction/stables.js?v=151';import * as H from '../dist/extraction/horse.js?v=151';import {bagSize} from '../dist/extraction/bond.js?v=151';
+import {mapData,freshSave} from '../dist/extraction/world.js?v=153';import {normalizeWorld} from '../dist/extraction/territory.js?v=153';
+import {stables,stallOf,placeOf,claim,waiting} from '../dist/extraction/stables.js?v=153';import * as H from '../dist/extraction/horse.js?v=153';import {bagSize} from '../dist/extraction/bond.js?v=153';
 test('dos caballos distintos por caballeriza, con espacio entre ellos',()=>{
  assert.equal(stables.length,10);assert.equal(new Set(stables.map(s=>s.coat)).size,10);
  for(const s of stables.filter(s=>s.of)){const o=stables.find(v=>v.id===s.of),a=stallOf(s),b=stallOf(o);assert.ok(Math.abs(Math.hypot(a.x-b.x,a.z-b.z)-3)<.01);assert.equal(placeOf(s.id),s.of);assert.equal(placeOf(o.id),o.id);assert.notEqual(s.top,o.top)}

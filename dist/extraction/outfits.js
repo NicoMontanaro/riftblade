@@ -45,7 +45,7 @@ export const lookKey=l=>Object.keys(wardrobe).map(k=>(l||defaultLook)[k]).join('
 // Meshes to show, with the texture and tint of each. Hidden skin is not drawn.
 export function dress(look){
  const l={...defaultLook,...look},top=cloth[l.topColor][1],bottom=legs[l.bottomColor][1],kit=field[l.vestColor][1],plain=l.vestColor==='camo'?field.coyote[1]:kit,out=[];
- const add=(mesh,map,color=0xffffff,extra={})=>out.push({mesh,map,color,...extra}),ella=l.body==='mujer',piel=ella?({joven:'ella-joven',madura:'ella-madura',mayor:'ella-mayor',morena:'ella-morena'}[l.piel]||'ella-joven'):Object.hasOwn(pieles,l.piel)?l.piel:'curtido',skin=n=>add('body_'+n,(n==='head'||n==='face'?'cara-':'piel-')+piel,0xffffff,{rough:.66});
+ const add=(mesh,map,color=0xffffff,extra={})=>out.push({mesh,map,color,...extra}),ella=l.body==='mujer',piel=ella||l.body==='chico'?({joven:'ella-joven',madura:'ella-madura',mayor:'ella-mayor',morena:'ella-morena'}[l.piel]||'ella-joven'):Object.hasOwn(pieles,l.piel)?l.piel:'curtido',skin=n=>add('body_'+n,(n==='head'||n==='face'?'cara-':'piel-')+piel,0xffffff,{rough:.66});
  const hood=l.face==='pasamontanas',hairTint=hair[l.hairColor][1],beardTint=l.beardColor==='igual'?hairTint:hair[l.beardColor][1];
  const shaved=()=>{add('hair_base','rapado',hairTint,{blend:true,rough:.9});add('hair_rapado','rapado',hairTint,{alpha:.5,rough:.85})};
  skin(hood?'face':'head');add('eyes','ojos',0xffffff,{rough:.28});add('brows','cejas',hairTint,{alpha:.55,shade:.8});skin('hands');

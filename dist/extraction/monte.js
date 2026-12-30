@@ -1,6 +1,6 @@
 // The woods that hide the camp: closed forest between the station road and the
 // southern edge, crossed by one winding trail. Seeded, so every visit matches.
-import {CAMP,refugeGate} from './safehouse.js?v=151';
+import {CAMP,refugeGate} from './safehouse.js?v=153';
 export const woods={minX:-72,maxX:72,minZ:25,maxZ:116};
 export const trail=[[2,21],[-5,33],[6,46],[12,57],[2,67],[refugeGate.x,refugeGate.z+3]];
 // Round the fence and down to the dock on the riacho.

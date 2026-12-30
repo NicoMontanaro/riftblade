@@ -1,6 +1,6 @@
 // What instinct shows: silhouettes through walls and the reach of each gaze.
 import * as T from 'three';
-import {INSTINCT} from './instinct.js?v=151';
+import {INSTINCT} from './instinct.js?v=153';
 export function instinctView(scene){
  const calm=new T.MeshBasicMaterial({color:0xffa53a,transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false}),angry=calm.clone();angry.color.set(0xff5a45);
  const sector=new T.CircleGeometry(7,20,Math.PI/2-.62,1.24);sector.rotateX(-Math.PI/2);

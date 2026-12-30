@@ -2,10 +2,10 @@
 // near the player and hands out jobs: who calls for help, who storms a house,
 // who strikes with the machete and who waits, and where to look for someone who
 // slipped away. It only uses places a soldier has seen, heard or been told.
-import {blocked,floorAt,lineClear,norm} from './world.js?v=151';
-import {burrow} from './burrow.js?v=151';
-import {delve,storey,below,DOWN} from './under.js?v=151';
-import {stairs,openings} from './buildings.js?v=151';
+import {blocked,floorAt,lineClear,norm} from './world.js?v=153';
+import {burrow} from './burrow.js?v=153';
+import {delve,storey,below,DOWN} from './under.js?v=153';
+import {stairs,openings} from './buildings.js?v=153';
 const BEAT=.2,direction=(dx,dz)=>Math.atan2(dx,-dz),turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 export const STRIKERS=2,STORM=2,HUNT=26;
 export const freshSquad=()=>({clock:0,talk:0,push:0,still:0,at:null,reloading:false,flank:0});

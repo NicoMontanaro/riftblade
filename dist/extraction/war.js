@@ -2,12 +2,12 @@
 // province by road and by water: they hold bridges and crossings, live in the
 // houses they emptied and cart the monuments away. Everything solid here is
 // cover for both sides; nothing is placed where it would seal a way through.
-import {roads,cuts,zones,bridge} from './expanse.js?v=151';
-import {district} from './district.js?v=151';
-import {chiefs} from './chiefs.js?v=151';
-import {campSites,campClear} from './camps.js?v=151';
-import {spot} from './layout.js?v=151';
-import {basin,RAMP} from './relief.js?v=151';
+import {roads,cuts,zones,bridge} from './expanse.js?v=153';
+import {district} from './district.js?v=153';
+import {chiefs} from './chiefs.js?v=153';
+import {campSites,campClear} from './camps.js?v=153';
+import {spot} from './layout.js?v=153';
+import {basin,RAMP} from './relief.js?v=153';
 // Collision of each prop in its own frame: [dx, dz, w, h, d].
 export const bodies={
  War_Gavion:[[0,0,4.5,1.35,1.12]],War_Nido:[[0,-.75,2.9,1.02,.62],[-1.3,.25,.62,1.02,1.5],[1.3,.25,.62,1.02,1.5]],Camp_Sandbags:[[0,0,2.1,.92,.62]],
@@ -31,8 +31,8 @@ export function populateWar(B,decor,signs,solids,items=[]){
  }
  function put(kind,x,z,yaw=0,s=1){
   const list=boxes(kind,x,z,yaw);if(!fits(list)||!roomy(kind,x,z,yaw))return false;
-  for(const [a,b,c,w,h,d] of list)B(a,b,c,w,h,d,kind==='War_Erizo'?'metal':'concrete',true).hidden=true;
-  decor.push([kind,x,.02,z,yaw,s,s,s]);return true;
+  const own=list.map(([a,b,c,w,h,d])=>Object.assign(B(a,b,c,w,h,d,kind==='War_Erizo'?'metal':'concrete',true),{hidden:true}));
+  decor.push(Object.assign([kind,x,.02,z,yaw,s,s,s],{own}));return true;
  }
  const set=(k,x,z,r,s)=>put(k,...spot(x,z),r,s);
  const indoors=(x,z)=>items.some(b=>b.y>2.2&&Math.abs(b.x-x)<b.w/2+2&&Math.abs(b.z-z)<b.d/2+2);

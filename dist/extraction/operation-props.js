@@ -2,7 +2,7 @@
 // aerial and lamp, a ring at working distance and a thin amber mast that can
 // be picked out from the other side of a lagoon.
 import * as T from 'three';
-import {REACH} from './campaign.js?v=151';
+import {REACH} from './campaign.js?v=153';
 export function operationProps(scene){
  const pool=[],steel=new T.MeshStandardMaterial({color:0x4b5140,roughness:.7,metalness:.25}),dark=new T.MeshStandardMaterial({color:0x23261f,roughness:.8});
  const amber=new T.MeshBasicMaterial({color:0xffd083}),beam=new T.MeshBasicMaterial({color:0xffd083,transparent:true,opacity:.34,depthWrite:false}),line=new T.MeshBasicMaterial({color:0xffd083,transparent:true,opacity:.7,side:T.DoubleSide,depthWrite:false});

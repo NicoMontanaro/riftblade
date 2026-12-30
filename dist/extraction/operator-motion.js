@@ -1,29 +1,30 @@
-import {paddle} from './boat-props.js?v=151';
-import {gait as mountGait} from './horse.js?v=151';
-import {actionShape,openShape} from './firearms.js?v=151';
-import {armOf,gapOf} from './cadence.js?v=151';
-import {LAID,TOW} from './bodies.js?v=151';
-import {woundOf} from './mortality.js?v=151';
-import {stanceFor,jointLimits,minReach} from './stance.js?v=151';
-import {applyAcrobatics,resetAcrobatics} from './acrobatics.js?v=151';
-import {reactionPose} from './reaction.js?v=151';
-import {hasMotion,makePose,sampleClip,wearPose,idleLife,clipLength,standOn} from './performance.js?v=151';
-import {flatness,DOWN} from './knockdown.js?v=151';
-import {swordPose,cutBody} from './sword-motion.js?v=151';
+import {guitar} from './guitar.js?v=153';
+import {paddle} from './boat-props.js?v=153';
+import {gait as mountGait} from './horse.js?v=153';
+import {actionShape,openShape} from './firearms.js?v=153';
+import {armOf,gapOf} from './cadence.js?v=153';
+import {LAID,TOW} from './bodies.js?v=153';
+import {woundOf} from './mortality.js?v=153';
+import {stanceFor,jointLimits,minReach} from './stance.js?v=153';
+import {applyAcrobatics,resetAcrobatics} from './acrobatics.js?v=153';
+import {reactionPose} from './reaction.js?v=153';
+import {hasMotion,makePose,sampleClip,wearPose,idleLife,clipLength,standOn} from './performance.js?v=153';
+import {flatness,DOWN} from './knockdown.js?v=153';
+import {swordPose,cutBody} from './sword-motion.js?v=153';
 import * as T from 'three';
-import {balancePose,fallPose} from './balance.js?v=151';
-import {settle} from './gunfeel.js?v=151';
-import {updateStride,playerBody,bodyOf} from './stride.js?v=151';
-import {bootShape,finishShape,throatShape} from './deeds.js?v=151';
-import {solveLeg} from './leg-ik.js?v=151';
-import {hold as climbHold} from './ladders.js?v=151';
-import {solveHand,fistAround} from './agent.js?v=151';
-import {mateShape} from './mate.js?v=151';
-import {holdKit,theKit} from './mate-props.js?v=151';
-import {handPoses,onMagazine,setFingers,grips,gripsFor,onTrigger} from './hands.js?v=151';
-import {floorAt,lowerBy} from './world.js?v=151';
-import {bodyFacing,angleDelta} from './mobility.js?v=151';
-import {strideSignal,animationPlan,joints as motionJoints} from './animation.js?v=151';
+import {balancePose,fallPose} from './balance.js?v=153';
+import {settle} from './gunfeel.js?v=153';
+import {updateStride,playerBody,bodyOf} from './stride.js?v=153';
+import {bootShape,finishShape,throatShape} from './deeds.js?v=153';
+import {solveLeg} from './leg-ik.js?v=153';
+import {hold as climbHold} from './ladders.js?v=153';
+import {solveHand,fistAround} from './agent.js?v=153';
+import {mateShape} from './mate.js?v=153';
+import {holdKit,theKit} from './mate-props.js?v=153';
+import {handPoses,onMagazine,setFingers,grips,gripsFor,onTrigger} from './hands.js?v=153';
+import {floorAt,lowerBy} from './world.js?v=153';
+import {bodyFacing,angleDelta} from './mobility.js?v=153';
+import {strideSignal,animationPlan,joints as motionJoints} from './animation.js?v=153';
  const qA=new T.Quaternion(),qB=new T.Quaternion(),qC=new T.Quaternion(),qD=new T.Quaternion(),qE=new T.Quaternion();
  function jointSample(out,plan,k){out.fromArray(plan.a,k*4).normalize();qD.fromArray(plan.b,k*4).normalize();out.slerp(qD,plan.alpha);return out}
  function gaitJoint(out,samples,k){let total=0;for(let s of samples){jointSample(qE,s,k);if(!total)out.copy(qE);else out.slerp(qE,s.weight/(total+s.weight));total+=s.weight}return out}
@@ -328,6 +329,15 @@ function animateSeat(o,p,time,dt,solids){
  // The flask gets out of the way of an arm that crosses in front of it.
  if(give&&s.guestSide<0)left.lerp(V(.31,1.03,.16),give);
  right.lerp(V(-.055,1.17,.35),m.pour).lerp(V(-.27,.86,.07),1-w);left.lerp(V(.115,1.335,.375),m.pour).lerp(V(.27,.86,.07),1-w);
+ if(p.strum&&o.palm){
+  // The box on the right thigh, the neck up to the left; the hand on the strings
+  // keeps the pulse only while there is music to be heard.
+  const g=o.guitar??=guitar();if(g.parent!==o.torso)o.torso.add(g);g.visible=w>.85;g.position.set(-.05,1.125,.265);g.rotation.set(-lean*.4-.10,-.16,.30);g.updateMatrix();
+  const on=p.strum==='play',beat=on?Math.sin(time*8.4)*.018+Math.sin(time*4.2)*.010:0,fret=.40+.06*Math.sin(Math.floor(time*.9)*2.4);
+  armIK(o,'L',V(-.055,.045+beat,.125).applyMatrix4(g.matrix),k*1.6>1?1:k*1.6,null,[.85,-.35,-.25]);armIK(o,'R',V(fret,-.045,.035).applyMatrix4(g.matrix),k,null,[.55,-.85,-.05]);
+  setFingers(o,'L',handPoses.relaxed,k);setFingers(o,'R',mateWrap,k);holdKit(o,false);return 0;
+ }
+ if(o.guitar)o.guitar.visible=false;
  if(row){const pull=1-Math.exp(-dt*22);right.copy(row.q<0?row.low:row.top);left.copy(row.q<0?row.top:row.low);armIK(o,'L',right,pull,null,[.80,-.50,-.30]);armIK(o,'R',left,pull,null,[.80,-.50,-.30]);if(o.palm){setFingers(o,'L',handPoses.fist,k);setFingers(o,'R',handPoses.fist,k);holdKit(o,false);holdPaddle(o,row,dt)}return 0}
  if(ride&&gun<.02){
   // Reins in both hands, low over the pommel, giving with the neck.

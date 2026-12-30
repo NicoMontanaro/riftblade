@@ -1,9 +1,9 @@
 // The fire in the straw as it is seen: flames that lean with the wind, smoke
 // that shows from far away, black ground, and the lightning of the storms.
 import * as T from 'three';
-import {weatherUniforms} from './environment.js?v=151';
-import {X0,Z0,tide} from './relief.js?v=151';
-import {W,H,CELL,WIND,HEAL,centre,force} from './wildfire.js?v=151';
+import {weatherUniforms} from './environment.js?v=153';
+import {X0,Z0,tide} from './relief.js?v=153';
+import {W,H,CELL,WIND,HEAL,centre,force} from './wildfire.js?v=153';
 const FLAMES=6,SMOKES=110,NOISE=`
  float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}

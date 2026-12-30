@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,blocked,freshSave} from '../dist/extraction/world.js?v=151';
-import {modules,normalizeBase,insideRefuge,CAMP} from '../dist/extraction/safehouse.js?v=151';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=151';
-import {normalizeCamp} from '../dist/extraction/community.js?v=151';
-import {route} from '../dist/extraction/enemies.js?v=151';
-import {depthAt} from '../dist/extraction/relief.js?v=151';
-import * as militia from '../dist/extraction/militia.js?v=151';
-import * as r from '../dist/extraction/raids.js?v=151';
+import {mapData,blocked,freshSave} from '../dist/extraction/world.js?v=153';
+import {modules,normalizeBase,insideRefuge,CAMP} from '../dist/extraction/safehouse.js?v=153';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=153';
+import {normalizeCamp} from '../dist/extraction/community.js?v=153';
+import {route} from '../dist/extraction/enemies.js?v=153';
+import {depthAt} from '../dist/extraction/relief.js?v=153';
+import * as militia from '../dist/extraction/militia.js?v=153';
+import * as r from '../dist/extraction/raids.js?v=153';
 const save=(n=0,people=0)=>{const s=freshSave();normalizeBase(s);normalizeWorld(s);normalizeCamp(s);for(const k of Object.keys(modules))s.levels[k]=n;s.camp.people=people;s.world.clock=5000;r.normalizeRaids(s);return s};
 const spot=s=>{s.world.clock=s.camp.raid.next;return r.tickRaids(s,1)};
 test('un refugio chico pasa desapercibido; uno crecido no',()=>{

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,blocked,freshSave,createActor,damage} from '../dist/extraction/world.js?v=151';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=151';
-import {district} from '../dist/extraction/district.js?v=151';
-import {stables,claim,lose,waiting,stallOf,nameOf,REST} from '../dist/extraction/stables.js?v=151';
-import * as H from '../dist/extraction/horse.js?v=151';
+import {mapData,blocked,freshSave,createActor,damage} from '../dist/extraction/world.js?v=153';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=153';
+import {district} from '../dist/extraction/district.js?v=153';
+import {stables,claim,lose,waiting,stallOf,nameOf,REST} from '../dist/extraction/stables.js?v=153';
+import * as H from '../dist/extraction/horse.js?v=153';
 const map=mapData({}),{solids}=map,world=()=>{const s=freshSave();normalizeWorld(s);return s.world};
 test('cada caballo entra en su lugar, se le puede llegar al lado y salir montado lejos',()=>{
  for(const s of stables){const h=H.stalled(s,0),at=stallOf(s);assert.ok(H.fits(solids,h.x,h.z,h.yaw),s.id+' no entra');const side=H.beside(solids,h);assert.ok(Math.hypot(side.x-h.x,side.z-h.z)<2&&!blocked(solids,side.x,side.z,.02,.34),s.id);

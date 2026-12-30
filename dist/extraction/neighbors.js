@@ -1,12 +1,12 @@
 // People come back to a freed place: they walk between a few spots around the
 // flag, stop, look around, and crouch out of the way while there is shooting.
-import {tickActor} from './world.js?v=151';
-import {steer} from './enemies.js?v=151';
-import {blocked,lineClear} from './world.js?v=151';
-import {folkOf,campBed} from './folk.js?v=151';
-import {freeSpots} from './missions.js?v=151';
-import {sit,tickSeat,rise} from './mate.js?v=151';
-import {makeCaptive} from './captive.js?v=151';
+import {tickActor} from './world.js?v=153';
+import {steer} from './enemies.js?v=153';
+import {blocked,lineClear} from './world.js?v=153';
+import {folkOf,campBed} from './folk.js?v=153';
+import {freeSpots} from './missions.js?v=153';
+import {sit,tickSeat,rise} from './mate.js?v=153';
+import {makeCaptive} from './captive.js?v=153';
 const angle=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 const women=[{cara:'ana',piel:'joven'},{cara:'india',piel:'morena'},{cara:'rosa',piel:'madura'},{cara:'clara',piel:'madura'}];
 const tops=[['remera','hueso'],['camisa','azul'],['chomba','bordo'],['remera','oliva'],['camisa','hueso']],hairs=['castano','canoso','negro'],cuts=['largo','colita'];
@@ -14,7 +14,7 @@ export function makeNeighbors(place,count,solids,actor){
  return freeSpots(solids,place.x,place.z,count,[4,6,5,8,3,7,9]).map(([x,z],i)=>{
   const e=makeCaptive(actor(x,z),i);const [top,topColor]=tops[(i+place.level)%tops.length];
   const she=i%2===1?{body:'mujer',beard:'sin',head:'pelo',hair:cuts[(i>>1)%2],...women[((i>>1)+place.level)%women.length]}:{};
-  return Object.assign(e,{villager:place.id,freed:true,rest:'',slim:i%2===1,look:{...e.look,top,topColor,hairColor:hairs[(i+place.level)%3],...she},yaw:i*2.1,goal:null,num:i,idle:1+i*1.7,home:[place.x,place.z],turn:i})});
+  return Object.assign(e,{villager:place.id,freed:true,rest:'',slim:i%2===1,look:{...e.look,top,topColor:she.body&&topColor==='hueso'?'bordo':topColor,hairColor:hairs[(i+place.level)%3],...she},yaw:i*2.1,goal:null,num:i,idle:1+i*1.7,home:[place.x,place.z],turn:i})});
 }
 // Seconds that each piece of work takes, whole.
 const CHORE={plant:5.5,harvest:5,fix:5.2},chores=['talk_loop','plant','wait_loop','harvest','arms_loop','fix','wait_loop'];

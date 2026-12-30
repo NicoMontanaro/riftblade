@@ -1,11 +1,11 @@
 // The player character: garments of agent.glb worn on one skeleton.
 // It adds wrists, toes and fingers to the 13 joints shared by every other operator.
 import * as T from 'three';
-import {dress,lookKey} from './outfits.js?v=151';
-import {enemyLook} from './uniforms.js?v=151';
+import {dress,lookKey} from './outfits.js?v=153';
+import {enemyLook} from './uniforms.js?v=153';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {jointLimits,minReach} from './stance.js?v=151';
-let kit=null,woman=null;const maps=new Map(),mats=new Map();let loadMap=null;
+import {jointLimits,minReach} from './stance.js?v=153';
+let kit=null,woman=null,child=null;const maps=new Map(),mats=new Map();let loadMap=null;
 function kitFrom(scene,hair){
  const meshes=new Map();let bones=null,inverses=null;
  scene?.traverse(n=>{if(n.isSkinnedMesh){meshes.set(n.name,n.geometry);bones??=n.skeleton.bones;inverses??=n.skeleton.boneInverses}});
@@ -16,8 +16,10 @@ function kitFrom(scene,hair){
 export function setAgent(scene,load,hair=null){kit=kitFrom(scene,hair);loadMap=load}
 // A second body on the same joints (mujer.glb). Without it everybody wears the first.
 export function setWoman(scene,hair=null){woman=kitFrom(scene,hair)}
+// Children: their own proportions, modelled at the size of the adult joints.
+export function setChild(scene,hair=null){child=kitFrom(scene,hair);if(child?.meshes.has('body_head'))child.meshes.set('body_head',faceSheet(child.meshes.get('body_head')))}
 const lookOf=p=>p.enemy?enemyLook(p):p.guise?.look||p.look;
-export const kitOf=p=>lookOf(p)?.body==='mujer'&&woman||kit;
+export const kitOf=p=>p.kid&&child||lookOf(p)?.body==='mujer'&&woman||kit;
 // ---- Faces. caras.json keeps, for each person, how far every vertex of the
 // head, eyes and brows moves. Beards, hair and masks follow the skin under them.
 const bytes=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i);return a.buffer};

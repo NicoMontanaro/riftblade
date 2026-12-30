@@ -1,9 +1,9 @@
 // The southern half of the province, beyond the woods that hide the refuge:
 // three places, ten camps, two lakes with islands and the roads that join them.
 // Coordinates here are final; layout.js only moves what was drawn before.
-import {carAt} from './cars.js?v=151';
-import {kit} from './buildings.js?v=151';
-import {courses,isles,fords} from './river.js?v=151';
+import {carAt} from './cars.js?v=153';
+import {kit} from './buildings.js?v=153';
+import {courses,isles,fords} from './river.js?v=153';
 export const southZones=[
  {id:'obraje',name:'EL OBRAJE',x:-141,z:97,minX:-165,maxX:-117,minZ:72,maxZ:122,level:3},
  {id:'arrocera',name:'LA ARROCERA',x:163,z:86,minX:136,maxX:190,minZ:60,maxZ:112,level:4},

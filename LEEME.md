@@ -1,4 +1,4 @@
-# Riftblade · V151 local para MacBook Pro
+# Riftblade · V153 local para MacBook Pro
 
 Descomprimí el ZIP y abrí la carpeta Riftblade-Mac en tu editor. Necesitás Python 3.9 o posterior. Hacé doble clic en Iniciar.command o abrí Terminal en esta carpeta y ejecutá `python3 servidor.py`. El juego se abre en http://127.0.0.1:8787/ y sólo se sirve en esta Mac. Dejá la terminal abierta y usá Ctrl+C para cerrar. Si el puerto está ocupado, cerrá la instancia anterior.
 
@@ -73,6 +73,30 @@ La ciudad vieja del centro (torres, pasarela, avenida de asfalto) ya no está. E
 ## V89 · Fauna y caza
 
 Hay carpinchos en las orillas, ñandúes en los campos y yacarés al borde del agua. Los dos primeros huyen en manada: acercate agachado. El yacaré solo ataca si te arrimás. Con F (o el botón de acción) se faena, y la carne se asa en el fogón. Oficio nuevo: Caza.
+
+## V153 · pulpería, guitarra y chicos
+
+- **Pulpería del Camino**, al final del camino de La Estancia, a unos 80 m del campamento. Está en el mapa y abre desde el primer día, de 7:30 a 1:00. Braulio Acosta sirve un guiso que te deja entero, vende vendas y balas, compra pescado y cueros, y cuenta lo que se comenta. Te podés sentar.
+- **Guitarra**: desde las 17 en la pulpería, y de noche en el fogón de los pueblos de nivel 3 o más. Se oye desde donde está quien toca.
+- **Chicos**: vuelven a los pueblos libres desde el nivel 2. De día juegan a la mancha. Si hay peligro corren adentro; nadie puede apuntarles ni lastimarlos.
+
+## V152 · los pueblos vuelven a vivir
+
+Cada lugar que liberás cambia a la vista cuando lo reconstruís desde el mástil:
+
+| Nivel | Qué hacen los vecinos |
+| --- | --- |
+| 1 | Sacan los alambrados, prenden el fogón y tienden la ropa |
+| 2 | Limpian los escombros y abre el puesto de la huerta |
+| 3 | Luces en el fogón y puesto de almacén |
+| 4 | Rellenan los pozos, voltean los muros rotos y ponen la mesa larga |
+| 5 | Banderines celestes y blancos |
+
+- **De día hay feria** (7:30 a 18:30). La huerta compra pescado y carne, y vende vendas. El almacén vende balas y granadas, y compra cueros. Cada trato, dos veces por día y por pueblo.
+- **De noche hay ronda** (19:00 a 1:00). La gente se sienta al fogón y charla; siempre queda un lugar para vos y tu mate. Si llueve o hay peligro, no.
+- El fogón del pueblo también sirve para cocinar.
+- **Si perdés el pueblo, se pierde todo eso** y vuelven los alambrados.
+- Las bolsas de arena se quedan: sirven de cobertura si atacan.
 
 ## V151 · los que sacaste vuelven
 

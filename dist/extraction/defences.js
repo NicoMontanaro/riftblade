@@ -1,8 +1,8 @@
 // What the player adds to hold the camp: a gate that shuts and takes blows,
 // and fence panels the enemy may cut. Each barrier owns its collision box.
-import {CAMP} from './safehouse.js?v=151';
-import {placeSolid,liftSolid} from './world.js?v=151';
-import {nav,steer} from './enemies.js?v=151';
+import {CAMP} from './safehouse.js?v=153';
+import {placeSolid,liftSolid} from './world.js?v=153';
+import {nav,steer} from './enemies.js?v=153';
 export const REACH=2.3,LEAF=3.62,CUT=5,BLOW=9;
 export const HP=[0,80,150,240];
 const lv=(s,id)=>Math.max(0,Math.min(3,s.levels?.[id]||0));

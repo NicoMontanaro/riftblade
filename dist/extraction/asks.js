@@ -1,8 +1,8 @@
 // Small favours for each place of ours and for the camp: fish for the pot, a
 // letter, a box of medicine. Pure rules over the save.
-import {places,placeOf} from './territory.js?v=151';
-import {fish,game,portions} from './skills.js?v=151';
-import {CAMP} from './safehouse.js?v=151';
+import {places,placeOf} from './territory.js?v=153';
+import {fish,game,portions} from './skills.js?v=153';
+import {CAMP} from './safehouse.js?v=153';
 export const REST=780,MOST=4,CAMPO='campamento';
 export const askers={
  campamento:{name:'Mirta Ojeda',trade:'La de la olla',slim:true},estancia:{name:'Ofelia Báez',trade:'Cocinera',slim:true},barrio:{name:'Lito Cardozo',trade:'Almacenero'},pueblo:{name:'Rosa Miño',trade:'Panadera',slim:true},

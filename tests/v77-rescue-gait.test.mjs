@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,createActor,blocked} from '../dist/extraction/world.js?v=151';
-import {route,configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=151';
-import {makeCaptive,tickCaptive,free,delivered} from '../dist/extraction/captive.js?v=151';
-import {crown,chiefs,LUNGE} from '../dist/extraction/chiefs.js?v=151';
-import {updateStride,bodyOf,playerBody,leg} from '../dist/extraction/stride.js?v=151';
-import * as quest from '../dist/extraction/missions.js?v=151';
-import {district} from '../dist/extraction/district.js?v=151';
+import {mapData,createActor,blocked} from '../dist/extraction/world.js?v=153';
+import {route,configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=153';
+import {makeCaptive,tickCaptive,free,delivered} from '../dist/extraction/captive.js?v=153';
+import {crown,chiefs,LUNGE} from '../dist/extraction/chiefs.js?v=153';
+import {updateStride,bodyOf,playerBody,leg} from '../dist/extraction/stride.js?v=153';
+import * as quest from '../dist/extraction/missions.js?v=153';
+import {district} from '../dist/extraction/district.js?v=153';
 const {solids}=mapData();
 test('el vecino espera sentado, sigue al operador por el mapa real y llega a la extracción',()=>{
  const pads=district.exits;for(const id of ['plaza','corral','playa-puerto']){
@@ -41,7 +41,7 @@ test('la zancada respeta las piernas de cada cuerpo',()=>{
 const {readFileSync}=await import('node:fs'),{registerHooks}=await import('node:module'),T=await import('../dist/vendor/three.module.js');
 registerHooks({resolve(n,c,next){return n==='three'?{url:new URL('../dist/vendor/three.module.js',import.meta.url).href,shortCircuit:true}:next(n,c)}});
 globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:512,height:512,close(){}});
-const {GLTFLoader}=await import('../dist/vendor/GLTFLoader.js'),{buildOperator,skinPartsFrom}=await import('../dist/extraction/operator.js?v=151'),{animateOperator}=await import('../dist/extraction/operator-motion.js?v=151'),{tickActor}=await import('../dist/extraction/world.js?v=151');
+const {GLTFLoader}=await import('../dist/vendor/GLTFLoader.js'),{buildOperator,skinPartsFrom}=await import('../dist/extraction/operator.js?v=153'),{animateOperator}=await import('../dist/extraction/operator-motion.js?v=153'),{tickActor}=await import('../dist/extraction/world.js?v=153');
 const load=async f=>{const b=readFileSync(new URL('../dist/extraction/'+f+'.glb',import.meta.url));return (await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene};
 const base=await load('operative'),field=await load('field-operator'),gun=await load('field-carbine');
 function walk(input,seconds,setup){
