@@ -1,7 +1,7 @@
 // A hidden camp made with what was at hand: a shipping container, a tarp, a
 // tent, a radio mast and a wire fence. Geometry is original and batched by
 // material; no external requests.
-import {LOOK} from './safehouse.js?v=153';import {RUNG} from './ladders.js?v=153';
+import {LOOK} from './safehouse.js?v=156';import {RUNG} from './ladders.js?v=156';
 import * as T from 'three';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 export function refugeAssets(){

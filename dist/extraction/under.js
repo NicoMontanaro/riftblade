@@ -2,7 +2,7 @@
 // one height per spot; here a few rooms lie below it, each covered by a slab.
 // A place is here for a reason: neighbours hid in the cellar, smugglers dug the
 // tunnel. Rules and building only; game.js moves the player and the people.
-import {JAIL,FUEL} from './cellars.js?v=153';
+import {JAIL,FUEL} from './cellars.js?v=156';
 export const DOWN=2.7,STAIRS=10;
 // Rooms and mouths are [x0, x1, z0, z1] on whole metres. The stair of a mouth
 // climbs towards "dir" along z.

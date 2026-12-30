@@ -1,7 +1,7 @@
 // Whoever falls without a sound can be taken out of sight: take hold
 // beside him and he comes along by the vest, feet trailing.
-import {blocked,floorAt,lineClear} from './world.js?v=153';
-import {beds} from './stealth.js?v=153';
+import {blocked,floorAt,lineClear} from './world.js?v=156';
+import {beds} from './stealth.js?v=156';
 export const TOW={near:1.35,span:1.25,slack:.85,lift:.50};
 // Along the facing of the fallen, from his root: shoulders and feet.
 export const LAID={fold:[1.55,.30],die:[-1.0,.25],fall_back:[-.36,.89],knock:[-.68,.57]};
@@ -43,3 +43,18 @@ export function tickDrag(p,dt,solids){
  return g.t>.6&&Math.hypot(nx-hx,nz-hz)>TOW.slack?'stuck':null;
 }
 export function settleBodies(p,fallen,dt){for(const e of fallen)if(e.towed){const want=p.drag?.body===e?1:0;e.lift=(e.lift||0)+(want-(e.lift||0))*(1-Math.exp(-dt*9));if(e.lift<.004)e.lift=0}}
+
+// ---- Where a weapon ends up when its owner falls: on the ground beside his
+// legs, never under him. `n` is 1 for the pistol of the other hand. Returns
+// the offset from his root and the way it points, or null if nothing fits.
+export const BESIDE=.60;
+export function restSpot(e,n=0,clear=()=>true,first=1){
+ const prof=e.deathProfile||{},[S,F]=LAID[prof.clip]||(e.low>.5?[.55,-.85]:[1.15,-.10]),a=LAID[prof.clip]?prof.face:e.low>.5?e.visualYaw??e.yaw??0:prof.direction??e.yaw??0;
+ const fx=Math.sin(a),fz=-Math.cos(a),rx=Math.cos(a),rz=Math.sin(a),along=F+(S-F)*.40,up=S>F?1:-1,side=(n?-1:1)*(first<0?-1:1);
+ for(const wide of [BESIDE,BESIDE*.78])for(const s of [side,-side]){
+  const dx=fx*along+rx*s*wide,dz=fz*along+rz*s*wide;if(!clear(e.x+dx,e.z+dz))continue;
+  // Along the body, the far end turned away from it.
+  const t=.38,hx=fx*up*Math.cos(t)+rx*s*Math.sin(t),hz=fz*up*Math.cos(t)+rz*s*Math.sin(t);return {dx,dz,yaw:Math.atan2(hx,-hz),side:s};
+ }
+ return null;
+}

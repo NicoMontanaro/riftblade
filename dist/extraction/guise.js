@@ -4,7 +4,7 @@ export const LOOKS=1.6;
 export function closest(e,p){
  if(p.attack||p.deed||p.aiming||p.holding||p.drag)return 24;
  const near=e.craft==='dog'?8:e.chief||e.rival||e.hunter||e.role==='boss'?8:e.role==='elite'?3.4:2.4;
- return near*((p.speed||0)>4?2.4:1)*(p.prone||(p.duck||0)>.5?2:1);
+ return near*((p.speed||0)>4?2.4:1)*(p.bare&&!p.boat&&!p.horse?.6:1)*(p.prone||(p.duck||0)>.5?2:1);
 }
 export const passes=(e,p,d)=>!!p.guise&&d>closest(e,p);
 // Inside that distance he gets a second look before the shout.

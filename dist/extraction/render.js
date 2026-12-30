@@ -1,68 +1,69 @@
-import {level} from './relief.js?v=153';
-import {report} from './blackbox.js?v=153';
-import {feelOf} from './gunfeel.js?v=153';
-import {pulperiaProps} from './pulperia-props.js?v=153';
-import {SIZE as KID} from './kids.js?v=153';
-import {setAgent,setChild,setWoman,setFaces,setLow} from './agent.js?v=153';
-import {CAMP,campFire} from './safehouse.js?v=153';
-import {refugeAssets} from './refuge-assets.js?v=153';
-import {landmarkAssets} from './landmark-assets.js?v=153';
-import {makeSky,applyMaterialWeathering,sway} from './environment.js?v=153';
-import {updateCutMarks,updateBladeTrail,releaseBladeEffects,hideBladeTrail} from './blade-effects.js?v=153';
-import {stainScale} from './feedback.js?v=153';
-import {signStyle,paintSign,mountedSign} from './signage.js?v=153';
-import {readMotion} from './performance.js?v=153';
-import {fallPose,corpseLife} from './balance.js?v=153';
-import {animateOperator} from './operator-motion.js?v=153';
-import {beginCarry,placeCarry} from './carry.js?v=153';
-import {instinctView} from './instinct-view.js?v=153';
-import {visualPose,stableShadowCenter} from './presentation.js?v=153';
-import {lootBody,lootTag} from './loot-props.js?v=153';
-import {newGun,newBlade,setArmory,armoryModel,setGuns,setUniforms} from './field-design.js?v=153';
-import {buildOperator,refreshBlade,skinPartsFrom,refreshGun,refreshOutfit} from './operator.js?v=153';
-import {campAssets,campFires} from './camp-assets.js?v=153';
-import {townProps} from './town-props.js?v=153';
-import {folkProps} from './folk-props.js?v=153';
-import {fishingProps} from './fishing-props.js?v=153';
-import {faunaProps} from './fauna-props.js?v=153';
-import {barrierProps} from './barrier-props.js?v=153';
-import {doorProps} from './door-props.js?v=153';
-import {air} from './weather.js?v=153';
-import {horseProps} from './horse-props.js?v=153';
-import {boatProps,parts} from './boat-props.js?v=153';
-import {convoyProps} from './convoy-props.js?v=153';
-import {phaseProps} from './phase-props.js?v=153';
-import {bowlProps,dogProps,fitAnswers,fitCraft} from './specialist-props.js?v=153';
-import {placeProps} from './place-props.js?v=153';
-import {errandProps} from './errand-props.js?v=153';
-import {heistProps} from './heist-props.js?v=153';
-import {waysideProps} from './wayside-props.js?v=153';
-import {hideProps} from './hide-props.js?v=153';
-import {underProps} from './under-props.js?v=153';
+import {level} from './relief.js?v=156';
+import {report} from './blackbox.js?v=156';
+import {feelOf} from './gunfeel.js?v=156';
+import {pulperiaProps} from './pulperia-props.js?v=156';
+import {SIZE as KID} from './kids.js?v=156';
+import {setAgent,setChild,setWoman,setFaces,setLow} from './agent.js?v=156';
+import {CAMP,campFire} from './safehouse.js?v=156';
+import {refugeAssets} from './refuge-assets.js?v=156';
+import {landmarkAssets} from './landmark-assets.js?v=156';
+import {makeSky,applyMaterialWeathering,sway} from './environment.js?v=156';
+import {updateCutMarks,updateBladeTrail,releaseBladeEffects,hideBladeTrail} from './blade-effects.js?v=156';
+import {stainScale} from './feedback.js?v=156';
+import {signStyle,paintSign,mountedSign} from './signage.js?v=156';
+import {readMotion} from './performance.js?v=156';
+import {watched,lensOf} from './scope.js?v=156';
+import {fallPose,corpseLife} from './balance.js?v=156';
+import {animateOperator} from './operator-motion.js?v=156';
+import {beginCarry,placeCarry} from './carry.js?v=156';
+import {instinctView} from './instinct-view.js?v=156';
+import {visualPose,stableShadowCenter} from './presentation.js?v=156';
+import {lootBody,lootTag} from './loot-props.js?v=156';
+import {newGun,newBlade,setArmory,armoryModel,setGuns,setUniforms} from './field-design.js?v=156';
+import {buildOperator,refreshBlade,skinPartsFrom,refreshGun,refreshOutfit} from './operator.js?v=156';
+import {campAssets,campFires} from './camp-assets.js?v=156';
+import {townProps} from './town-props.js?v=156';
+import {folkProps} from './folk-props.js?v=156';
+import {fishingProps} from './fishing-props.js?v=156';
+import {faunaProps} from './fauna-props.js?v=156';
+import {barrierProps} from './barrier-props.js?v=156';
+import {doorProps} from './door-props.js?v=156';
+import {air} from './weather.js?v=156';
+import {horseProps} from './horse-props.js?v=156';
+import {boatProps,parts} from './boat-props.js?v=156';
+import {convoyProps} from './convoy-props.js?v=156';
+import {phaseProps} from './phase-props.js?v=156';
+import {bowlProps,dogProps,fitAnswers,fitCraft} from './specialist-props.js?v=156';
+import {placeProps} from './place-props.js?v=156';
+import {errandProps} from './errand-props.js?v=156';
+import {heistProps} from './heist-props.js?v=156';
+import {waysideProps} from './wayside-props.js?v=156';
+import {hideProps} from './hide-props.js?v=156';
+import {underProps} from './under-props.js?v=156';
 let showUnder=null;
-import {operationProps} from './operation-props.js?v=153';
-import {campSites} from './camps.js?v=153';
-import {weatheringAssets} from './weathering-assets.js?v=153';
-import {urbanAssets} from './urban-assets.js?v=153';
-import {natureAssets,groundTexture} from './nature.js?v=153';
-import {bounds} from './frontier.js?v=153';
-import {graphicsController,framePacer,profile} from './graphics.js?v=153';
-import {DECK,floorAt,lowerBy} from './world.js?v=153';
-import {rarity,gear} from './inventory.js?v=153';
-import {district} from './district.js?v=153';
-import {cameraPose} from './camera.js?v=153';
-import {buildTerrain} from './terrain.js?v=153';
-import {marshAssets} from './marsh-assets.js?v=153';
-import {faithAssets} from './faith-assets.js?v=153';
-import {wildfireProps} from './wildfire-props.js?v=153';
-import {scorched,buoyant} from './environment.js?v=153';
-import {faithProps} from './faith-props.js?v=153';
-import {warAssets} from './war-assets.js?v=153';
-import {fires as wreckFires} from './war.js?v=153';
-import {createSky} from './sky-dome.js?v=153';
-import {createMeadow,leafyTrees,species} from './meadow.js?v=153';
-import {createLights} from './lights.js?v=153';
-import {DAY} from './weather.js?v=153';
+import {operationProps} from './operation-props.js?v=156';
+import {campSites} from './camps.js?v=156';
+import {weatheringAssets} from './weathering-assets.js?v=156';
+import {urbanAssets} from './urban-assets.js?v=156';
+import {natureAssets,groundTexture} from './nature.js?v=156';
+import {bounds} from './frontier.js?v=156';
+import {graphicsController,framePacer,profile} from './graphics.js?v=156';
+import {DECK,floorAt,lowerBy} from './world.js?v=156';
+import {rarity,gear} from './inventory.js?v=156';
+import {district} from './district.js?v=156';
+import {cameraPose} from './camera.js?v=156';
+import {buildTerrain} from './terrain.js?v=156';
+import {marshAssets} from './marsh-assets.js?v=156';
+import {faithAssets} from './faith-assets.js?v=156';
+import {wildfireProps} from './wildfire-props.js?v=156';
+import {scorched,buoyant} from './environment.js?v=156';
+import {faithProps} from './faith-props.js?v=156';
+import {warAssets} from './war-assets.js?v=156';
+import {fires as wreckFires} from './war.js?v=156';
+import {createSky} from './sky-dome.js?v=156';
+import {createMeadow,leafyTrees,species} from './meadow.js?v=156';
+import {createLights} from './lights.js?v=156';
+import {DAY} from './weather.js?v=156';
 import * as T from 'three';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
@@ -156,12 +157,13 @@ export async function createRenderer(canvas,settings={}){
  // Batches shown only between two distances from the camera: [mesh, from, to].
  // They hang from sectors, so that whatever is far costs one test and not hundreds.
  const detail=[],LOD=46,SECTOR=48,small=['War_Bolsas','War_Alambre','War_Crater','Yacare','Frontier_Grass','Frontier_Shrub','Reeds','Urban_Weeds','Weather_GravelPatch','SimReady_Box','SimReady_Book','Camp_Pack'];
- let detailAt=null;
+ // Through a scope everything counts as that much nearer.
+ let detailAt=null,closer=1,lensWas='';
  function updateDetail(){
   const {x,z}=camera.position;if(detailAt&&Math.hypot(x-detailAt[0],z-detailAt[1])<.5)return;detailAt=[x,z];
   for(const s of detail){
-   const near=Math.hypot(Math.max(0,Math.abs(x-s.x)-SECTOR/2),Math.max(0,Math.abs(z-s.z)-SECTOR/2))<s.to;let any=false;
-   if(near)for(const [m,from,to,a,b] of s.list){const q=Math.hypot(a-x,b-z),on=q>=from&&q<to;if(m.visible!==on)m.visible=on;any||=on}
+   const near=Math.hypot(Math.max(0,Math.abs(x-s.x)-SECTOR/2),Math.max(0,Math.abs(z-s.z)-SECTOR/2))/closer<s.to;let any=false;
+   if(near)for(const [m,from,to,a,b] of s.list){const q=Math.hypot(a-x,b-z)/closer,on=q>=from&&q<to;if(m.visible!==on)m.visible=on;any||=on}
    s.group.visible=any;
   }
  }
@@ -240,7 +242,7 @@ export async function createRenderer(canvas,settings={}){
   if(actor.afloat&&actor.enemy&&actor.health>0)solids=DECK;let p=visualPose(actor,alpha);let o=actorMap.get(actor);if(!o){o=model(actor);scene.add(o.root);actorMap.set(actor,o)}
   refreshBlade(o,actor);refreshGun(o,actor);if(!actor.enemy)refreshOutfit(o,actor);
   o.root.position.set(p.x,p.y,p.z);
-  if(o.lod&&viewer){let d=Math.hypot(p.x-viewer.x,p.z-viewer.z),active=o.lowDetail?d<cfg.actorNear:d<cfg.actorFar;o.lowDetail=!active;for(let m of o.lod.high)m.visible=active;for(let m of o.lod.low)m.visible=!active}
+  if(o.lod&&viewer){let d=Math.hypot(p.x-viewer.x,p.z-viewer.z)/closer,active=o.lowDetail?d<cfg.actorNear:d<cfg.actorFar;o.lowDetail=!active;for(let m of o.lod.high)m.visible=active;for(let m of o.lod.low)m.visible=!active}
   o.root.visible=p.health>0||p.deathAge<corpseLife(p);if(o.shadow){let y=floorAt(solids,p.x,p.z,p.y);o.shadow.position.set(p.x,y+.032,p.z);o.shadow.visible=o.root.visible&&p.y-y<2.7;o.shadow.scale.setScalar(1+Math.min(.55,(p.y-y)*.22));if(p.health<=0){let f=fallPose(p);o.shadow.scale.set(1.35,1+f.angle*.48,1);let d=p.deathProfile?.direction??p.hitDirection??p.yaw;o.shadow.rotation.z=-d;o.shadow.position.x+=Math.sin(d)*f.progress*.35;o.shadow.position.z-=Math.cos(d)*f.progress*.35;}o.shadow.material.opacity=Math.max(.12,1-(p.y-y)*.32);}
   beginCarry(o,p,actor,frameDt);let steps=actor.kid?childPose(o,p,actor,time,solids,frameDt):animateOperator(o,p,time,solids,frameDt);placeCarry(o,p,frameDt);if(actor.craft)fitCraft(o,p);if(actor.enemy)fitAnswers(o,p);updateCutMarks(o,p);updateBladeTrail(o,p,scene);return steps;
  }
@@ -355,10 +357,11 @@ export async function createRenderer(canvas,settings={}){
   // Resizing clears the canvas: do it right before drawing, never after.
   if(resizeDue){resizeDue=false;resize()}
   const p=state.p,vp=visualPose(p,state.alpha),view=state.camera||cameraPose(vp,state.data.solids);
-  camera.position.fromArray(view.eye);camera.lookAt(view.eye[0]+view.dir[0]*12,view.eye[1]+view.dir[1]*12,view.eye[2]+view.dir[2]*12);if(state.jolt?.live){camera.rotateX(state.jolt.x);camera.rotateY(state.jolt.y);camera.rotateZ(state.jolt.roll)}
+  camera.position.fromArray(view.eye);camera.lookAt(view.eye[0]+view.dir[0]*12,view.eye[1]+view.dir[1]*12,view.eye[2]+view.dir[2]*12);if(state.jolt?.live){const k=view.glass?.35:1;camera.rotateX(state.jolt.x*k);camera.rotateY(state.jolt.y*k);camera.rotateZ(state.jolt.roll*k)}
+  if((view.glass||'')!==lensWas){lensWas=view.glass||'';closer=lensWas?53/view.fov:1;detailAt=null;camera.fov=lensWas?view.fov:43}
   camera.fov+=(view.fov-camera.fov)*(1-Math.exp(-Math.min(.08,elapsed/1000)*9));camera.updateProjectionMatrix();
-  try{skyDome.update(view.fitting?DAY*.17:state.world?.clock||0,state.time,camera,p,state.data.solids,state.mode==='raid'&&!view.fitting?state.gloom||0:0);meadow.update(p);lights.update(state,p,view,view.fitting?0:skyDome.state.dark,elapsed/1000,torchMode);}catch(e){fault(e)}
-  try{updateDetail();{const h=state.horse;if(h){const k=state.alpha??1,q=h.was||h;h.drawn={x:q.x+(h.x-q.x)*k,y:q.y+(h.y-q.y)*k,z:q.z+(h.z-q.z)*k,yaw:q.yaw+Math.atan2(Math.sin(h.yaw-q.yaw),Math.cos(h.yaw-q.yaw))*k}}}{const b=p.boat;if(b){const k=state.alpha??1,s=b.was||b;b.drawn={x:s.x+(b.x-s.x)*k,z:s.z+(b.z-s.z)*k,yaw:s.yaw+Math.atan2(Math.sin(b.yaw-s.yaw),Math.cos(b.yaw-s.yaw))*k}}}{const l=state.launch;if(l){const k=state.alpha??1,q=l.was||l;l.drawn={x:q.x+(l.x-q.x)*k,z:q.z+(l.z-q.z)*k,yaw:q.yaw+Math.atan2(Math.sin(l.yaw-q.yaw),Math.cos(l.yaw-q.yaw))*k};for(const e of l.crew)e.deck=l.drawn}}terrain.update(state.time,[p,...(state.horse?[state.horse]:[]),...(state.studs||[]).filter(h=>Math.hypot(h.x-p.x,h.z-p.z)<60),...state.foes.filter(e=>!e.afloat),...(state.boats||[]),...(state.launch?[state.launch]:[])]);state.playerFootContacts=pose(p,state.time,state.data.solids,state.alpha,elapsed/1000)||0;if(view.safe<.85)actorMap.get(p).root.visible=false;for(let e of [...state.foes,...state.fallen,...(state.friends||[]),...(state.kids||[])]){if(e.craft==='dog'||e.craft==='mortar')continue;if(Math.hypot(e.x-p.x,e.z-p.z)<(e.marching?92:e.perch?56:42))pose(e,state.time,state.data.solids,state.alpha,elapsed/1000,p);else if(actorMap.has(e)){let o=actorMap.get(e);o.root.visible=false;o.shadow.visible=false;hideBladeTrail(o)}}for(let [a,o] of actorMap)if(a!==p&&!state.foes.includes(a)&&!state.fallen.includes(a)&&!state.friends?.includes(a)&&!state.kids?.includes(a)){releaseBladeEffects(o,scene);scene.remove(o.root);if(o.shadow)scene.remove(o.shadow);o.shadow?.material.dispose();o.skeleton?.dispose();actorMap.delete(a)}}catch(e){fault(e)}
+  try{skyDome.update(view.fitting?DAY*.17:state.world?.clock||0,state.time,camera,p,state.data.solids,state.mode==='raid'&&!view.fitting?state.gloom||0:0);if(view.glass)scene.fog.density*=.62;meadow.update(p);lights.update(state,p,view,view.fitting?0:skyDome.state.dark,elapsed/1000,torchMode);}catch(e){fault(e)}
+  try{updateDetail();{const h=state.horse;if(h){const k=state.alpha??1,q=h.was||h;h.drawn={x:q.x+(h.x-q.x)*k,y:q.y+(h.y-q.y)*k,z:q.z+(h.z-q.z)*k,yaw:q.yaw+Math.atan2(Math.sin(h.yaw-q.yaw),Math.cos(h.yaw-q.yaw))*k}}}{const b=p.boat;if(b){const k=state.alpha??1,s=b.was||b;b.drawn={x:s.x+(b.x-s.x)*k,z:s.z+(b.z-s.z)*k,yaw:s.yaw+Math.atan2(Math.sin(b.yaw-s.yaw),Math.cos(b.yaw-s.yaw))*k}}}{const l=state.launch;if(l){const k=state.alpha??1,q=l.was||l;l.drawn={x:q.x+(l.x-q.x)*k,z:q.z+(l.z-q.z)*k,yaw:q.yaw+Math.atan2(Math.sin(l.yaw-q.yaw),Math.cos(l.yaw-q.yaw))*k};for(const e of l.crew)e.deck=l.drawn}}terrain.update(state.time,[p,...(state.horse?[state.horse]:[]),...(state.studs||[]).filter(h=>Math.hypot(h.x-p.x,h.z-p.z)<60),...state.foes.filter(e=>!e.afloat),...(state.boats||[]),...(state.launch?[state.launch]:[])]);state.playerFootContacts=pose(p,state.time,state.data.solids,state.alpha,elapsed/1000)||0;if(view.safe<.85||view.glass){const o=actorMap.get(p);o.root.visible=false;if(view.glass)hideBladeTrail(o)}for(let e of [...state.foes,...state.fallen,...(state.friends||[]),...(state.kids||[])]){if(e.craft==='dog'||e.craft==='mortar')continue;if(Math.hypot(e.x-p.x,e.z-p.z)<(watched(p,e)?150:e.marching?92:(e.perch?56:42)+(lensOf(p)?30:0)))pose(e,state.time,state.data.solids,state.alpha,elapsed/1000,p);else if(actorMap.has(e)){let o=actorMap.get(e);o.root.visible=false;o.shadow.visible=false;hideBladeTrail(o)}}for(let [a,o] of actorMap)if(a!==p&&!state.foes.includes(a)&&!state.fallen.includes(a)&&!state.friends?.includes(a)&&!state.kids?.includes(a)){releaseBladeEffects(o,scene);scene.remove(o.root);if(o.shadow)scene.remove(o.shadow);o.shadow?.material.dispose();o.skeleton?.dispose();actorMap.delete(a)}}catch(e){fault(e)}
   try{renderGlints(state);}catch(e){fault(e)}
   try{if(showBoats||state.boats?.length||state.launch)(showBoats||=boatProps(scene,cityModels))([...(state.mode==='raid'?state.boats||[]:[]),...(state.launch?[state.launch]:[])],p);}catch(e){fault(e)}
   try{{const o=actorMap.get(p),hands=p.horse&&!(p.horse.gun>.02)&&p.horse.k>.9&&o?.joints?.handL?[o.joints.handL.getWorldPosition(new T.Vector3()),o.joints.handR.getWorldPosition(new T.Vector3())]:null;(showHorse||=horseProps(scene))(state.horse,p,state.time,elapsed/1000,hands,state.studs)}}catch(e){fault(e)}
@@ -395,8 +398,8 @@ export async function createRenderer(canvas,settings={}){
    const gun=s.by&&actorMap.get(s.by);if(gun?.rifle?.visible&&gun.root.visible&&gun.hold?.muzzle){gun.rifle.updateWorldMatrix(true,false);muzzleAt.copy(gun.hold.muzzle);muzzleAt.x+=s.off||0;muzzleAt.z+=(s.by.silenced?.15:0)+(gun.rifle.userData.reach||0);s.a=muzzleAt.applyMatrix4(gun.rifle.matrixWorld).toArray();if(!s.shell){s.shell=true;eject(gun,s)}}
    s.spin??=Math.random()*6.28;let {line,flash,sparks}=e,attr=line.geometry.attributes.position,life=Math.max(0,s.life),points=s.slash?13:2;
    for(let k=0;k<points;k++){if(s.slash){let angle=s.yaw+(k/12-.5)*2.6,r=1.25+(1-life/.17)*.8;attr.setXYZ(k,s.x+Math.sin(angle)*r,s.y+.13*Math.sin(k/12*Math.PI),s.z-Math.cos(angle)*r)}else attr.setXYZ(k,...(k?s.b:s.a))}
-   attr.needsUpdate=true;line.geometry.setDrawRange(0,points);line.visible=true;line.material.color.copy(rays[s.kind||0].color);line.material.opacity=Math.min(1,life/(s.slash?.13:.06));
-   flash.visible=!s.slash&&!s.extra&&life>.04;flash.position.fromArray(s.a);flash.scale.setScalar((.20+.26*life/.09)*(s.by?feelOf(s.by).flash:1)*(s.by?.silenced?.25:1));flash.material.rotation=s.spin;
+   attr.needsUpdate=true;line.geometry.setDrawRange(0,points);const own=view.glass&&s.by?.actor===undefined&&s.by===p;line.visible=!own;line.material.color.copy(rays[s.kind||0].color);line.material.opacity=Math.min(1,life/(s.slash?.13:.06));
+   flash.visible=!own&&!s.slash&&!s.extra&&life>.04;flash.position.fromArray(s.a);flash.scale.setScalar((.20+.26*life/.09)*(s.by?feelOf(s.by).flash:1)*(s.by?.silenced?.25:1));flash.material.rotation=s.spin;
    for(let k=0;k<sparks.length;k++){let m=sparks[k],t=1-life/.09;m.visible=false;m.position.set(s.b[0]+Math.sin(k*2.4)*t*.22,s.b[1]+t*(.12+k*.035),s.b[2]+Math.cos(k*2.4)*t*.22);m.scale.setScalar(.035*Math.max(0,1-t))}
   }
   for(;i<pool.length;i++){let e=pool[i];e.line.visible=e.flash.visible=false;for(let m of e.sparks)m.visible=false}}catch(e){fault(e)}

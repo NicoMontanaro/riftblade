@@ -1,19 +1,19 @@
 // Enemy locomotion and perception are separate from the player's arcade controller.
-import {floorAt,lowerBy,blocked,clamp,norm,lineClear,tickActor,canAct,windowFor} from './world.js?v=153';
-import {knockdown,tickDown} from './knockdown.js?v=153';
-import {worldHit} from './camera.js?v=153';
-import {basin,DEEP} from './relief.js?v=153';
-import {pitAt,below,storey} from './under.js?v=153';
-import {burrow,guide} from './burrow.js?v=153';
-import {bounds} from './frontier.js?v=153';
-import {study} from './guise.js?v=153';
-import {bladeGuard,lunge} from './chiefs.js?v=153';
-import {updateSentry} from './sentries.js?v=153';
-import {fight,REACH,reachOf} from './tactics.js?v=153';
-import {climb,indoors,hunting} from './squad.js?v=153';
-import {updateDog,updateSniper,tend} from './specialists.js?v=153';
-import {raised,SHIELD} from './shield.js?v=153';
-import {press} from './breacher.js?v=153';
+import {floorAt,lowerBy,blocked,clamp,norm,lineClear,tickActor,canAct,windowFor} from './world.js?v=156';
+import {knockdown,tickDown} from './knockdown.js?v=156';
+import {worldHit} from './camera.js?v=156';
+import {basin,DEEP} from './relief.js?v=156';
+import {pitAt,below,storey} from './under.js?v=156';
+import {burrow,guide} from './burrow.js?v=156';
+import {bounds} from './frontier.js?v=156';
+import {study} from './guise.js?v=156';
+import {bladeGuard,lunge} from './chiefs.js?v=156';
+import {updateSentry} from './sentries.js?v=156';
+import {fight,REACH,reachOf} from './tactics.js?v=156';
+import {climb,indoors,hunting} from './squad.js?v=156';
+import {updateDog,updateSniper,tend} from './specialists.js?v=156';
+import {raised,SHIELD} from './shield.js?v=156';
+import {press} from './breacher.js?v=156';
 const TAU=2*Math.PI,range=(a,b,r)=>a+(b-a)*r(),angle=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 const direction=(dx,dz)=>Math.atan2(dx,-dz);
 export function turnToward(yaw,target,max){return yaw+clamp(angle(yaw,target),-max,max)}
@@ -22,7 +22,7 @@ export function configureEnemy(e,i=0,r=Math.random){
  return e;
 }
 // Ground-level navigation grid shared by all enemies, rebuilt only when the map changes.
-import {air,carriesLight,nightReach} from './weather.js?v=153';
+import {air,carriesLight,nightReach} from './weather.js?v=156';
 const navCache=new WeakMap(),X0=bounds.minX+1,X1=bounds.maxX-1,Z0=bounds.minZ+1,Z1=bounds.maxZ-1,W=X1-X0+1,H=Z1-Z0+1,key=(x,z)=>(z-Z0)*W+x-X0,coord=k=>[k%W+X0,Math.floor(k/W)+Z0];
 // Soldiers wade, but nobody crosses a lagoon on foot unless something bridges it.
 const sunk=(solids,x,z)=>(basin(x,z)>DEEP||pitAt(x,z)>0)&&floorAt(solids,x,z,.1)<-DEEP;
@@ -103,6 +103,20 @@ export function rouse(e){
 export function hearAt(foes,x,z,radius){
  let n=0;for(const e of foes){if(e.health<=0||!e.ai||e.ai.seen||Math.hypot(e.x-x,e.z-z)>radius)continue;
   Object.assign(e.ai,{heardOnly:true,memory:4.5,last:[Math.round(x),Math.round(z)],lastY:0,planned:true,flank:null,wait:.3,path:[],nextPath:0,react:Math.max(e.ai.react,.35)});rouse(e);n++}
+ return n;
+}
+// A round from far away: whoever is near where it lands takes cover and looks
+// towards where it came from. The more shots from one place, the closer he gets.
+export function rattle(foes,p,at,solids,shots=1,quiet=false){
+ let n=0;const near=quiet?8:24;
+ for(const e of foes){
+  if(e.health<=0||!e.ai||e.ai.seen||e.lurk||e.craft==='mortar'||e.craft==='dog'||Math.hypot(e.x-at[0],e.z-at[2])>near)continue;
+  const dx=p.x-e.x,dz=p.z-e.z,d=Math.hypot(dx,dz);if(d<24)continue;
+  const go=Math.min(d-4,8+d*.24*shots),a=e.ai;e.stirred=30;rouse(e);
+  a.last=[Math.round((e.x+dx/d*go)/3)*3,Math.round((e.z+dz/d*go)/3)*3];a.lastY=0;Object.assign(a,{heardOnly:true,memory:7,planned:true,flank:null,hunt:null,wait:.3,path:[],nextPath:0,react:Math.max(a.react,.35)});
+  if(e.weapon==='rifle'&&!e.perch&&!(a.coverCooldown>0)){const c=findCover(e,{x:p.x,y:p.y,z:p.z},solids);if(c){a.coverGoal=c;a.coverTimer=2.6+Math.min(2,shots*.4);a.coverCooldown=6}}
+  n++;
+ }
  return n;
 }
 function perceive(e,p,solids,r,d,target){

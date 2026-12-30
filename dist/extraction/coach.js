@@ -17,6 +17,7 @@ export const lessons=[
  {id:'grass',act:'crouch',title:'Metete en el pasto alto',text:'Agachado ahí no te ven. Esperá a que uno pase cerca y agarralo.',when:c=>c.alert<1&&c.bed&&!c.grass&&c.blind>7&&c.blind<30},
  {id:'throat',act:'crouch',title:'No te vio',text:'Agachate, llegá por la espalda y usá el botón de acción.',when:c=>c.alert<1&&c.blind<17&&!c.crouched},
  {id:'torch',act:'torch',title:'Apagá la linterna',text:'De noche te ven de lejos por la luz.',when:c=>c.night&&c.beam&&c.alert<3&&c.blind<42},
+ {id:'scope',act:'aim',title:'Mirá por el telescopio',text:'Quieto, el pulso se calma. Acostado casi no tiembla.',when:c=>c.glass&&c.alert<3},
  {id:'instinct',act:'instinct',title:'Usá el instinto',text:'Por unos segundos sabés dónde está cada uno.',when:c=>c.alert<2&&c.charge>=1&&c.blind<34},
  {id:'prone',act:'crouch',hold:true,title:'Cuerpo a tierra',text:'Mantené apretado: de lejos casi no te ven ni te aciertan.',when:c=>c.gun&&c.crouched&&!c.prone&&c.alert>0&&c.near>17&&c.near<40}
 ];

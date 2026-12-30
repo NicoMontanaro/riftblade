@@ -3,7 +3,7 @@
 // R1 grenade, down the backpack. Y goes between the long and the short gun; twice, quickly, or R3: the machete. No stick click is required on the original Nimbus.
 export const defaultActions=['jump','crouch','loot','swap','instinct','grenade','aim','fire','map','pause','torch','blade','torch','bag','grab','map'];
 // These have no button of their own unless somebody assigns one.
-const names=new Set([...defaultActions,'dash','med','other']);
+const names=new Set([...defaultActions,'dash','med','other','bare']);
 export function actionMap(bindings={}){
  const out=[...defaultActions];
  // "reload" was a button of its own; mappings learned then join the action.
@@ -42,7 +42,7 @@ export const buttonName=(bindings,action)=>{
 
  // Not every pad has a stick that clicks: the machete is always two quick Y.
  if(action==='blade'&&name('swap'))return name('swap')+' '+name('swap');
- return name(action)||(action==='dash'?name('crouch'):action==='med'&&name('swap')?name('swap')+' SOSTENIDO':'');
+ return name(action)||(action==='dash'?name('crouch'):action==='med'&&name('swap')?name('swap')+' SOSTENIDO':action==='bare'&&name('torch')?name('torch')+' SOSTENIDO':'');
 };
 export function bindButtons(bindings,action,indices){
  const next={...bindings};

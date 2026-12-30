@@ -1,30 +1,30 @@
-import {guitar} from './guitar.js?v=153';
-import {paddle} from './boat-props.js?v=153';
-import {gait as mountGait} from './horse.js?v=153';
-import {actionShape,openShape} from './firearms.js?v=153';
-import {armOf,gapOf} from './cadence.js?v=153';
-import {LAID,TOW} from './bodies.js?v=153';
-import {woundOf} from './mortality.js?v=153';
-import {stanceFor,jointLimits,minReach} from './stance.js?v=153';
-import {applyAcrobatics,resetAcrobatics} from './acrobatics.js?v=153';
-import {reactionPose} from './reaction.js?v=153';
-import {hasMotion,makePose,sampleClip,wearPose,idleLife,clipLength,standOn} from './performance.js?v=153';
-import {flatness,DOWN} from './knockdown.js?v=153';
-import {swordPose,cutBody} from './sword-motion.js?v=153';
+import {guitar} from './guitar.js?v=156';
+import {paddle} from './boat-props.js?v=156';
+import {gait as mountGait} from './horse.js?v=156';
+import {actionShape,openShape} from './firearms.js?v=156';
+import {armOf,gapOf} from './cadence.js?v=156';
+import {LAID,TOW,restSpot} from './bodies.js?v=156';
+import {woundOf} from './mortality.js?v=156';
+import {stanceFor,jointLimits,minReach} from './stance.js?v=156';
+import {applyAcrobatics,resetAcrobatics} from './acrobatics.js?v=156';
+import {reactionPose} from './reaction.js?v=156';
+import {hasMotion,makePose,sampleClip,wearPose,idleLife,clipLength,standOn} from './performance.js?v=156';
+import {flatness,DOWN} from './knockdown.js?v=156';
+import {swordPose,cutBody} from './sword-motion.js?v=156';
 import * as T from 'three';
-import {balancePose,fallPose} from './balance.js?v=153';
-import {settle} from './gunfeel.js?v=153';
-import {updateStride,playerBody,bodyOf} from './stride.js?v=153';
-import {bootShape,finishShape,throatShape} from './deeds.js?v=153';
-import {solveLeg} from './leg-ik.js?v=153';
-import {hold as climbHold} from './ladders.js?v=153';
-import {solveHand,fistAround} from './agent.js?v=153';
-import {mateShape} from './mate.js?v=153';
-import {holdKit,theKit} from './mate-props.js?v=153';
-import {handPoses,onMagazine,setFingers,grips,gripsFor,onTrigger} from './hands.js?v=153';
-import {floorAt,lowerBy} from './world.js?v=153';
-import {bodyFacing,angleDelta} from './mobility.js?v=153';
-import {strideSignal,animationPlan,joints as motionJoints} from './animation.js?v=153';
+import {balancePose,fallPose} from './balance.js?v=156';
+import {settle} from './gunfeel.js?v=156';
+import {updateStride,playerBody,bodyOf} from './stride.js?v=156';
+import {bootShape,finishShape,throatShape} from './deeds.js?v=156';
+import {solveLeg} from './leg-ik.js?v=156';
+import {hold as climbHold} from './ladders.js?v=156';
+import {solveHand,fistAround} from './agent.js?v=156';
+import {mateShape} from './mate.js?v=156';
+import {holdKit,theKit} from './mate-props.js?v=156';
+import {handPoses,onMagazine,setFingers,grips,gripsFor,onTrigger} from './hands.js?v=156';
+import {floorAt,lowerBy,blocked} from './world.js?v=156';
+import {bodyFacing,angleDelta} from './mobility.js?v=156';
+import {strideSignal,animationPlan,joints as motionJoints} from './animation.js?v=156';
  const qA=new T.Quaternion(),qB=new T.Quaternion(),qC=new T.Quaternion(),qD=new T.Quaternion(),qE=new T.Quaternion();
  function jointSample(out,plan,k){out.fromArray(plan.a,k*4).normalize();qD.fromArray(plan.b,k*4).normalize();out.slerp(qD,plan.alpha);return out}
  function gaitJoint(out,samples,k){let total=0;for(let s of samples){jointSample(qE,s,k);if(!total)out.copy(qE);else out.slerp(qE,s.weight/(total+s.weight));total+=s.weight}return out}
@@ -65,24 +65,49 @@ function fitGrip(o,side,grip){
 }
 // ---- Performances taken from real people (performance.js)
 const scenePose=makePose(),legsPose=makePose(),worldQ=new T.Quaternion(),upright=new T.Vector3(0,1,0),life={},cutNow={};
-// A weapon let go: it keeps falling from where the hand left it and lies flat.
-function letGo(o,name,p,dt){
+// A weapon let go: thrown aside by the fall, it turns in the air, lands flat on
+// its side next to him, gives one short hop and stays. Each pistol goes alone.
+const partBox=new T.Box3(),meshBox=new T.Box3(),fromPart=new T.Matrix4(),relM=new T.Matrix4(),G=9.8;
+function pieceShape(w){
+ w.updateWorldMatrix(true,true);partBox.makeEmpty();fromPart.copy(w.matrixWorld).invert();
+ w.traverse(m=>{if(!m.isMesh||!m.visible||!m.geometry?.attributes.position)return;m.geometry.boundingBox||m.geometry.computeBoundingBox();partBox.union(meshBox.copy(m.geometry.boundingBox).applyMatrix4(relM.multiplyMatrices(fromPart,m.matrixWorld)))});
+ if(partBox.isEmpty())return null;const size=partBox.getSize(V(0,0,0)).toArray(),order=[0,1,2].sort((a,b)=>size[a]-size[b]),axis=k=>V(k===0?1:0,k===1?1:0,k===2?1:0);
+ return {mid:partBox.getCenter(V(0,0,0)),half:size[order[0]]/2,thin:axis(order[0]),long:axis(order[2])};
+}
+const frame=(l,t)=>new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(l,t,V(0,0,0).crossVectors(l,t)));
+function dropPiece(o,w,key,n,p,dt,solids){
+ const loose=o.loose??={};let d=loose[key];
+ if(!d){
+  const shape=pieceShape(w);if(!shape)return true;const turn=w.getWorldQuaternion(new T.Quaternion()),at=shape.mid.clone().applyMatrix4(w.matrixWorld),near=solids||[];
+  const clear=(x,z)=>!blocked(near,x,z,p.y+.04,.20,.5)&&Math.abs(floorAt(near,x,z,p.y+.1)-p.y)<.3,a=LAID[p.deathProfile?.clip]?p.deathProfile.face:p.yaw||0;
+  const first=loose.side??=(at.x-p.x)*Math.cos(a)+(at.z-p.z)*Math.sin(a)<0?-1:1,spot=restSpot(p,n,clear,first)||{dx:at.x-p.x,dz:at.z-p.z,yaw:p.yaw||0};
+  const up=V(0,Math.sign(shape.thin.clone().applyQuaternion(turn).y)||1,0),flat=frame(V(Math.sin(spot.yaw),0,-Math.cos(spot.yaw)),up).multiply(frame(shape.long,shape.thin).invert());
+  const x=p.x+spot.dx,z=p.z+spot.dz,floor=floorAt(near,x,z,p.y+.1)+shape.half+.004,v=.9,drop=Math.max(.02,at.y-floor);
+  // Found long after he fell: it has been there all along.
+  d=loose[key]={shape,turn,flat,at,v,spot,floor,from:at.clone(),t:(p.deathAge||0)>3?9:0,span:(v+Math.sqrt(v*v+2*G*drop))/G,px:p.x,pz:p.z,now:turn.clone()};
+ }
+ d.t+=dt;const u=Math.min(1,d.t/d.span),after=d.t-d.span;
+ // While it flies the body still slides; once down it stays where it is.
+ if(!d.down){const x=p.x+d.spot.dx,z=p.z+d.spot.dz;d.at.set(d.from.x+(x-d.from.x)*u,u>=1?d.floor:Math.max(d.floor,d.from.y+d.v*d.t-G*d.t*d.t/2),d.from.z+(z-d.from.z)*u);d.down=u>=1}
+ const hop=after>0&&after<.18?Math.sin(after/.18*Math.PI):0;d.now.copy(d.turn).slerp(d.flat,u*u*(3-2*u));if(hop)d.now.premultiply(qHop.setFromAxisAngle(V(Math.cos(d.spot.yaw),0,Math.sin(d.spot.yaw)),hop*.09));
+ qV.copy(d.shape.mid).applyQuaternion(d.now);qV.set(d.at.x-qV.x,d.at.y+hop*.035-qV.y,d.at.z-qV.z);
+ w.parent.updateWorldMatrix(true,false);w.position.copy(w.parent.worldToLocal(qV));w.quaternion.copy(w.parent.getWorldQuaternion(worldQ).invert().multiply(d.now));w.updateMatrix();
+ return after>=.18;
+}
+const qHop=new T.Quaternion();
+// Back on his feet: everything returns to the hands and the next fall is new.
+function pickUp(o){if(o.rifle&&o.hold?.pair)o.rifle.children.slice(0,2).forEach((g,i)=>{g.position.set(i*.384,0,0);g.quaternion.identity()});o.loose=o.deathScene=o.deathStart=null;o.deathSettled=false}
+function letGo(o,name,p,dt,solids){
  const w=o[name];if(!w||!w.visible)return true;
- const loose=o.loose??={};let d=loose[name];
- if(!d){o.root.updateMatrixWorld(true);d=loose[name]={at:w.getWorldPosition(V(0,0,0)),turn:w.getWorldQuaternion(new T.Quaternion()),v:.4,x:p.x,z:p.z};
-  // At rest a gun lies on its side, pointing wherever it already pointed.
-  const f=V(0,0,1).applyQuaternion(d.turn);d.flat=new T.Quaternion().setFromEuler(new T.Euler(0,Math.atan2(f.x,f.z),Math.PI/2,'YXZ'));if(d.flat.dot(d.turn)<0)d.flat.set(-d.flat.x,-d.flat.y,-d.flat.z,-d.flat.w)}
- const floor=p.y+.045;d.v-=9.8*dt;d.at.y=Math.max(floor,d.at.y+d.v*dt);if(d.at.y>floor){d.at.x+=(p.x-d.x)*.7;d.at.z+=(p.z-d.z)*.7}d.x=p.x;d.z=p.z;
- d.turn.slerp(d.flat,1-Math.exp(-dt*(d.at.y>floor+.35?3:16)));
- w.parent.updateWorldMatrix(true,false);w.position.copy(w.parent.worldToLocal(qV.copy(d.at)));w.quaternion.copy(w.parent.getWorldQuaternion(worldQ).invert().multiply(d.turn));
- return d.at.y<=floor&&d.turn.angleTo(d.flat)<.03;
+ if(name==='rifle'&&o.hold?.pair&&w.children.length>1)return w.children.slice(0,2).map((g,i)=>dropPiece(o,g,'par'+i,i,p,dt,solids)).every(Boolean);
+ return dropPiece(o,w,name,0,p,dt,solids);
 }
 const qV=new T.Vector3();
 // Carried by the vest: shoulders up, heels on the ground, the gun left behind.
-function towed(o,p,dt){
+function towed(o,p,dt,solids){
  const prof=p.deathProfile,[S,F]=LAID[prof.clip],a=TOW.lift*(p.lift||0)*(S>F?-1:1);
  p.visualYaw=prof.face;o.root.quaternion.setFromEuler(euler.set(a,Math.PI-prof.face,0,'YXZ'));euler.order='XYZ';o.root.position.y+=F*Math.sin(a);
- letGo(o,'rifle',p,dt);letGo(o,'sword',p,dt);return 0;
+ letGo(o,'rifle',p,dt,solids);letGo(o,'sword',p,dt,solids);return 0;
 }
 // The gun stays in the hand that holds the trigger, whatever the arm does.
 function keepInHand(o){
@@ -90,7 +115,7 @@ function keepInHand(o){
  if(!g){const m=o.joints.handL.matrixWorld.clone().invert().multiply(o.rifle.matrixWorld);o.gripped=m;return}
  const m=rollM.copy(o.rifle.parent.matrixWorld).invert().multiply(o.joints.handL.matrixWorld).multiply(g);m.decompose(o.rifle.position,o.rifle.quaternion,qV);
 }
-function playDeath(o,p,dt,prof){
+function playDeath(o,p,dt,prof,solids){
  const t=Math.min(1,(p.fallAge||0)/prof.duration);let s=o.deathScene;
  if(!s){
   s=o.deathScene={face:p.visualYaw??p.yaw,drift:V(0,0,0)};
@@ -104,7 +129,7 @@ function playDeath(o,p,dt,prof){
  // No part of the body may sink below the ground it is falling on.
  o.root.updateMatrixWorld(true);let low=0;for(const [n,r] of bulk){const j=o.joints[n];if(j)low=Math.min(low,j.getWorldPosition(qV).y-p.y-r)}
  if(low<0){o.torso.position.y-=low;o.root.updateMatrixWorld(true)}
- const landed=[letGo(o,'rifle',p,dt),letGo(o,'sword',p,dt)].every(Boolean);
+ const landed=[letGo(o,'rifle',p,dt,solids),letGo(o,'sword',p,dt,solids)].every(Boolean);
  o.deathSettled=t>=1&&landed;return 0;
 }
 const bulk=[['head',.05],['handL',.03],['handR',.03],['foreL',.045],['foreR',.045],['shinL',.06],['shinR',.06],['footL',.06],['footR',.06],['pelvis',.10]];
@@ -144,8 +169,8 @@ function animateAct(o,p,time,dt){
  if(o.palm){setFingers(o,'L',handPoses.relaxed,k);setFingers(o,'R',handPoses.relaxed,k)}
  return 0;
 }
-function animateDeath(o,p,dt){
- const prof=p.deathProfile;if(prof?.clip&&o.joints.handL&&hasMotion(prof.clip))return playDeath(o,p,dt,prof);
+function animateDeath(o,p,dt,solids){
+ const prof=p.deathProfile;if(prof?.clip&&o.joints.handL&&hasMotion(prof.clip))return playDeath(o,p,dt,prof,solids);
  if(!o.deathStart){
   o.deathStart={rotation:o.torso.quaternion.clone(),position:o.torso.position.clone(),yaw:p.visualYaw??p.yaw,joints:motionJoints.map(k=>o.joints[k].quaternion.clone()),pelvis:o.joints.pelvis?.position.clone(),head:o.joints.head?.quaternion.clone()};
  }
@@ -184,10 +209,8 @@ function animateDeath(o,p,dt){
  o.torso.quaternion.copy(start.rotation).slerp(qA,transition);
  let pivot=V(0,.84,0).applyQuaternion(o.torso.quaternion),goal=V(-Math.sin(fall.phi)*fall.shift-pivot.x,fall.hipY-pivot.y,Math.cos(fall.phi)*fall.shift-pivot.z);
  o.torso.position.copy(start.position).lerp(goal,transition);
- // Lower the weapon with the upper body instead of showing an upright gun
- // after the arms have relaxed.
- if(o.rifle){o.rifle.rotation.x+=(-.85-o.rifle.rotation.x)*(1-Math.exp(-dt*12));o.rifle.position.y+=(.98-o.rifle.position.y)*(1-Math.exp(-dt*8))}
- o.deathSettled=fall.settled;return 0;
+ o.root.updateMatrixWorld(true);const landed=[letGo(o,'rifle',p,dt,solids),letGo(o,'sword',p,dt,solids)].every(Boolean);
+ o.deathSettled=fall.settled&&landed;return 0;
 }
 
 // Both hands on the weapon as it lies now. "busy" sends the front hand elsewhere.
@@ -249,7 +272,7 @@ function carried(feet,a,b){
 function seatLegs(o,p,yaw,w,solids,dt){
  if(!o.joints.footL)return;o.root.updateMatrixWorld(true);const at=o.seatFeet??={};o.legDt=dt;
  for(const [n,side,ahead,turnOut] of [['L',-1,.40,.16],['R',1,.51,.20]]){
-  const ankle=o.kit?.at?.['foot'+n]?.y??.085,by=p.boat?.drawn&&o.seatTwist?p.boat.drawn.yaw:null,to=by===null?o.root.localToWorld(V(side*(.10+.075*w),0,.02+(ahead-.02)*w)):V(p.x-Math.cos(by)*side*.13+Math.sin(by)*ahead,p.y,p.z-Math.sin(by)*side*.13-Math.cos(by)*ahead),ground=p.boat?p.y+.012:Math.max(p.y-.2,Math.min(p.y+.12,floorAt(solids,to.x,to.z,p.y+.05)));
+  const ankle=o.kit?.at?.['foot'+n]?.y??.085,by=p.boat?.drawn&&o.seatTwist?p.boat.drawn.yaw:null,to=by===null?o.root.localToWorld(V(side*(.10+(p.boat?.place===2?-.02:.075)*w),0,.02+(ahead*(p.boat?.passenger?p.boat.place===2?.55:.8:1)-.02)*w)):V(p.x-Math.cos(by)*side*.13+Math.sin(by)*ahead,p.y,p.z-Math.sin(by)*side*.13-Math.cos(by)*ahead),ground=p.boat?p.y+.012:Math.max(p.y-.2,Math.min(p.y+.12,floorAt(solids,to.x,to.z,p.y+.05)));
   const f=at[n]??=o.joints['foot'+n].getWorldPosition(V(0,0,0)),k=1-Math.exp(-dt*11);f.x+=(to.x-f.x)*k;f.z+=(to.z-f.z)*k;
   const gap=Math.hypot(to.x-f.x,to.z-f.z);f.y=ground+ankle+Math.min(.07,gap*.35);
   solveLeg(o,n,{x:f.x,y:f.y,z:f.z,yaw:yaw-side*turnOut*w,pitch:0,toe:0},1);
@@ -299,7 +322,7 @@ function animateLadder(o,p,dt){
  return 0;
 }
 function animateSeat(o,p,time,dt,solids){
- const ride=p.horse,under=p.boat||ride,s=p.seat||under.seat,gun=under&&o.rifle&&o.hold?(v=>v*v*(3-2*v))(under.gun||0):0,row=p.boat&&s.k>.6&&gun<.02?paddling(p.boat):null,aimed=gun?Math.max(-1.75,Math.min(1.75,angleDelta(under.yaw,p.yaw)))*gun:0,hips=aimed*.42,k=1-Math.exp(-dt*(o.resting?7:4.5)),breath=Math.sin(time*1.9),share=s.share||null,guest=s.guest?.seat?.share||null,m=!s.mate?{hold:0,pour:0,sip:0}:guest?{hold:guest.hold,pour:guest.pour,sip:0}:mateShape(s.mate),give=guest?.give||0,sipping=share?share.sip:m.sip;o.resting=true;
+ const ride=p.horse,under=p.boat||ride,s=p.seat||under.seat,gun=under&&o.rifle&&o.hold?(v=>v*v*(3-2*v))(under.gun||0):0,row=p.boat&&!p.boat.passenger&&s.k>.6&&gun<.02?paddling(p.boat):null,aimed=gun?Math.max(-1.75,Math.min(1.75,angleDelta(under.yaw,p.yaw)))*gun:0,hips=aimed*.42,k=1-Math.exp(-dt*(o.resting?7:4.5)),breath=Math.sin(time*1.9),share=s.share||null,guest=s.guest?.seat?.share||null,m=!s.mate?{hold:0,pour:0,sip:0}:guest?{hold:guest.hold,pour:guest.pour,sip:0}:mateShape(s.mate),give=guest?.give||0,sipping=share?share.sip:m.sip;o.resting=true;
  p.visualYaw=under?.drawn?p.visualYaw===undefined||under.k>=1?under.drawn.yaw:p.visualYaw+angleDelta(p.visualYaw,under.drawn.yaw)*(1-Math.exp(-dt*9)):(p.visualYaw??p.yaw)+angleDelta(p.visualYaw??p.yaw,s.yaw)*(1-Math.exp(-dt*9));o.root.rotation.y=Math.PI-p.visualYaw;
  if(gun){p.visualYaw=under.drawn?under.drawn.yaw+hips*(ride?.45:1):p.visualYaw;o.root.rotation.y=Math.PI-p.visualYaw}
  const state=o.motion??(o.motion={});state.feet=null;state.footBlend=0;state.onFoot=false;state.chest=0;
@@ -345,7 +368,7 @@ function animateSeat(o,p,time,dt,solids){
  }
  if(gun>=.02){
   // The paddle lies across his lap while the gun is up.
-  if(!ride){const g=paddle();if(g.parent!==o.root)o.root.add(g);g.visible=true;o.paddling=true;const q=1-Math.exp(-dt*12);g.position.lerp(V(.52,s.top-p.y+.17,.36),q);g.quaternion.slerp(qA.setFromEuler(euler.set(0,.12,-Math.PI/2)),q)}holdKit(o,false);
+  if(!ride&&!under.passenger){const g=paddle();if(g.parent!==o.root)o.root.add(g);g.visible=true;o.paddling=true;const q=1-Math.exp(-dt*12);g.position.lerp(V(.52,s.top-p.y+.17,.36),q);g.quaternion.slerp(qA.setFromEuler(euler.set(0,.12,-Math.PI/2)),q)}holdKit(o,false);
   const rel=aimed-hips,up=p.reload?-.16:(p.pitch||0)*Math.min(1,gun*1.2)-(1-gun)*.55,spring=p.rk&&settle(p.rk,p,dt),fast=1-Math.exp(-dt*26);
   const dir=V(-Math.sin(rel)*Math.cos(up),Math.sin(up),Math.cos(rel)*Math.cos(up)).normalize().applyQuaternion(qB.copy(o.torso.quaternion).invert());
   o.rifle.visible=true;o.rifle.quaternion.slerp(new T.Quaternion().setFromUnitVectors(V(0,0,1),dir),fast);
@@ -429,13 +452,13 @@ function poseOperator(o,p,time,solids,frameDt){
   resetAcrobatics(o);
   o.root.position.set(p.x,p.y,p.z);
   if(!o.joints.thighL){o.root.rotation.y=Math.PI-p.yaw;return;}
-  if(p.health<=0&&p.towed&&o.deathSettled)return towed(o,p,frameDt);
-  if(p.health<=0)return o.deathSettled?0:animateDeath(o,p,Math.min(.07,Math.max(.001,frameDt)));
+  if(p.health<=0&&p.towed&&o.deathSettled)return towed(o,p,frameDt,solids);
+  if(p.health<=0)return o.deathSettled?0:animateDeath(o,p,Math.min(.07,Math.max(.001,frameDt))*(p.fallPace||1),solids);
   if((p.down||p.launched)&&o.joints.handL&&hasMotion('knock'))return animateDown(o,p,Math.min(.07,Math.max(.001,frameDt)));
-  o.wasDown=false;o.gripped=null;
+  o.wasDown=false;o.gripped=null;if(o.loose)pickUp(o);
   if(p.act&&o.joints.handL&&hasMotion(p.act)&&!p.crouched&&p.speed<.15)return animateAct(o,p,time,Math.min(.07,Math.max(.001,frameDt)));
   o.acting='';
-  if(o.paddling&&!p.boat){o.paddling=false;paddle().removeFromParent()}
+  if(o.paddling&&(!p.boat||p.boat.passenger)){o.paddling=false;paddle().removeFromParent()}
   if(p.horse&&p.horse.k>=.4){const g=mountGait(p.horse);o.root.position.y+=g.bob+(p.horse.drawn?.lift||0)}
   if(p.ladder&&o.joints.handL)return animateLadder(o,p,Math.min(.07,Math.max(.001,frameDt)));
   if(p.seat||p.boat?.seat||p.horse?.seat)return animateSeat(o,p,time,Math.min(.07,Math.max(.001,frameDt)),solids);

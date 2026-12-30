@@ -1,7 +1,7 @@
 // What the player knows about the enemies, by eye or by ear, and nothing else:
 // the radar no longer looks through walls.
-import {lineClear,lowerBy} from './world.js?v=153';
-import {air} from './weather.js?v=153';
+import {lineClear,lowerBy} from './world.js?v=156';
+import {air} from './weather.js?v=156';
 export const freshAwareness=()=>({clock:0,pings:[],loud:0});
 const LOOK=.62,KEEP=2.6;
 export function audible(e){return e.health<=0||!e.grounded?0:(e.speed||0)>3?15:(e.speed||0)>.9?9:0}

@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,blocked,floorAt,createActor,tickActor,lineClear,localSolids} from '../dist/extraction/world.js?v=153';
-import {depthAt,basin,trench,wadePace,groundHit,DEEP,pools} from '../dist/extraction/relief.js?v=153';
-import {zones,cuts,bridge,roads,world,outerFoes} from '../dist/extraction/expanse.js?v=153';
-import {bodies,fires} from '../dist/extraction/war.js?v=153';
-import {route,configureEnemy} from '../dist/extraction/enemies.js?v=153';
-import {updateNoise,concealed} from '../dist/extraction/stealth.js?v=153';
-import {worldHit} from '../dist/extraction/camera.js?v=153';
-import {district} from '../dist/extraction/district.js?v=153';
+import {mapData,blocked,floorAt,createActor,tickActor,lineClear,localSolids} from '../dist/extraction/world.js?v=156';
+import {depthAt,basin,trench,wadePace,groundHit,DEEP,pools} from '../dist/extraction/relief.js?v=156';
+import {zones,cuts,bridge,roads,world,outerFoes} from '../dist/extraction/expanse.js?v=156';
+import {bodies,fires} from '../dist/extraction/war.js?v=156';
+import {route,configureEnemy} from '../dist/extraction/enemies.js?v=156';
+import {updateNoise,concealed} from '../dist/extraction/stealth.js?v=156';
+import {worldHit} from '../dist/extraction/camera.js?v=156';
+import {district} from '../dist/extraction/district.js?v=156';
 const data=mapData(),{solids,decor}=data,run=(p,n,input)=>{for(let i=0;i<n;i++)tickActor(p,1/60,solids,input)};
 test('lo construido queda seco y la laguna es honda',()=>{
  for(const [x,z] of [...district.foes,...district.loot,...district.exits,district.spawn])assert.equal(basin(x,z),0,x+','+z);

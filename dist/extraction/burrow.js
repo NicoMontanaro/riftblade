@@ -1,8 +1,8 @@
 // Finding one's way below the ground: the same questions the big map answers
 // (is it clear, how do I get there), asked on the half metre grid of one place.
-import {blocked,norm} from './world.js?v=153';
-import {steer} from './enemies.js?v=153';
-import {placeUnder,below,DOWN} from './under.js?v=153';
+import {blocked,norm} from './world.js?v=156';
+import {steer} from './enemies.js?v=156';
+import {placeUnder,below,DOWN} from './under.js?v=156';
 const Y=.12-DOWN,CELL=.5,NEAR=[[1,0],[-1,0],[0,1],[0,-1]],grids=new WeakMap();
 export const inside=(x,z)=>!!placeUnder(x,z);
 const free=(solids,x,z,r=.36)=>inside(x,z)&&!blocked(solids,x,z,Y,r);

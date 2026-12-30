@@ -1,8 +1,8 @@
 // His own dog. Nobody gives it to him: it is a stray that keeps its distance,
 // and food, patience and a quiet hand bring it closer. Rules only, so that it
 // can be tested without the game.
-import {tickActor,blocked,clamp} from './world.js?v=153';
-import {steer} from './enemies.js?v=153';
+import {tickActor,blocked,clamp} from './world.js?v=156';
+import {steer} from './enemies.js?v=156';
 const direction=(x,z)=>Math.atan2(x,-z);
 export const ranks=[{at:0,name:'HUIDIZO'},{at:3,name:'CURIOSO'},{at:7,name:'TUYO'},{at:18,name:'COMPAÑERO'},{at:36,name:'LEAL'}];
 export const HUNGER=150,PET=90,METRES=350,EAT=4,STROKE=2.2,TEND=2.6,LIMP=70,HEAL=600,SEND=26,SCENT=[0,0,46,54,62],TRACK=150,HOLD=[0,0,0,2.4,3.6],LIFE=[70,70,90,110,135],TOP=60;

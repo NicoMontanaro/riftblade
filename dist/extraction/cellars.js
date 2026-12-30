@@ -1,7 +1,7 @@
 // What there is to do in two of the cellars. Under the estate's barn the
 // occupiers lock up whoever talks too much; under the boat shed they keep the
 // fuel of the launch. Pure rules: game.js gives them bodies and noise.
-import {idOf} from './returned.js?v=153';
+import {idOf} from './returned.js?v=156';
 const holds=([a,b,c,d],x,z)=>x>a&&x<b&&z>c&&z<d,gap=(p,x,z)=>Math.hypot(p.x-x,p.z-z);
 export const JAIL={place:'casco',x:221,z:-51,near:46,cell:[215,221,-55,-49],gate:{x:221,z:-51.2,w:1.2},lock:[221.05,-1.62,-50.72],spot:[217.4,-51.9],back:3600,xp:140,free:30};
 export const FUEL={place:'astillero',x:-3,z:184.5,drums:[[-4.95,182.3],[-4.95,183.15],[-4.95,184],[-4.2,182.75],[-4.2,183.6]],work:6,dry:2700,fuse:1.8,xp:100};

@@ -2,7 +2,7 @@
 // line, market stalls, lights over the fire, the long table and the bunting.
 import * as T from 'three';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {logs,FLAGS} from './town.js?v=153';
+import {logs,FLAGS} from './town.js?v=156';
 // Small things built from boxes, balls and rods, merged by material.
 export function propKit(){
  const mat=(color,o={})=>new T.MeshStandardMaterial({color,roughness:.9,...o}),M={wood:mat(0x77573a),dark:mat(0x4b3626),rope:mat(0xa89a78),sack:mat(0xb29a6c,{roughness:1}),iron:mat(0x555b58,{roughness:.55,metalness:.5}),tomato:mat(0xb5382a,{roughness:.5}),squash:mat(0xc9862f,{roughness:.6}),leaf:mat(0x55753a),root:mat(0x7a5a41),fish:mat(0x9aa5a3,{roughness:.35,metalness:.25}),glass:mat(0x58724f,{roughness:.2}),cream:mat(0xd9cfb4,{side:T.DoubleSide}),red:mat(0x9c3f33,{side:T.DoubleSide}),green:mat(0x4d6b4c,{side:T.DoubleSide}),blue:mat(0x5d7f98,{side:T.DoubleSide}),sky:mat(0x74acdf,{side:T.DoubleSide}),white:mat(0xf1efe6,{side:T.DoubleSide}),rust:mat(0x8a5f3f,{side:T.DoubleSide}),olive:mat(0x6d7350,{side:T.DoubleSide}),amber:mat(0x7a4a1e,{roughness:.2}),clear:mat(0xc9d6d2,{roughness:.1,transparent:true,opacity:.45}),meat:mat(0x6b2a24,{roughness:.6})};

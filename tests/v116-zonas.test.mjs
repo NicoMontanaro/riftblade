@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {hitZone,traceShot,ZONES} from '../dist/extraction/camera.js?v=153';
-import {TWIST,PLANKS} from '../dist/extraction/canoe.js?v=153';
-import {assignments,questPoint} from '../dist/extraction/objectives.js?v=153';
-import * as inv from '../dist/extraction/inventory.js?v=153';import {normalizeWorld} from '../dist/extraction/territory.js?v=153';import {folk,questOf,normalizeFolk} from '../dist/extraction/folk.js?v=153';
+import {hitZone,traceShot,ZONES} from '../dist/extraction/camera.js?v=156';
+import {TWIST,PLANKS} from '../dist/extraction/canoe.js?v=156';
+import {assignments,questPoint} from '../dist/extraction/objectives.js?v=156';
+import * as inv from '../dist/extraction/inventory.js?v=156';import {normalizeWorld} from '../dist/extraction/territory.js?v=156';import {folk,questOf,normalizeFolk} from '../dist/extraction/folk.js?v=156';
 const freshSave=()=>{const s={stock:{metal:0,circuits:0,supplies:0},xp:0,skills:{},levels:{}};inv.upgradeSave(s,{});normalizeWorld(s);normalizeFolk(s);return s};
 const at=(h,side,e)=>{const o=[0,1.5,0],d=[side,h-1.5,-10],l=Math.hypot(...d);return hitZone(o,d.map(v=>v/l),{x:0,y:0,z:-10,health:100,...e})};
 test('cabeza, tronco, brazos y piernas se distinguen, de pie y agachado',()=>{

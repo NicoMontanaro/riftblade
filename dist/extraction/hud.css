@@ -403,3 +403,17 @@ body.layout-edit #newsHud,body.layout-edit #coachHud{visibility:hidden}
 #hud #spareHud img{width:43px;height:23px;object-fit:contain;opacity:.8}
 
 #hud #spareHud,#hud #swap{position:relative}#hud #spareHud:before,#hud #swap:before{content:attr(data-key);position:absolute;top:-7px;right:3px;padding:1px 4px;border-radius:2px;background:#e9dfc4;color:#17252c;font:700 9px/1.2 inherit;letter-spacing:0}body.layout-edit #hud #swap:before{display:none}
+
+/* Manos libres */
+#crosshair.bare{opacity:0}
+#ammo[data-bare='1'] #weaponIcon{opacity:.35}
+
+/* The telescope: a dark tube, the light falling off at its rim, and the mark. */
+#scope{position:fixed;inset:0;pointer-events:none;overflow:hidden;--r:43vmin}
+#scope[hidden]{display:none}
+#scope>i{position:absolute;inset:-60px;transform:translate(var(--dx,0),var(--dy,0));background:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(var(--r)*.80),#0009 calc(var(--r)*.94),#040504 var(--r))}
+#scope svg{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);stroke:#0b0c0b;fill:none}
+#scope g.poste,#scope g.mil{display:none}
+#scope[data-kind=poste] g.poste,#scope[data-kind=mil] g.mil{display:block}
+.peering #crosshair{visibility:hidden}
+.peering #coachHud:not([data-key^=scope]),.peering #mouseHint{visibility:hidden}

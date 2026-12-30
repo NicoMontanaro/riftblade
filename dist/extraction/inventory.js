@@ -1,6 +1,6 @@
 // All gear is fictional, and scarce equipment is committed when a raid starts.
 // State is deliberately local and compatible with the existing save format.
-import {imprint} from './excellence.js?v=153';
+import {imprint} from './excellence.js?v=156';
 export const gear={
  blade:{name:'Machete de campo',slot:'blade',rarity:'common',damage:43,desc:'Daño de hoja 43',free:true},
  ashblade:{name:'Machete Ceniza',slot:'blade',rarity:'rare',damage:57,desc:'Daño de hoja 57'},
@@ -10,9 +10,9 @@ export const gear={
  twins:{name:'Pistolas Walther P38',slot:'rifle',rarity:'common',gun:'twins',mag:26,damage:24,spread:1.15,kick:.22,falloff:12,agile:true,short:true,desc:'26 cartuchos · daño 24 · precisas en el aire',use:'Una en cada mano, para cuando se te vienen encima.',free:true},
  revolver:{name:'Revólver Colt Detective Special .38',slot:'rifle',rarity:'common',gun:'revolver',mag:6,damage:52,spread:.95,kick:.60,falloff:18,short:true,desc:'6 cartuchos · daño 52 · no lleva accesorios',use:'Seis tiros que pesan. Para el que apunta con calma.',free:true},
  carpincho:{name:'Escopeta IGA Coach Gun',slot:'rifle',rarity:'common',gun:'shotgun',mag:2,damage:16,pellets:9,cone:.034,spread:1.1,kick:.85,falloff:7,desc:'Doble caño, 2 cartuchos · 9 perdigones de 16 · demoledora de cerca · no lleva accesorios',use:'Dos tiros a quemarropa y a recargar.',free:true},
- yaguarete:{name:'Fusil Mosin-Nagant 7,62',slot:'rifle',rarity:'rare',gun:'bolt',mag:5,damage:98,spread:.55,kick:.80,optic:true,desc:'5 cartuchos · daño 98 · cerrojo y mira',use:'Un tiro, una baja, desde lejos. Lento para todo lo demás.'},
+ yaguarete:{name:'Fusil Mosin-Nagant 7,62',slot:'rifle',rarity:'rare',gun:'bolt',mag:5,damage:98,spread:.55,kick:.80,optic:true,glass:'poste',desc:'5 cartuchos · daño 98 · cerrojo y mira telescópica 4×',use:'Un tiro, una baja, desde lejos. Lento para todo lo demás.'},
  vanguard:{name:'Carabina M4A1 SOPMOD',slot:'rifle',rarity:'rare',mag:24,damage:19,desc:'24 cartuchos · daño 19',use:'Como la M4A1 común, pero con más tiros y más rápida.'},
- sentinel:{name:'Fusil Mk 12 SPR',slot:'rifle',rarity:'epic',mag:12,damage:41,desc:'12 cartuchos · daño 41',use:'Para voltear de lejos, tiro a tiro.'},
+ sentinel:{name:'Fusil Mk 12 SPR',slot:'rifle',rarity:'epic',optic:true,glass:'mil',mag:12,damage:41,desc:'12 cartuchos · daño 41 · mira telescópica 5×',use:'Para voltear de lejos, tiro a tiro.'},
  // Carried by the chiefs of each zone; they cannot be crafted.
  foreman:{name:'Machete del Capataz',slot:'blade',rarity:'epic',damage:65,desc:'Daño de hoja 65 · del jefe de La Estancia'},
  duet:{name:'Pistolas Walther P38 del Casero',slot:'rifle',rarity:'epic',gun:'twins',mag:32,damage:28,spread:1,kick:.2,falloff:14,agile:true,short:true,desc:'32 cartuchos · daño 28 · precisas en el aire',use:'Las dos pistolas de El Casero, que manda en Barrio Este.'},

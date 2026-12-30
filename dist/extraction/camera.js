@@ -1,5 +1,6 @@
-import {groundHit,bottomAt} from './relief.js?v=153';
-import {bodyTop,lowerBy,clamp,segmentSolids} from './world.js?v=153';
+import {groundHit,bottomAt} from './relief.js?v=156';
+import {bodyTop,lowerBy,clamp,segmentSolids} from './world.js?v=156';
+import {through,lensOf,turnRate} from './scope.js?v=156';
 export const unit3=v=>{let n=Math.hypot(...v)||1;return v.map(x=>x/n)};
 const add=(a,b,t=1)=>a.map((v,i)=>v+b[i]*t);
 export function rayBox(origin,dir,lo,hi,limit=Infinity){
@@ -28,6 +29,11 @@ export function cameraPose(p,solids,previous=null,dt=1/60){
  let old=previous?.actor===actor?previous.safe:len;
  if(safe>old)safe=Math.min(safe,smooth(old,safe,12));
  let eye=add(pivot,d,safe),dir=unit3([fx,pitch-.042+(p.recoil||0)*.012,fz]);
+ // The eye at the glass, beside the barrel: what the mark covers can be hit.
+ if(through(p)){
+  const side=p.muzzleSide??.17,near=[p.x+rx*side,base+1.42,p.z+rz*side],s=p.sway||[0,0];
+  return {actor,eye:near,dir:unit3([dir[0]+rx*s[0],dir[1]+s[1],dir[2]+rz*s[0]]),dist:1.55,shoulder:sh,safe:1.55,pivotY,lift,fov:lensOf(p).fov,glass:p.glass};
+ }
  return {actor,eye,dir,dist,shoulder:sh,safe,pivotY,lift,fov:aim?(p.scoped?25:43):p.horse?53+Math.min(7,(p.horse.speed||0)*.55):p.dash?55:53};
 }
 function bodyHit(origin,dir,actors,limit,assist){
@@ -75,14 +81,14 @@ export function joystick(x,y,r=44,dead=.13){const d=Math.hypot(x,y);if(d<r*dead)
 // target, never rotates the camera, never moves the shot or locks onto actors.
 export function aimFriction(p,pose,solids,foes){
  if(!p.aiming||p.weapon!=='rifle'||!pose)return 1;
- let best=1;
+ let best=1;const lens=through(p),tight=lens?turnRate(p):1;
  for(let e of foes){
   if(e.health<=0)continue;
   let dx=e.x-pose.eye[0],dy=e.y+1.18-lowerBy(e)-pose.eye[1],dz=e.z-pose.eye[2],d=Math.hypot(dx,dy,dz);
-  if(d<2.8||d>28)continue;
+  if(d<2.8||d>(lens?140:28))continue;
   let dir=[dx/d,dy/d,dz/d],dot=dir.reduce((sum,x,i)=>sum+x*pose.dir[i],0);
   if(dot<.993)continue;
-  let angle=Math.acos(clamp(dot,-1,1)),outer=.115,inner=.022;
+  let angle=Math.acos(clamp(dot,-1,1)),outer=.115*tight,inner=.022*tight;
   if(angle>=outer||worldHit(pose.eye,dir,solids,d)<d-.16)continue;
   let t=clamp((angle-inner)/(outer-inner),0,1);t=t*t*(3-2*t);
   best=Math.min(best,.58+.42*t);

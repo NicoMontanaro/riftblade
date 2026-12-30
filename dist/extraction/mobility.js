@@ -9,7 +9,7 @@ export const approachAngle=(a,b,dt,k)=>a+angleDelta(a,b)*(1-Math.exp(-dt*k));
 export function movementProfile(p,ax,az){
  const f=ax*Math.sin(p.yaw)-az*Math.cos(p.yaw);
  const locked=!!(p.aiming||p.guard||p.attack||p.combatLock>0);
- let speed=p.weapon==='katana'?7.2:6.5;
+ let speed=p.weapon==='katana'||p.weapon==='none'?7.2:6.5;
  if(locked){speed*=p.aiming?.60:f<-.15?.65:.83}
  if(!locked&&p.weapon==='rifle'){
   const reverse=Math.max(0,-f/Math.max(.001,Math.hypot(ax,az)));

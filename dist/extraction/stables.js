@@ -1,4 +1,4 @@
-import {freshBond} from './bond.js?v=153';
+import {freshBond} from './bond.js?v=156';
 // Where the invaders keep horses. Nobody gives him one: the first is stolen,
 // and so is the next when that one dies. Better horses stand in worse places.
 // Pure data and rules; horse.js moves them and horse-props.js draws them.

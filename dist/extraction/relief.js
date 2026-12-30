@@ -1,13 +1,13 @@
 // Ground that is not flat: lagoons, flooded pasture and trenches. One field of
 // depths, sampled every metre, drives footing, navigation and the drawn mesh.
-import {world,sheltered,zones,roads,cuts,outerFoes,outerLoot,outerExits} from './expanse.js?v=153';
-import {campSites} from './camps.js?v=153';
-import {landmarkSites} from './landmarks.js?v=153';
-import {frontierFoes,frontierLoot,frontierExits} from './frontier.js?v=153';
-import {moved} from './layout.js?v=153';
-import {southPools} from './south.js?v=153';
-import {pitAt} from './under.js?v=153';
-import {riverDepth,coursesAt,isles} from './river.js?v=153';
+import {world,sheltered,zones,roads,cuts,outerFoes,outerLoot,outerExits} from './expanse.js?v=156';
+import {campSites} from './camps.js?v=156';
+import {landmarkSites} from './landmarks.js?v=156';
+import {frontierFoes,frontierLoot,frontierExits} from './frontier.js?v=156';
+import {moved} from './layout.js?v=156';
+import {southPools} from './south.js?v=156';
+import {pitAt} from './under.js?v=156';
+import {riverDepth,coursesAt,isles} from './river.js?v=156';
 export const SURFACE=-.10,DEEP=.62,X0=world.minX,Z0=world.minZ,NX=world.maxX-world.minX+1,NZ=world.maxZ-world.minZ+1;
 // Lagoons and pools: [x, z, half width, half depth, depth].
 export const pools=moved([[-178,-100,37,84,1.2],[200,-204,38,23,1.2],[-57,-176,10,15,.8],[-58,-106,11,6,.55],[57,-178,9,16,.8],[60,-109,9,6,.55],[-104,-82,20,6,.6],[118,-86,9,9,.6],

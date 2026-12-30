@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as inv from '../dist/extraction/inventory.js?v=153';
-import * as tale from '../dist/extraction/folk.js?v=153';
-import * as land from '../dist/extraction/territory.js?v=153';
+import * as inv from '../dist/extraction/inventory.js?v=156';
+import * as tale from '../dist/extraction/folk.js?v=156';
+import * as land from '../dist/extraction/territory.js?v=156';
 const fresh=()=>{const s={stock:{metal:0,circuits:0,supplies:0},gear:{},levels:{}};inv.upgradeSave(s,{});land.normalizeWorld?.(s);tale.normalizeFolk(s);const run=inv.begin(s);inv.link(s,()=>run);return {s,run}};
 const box=(id,loot,extra={})=>({id,name:id,size:1,ammo:0,rarity:'common',loot:{...inv.blank(),...loot},...extra});
 test('una entrega sale de la mochila y libera el lugar',()=>{

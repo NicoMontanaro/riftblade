@@ -8,7 +8,7 @@ export function hitResult(before,after){
 export function shotSpread(p){
  if(p.weapon!=='rifle')return 0;
  let walk=Math.min(1,(p.horse?p.horse.speed*.6:p.speed||0)/6.5),r=p.recoil||0,air=p.agile?0:1;
- return ((p.aiming?.0028:.008)+walk*(p.aiming?.009:.017)*(p.agile?.55:1)+(!p.grounded?((p.dash||p.wall||p.kick) ? .007 : .016)*air:0)+r*.015)*(p.gunSpread||1)*(p.steady||1)*(1-.35*(p.low||0))*(p.cover?.out||p.cover?.up?.8:1);
+ return ((p.aiming?p.scope>=.7?.0007:.0028:.008)+walk*(p.aiming?.009:.017)*(p.agile?.55:1)+(!p.grounded?((p.dash||p.wall||p.kick) ? .007 : .016)*air:0)+r*.015)*(p.gunSpread||1)*(p.steady||1)*(1-.35*(p.low||0))*(p.cover?.out||p.cover?.up?.8:1);
 }
 // Short weapons lose damage past their effective distance, never below 45 %.
 export function rangeDamage(p,distance){

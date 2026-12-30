@@ -774,6 +774,21 @@ Siguiente propuesto: V93, máquinas grandes con partes que se rompen, zonas por 
 - Referencias: Jaguar (Rexio) figura en registros oficiales argentinos; que ARCA hiciera yuxtapuestas sale sólo de foros. Los modelos son inspirados, no réplicas medidas.
 - Pendiente: balance de los dos tiros con partidas reales.
 
+## V156 (entregada)
+
+- `scope.js` (sin importaciones): `lenses`, `peer` (entrada, salida y pulso), `through`, `watched`, `turnRate`, `nestShots`. `gear.glass` dice qué arma la lleva. En `camera.js` la vista sale del arma (`view.glass`) y `traceShot` recibe `range`.
+- `render.js`: `closer` acerca los niveles de detalle, y los soldados se dibujan hasta 150 m dentro de la mira. `enemies.js`: `rattle` y `e.stirred` mantienen activos a los que oyeron el tiro.
+- Caídas: `restSpot` en `bodies.js` elige el lugar libre; `dropPiece`/`letGo` en `operator-motion.js` hacen el vuelo, el apoyo y cada pistola por separado.
+
+## V155 (entregada)
+
+- `bare.js`: `p.bare` recuerda lo guardado y manda sobre `p.weapon` (`'none'`) hasta que se saca. `drawArm`/`putAway` en `game.js`; ↑ corto o sostenido con `torchHold`. El porte visual es el de `carry.js`.
+
+## V154 (entregada)
+
+- `crew.js`: `fighting` decide cuándo empieza la pelea (antes dependía de alerta 3), `prey` a quién buscan, `findCover` al recargar. `p.shotAge` ahora se registra en `updateNoise`; antes nadie lo escribía y los caballos tampoco se asustaban con los tiros.
+- Canoa: `SEATS`, `toBoat`, `climbIn`, `sail`, `climbOut` y `crewBoat` en `game.js`. `e.boat` hereda de la canoa y no se guarda en ella (sería circular al guardar la partida).
+
 ## V153 (entregada)
 
 - `pulperia.js` (lugar, horarios, tratos) y `pulperia-props.js`; en `game.js`, `updatePub`. Tratos en `save.world.fair.pulperia`.

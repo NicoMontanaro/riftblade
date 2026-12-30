@@ -1,8 +1,8 @@
 // Chapels, the shrine of the Virgin of the Marshes, prayer, and those who come
 // to destroy them. The occupiers have no quarrel with the faith: they go for
 // the places where people still gather. Pure data and rules over the save.
-import {kit} from './buildings.js?v=153';
-import {CAMP,CHAPEL} from './safehouse.js?v=153';
+import {kit} from './buildings.js?v=156';
+import {CAMP,CHAPEL} from './safehouse.js?v=156';
 const N=0,S=Math.PI;
 // "pray": where he kneels and which way he looks. "spot": where the harm is done.
 export const sites={

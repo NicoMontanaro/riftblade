@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as crew from '../dist/extraction/crew.js?v=153';
-import {createActor} from '../dist/extraction/world.js?v=153';
+import * as crew from '../dist/extraction/crew.js?v=156';
+import {createActor} from '../dist/extraction/world.js?v=156';
 const game=()=>crew.normalizeCrew({world:{clock:100,attack:null}}),mate=(s,i=0,x=0,z=0)=>{const m=crew.ask(s,{from:'barrio',i,slim:i%2===1},{top:'remera'});return Object.assign(crew.join(createActor(x,z),m),{ai:{path:[],nextPath:0,index:0}})};
 const run=(e,o,t)=>{const said=[];for(let i=0;i<t*60;i++){const w=crew.tickMate(e,{foes:[],solids:[],dt:1/60,hot:false,fire(){},...o});if(w)said.push(w)}return said};
 test('nadie viene si no se lo pidieron, y no entran más de tres',()=>{

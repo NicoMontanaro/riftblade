@@ -6,7 +6,7 @@ registerHooks({resolve(n,c,next){return n==='three'?{url:new URL('../dist/vendor
 globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:512,height:512,close(){}});
 const T=await import('three'),{GLTFLoader}=await import('../dist/vendor/GLTFLoader.js');
 const {buildOperator,refreshBlade,skinPartsFrom}=await import('../dist/extraction/operator.js');
-const design=await import('../dist/extraction/field-design.js?v=153');
+const design=await import('../dist/extraction/field-design.js?v=156');
 const {mapData,blocked}=await import('../dist/extraction/world.js');
 const root=new URL('../dist/extraction/',import.meta.url);
 async function load(name,limit){const b=readFileSync(new URL(name+'.glb',root));assert.ok(b.length<limit,name+' '+b.length);return (await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene}

@@ -1,8 +1,8 @@
-# Riftblade · V153 local para MacBook Pro
+# Riftblade · V156 local para MacBook Pro
 
 Descomprimí el ZIP y abrí la carpeta Riftblade-Mac en tu editor. Necesitás Python 3.9 o posterior. Hacé doble clic en Iniciar.command o abrí Terminal en esta carpeta y ejecutá `python3 servidor.py`. El juego se abre en http://127.0.0.1:8787/ y sólo se sirve en esta Mac. Dejá la terminal abierta y usá Ctrl+C para cerrar. Si el puerto está ocupado, cerrá la instancia anterior.
 
-Conectá el Nimbus a la Mac para usarlo acá. Iniciá una partida con el mouse y mové una palanca. X interactúa y recarga, L2 apunta o bloquea, R2 ataca, A salta. B agacha; corriendo, rueda; sostenido, cuerpo a tierra. Y cambia de arma; sostenido, cura. L1 instinto, R1 granada. Cruceta: ↑ linterna, ↓ mochila, ← agarrar, → mapa. El progreso se guarda por navegador y dirección. Las partidas de la versión publicada no se importan automáticamente.
+Conectá el Nimbus a la Mac para usarlo acá. Iniciá una partida con el mouse y mové una palanca. X interactúa y recarga, L2 apunta o bloquea, R2 ataca, A salta. B agacha; corriendo, rueda; sostenido, cuerpo a tierra. Y cambia de arma; sostenido, cura. L1 instinto, R1 granada. Cruceta: ↑ linterna; sostenido, guarda el arma, ↓ mochila, ← agarrar, → mapa. El progreso se guarda por navegador y dirección. Las partidas de la versión publicada no se importan automáticamente.
 
 ## Teclado y mouse
 Entrá en una partida y hacé clic en el escenario: ese primer clic captura la cámara sin atacar. Mové el mouse para mirar; Esc libera el cursor y pausa. Usá CONTINUAR para retomar y hacé clic otra vez para capturarlo. Si el navegador no admite la captura, mantené un botón y arrastrá para mirar.
@@ -73,6 +73,17 @@ La ciudad vieja del centro (torres, pasarela, avenida de asfalto) ya no está. E
 ## V89 · Fauna y caza
 
 Hay carpinchos en las orillas, ñandúes en los campos y yacarés al borde del agua. Los dos primeros huyen en manada: acercate agachado. El yacaré solo ataca si te arrimás. Con F (o el botón de acción) se faena, y la carne se asa en el fogón. Oficio nuevo: Caza.
+
+## V155 · manos libres
+
+- **Guardar el arma**: tecla **4**, o **↑ sostenido** en el mando. La larga queda en la espalda, las cortas en la cintura y el machete en su vaina.
+- **Sacarla**: apuntá, atacá o cambiá de arma. También repitiendo el mismo botón. El primer toque de disparo sólo la saca.
+- Con las manos libres corrés un poco más rápido, y con el uniforme de ellos podés pasar más cerca sin que sospechen.
+
+## V154 · los compañeros pelean y suben a la canoa
+
+- **Pelean de verdad**: entran cuando te ven, cuando atacan a cualquiera de los tuyos o cuando tirás sin silenciador. Se acercan hasta donde su arma sirve, recargan a cubierto y no se alejan demasiado de vos. Si matás en silencio y nadie se da cuenta, siguen callados.
+- **Suben a la canoa**: quienes te siguen caminan hasta ella y se sientan; entran los tres y el perro. Esperalos un momento antes de remar. Tiran desde su lugar y bajan con vos. Si los hieren a bordo, llevalos a la orilla para levantarlos.
 
 ## V153 · pulpería, guitarra y chicos
 
@@ -588,3 +599,11 @@ Hallazgos: cada cosa se reconoce en el suelo (el arma, el chaleco, la mochila, m
 Armas: el armero muestra una imagen de cada una; al elegirla cambia en las manos. Las que faltan dicen quién las lleva o si se fabrican.
 
 Mapa: lo que te piden queda marcado con una línea hasta el lugar; en el radar, una flecha con la distancia. Se sigue el último pedido aceptado; hablando con otro vecino, SEGUIR EN EL MAPA cambia a cuál. El mundo creció y las bases quedaron separadas entre sí. Una partida anterior conserva su lugar.
+
+## V156 · Mira telescópica y armas que caen bien
+
+- **El Mosin-Nagant lleva su mira telescópica**, dibujada sobre el arma, y el Mk 12 usa la suya. Al apuntar, el ojo va a la mira: 4 aumentos en el Mosin y 5 en el Mk 12, cada uno con su retícula. Ninguna otra arma cambia.
+- **Tiros de hasta 150 m** con esos dos fusiles; antes toda bala se terminaba a los 45 m. Las demás armas siguen igual.
+- **El pulso se nota**. Quieto, al segundo se calma por unos cinco; después hay que respirar. Agachado tiembla menos, cuerpo a tierra casi nada y a caballo mucho más. Al recargar se sale de la mira.
+- **Los soldados lejanos ya no son estatuas**: por la mira se los ve hacer su vida. Si un tiro cae cerca, se cubren y salen a buscarte. Cuantos más tiros desde el mismo lugar, mejor saben dónde estás: conviene moverse.
+- **Las armas de los caídos** quedan apoyadas de plano al costado del cuerpo, no debajo ni atravesadas. Las dos pistolas caen una de cada lado.

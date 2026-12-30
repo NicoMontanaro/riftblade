@@ -1,6 +1,6 @@
 // Same footprints drive the rendered reeds, map and concealment checks.
-import {air} from './weather.js?v=153';
-import {crops} from './expanse.js?v=153';
+import {air} from './weather.js?v=156';
+import {crops} from './expanse.js?v=156';
 export const beds=[[-48,-3,1.18,11],[-52,-13,5,1.25],[-56,-9,1.15,4.2],[-58,-5.6,2.4,1.17],[-59.5,-3,1.4,2.7],[40,-6,1.3,15],[49,-15,1.15,9],[52,-19,3.1,1.22],...crops];
 export function plantBeds(decor,list=beds){
  for(const [x,z,w,d] of list){
@@ -26,7 +26,7 @@ export function concealed(p){
 export function updateNoise(p,dt){
  p.reveal=Math.max(0,(p.reveal||0)-dt);
  p.soundCD=Math.max(0,(p.soundCD||0)-dt);
- let radius=0;
+ let radius=0;p.shotAge=p.attack==='shot'&&p.attackAge<.025?0:Math.min(99,(p.shotAge??99)+dt);
  if(p.attack==='shot'&&p.attackAge<.025){radius=p.silenced?7:22;p.reveal=p.silenced?.35:1.25}
  else if(p.attack==='slash'&&p.attackAge<.025){radius=5;p.reveal=.6}
  else if(p.landing>.19&&p.landingVelocity>6)radius=8;

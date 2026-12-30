@@ -2,7 +2,7 @@
 // standing off it, feathers or horn plates. fauna-props.js moves them.
 import * as T from 'three';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {loft,ball,fix} from './hound.js?v=153';
+import {loft,ball,fix} from './hound.js?v=156';
 const C=h=>new T.Color(h),mix=(a,b,k)=>a.clone().lerp(b,Math.max(0,Math.min(1,k))),step=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)},DARK=C(0x0c0a09);
 let seed=17;const r=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
 const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t};

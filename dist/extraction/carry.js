@@ -3,8 +3,8 @@
 // Everything is laid out in the coordinates of the body at rest and follows
 // one bone, so it sits right on any jacket and moves with him.
 import * as T from 'three';
-import {newGun,gunKey,fitParts,newBlade,bladeKey} from './field-design.js?v=153';
-import {outline} from './machete.js?v=153';
+import {newGun,gunKey,fitParts,newBlade,bladeKey} from './field-design.js?v=156';
+import {outline} from './machete.js?v=156';
 export const STOW=.26,DRAW=.20;
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),ease=t=>t*t*(3-2*t),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // Direction of the gun on the back: from the right shoulder to the left hip.

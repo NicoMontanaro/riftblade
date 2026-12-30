@@ -3,7 +3,7 @@
 // shut in with his guard. He can always be beaten; what happens at the end is
 // the player's decision. Then somebody else takes the command: the world goes
 // on. Rules only: game.js gives him a body and a voice.
-import {known} from './habits.js?v=153';
+import {known} from './habits.js?v=156';
 export const VOICE=540,MEET=[600,1500,1800],NEED=[1,2,4],LAST=1500,SHOW=2400,HEIR=5400;
 export const names=['Sarmel','Ordax','Velkor','Tarrim'];
 const kinds=['visita','caza','cerco'],clean=(v,lo,hi,d=lo)=>Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):d;

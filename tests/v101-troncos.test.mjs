@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
 registerHooks({resolve(name,context,next){return name==='three'?{url:new URL('../dist/vendor/three.module.js',import.meta.url).href,shortCircuit:true}:next(name,context)}});
-const {trunkOf}=await import('../dist/extraction/meadow.js?v=153');
+const {trunkOf}=await import('../dist/extraction/meadow.js?v=156');
 test('el tronco es un solo tubo: sin ranuras en el codo',()=>{
  for(const p of [[[0,-.2,0,.27],[.1,1.9,.05,.19],[.05,3.2,.02,.11]],[[0,-.2,0,.25],[.22,1.5,-.1,.18],[-.05,2.5,.1,.1]]]){
   const g=trunkOf(p),a=g.attributes.position,key=i=>[a.getX(i),a.getY(i),a.getZ(i)].map(v=>(Math.round(v*1e4)+0||0)).join(),edges=new Map(),ix=g.index.array;

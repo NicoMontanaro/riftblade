@@ -1,10 +1,10 @@
 // Original ORIÓN field equipment. Materials and geometry are shared per role.
 // Sources are ordinary indexed buffers; art/export_field_design.mjs exports
 // them as glTF so they can also be used in a full game engine.
-import {TINT} from './excellence.js?v=153';
-import {machete,edgeGlow,macheteStyles} from './machete.js?v=153';
-import {engraving} from './firearms.js?v=153';
-import {farmTool} from './farm-tools.js?v=153';
+import {TINT} from './excellence.js?v=156';
+import {machete,edgeGlow,macheteStyles} from './machete.js?v=156';
+import {engraving} from './firearms.js?v=156';
+import {farmTool} from './farm-tools.js?v=156';
 import * as T from 'three';
 import {toCreasedNormals,mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 
@@ -218,6 +218,11 @@ function part(name){
  if(name==='grip'){const c=new T.CapsuleGeometry(.0135,.046,6,16);c.rotateX(.10);c.translate(0,-.043,.002);g.add(new T.Mesh(c,partMats.black));for(let i=0;i<4;i++){const r=new T.TorusGeometry(.0138,.0011,6,18);r.rotateX(Math.PI/2+.10);r.translate(0,-.032-i*.009,.003-i*.0009);g.add(new T.Mesh(r,partMats.black))}box(.027,.010,.044,0,-.004,0)}
  g.traverse(n=>{if(n.isMesh)n.castShadow=true});partCache.set(name,g);return g.clone();
 }
+let plate=null;
+function mountPlate(){
+ if(!plate){part('grip');const box=(w,h,d,x,y,z)=>{const b=new T.BoxGeometry(w,h,d);b.translate(x,y,z);return b};plate=new T.Mesh(mergeGeometries([box(.006,.046,.062,.0205,.036,.065),box(.022,.007,.016,.010,.0555,.043),box(.022,.007,.016,.010,.0555,.087)]),partMats.black);plate.castShadow=true}
+ return plate.clone();
+}
 const rails={carbine:{scope:[0,.0655,.085],grip:[0,.004,.290]},akm:{scope:[0,.0525,.050],grip:null},smg:{scope:[0,.060,.070],grip:null},bolt:{scope:null,grip:null}};
 export function fitParts(group,p){
  if(!group||p.enemy||!p.modKey)return group;const kind=group.userData.kind||'carbine',hold=holds[kind]||holds.carbine,on=p.modKey.split('+');
@@ -249,6 +254,9 @@ function bareGun(p,fallback=null){
  const kind=gunKind(p),group=new T.Group(),m=real[model[kind]];group.name='Arma / '+kind;group.userData.kind=kind;
  if(!m)return fallback?.clone(true)||null;
  for(const x of kind==='twins'?[0,.384]:[0]){const c=m.clone(true);c.position.set(x,0,0);group.add(c)}
+ // The marksman's rifle comes with its telescope, on a steel mount fixed to
+ // the left of the receiver, high enough for the bolt to work under it.
+ if(kind==='bolt'){const g=new T.Group(),lens=part('scope');g.name='telescopio';lens.position.set(0,.052,.065);g.add(lens,mountPlate());group.add(g)}
  return group;
 }
 export function newGun(p,fallback=null){const g=bareGun(p,fallback);return g?.userData.kind?etch(dressGun(g,p),p):g}

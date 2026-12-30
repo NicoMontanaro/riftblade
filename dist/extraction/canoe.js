@@ -1,9 +1,9 @@
 // The canoe: a hull that only goes where there is water under it, moved stroke
 // by stroke. Pure rules: game.js feeds them, operator-motion.js draws the
 // paddler and boat-props.js the boats.
-import {blocked,floorAt,localSolids} from './world.js?v=153';
-import {basin,tide} from './relief.js?v=153';
-import {gear} from './inventory.js?v=153';
+import {blocked,floorAt,localSolids} from './world.js?v=156';
+import {basin,tide} from './relief.js?v=156';
+import {gear} from './inventory.js?v=156';
 // Draft is what lets her slide over a ford. Seat: how far behind the middle.
 export const HULL={half:1.72,draft:.15,seat:.5,floor:-.065,plank:.23},HOLD=10,REACH=2.4;
 // Three ways of paddling: speed, strokes a second and how far they are heard.
@@ -31,10 +31,10 @@ const along=(b,x,z)=>clamp((x-b.x)*Math.sin(b.yaw)-(z-b.z)*Math.cos(b.yaw),-HULL
 export const gapTo=(b,x,z)=>{const t=along(b,x,z);return Math.hypot(x-b.x-Math.sin(b.yaw)*t,z-b.z+Math.cos(b.yaw)*t)};
 export const boatAt=(list,p)=>list.filter(b=>gapTo(b,p.x,p.z)<REACH&&p.y<.7&&p.y>-1.3).sort((a,b)=>gapTo(a,p.x,p.z)-gapTo(b,p.x,p.z))[0]||null;
 // Where whoever steps out finds the bottom: the shallowest place at arm's length.
-export function landing(solids,b){
+export function landing(solids,b,taken=[]){
  const s=Math.sin(b.yaw),c=-Math.cos(b.yaw);let best=null,cost=1e9;
  for(const t of [0,-.8,.8,-1.6,1.6,-2.1,2.1])for(const q of [1,-1])for(const r of [.95,1.35,1.8,2.2]){
-  const x=b.x+s*t-c*q*r,z=b.z+c*t+s*q*r,y=floorAt(solids,x,z,.25);if(y<-1.0||blocked(solids,x,z,Math.max(y,-.3)+.02,.36))continue;
+  const x=b.x+s*t-c*q*r,z=b.z+c*t+s*q*r,y=floorAt(solids,x,z,.25);if(y<-1.0||blocked(solids,x,z,Math.max(y,-.3)+.02,.36)||taken.some(o=>Math.hypot(o.x-x,o.z-z)<.8))continue;
   const n=r*.35+Math.abs(t)*.12+Math.max(0,-y)*2.2;if(n<cost){cost=n;best={x,z,y}}}
  return best}
 export function seatOf(b){return {x:b.x-Math.sin(b.yaw)*HULL.seat,z:b.z+Math.cos(b.yaw)*HULL.seat}}

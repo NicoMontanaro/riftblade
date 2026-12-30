@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as B from '../dist/extraction/bare.js?v=156';import {createActor,canAct} from '../dist/extraction/world.js?v=156';
+import {buttonName,actionMap} from '../dist/extraction/gamepad.js?v=156';import {closest} from '../dist/extraction/guise.js?v=156';import {movementProfile} from '../dist/extraction/mobility.js?v=156';
+const q=(...k)=>new Set(k);
+test('guarda lo que tiene y saca lo mismo',()=>{for(const w of ['rifle','katana']){const p=createActor(0,0);p.weapon=w;p.aiming=true;assert.ok(B.stow(p));assert.equal(p.weapon,'none');assert.ok(p.unarmed&&!p.aiming);assert.ok(!B.stow(p));assert.ok(B.draw(p));assert.equal(p.weapon,w);assert.ok(!p.unarmed&&!p.bare);assert.equal(canAct(p,'shot'),false,'el primer toque sólo la saca')}});
+test('no se guarda en medio de otra cosa',()=>{for(const k of ['holding','drag','deed','ladder','boat','horse','seat','attack','down']){const p=createActor(0,0);p[k]={};assert.equal(B.stow(p),false,k)}});
+test('nada la devuelve a la mano hasta que se la pide',()=>{const p=createActor(0,0);B.stow(p);p.weapon='rifle';B.hold(p);assert.equal(p.weapon,'none');
+ p.horse={gun:0};p.weapon='rifle';B.hold(p);assert.equal(p.weapon,'rifle');assert.ok(p.bare);p.horse=null;B.hold(p);assert.equal(p.weapon,'none','al bajar sigue con las manos libres');p.horse={gun:.3};B.hold(p);assert.equal(p.bare,'')});
+test('atacar, cortar o cambiar la sacan; hablar, curarse o recargar no',()=>{const p=createActor(0,0);B.stow(p);assert.equal(B.wants(p,q('fire'),false,true),'rifle');assert.equal(B.wants(p,q(),true,true),'rifle');assert.equal(B.wants(p,q('slash'),false,true),'katana');assert.equal(B.wants(p,q('gun3'),false,false),'katana');assert.equal(B.wants(p,q('gun2'),false,false),'gun');assert.equal(B.wants(p,q('swap'),false,false),'rifle');
+ for(const k of ['loot','med','reload','torch','map','instinct','grab'])assert.equal(B.wants(p,q(k),false,true),'',k);assert.equal(B.wants(p,q('fire'),true,false),'','en el campamento un clic no la saca')});
+test('el mando lo tiene en ↑ sostenido y se puede asignar aparte',()=>{assert.equal(buttonName({},'bare'),'↑ SOSTENIDO');assert.equal(buttonName({},'torch'),'↑');assert.equal(actionMap({bare:[17]})[17],'bare')});
+test('sirve de algo: más ligero y menos sospechoso',()=>{const a=createActor(0,0),b=createActor(0,0);B.stow(b);assert.ok(movementProfile(b,0,-1)>movementProfile(a,0,-1));assert.ok(closest({role:'patrol'},b)<closest({role:'patrol'},a));b.deed={};assert.equal(closest({},b),24)});

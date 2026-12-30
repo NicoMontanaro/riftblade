@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,createActor} from '../dist/extraction/world.js?v=153';
-import {configureEnemy} from '../dist/extraction/enemies.js?v=153';
-import {sentryPosts,placeSentry} from '../dist/extraction/sentries.js?v=153';
-import {towers,tickWatch,WATCH,deckOf,lookout} from '../dist/extraction/watch.js?v=153';
-import {helpless,turned} from '../dist/extraction/deeds.js?v=153';
-import {updateNoise} from '../dist/extraction/stealth.js?v=153';
+import {mapData,createActor} from '../dist/extraction/world.js?v=156';
+import {configureEnemy} from '../dist/extraction/enemies.js?v=156';
+import {sentryPosts,placeSentry} from '../dist/extraction/sentries.js?v=156';
+import {towers,tickWatch,WATCH,deckOf,lookout} from '../dist/extraction/watch.js?v=156';
+import {helpless,turned} from '../dist/extraction/deeds.js?v=156';
+import {updateNoise} from '../dist/extraction/stealth.js?v=156';
 const {solids}=mapData(),dt=1/60,t=towers().find(t=>t.l.dir===1),at=sentryPosts.find(s=>Math.hypot(s[0]-t.x,s[1]-t.z)<1.7);
 const guard=()=>{const e=placeSentry(createActor(at[0],at[1],true),at);configureEnemy(e,0);return e},soldier=(x,z)=>{const e=createActor(x,z,true);configureEnemy(e,1);return e};
 const run=(s,foes,p,sec,from=0)=>{const out=[];for(let i=0;i<sec*60;i++)out.push(...tickWatch(s,foes,p,dt,from+i*dt,solids));return out};

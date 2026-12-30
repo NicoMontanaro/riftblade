@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {framePacer,profiles} from '../dist/extraction/graphics.js?v=153';
+import {framePacer,profiles} from '../dist/extraction/graphics.js?v=156';
 // A display refreshing at `hz`; drawing costs `cost`±`vary` ms and an overrun
 // delays the next callback to a later refresh, as in a browser.
 function play(hz,peak,cost,vary=0,frames=4000){

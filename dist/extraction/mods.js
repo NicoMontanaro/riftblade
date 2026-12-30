@@ -26,7 +26,7 @@ export function fitWeapon(p,rifle,active){
  const has=id=>!bare(rifle)&&active.has(id);
  p.mag=Math.round(rifle.mag*(has('extmag')?1.4:1));p.rifleDamage=Math.max(1,Math.round(rifle.damage*(has('silencer')?.92:1)));
  p.gunSpread=(rifle.spread||1)*(has('grip')?.75:1);p.gunKick=(rifle.kick||.42)*(has('grip')?.65:1);
- p.falloff=rifle.falloff?rifle.falloff*(has('scope')?1.5:1):undefined;p.silenced=has('silencer');p.scoped=has('scope')||!!rifle.optic;p.pellets=rifle.pellets||1;p.cone=rifle.cone||0;
+ p.falloff=rifle.falloff?rifle.falloff*(has('scope')?1.5:1):undefined;p.silenced=has('silencer');p.scoped=has('scope')||!!rifle.optic;p.glass=rifle.glass||'';p.pellets=rifle.pellets||1;p.cone=rifle.cone||0;
  p.modKey=modIds.filter(has).join('+');
  if(p.ammo>p.mag){p.reserve+=p.ammo-p.mag;p.ammo=p.mag}
 }
