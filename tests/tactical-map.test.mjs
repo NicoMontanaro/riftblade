@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {heading,mapMarker,staticLayers} from '../dist/extraction/tactical-map.js';
+import {mapData} from '../dist/extraction/world.js';
+assert.deepEqual(heading(0),{deg:0,label:'N'});
+assert.deepEqual(heading(Math.PI/2),{deg:90,label:'E'});
+assert.deepEqual(heading(-Math.PI/2),{deg:270,label:'O'});
+assert.deepEqual(mapMarker(0,0,0,0,5,240,240),{x:120,y:120,off:false,angle:0});
+const east=mapMarker(100,0,0,0,5,240,240);assert.equal(east.x,225);assert.equal(east.off,true);
+const data=mapData();const {ground,structures}=staticLayers(data);
+assert.ok(ground.some(b=>b.m==='asphalt'));assert.ok(ground.some(b=>b.m==='trail'));
+assert.ok(structures.some(b=>b.roof));assert.ok(structures.every(b=>!b.hidden));
+assert.ok(structures.some(b=>b.z<-24&&b.y>6));
+console.log('Tactical map: real roads, trails, accessible buildings, north and direction, off-map extraction markers.');

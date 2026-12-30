@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import * as motionMath from '../archive/legacy/motion.js';
+import {createNavigation} from '../archive/legacy/nav.js';
+const elements=new Map();
+function el(id){if(!elements.has(id))elements.set(id,{style:{},classList:{add(){},remove(){},toggle(){}},children:[],nextElementSibling:{style:{}},addEventListener(){},setAttribute(){},replaceChildren(){this.children=[]},prepend(v){this.children.unshift(v)},lastElementChild:{remove(){}},value:'',checked:false,textContent:'',getBoundingClientRect(){return {width:110,height:110}}});return elements.get(id)}
+const ctx=vm.createContext({console,Math,Number,JSON,window:{motionMath,createNavigation},document:{getElementById:el,querySelectorAll(){return []},createElement(){return {remove(){}}},addEventListener(){},body:el('body')},localStorage:{getItem(){return ''},setItem(){}},matchMedia:()=>({matches:false}),navigator:{maxTouchPoints:0},innerWidth:844,innerHeight:390,devicePixelRatio:2,addEventListener(){},renderResize(){},makeDistrict(){},getRig:()=>new Promise(()=>{}),requestAnimationFrame(){},performance:{now:()=>0},setTimeout(){},CPU:false});
+const src=readFileSync(new URL('../archive/legacy/game.js',import.meta.url),'utf8').split("$('start').disabled=true;")[0];
+vm.runInContext(src,ctx);const run=s=>vm.runInContext(s,ctx);
+run('practice=true;reset();running=true;keys.KeyW=true;for(let i=0;i<60;i++)update(1/60);');
+assert.ok(run('p.z')>-12,'player walks forward');
+run('keys={};update(1/60)');assert.equal(run('p.vz'),0);
+let z=run('p.z');run('act("dash");for(let i=0;i<9;i++)update(1/60);');assert.ok(run('p.z')>z+1);assert.ok(run('p.eye')<1.68);
+run('act("jump");for(let i=0;i<10;i++)update(1/60);act("jump");');assert.ok(run('p.y')>.4&&run('p.jumpcount')===2);
+run('p.slide=0;p.dash=0;act("dash");');assert.ok(run('p.dash')>0,'air dash');
+run('p.x=7.55;p.z=0;p.y=1;p.ground=0;p.jumpcount=2;p.wallCD=0;p.energy=100;act("jump");');assert.ok(run('p.kick')>0&&run('p.kickX')<0,'wall kick is away from wall');
+run('reset();practiceTargets();');assert.equal(run('foes.length'),2);
+run('let e0=foes[0];p.yaw=Math.atan2(e0.x-p.x,e0.z-p.z);pitch=Math.atan2(1.13-(p.y+p.eye),Math.hypot(e0.x-p.x,e0.z-p.z));shoot();p.fire=0;shoot();');assert.equal(run('kills'),1);
+run('p.weapon="katana";p.slash=0;act("slash");');assert.ok(run('p.slash')>0);
+console.log('Passed: movement, immediate stop, slide, double jump, air dash, wall kick, practice targets, rifle damage, katana.');

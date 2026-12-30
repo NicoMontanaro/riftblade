@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {cameraPose,rayBox,worldHit,traceShot,joystick} from '../dist/extraction/camera.js';
+import {createActor, mapData,tickActor} from '../dist/extraction/world.js';
+const wall={x:0,y:1.5,z:2,w:8,h:3,d:.2};
+let p=createActor(0,0);p.pitch=0;
+let view=cameraPose(p,[]);assert.ok(view.safe>2.6&&view.safe<3.0);
+let close=cameraPose(p,[wall],view);assert.ok(close.safe<2);assert.ok(close.eye[2]<1.8);
+let away=cameraPose(p,[],close);assert.ok(away.safe>close.safe&&away.safe<view.safe);
+assert.equal(rayBox([0,1,0],[0,0,-1],[-1,0,-5],[1,2,-4]),4);
+let target=createActor(.62,-8,true);let hit=traceShot(p,view,[],[target]);assert.equal(hit.actor,target);
+let obstruction={x:0,y:1,z:-4,w:3,h:2,d:.5};assert.equal(traceShot(p,view,[obstruction],[target]).actor,null);
+assert.equal(traceShot(p,view,[],[createActor(3,-8,true)]).actor,null);
+assert.deepEqual(joystick(2,2),[0,0]);assert.ok(joystick(22,0)[0]<.5);assert.equal(joystick(90,0)[0],1);
+let a=createActor(0,14),b=createActor(0,14);b.aiming=true;let solids=mapData().solids;for(let i=0;i<30;i++){tickActor(a,1/60,solids,{x:0,z:-1});tickActor(b,1/60,solids,{x:0,z:-1})}assert.ok(b.z>a.z+1);
+console.log('Camera, aiming, ADS and analog joystick checks passed.');

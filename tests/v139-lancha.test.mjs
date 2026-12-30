@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import * as L from '../dist/extraction/launch.js?v=150';import {berths} from '../dist/extraction/canoe.js?v=150';import {southPiers} from '../dist/extraction/south.js?v=150';
+const made=yaw=>Object.assign(L.freshLaunch(L.normalizeLaunch(null)),{x:10,z:20,yaw,crew:L.crewSeats.map(()=>({health:100,yaw:0,ai:{}}))});
+const aim=(l,side,fwd,y)=>{const [x,z]=L.seatAt(l,[side,fwd]),[a,b]=L.seatAt(l,[side+12,fwd]);return L.hitBoat(l,[a,1.4,b],[a+(x-a)*1.5,1.4+(y-1.4)*1.5,b+(z-b)*1.5])};
+test('dos a bordo: uno al timón y otro en la proa',()=>{assert.equal(L.crewSeats.length,2);assert.ok(L.crewSeats[0][1]>0&&L.crewSeats[1][1]<0)});
+test('el tiro al tambor, al motor y al casco se distinguen con cualquier rumbo',()=>{for(const yaw of [0,1,2.5,-2]){const l=made(yaw);assert.equal(aim(l,L.DRUM.side,L.DRUM.fwd,L.DRUM.y)?.part,'drum');assert.equal(aim(l,0,-3.25,.5)?.part,'motor');assert.equal(aim(l,0,1,.3)?.part,'hull');assert.equal(aim(l,0,1,2.8),null);assert.equal(aim(l,0,6,.3),null)}});
+test('el tambor es el punto débil; el casco aguanta',()=>{const n=part=>{const l=made(0);let i=0;while(L.wound(l,22,part)!=='boom')i++;return i+1};assert.ok(n('drum')<=6);assert.ok(n('hull')>25);assert.ok(n('drum')<n('motor')&&n('motor')<n('hull'))});
+test('avisa el humo una vez, explota una vez y se hunde',()=>{const l=made(0),said=[];for(let i=0;i<9;i++){const w=L.wound(l,22,'drum');if(w)said.push(w)}assert.deepEqual(said,['smoke','boom']);assert.equal(L.hitBoat(l,[0,1,20],[20,0,20]),null);let gone=0;for(let i=0;i<60*15&&!gone;i++)gone=L.tickLaunch(l,{x:0,z:0},1/60)==='gone';assert.ok(gone)});
+test('las granadas pegan cerca y no lejos',()=>{const l=made(0);assert.ok(L.blast(l,{x:11,z:20})>200);assert.equal(L.blast(l,{x:18,z:20}),0)});
+test('la limpieza de enemigos lejanos no se lleva a la tripulación',()=>{const s=readFileSync(new URL('../dist/extraction/game.js',import.meta.url),'utf8');assert.match(s,/e\.afloat&&state\.launch\?\.crew\.includes\(e\)\|\|!far\(e,125\)/)});
+test('la canoa del refugio amarra junto al muelle',()=>{const b=berths[0],[x,z,w,d]=southPiers[0];assert.ok(Math.abs(b.x-x)<w/2+1.6&&Math.abs(b.z-z)<d/2+1)});

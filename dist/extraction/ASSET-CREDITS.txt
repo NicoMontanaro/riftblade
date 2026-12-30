@@ -1,0 +1,53 @@
+Field operative: Grab3D, Soldier (rigged), CC0 1.0. AI-assisted upstream model; original license in art/GRAB3D-LICENSE.txt.
+https://grab3d.com/models/characters/soldier/
+Rig and textures adapted for Riftblade; simplified to 13,390 triangles.
+Field carbine: tevy.dev, original generic assault rifle, v1 LOD1, CC0 1.0.
+https://tevy.dev/models/assault-rifle
+Offline decoded and converted to standard glTF with JPEG PBR maps, no runtime decompression dependency.
+Concrete Pavement: Poly Haven / Charlotte Baglioni, CC0 1.0.
+https://polyhaven.com/a/concrete_pavement
+Original 1k maps resized to 768px.
+
+Previously used assets: city/ NVIDIA SimReady and Quaternius.
+See city/NVIDIA-SIMREADY-ATTRIBUTION.txt, city/NVIDIA-SIMREADY-LICENSE.txt, city/LICENSE.txt, and QUATERNIUS-LICENSE.txt.
+
+V59 ORIÓN redesign: original Riftblade equipment, role palettes, visor/mask, protective carrier, pack/sheath, new curved blade and carbine side/sight kit. Generated from field-design.js, derived portable files in art/exports. Existing Grab3D body geometry/skin and tevy carbine provenance remain as listed above; no new third-party model downloads in this iteration.
+
+V60 correction: restored original Grab3D PBR base colour and removed V59 primitive actor overlays and carbine trim from runtime. No new external model or Kenney audio has been downloaded in this iteration. Existing project footstep edited (silence/tail trim, filtering/fades); source backup in art/audio/step-before-v60.wav. See art/FREE-ASSETS.md for verified candidates and actual import status.
+
+V61: weapons, shield, crates, fuel props and gothic statue: Poly Haven (polyhaven.com), CC0 1.0; authors Tal Swicegood, James Ray Cock, Ulan Cabanilla, Jack Mavar, Prabhjinder Singh, DanKit, Jorge Camacho, Benny Weimer. Simplified and resized.
+V61 audio (OpenGameArt, CC0 1.0): footsteps by GboxMikeFozzy; sword attacks/clashes by StarNinjas; AR-15 recordings from The Free Firearm Sound Library; unsheathe from RPG Sound Pack by artisticdude. Trimmed, mono, faded.
+V62: weathered_brown_planks texture, Poly Haven, CC0 1.0; Dimitrios Savva, Rico Cilliers. Resized.
+V64: SMG "UTAR-12" by FiveBrosStopMosYT, https://opengameart.org/content/smg, CC0 1.0; decimated, new materials.
+V64: Service Pistol, https://tevy.dev/models/service-pistol, CC0 1.0; simplified. Light carbine derived from the tevy.dev assault rifle, CC0 1.0.
+V64: uniform-regular/irregular textures derived from the field operator base-colour map (same licence as that model).
+
+V68: outfit-*.jpg derivan de la textura con licencia de field-operator.glb (art/bake_outfits.py). Modelos de campamento, granada y accesorios: originales del proyecto, generados por código.
+
+V70 player character (agent/): meshes refitted to the game skeleton, trimmed, simplified and retextured (brand marks removed) by art/agent/build_agent.py and textures.py. Changes were made to every source.
+V78 enemy gloves: the hand geometry of agent/agent.glb (same source and licence as the player's body above), thickened at load time by gloves.js. Texture agent/guante.webp is original work painted by art/agent/gloves.py.
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), MakeHuman community, http://www.makehumancommunity.org :
+- Mindfront: tactical vest, trousers 1 and 2, patrol cap.
+- Elvaerwyn: shirt untucked, slouchy beanie.
+- punkduck: running shoes 01, tennis shoes.
+- culturalibre: bandana mask.
+CC0 1.0: MakeHuman base mesh, targets, skin, eyes, eyebrows, shoes02 and short02 hair (MakeHuman team); tucked t-shirt and fisherman sweater (MargaretToigo); polo (namuhekam).
+Original to this project: helmet, chin strap, balaclava, belt and knee pads.
+
+V79 hair and beards (agent/pelo.glb, pelo-*.webp, barba-*.webp): MakeHuman system assets short01, short02, short03, short04 and ponytail01 (MakeHuman team); "bodyparts05" pack: beard_sigmund (grinsegold) and beard_viking (RehmanPolanski). All CC0 1.0 as published at https://static.makehumancommunity.org/assets/assetpacks.html . Refitted, simplified and turned grey for tinting by art/agent/build_hair.py. Shaved hair, stubble, short beard, goatee and moustache are original to this project.
+V71 gait: gait-data.js holds averaged joint-angle curves derived from two public data sets by Fukuchi, Fukuchi and Duarte: running (2017), https://doi.org/10.6084/m9.figshare.4543435, and walking (2018), https://doi.org/10.6084/m9.figshare.5722711. Processing: art/gait/build_gait.py. No raw data is included.
+V71 audio: pistol-*, smg-*, quiet-* and shot-2 cut from The Free Firearm Sound Library (OpenGameArt, CC0 1.0): Walther PPQ, Carl Gustav M45 and AR-15. quiet-* is a synthetic suppressed report built on the pistol recording.
+V73 map textures: PH_Tiles, PH_Cobble, PH_Corrugated, PH_Stucco, PH_Rubble, PH_Siding from Poly Haven, CC0 1.0 (clay_roof_tiles_02, cobblestone_floor_04, corrugated_iron_02, white_plaster_rough_01, rustic_stone_wall, weathered_plank_siding).
+
+V86 woman's body and hair (agent/mujer.glb, agent/pelo-mujer.glb, pelo-largo.webp, pelo-trenza.webp): MakeHuman base mesh with the caucasian-female-young, universal-female-young, ideal proportions and breast targets, and system hair long01, braid01 and ponytail01 (MakeHuman team), CC0 1.0. Garments: the same sources, authors and licences listed for V70 above, refitted. Built by art/agent/build_agent.py and build_hair.py. Fishing rods: original to this project.
+
+V117 weapon handling (audio/work-*, except work-paddle*): cut from CC0 1.0 recordings on OpenGameArt: gun-reload-sounds (SpringySpringo), handgun-reload-sound-effect (zer0_sol), gun-reload-sound-effects (BMacZero), shotgun-reload-sound-effects, equipment-clicks-iii (LFA). Built by art/build_v117_audio.py.
+
+V124-V144 recordings (horse, canoe, steps on grass and water, fire): Joseph Sardin, https://bigsoundbank.com, CC0 1.0. Trimmed.
+V126 horse: "Arabian Horse", Grab3D, https://grab3d.com/models/animals/arabian-horse/, CC0 1.0. AI-assisted upstream model. Simplified, new coats.
+
+V145 weapons (armas.glb). All were simplified, re-posed and re-textured for the game:
+- Skorpion vz. 61: "Submachine gun (Scorpion inspired)" by Kutejnikov, https://opengameart.org/content/submachine-gun-scorpion-inspired, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- IGA Coach Gun: "IGA Coach Gun" by Vinrax, https://opengameart.org/content/iga-coach-gun-weapon, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- CC0 1.0: Detective Special, AKM and rifle scope (LonesomeDucky); M4A1 (nisu); double barrel shotgun (Jean PFP); bolt action rifle, service pistol and machete (Poly Haven).
+Full list of sources: art/FREE-ASSETS.md

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {freshSave,mapData,blocked,createActor} from '../dist/extraction/world.js';
+import {configureEnemy,route} from '../dist/extraction/enemies.js';
+import {district} from '../dist/extraction/district.js';
+import {bossPoint,applyEncounter,paceEncounter,rewardFor} from '../dist/extraction/encounters.js';
+import * as inv from '../dist/extraction/inventory.js';
+let s=freshSave();inv.upgradeSave(s);assert.equal(s.loadout.blade,'blade');assert.equal(inv.canCraft(s,'ashblade'),false);
+s.stock={metal:30,circuits:10,supplies:20};assert.ok(inv.craft(s,'ashblade'));assert.equal(s.stock.metal,24);assert.equal(s.stock.circuits,9);assert.ok(inv.select(s,'blade','ashblade'));assert.ok(!inv.canCraft(s,'sentinel'));s.levels={workshop:1};assert.ok(inv.canCraft(s,'sentinel'));
+let run=inv.begin(s);assert.equal(run.blade.damage,57);assert.equal(s.gear.ashblade,0);inv.settle(s,run,true);assert.equal(s.gear.ashblade,1);
+run=inv.begin(s);let boss=applyEncounter(createActor(...bossPoint,true),15);configureEnemy(boss,15,()=>.5);paceEncounter(boss);assert.equal(boss.role,'boss');assert.equal(boss.maxHP,260);assert.ok(boss.ai.run<3.4);assert.equal(rewardFor(boss,'boss').gear,'umbral');
+assert.ok(inv.collect(run,rewardFor(boss,'boss')));assert.ok(inv.settle(s,run,true).success);assert.equal(s.gear.umbral,1);
+assert.equal(inv.select(s,'blade','umbral'),true);run=inv.begin(s);assert.equal(run.blade.damage,72);inv.settle(s,run,false);assert.equal(s.loadout.blade,'blade');assert.equal(s.gear.umbral,0);
+let {solids}=mapData();assert.equal(blocked(solids,...bossPoint,0),false);assert.ok(route(solids,...district.spawn,...bossPoint).length>80);
+console.log('Crafting, blade migration, boss loot and extraction loss checks passed.');

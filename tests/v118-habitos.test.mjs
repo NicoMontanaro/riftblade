@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as h from '../dist/extraction/habits.js?v=150';import {damage} from '../dist/extraction/world.js?v=150';import {carriesLight} from '../dist/extraction/weather.js?v=150';
+const repeat=(x,seen,n)=>{const all=[];for(let i=0;i<n;i++)all.push(...h.learn(x,seen));return all};
+test('hace falta insistir para que aprendan, y se avisa una sola vez por escalón',()=>{const x=h.freshHabits();assert.equal(repeat(x,{cabeza:true},4).length,0);const news=repeat(x,{cabeza:true},40);assert.deepEqual(news.map(n=>n.level),[1,2]);assert.deepEqual(h.known(x).map(k=>k.kind),['cabeza'])});
+test('cambiar de estilo hace que lo olviden y aprendan otra cosa',()=>{const x=h.freshHabits();repeat(x,{cabeza:true},40);repeat(x,{machete:true},60);assert.equal(x.level.cabeza,0);assert.equal(x.level.machete,2)});
+test('un estilo variado no los deja prepararse para todo',()=>{const x=h.freshHabits(),k=Object.keys(h.kinds);for(let i=0;i<200;i++)h.learn(x,{[k[i%5]]:true});assert.equal(h.known(x).length,0)});
+test('la caída de un jefe les hace perder lo aprendido',()=>{const x=h.freshHabits();repeat(x,{noche:true},16);assert.ok(x.level.noche>0);h.forget(x);h.forget(x);assert.equal(x.level.noche,0)});
+test('sólo una parte se equipa, siempre la misma, y nunca jefes ni perros',()=>{const x=h.freshHabits();repeat(x,{cabeza:true},60);let n=0;for(let i=0;i<400;i++){const e={ai:{}};h.equip(e,x,'k'+i);n+=!!e.visor;const again={ai:{}};h.equip(again,x,'k'+i);assert.equal(!!again.visor,!!e.visor)}assert.ok(n>230&&n<350,n);for(const e of [{chief:'pueblo'},{craft:'dog'},{role:'boss'}])for(let i=0;i<20;i++){h.equip(e,x,'k'+i);assert.ok(!e.visor)}});
+test('quien no enseñó nada encuentra enemigos como siempre',()=>{for(let i=0;i<50;i++)assert.deepEqual(h.equip({ai:{}},h.freshHabits(),'k'+i),[])});
+test('el brazal ataja un corte de frente, no por la espalda ni el ascendente',()=>{const foe=()=>({enemy:true,x:0,z:0,y:0,yaw:0,health:100,armor:0,bracer:true,stun:0,energy:100}),front={x:0,z:-1},back={x:0,z:1};
+ let e=foe();assert.equal(damage(e,30,front,true),0);assert.equal(e.health,100);assert.equal(e.bracer,false);e.stun=0;damage(e,30,front,true);assert.ok(e.health<100);
+ e=foe();damage(e,30,back,true);assert.ok(e.health<100);e=foe();damage(e,30,{...front,rising:true},true);assert.ok(e.health<100);e=foe();damage(e,30,front,false);assert.ok(e.health<100)});
+test('con linterna propia alumbra aunque no le tocara',()=>{const e={health:1,ai:{index:1}};assert.ok(!carriesLight(e));e.lamp=true;assert.ok(carriesLight(e))});
+test('una partida vieja o dañada arranca sin nada aprendido',()=>{assert.deepEqual(h.normalizeHabits(undefined),h.freshHabits());assert.deepEqual(h.normalizeHabits({v:{cabeza:NaN,machete:9},level:{cabeza:7}}).v.machete,1)});

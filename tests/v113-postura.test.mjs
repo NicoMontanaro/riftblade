@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createActor,tickActor,canAct,overTop} from '../dist/extraction/world.js?v=150';import {beginAim,endAim} from '../dist/extraction/cover.js?v=150';
+const go=(p,n,solids=[],i={})=>{for(let k=0;k<n;k++)tickActor(p,1/60,solids,{x:0,z:0,...i})};
+const down=(o={},solids=[])=>{const p=createActor(0,0);Object.assign(p,{grounded:true,weapon:'rifle',yaw:0,crouched:true},o);go(p,60,solids);return p};
+test('agachado en campo abierto, apunta y tira sin levantarse',()=>{const p=down();beginAim(p);go(p,90);assert.ok(p.aiming&&!p.peeking&&p.duck===1&&p.crouched);assert.ok(canAct(p,'shot'));p.attack='shot';p.attackAge=0;go(p,60);assert.equal(p.duck,1);endAim(p);go(p,30);assert.ok(p.crouched)});
+test('cuerpo a tierra se queda acostado, incluso detrás de un muro bajo',()=>{for(const solids of [[],[{x:0,z:-1,y:.55,w:3,d:.3,h:1.1}]]){const p=down({prone:true},solids);assert.ok(p.low>.95);beginAim(p);go(p,90,solids);assert.ok(p.prone&&p.low>.95&&!p.peeking&&p.aiming);assert.ok(canAct(p,'shot'))}});
+test('se asoma por encima sólo si un muro bajo le tapa el tiro',()=>{const low=[{x:0,z:-1,y:.55,w:3,d:.3,h:1.1}],tiny=[{x:0,z:-1,y:.3,w:3,d:.3,h:.6}],tall=[{x:0,z:-1,y:1.2,w:3,d:.3,h:2.4}];for(const [s,want] of [[low,true],[tiny,false],[tall,false]]){const p=down({},s);assert.equal(overTop(p,s),want);beginAim(p);go(p,60,s);assert.equal(!!p.peeking,want);endAim(p);go(p,40,s);assert.equal(p.duck,1,'al soltar vuelve abajo')}});

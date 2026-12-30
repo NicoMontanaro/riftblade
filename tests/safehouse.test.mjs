@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {freshSave,mapData,blocked,createActor,tickActor} from '../dist/extraction/world.js';
+import * as base from '../dist/extraction/safehouse.js';
+import * as rpg from '../dist/extraction/progression.js';
+import {readFileSync} from 'node:fs';
+let s=freshSave();s.built.workshop=true;s.built.clinic=true;s.stock={metal:100,circuits:100,supplies:100};base.normalizeBase(s);
+assert.equal(s.levels.workshop,1);assert.equal(s.levels.clinic,1);assert.ok(!('baseLayout' in s));
+assert.equal(base.build(s,'generator'),true);assert.equal(base.build(s,'storage'),true);assert.equal(base.build(s,'comms'),true);assert.equal(base.build(s,'bunker'),true);assert.equal(base.build(s,'generator'),true);assert.equal(base.build(s,'generator'),true);assert.equal(base.build(s,'generator'),false);
+assert.deepEqual(base.baseBonus(s),{ammo:36,hp:25,armor:30,energy:30,seconds:30,capacity:2});
+const data=mapData(s.levels),{x,z}=base.CAMP;
+for(const [id,[model]] of Object.entries(base.corners))assert.ok(data.decor.some(d=>d[0]===model),id);
+assert.ok(!mapData({}).decor.some(d=>Object.values(base.corners).some(c=>c[0]===d[0])),'nothing extra before building');
+assert.equal(blocked(data.solids,...base.refugeSpawn,0),false);
+// The way from the bed to the gate stays open with all six upgrades.
+const p=createActor(x+.8,z-.8);for(let i=0;i<90;i++)tickActor(p,1/60,data.solids,{x:0,z:-1});assert.ok(p.z<z-5);
+rpg.normalizeProfile(s);assert.equal(rpg.levelAt(s.xp),1);assert.equal(rpg.invest(s,'agility'),false);
+let result=rpg.earnXP(s,{success:true,kills:3,used:6,completed:true});assert.equal(result.gain,150);assert.equal(result.level,2);assert.ok(rpg.invest(s,'scavenger'));assert.equal(rpg.perks(s).capacity,1);assert.equal(rpg.available(s),0);
+assert.equal(rpg.earnXP(s,{success:false,kills:2,used:8,completed:false}).gain,16);
+let model=readFileSync(new URL('../dist/extraction/city/SimReady_Crate.glb',import.meta.url));assert.equal(model.toString('ascii',0,4),'glTF');assert.ok(model.length<400000);
+console.log('Safehouse: old-save migration, placement, max level, swap, effects, navigation, licensed asset and RPG progression passed.');

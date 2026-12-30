@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {radialInput,worldInput,wallNormal,aimDelta} from '../archive/legacy/motion.js';
+import {createNavigation} from '../archive/legacy/nav.js';
+assert.deepEqual(radialInput(.04,.04),{x:0,y:0});
+assert.equal(radialInput(1,0).x,1);
+assert.ok(radialInput(.5,0).x<.5);
+assert.ok(Math.abs(Math.hypot(...Object.values(radialInput(1,1)))-1)<1e-8);
+let m=worldInput(0,1,Math.PI/2);
+assert.ok(Math.abs(m.x-1)<1e-8&&Math.abs(m.z)<1e-8);
+assert.deepEqual(wallNormal(0,0,1,x=>x>.5),{x:-1,z:0});
+assert.equal(wallNormal(0,0,1,()=>false),null);
+assert.ok(aimDelta(100,0,390,1,true,true).yaw<aimDelta(100,0,390,1,true,false).yaw);
+const nav=createNavigation((x,z)=>Math.abs(x)<1&&Math.abs(z)<3);nav.rebuild(3,0);assert.ok(nav.debugDistance(-3,0)>8);
+console.log('Passed: movement, radial input, wall normals, aim slowdown and navigation.');

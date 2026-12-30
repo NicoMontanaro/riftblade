@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {usePadHUD} from '../dist/extraction/pad-hud.js';
+const p={connected:true,pressed:new Set(),x:.04,z:0,h:0,v:0};
+assert.equal(usePadHUD(false,p,false),false);
+p.pressed.add('jump');
+assert.equal(usePadHUD(false,p,false),true);
+assert.equal(usePadHUD(true,p,true),false);
+p.pressed.clear();
+assert.equal(usePadHUD(true,p,false),true);
+p.connected=false;
+assert.equal(usePadHUD(true,p,false),false);

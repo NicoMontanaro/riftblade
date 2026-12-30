@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mapData,createActor,lineClear,lowerBy} from '../dist/extraction/world.js?v=150';
+import {ladders} from '../dist/extraction/ladders.js?v=150';
+import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=150';
+import {tickOverwatch,freshOverwatch,share,exposed,ALOFT} from '../dist/extraction/overwatch.js?v=150';
+import * as P from '../dist/extraction/pacing.js?v=150';
+import * as quest from '../dist/extraction/missions.js?v=150';
+import {squadPlan} from '../dist/extraction/pressure.js?v=150';
+import {normalizeWorld,tickWorld} from '../dist/extraction/territory.js?v=150';
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const scene=()=>{const {solids}=mapData({mangrullo:1}),l=[...ladders.values()].find(l=>l.camp),p=createActor(l.x,l.z+.75);p.y=l.y1;p.health=p.maxHP=1000;return {solids,l,p}};
+const foe=(x,z,i)=>{const e=createActor(x,z,true);configureEnemy(e,i,r);Object.assign(e,{siege:'campamento',weapon:'rifle',health:100,maxHP:100,level:2,ammo:30,mag:30,reserve:90,march:true});return e};
+const crew=(l,n=4)=>Array.from({length:n},(_,i)=>foe(l.x-4+i*3,l.z-24-i,i));
+const shots=(s,time,duck=0,on=true)=>{const {solids,p}=s,foes=s.foes,w=s.w??=freshOverwatch();let n=0,hits=0;p.duck=duck;
+ for(let i=0;i<time*60;i++){tickOverwatch(w,foes,p,solids,1/60,on);for(const e of foes)updateEnemy(e,p,solids,foes,1/60,{shoot:e=>{if(e.ammo<=0)return false;e.ammo--;n++;
+  const f=e.yaw+(e.aimError||0),dx=p.x-e.x,dz=p.z-e.z,d=dx*Math.sin(f)-dz*Math.cos(f),side=Math.abs(-dx*Math.cos(f)-dz*Math.sin(f)),sy=e.y+1.38-lowerBy(e);
+  if(d>0&&d<(e.range||24)&&side<.4+d*.025&&sy+e.pitch*d<=p.y+1.77-lowerBy(p)&&Math.abs(p.y+1.1-lowerBy(p)-sy-e.pitch*d)<=1.6&&lineClear(solids,e.x,sy,e.z,p.x,p.y+1.1+(p.aloft||0)-lowerBy(p),p.z))hits++;return true}},r)}
+ return {n,hits}};
+test('al que se asoma arriba lo descubren, y parte de la patrulla le tira desde lejos',()=>{const s=scene();s.foes=crew(s.l);const a=shots(s,14);assert.ok(s.w.on);assert.equal(s.w.crew.length,2);assert.ok(a.n>5,'tiros '+a.n);assert.ok(a.hits>1,'aciertos '+a.hits)});
+test('agachado la baranda lo tapa y al rato lo dejan',()=>{const s=scene();s.foes=crew(s.l);shots(s,4);assert.ok(s.w.on);const b=shots(s,8,1);assert.equal(b.hits,0);for(const e of s.foes)assert.ok(!exposed(s.p,e,s.solids))});
+test('nunca van todos, y al bajar o al terminar vuelven a lo suyo',()=>{assert.deepEqual([1,2,3,4,5,6].map(share),[0,0,1,2,3,3]);
+ const s=scene();s.foes=crew(s.l);shots(s,4);const own=s.w.crew;assert.ok(own.every(e=>e.aloft&&e.range===ALOFT.reach+4));s.p.y=0;for(let i=0;i<180;i++)tickOverwatch(s.w,s.foes,s.p,s.solids,1/60,true);assert.ok(!s.foes.some(e=>e.aloft));assert.equal(s.p.aloft,0)});
+test('después de una pelea o una noticia hay un minuto sin novedades',()=>{const d=P.freshPace();for(let i=0;i<59*60;i++)P.tickPace(d,1/60,{});assert.ok(!P.room(d));for(let i=0;i<90;i++)P.tickPace(d,1/60,{});assert.ok(P.room(d));P.tickPace(d,1/60,{alert:3,close:1});assert.ok(!P.room(d));for(let i=0;i<61*60;i++)P.tickPace(d,1/60,{});assert.ok(P.room(d));P.tell(d);assert.ok(!P.room(d))});
+test('misiones y patrullas llegan espaciadas, con tiempo para hacerlas',()=>{assert.ok(quest.FIRST>=60&&quest.PAUSE>=120&&quest.LIMIT>=360);for(let l=0;l<5;l++)assert.ok(squadPlan({level:l}).every>=60);
+ const s={world:{}};normalizeWorld(s);const w=s.world;w.places.puerto.free=true;w.clock=w.next+1;assert.equal(tickWorld(w,.1,{room:false}),null);assert.equal(tickWorld(w,.1,{room:true}).type,'attack')});

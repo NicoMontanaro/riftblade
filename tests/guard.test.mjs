@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {createActor,damage,tickActor} from '../dist/extraction/world.js';
+import {toggleGuard,cancelGuard,maintainGuard} from '../dist/extraction/guard.js';
+import {readFileSync} from 'node:fs';
+const p=createActor(0,0);
+assert.equal(toggleGuard(p),'unavailable');p.weapon='katana';
+assert.equal(toggleGuard(p),'on');assert.equal(p.guard,true);
+for(let i=0;i<60;i++){maintainGuard(p);tickActor(p,1/60,[],{x:0,z:-.2})}
+assert.equal(p.guard,true);assert.ok(p.z<0);assert.ok(p.energy<100);assert.ok(p.guardAge>.9);
+const front={x:p.x,z:p.z-1},back={x:p.x,z:p.z+1};
+assert.ok(Math.abs(damage(p,20,front,true)-3.6)<.0001);assert.equal(p.blockSerial,1);assert.equal(Math.round(p.blockPrevented),16);
+assert.equal(damage(p,20,back,true),20);assert.equal(p.blockSerial,1);
+assert.ok(Math.abs(damage(p,10,front,false)-3.8)<.0001);assert.equal(p.blockSerial,2);
+assert.equal(toggleGuard(p),'off');assert.equal(p.guard,false);
+assert.equal(toggleGuard(p),'on');assert.equal(damage(p,10,front,true),0);assert.equal(p.blockPerfect,true);
+p.weapon='rifle';assert.equal(maintainGuard(p),false);assert.equal(p.guard,false);
+p.weapon='katana';p.energy=4;assert.equal(toggleGuard(p),'energy');
+p.energy=75;assert.equal(toggleGuard(p),'on');p.attack='slash';assert.equal(maintainGuard(p),false);
+p.attack='';assert.equal(toggleGuard(p),'on');cancelGuard(p);assert.equal(p.guard,false);
+const js=readFileSync(new URL('../dist/extraction/game.js',import.meta.url),'utf8');
+assert.ok(js.includes("else if(id==='guard')queue.add('guard')"));assert.ok(!js.includes('guardHeld'));assert.ok(/if\(take\('fire'\)\)\{[^}]*cancelGuard\(p\)/.test(js));
+console.log('Tap toggle persists during movement, blocks front only, energy cost, parry and deterministic cancellation verified.');
