@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {freshSave} from '../dist/extraction/world.js?v=150';import * as inv from '../dist/extraction/inventory.js?v=150';import * as land from '../dist/extraction/territory.js?v=150';import * as P from '../dist/extraction/plan.js?v=150';
-import {assignments} from '../dist/extraction/objectives.js?v=150';import {normalizeFolk} from '../dist/extraction/folk.js?v=150';import {refugeGate} from '../dist/extraction/safehouse.js?v=150';
+import {freshSave} from '../dist/extraction/world.js?v=151';import * as inv from '../dist/extraction/inventory.js?v=151';import * as land from '../dist/extraction/territory.js?v=151';import * as P from '../dist/extraction/plan.js?v=151';
+import {assignments} from '../dist/extraction/objectives.js?v=151';import {normalizeFolk} from '../dist/extraction/folk.js?v=151';import {refugeGate} from '../dist/extraction/safehouse.js?v=151';
 const fresh=()=>{const s=freshSave();inv.upgradeSave(s);land.normalizeWorld(s);normalizeFolk(s);return P.normalizePlan(s)},pick=(s,k)=>P.choose(s,P.offers(s,refugeGate).find(o=>o.kind===k)),run=(s,t,o)=>{const out=[];for(let i=0;i<t*60;i++){const e=P.tickPlan(s,1/60,o);if(e)out.push(e)}return out};
 test('hay tres planes distintos, posibles y con lugar en el mapa',()=>{const s=fresh(),o=P.offers(s,refugeGate);assert.deepEqual(o.map(v=>v.kind),['silencio','asalto','caceria']);assert.notEqual(o[1].id,o[2].id);for(const v of o){assert.ok(P.possible(s.world,v));assert.ok(Number.isFinite(v.x+v.z)&&v.danger>0);assert.ok(Object.values(v.pay).every(n=>n>0))}});
 test('sin plan no cambia nada',()=>{const s=fresh();assert.equal(P.tickPlan(s,1,{alert:3}),null);assert.equal(P.settlePlan(s,true),null)});

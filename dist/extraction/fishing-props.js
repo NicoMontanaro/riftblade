@@ -1,6 +1,6 @@
 // The rods, their line and the float. Only what is near gets drawn.
 import * as T from 'three';
-import {level,SURFACE,depthAt} from './relief.js?v=150';
+import {level,SURFACE,depthAt} from './relief.js?v=151';
 export function fishingProps(scene){
  const cane=new T.MeshStandardMaterial({color:0xa5803f,roughness:.8}),wood=new T.MeshStandardMaterial({color:0x5d432c,roughness:.95}),red=new T.MeshStandardMaterial({color:0xc4402c,roughness:.6}),white=new T.MeshStandardMaterial({color:0xe9e4d4,roughness:.6});
  const thread=new T.LineBasicMaterial({color:0xe8ece8,transparent:true,opacity:.7}),items=[];let built=null;

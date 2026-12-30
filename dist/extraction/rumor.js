@@ -1,10 +1,10 @@
 // What people tell each other over a mate. Every rumour is true: it is made
 // from what the province holds at that moment, and it changes something real.
 // One at a time; the next one takes a while.
-import {places,placeOf} from './territory.js?v=150';
-import {chiefs} from './chiefs.js?v=150';
-import {JAIL,FUEL,held,fuelOut} from './cellars.js?v=150';
-import {campSites} from './camps.js?v=150';
+import {places,placeOf} from './territory.js?v=151';
+import {chiefs} from './chiefs.js?v=151';
+import {JAIL,FUEL,held,fuelOut} from './cellars.js?v=151';
+import {campSites} from './camps.js?v=151';
 export const LAST={entierro:1500,jefe:1200,convoy:260,preso:1500,nafta:1800},PAUSE=480,LEAD=110,kinds=Object.keys(LAST);
 const dirs=['al norte','al noreste','al este','al sudeste','al sur','al sudoeste','al oeste','al noroeste'];
 export const toward=(a,b)=>dirs[(Math.round(Math.atan2(b.x-a.x,a.z-b.z)/(Math.PI/4))+8)%8];
@@ -40,7 +40,7 @@ const makers={
  nafta(w,{from}){return fuelOut(w)?null:{id:'nafta',x:6,z:175,label:'Nafta de la lancha',say:`La nafta de la lancha la guardan en la bodega del Astillero, ${toward(from,FUEL)}. Sin nafta no patrulla nadie el río.`}}
 };
 // Told by somebody who has seen it, in place of whatever was being said.
-export function reveal(w,who,kind,ctx){const m=makers[kind](w,{...ctx,r:Math.random});if(!m)return null;const {say,...rest}=m;w.rumor.active={kind,...rest,who,until:w.clock+LAST[kind]};return {...w.rumor.active,say}}
+export function reveal(w,who,kind,ctx){const m=makers[kind](w,{...ctx,r:Math.random});if(!m)return null;const {say,plan,...rest}=m;w.rumor.active={kind,...rest,who,until:w.clock+LAST[kind]};if(plan){w.road.plan=plan;w.road.next=w.clock+LEAD}return {...w.rumor.active,say}}
 export const ready=w=>!w.rumor.active&&w.clock>=w.rumor.next;
 export function tell(w,who,ctx){
  if(!ready(w))return null;const r=ctx.r||Math.random;

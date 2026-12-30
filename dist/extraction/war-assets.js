@@ -1,7 +1,7 @@
 // War props, original geometry built once and instanced.
 import * as T from 'three';
-import {builder} from './marsh-assets.js?v=150';
-import {kit,lorry,burntCar,carrier} from './vehicles.js?v=150';
+import {builder} from './marsh-assets.js?v=151';
+import {kit,lorry,burntCar,carrier} from './vehicles.js?v=151';
 export function warAssets(mats,statue,sack){
  const mat=(color,roughness=.95,metalness=0,o={})=>new T.MeshStandardMaterial({color,roughness,metalness,...o});
  const burnt=mat(0x4a3b32,.95,.25),soot=mat(0x23211f,1),rust=mat(0x7d5238,.95,.2),olive=mat(0x5c6248,.8,.2),steel=mat(0x6b6d69,.6,.6),rubber=mat(0x1d1e1e,1),glass=mat(0x2a3334,.35,.4),net=mat(0x5f6a44,1,0,{side:T.DoubleSide}),rope=mat(0xa4926d),dirt=mat(0x7c6a4e),rock=mats.rubble||mat(0x9c917f),wood=mats.wood,bags=sack||mat(0x9a8a68);

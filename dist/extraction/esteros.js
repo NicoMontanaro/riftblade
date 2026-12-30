@@ -1,10 +1,10 @@
 // The new outskirts: a settlement beyond the lagoon, a ranch house and a river
 // post, plus what grows and stands in the flooded land between them.
-import {kit} from './buildings.js?v=150';
-import {spot,movedTools} from './layout.js?v=150';
-import {bridge,cuts,crops} from './expanse.js?v=150';
-import {basin,trench,X0,Z0,NX,NZ,noise} from './relief.js?v=150';
-import {midstream} from './river.js?v=150';
+import {kit} from './buildings.js?v=151';
+import {spot,movedTools} from './layout.js?v=151';
+import {bridge,cuts,crops} from './expanse.js?v=151';
+import {basin,trench,X0,Z0,NX,NZ,noise} from './relief.js?v=151';
+import {midstream} from './river.js?v=151';
 // Boats keep a clean channel, and the landing at the refuge stays usable.
 const clear=(x,z)=>midstream(x,z)||Math.hypot(x-10,z-131)<5.5;
 const open=(x,z,rnd)=>{if(!clear(x,z))return true;for(let i=0;i<3;i++)rnd();return false};

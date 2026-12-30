@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as V from '../dist/extraction/voice.js?v=150';import * as P from '../dist/extraction/pacing.js?v=150';import * as C from '../dist/extraction/coach.js?v=150';
+import * as V from '../dist/extraction/voice.js?v=151';import * as P from '../dist/extraction/pacing.js?v=151';import * as C from '../dist/extraction/coach.js?v=151';
 const run=(v,t,o)=>{for(let i=0;i<t*60;i++)V.tickVoice(v,1/60,o)};
 test('dos noticias seguidas se leen las dos, una después de la otra',()=>{const v=V.freshVoice();V.say(v,'A',3);V.say(v,'B',3);run(v,.1);assert.equal(v.now.text,'A');run(v,3.6);assert.equal(v.now.text,'B');run(v,3.6);assert.equal(v.now,null)});
 test('la respuesta a un botón es inmediata y no pisa la noticia',()=>{const v=V.freshVoice();V.say(v,'MISIÓN',4);run(v,.1);V.say(v,'CURA APLICADA');assert.equal(v.echo,'CURA APLICADA');assert.equal(v.now.text,'MISIÓN')});

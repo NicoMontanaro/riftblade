@@ -1,5 +1,5 @@
-import {groundHit,bottomAt} from './relief.js?v=150';
-import {bodyTop,lowerBy,clamp,segmentSolids} from './world.js?v=150';
+import {groundHit,bottomAt} from './relief.js?v=151';
+import {bodyTop,lowerBy,clamp,segmentSolids} from './world.js?v=151';
 export const unit3=v=>{let n=Math.hypot(...v)||1;return v.map(x=>x/n)};
 const add=(a,b,t=1)=>a.map((v,i)=>v+b[i]*t);
 export function rayBox(origin,dir,lo,hi,limit=Infinity){

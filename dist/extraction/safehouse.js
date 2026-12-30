@@ -2,7 +2,7 @@
 // south of everything, with a container, a tarp, a tent and a radio mast around
 // it inside a wire fence. Upgrades add a corner of their own. Positions are relative
 // to the middle of the clearing (x east, z south; the gate looks north).
-import {addLadder,ladders} from './ladders.js?v=150';import {stairs} from './buildings.js?v=150';
+import {addLadder,ladders} from './ladders.js?v=151';import {stairs} from './buildings.js?v=151';
 export const CAMP={x:3,z:91,w:26,d:28};
 export const refugeGate={x:CAMP.x,z:CAMP.z-CAMP.d/2};
 export const refugeSpawn=[CAMP.x+.8,CAMP.z+6.2];

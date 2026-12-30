@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {vehicleAssets} from './vehicles.js?v=150';
+import {vehicleAssets} from './vehicles.js?v=151';
 // Original mesh props. Shared material batches are instanced by 24m cell.
 export function urbanAssets(mats){
  const material=(c,r=.8,m=.05)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});

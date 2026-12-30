@@ -1,9 +1,9 @@
 // The outer territory: six authored places around the first frontier, joined
 // by roads. Pure data and collision; no import, so any module can ask for it.
-import {carAt} from './cars.js?v=150';
-import {kit} from './buildings.js?v=150';
-import {spot,moved,movedTools} from './layout.js?v=150';
-import {southZones,southRoads,southFoes,southLoot,southExits,southPiers,southSector,populateSouth} from './south.js?v=150';
+import {carAt} from './cars.js?v=151';
+import {kit} from './buildings.js?v=151';
+import {spot,moved,movedTools} from './layout.js?v=151';
+import {southZones,southRoads,southFoes,southLoot,southExits,southPiers,southSector,populateSouth} from './south.js?v=151';
 export const world={minX:-296,maxX:276,minZ:-272,maxZ:300};
 export const inner={minX:-72,maxX:72,minZ:-84,maxZ:116};
 export const zones=[

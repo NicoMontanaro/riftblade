@@ -1,6 +1,6 @@
 // What a piece of equipment changes in the way of fighting, beyond its
 // numbers. Pure tables and rules; game.js applies them where things happen.
-import {effect} from './excellence.js?v=150';
+import {effect} from './excellence.js?v=151';
 export const ways={
  monte:{name:'MONTE',how:'sigilo',bonus:['−12 % de ruido','−25 % de ruido y te ven de más cerca']},
  filo:{name:'FILO',how:'machete',bonus:['+8 % de daño de machete','+16 % de daño de machete y cada corte devuelve energía']},

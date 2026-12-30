@@ -1,8 +1,8 @@
 // The image in its shrine, the light of the candles, and the marks of an
 // attack: flames at the chapel door, soot, or an empty niche until it is mended.
 import * as T from 'three';
-import {virgin} from './faith-assets.js?v=150';
-import {sites} from './chapels.js?v=150';
+import {virgin} from './faith-assets.js?v=151';
+import {sites} from './chapels.js?v=151';
 export function faithProps(scene){
  const image=virgin(),g=sites.gruta,r=sites.roque;image.scale.setScalar(1.12);image.position.set(g.x,.92,g.z+.72);image.rotation.y=Math.PI;image.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});scene.add(image);
  const paint=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};

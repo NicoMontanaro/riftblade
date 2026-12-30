@@ -1,78 +1,79 @@
-import * as fort from './defences.js?v=150';
-import * as raids from './raids.js?v=150';
-import * as village from './community.js?v=150';
-import * as excel from './excellence.js?v=150';
-import * as habit from './habits.js?v=150';
-import {footstepGate} from './footstep-audio.js?v=150';
-import {mouseControls} from './mouse.js?v=150';
-import {updateNoise,alertLevel,unaware,beds} from './stealth.js?v=150';
-import * as mod from './mods.js?v=150';
-import * as wear from './outfits.js?v=150';
-import * as flame from './wildfire.js?v=150';
-import * as water from './tide.js?v=150';
-import {tide as estero} from './relief.js?v=150';
-import * as nade from './grenades.js?v=150';
-import * as quest from './missions.js?v=150';
-import {campSites,campAt,openCamps,campCrew} from './camps.js?v=150';
-import * as aims from './objectives.js?v=150';
-import {beginAim,endAim,slideTrigger,peekFire} from './cover.js?v=150';
-import {swordPose} from './sword-motion.js?v=150';
-import {tickReaction} from './reaction.js?v=150';
-import * as mortal from './mortality.js?v=150';
-import * as trait from './traits.js?v=150';
-import * as spec from './specialists.js?v=150';
-import {openUp,SHIELD} from './shield.js?v=150';
-import * as peril from './danger.js?v=150';
-import * as road from './trail.js?v=150';
-import {corpseLife,tickCorpse,beginFall} from './balance.js?v=150';
-import {rememberPose,visualPose,resetPose} from './presentation.js?v=150';
-import {rangeDamage,hitSnapshot,hitResult,spreadPose,scatter,reticleGap,addImpact,addStain,updateFeedback} from './feedback.js?v=150';
-import * as baseSys from './safehouse.js?v=150';
-import * as rpg from './progression.js?v=150';
-import * as inv from './inventory.js?v=150';
-import * as up from './upgrades.js?v=150';
-import * as combo from './combo.js?v=150';
-import * as hold from './holdout.js?v=150';
-import {applyEncounter,paceEncounter,rewardFor,applyCrew,paceCrew} from './encounters.js?v=150';
-import {strike,shock,launch,juggle,AMBUSH} from './combat.js?v=150';
-import {SLASH} from './timing.js?v=150';
-import {district,districtSector} from './district.js?v=150';
-import {bounds,regions} from './frontier.js?v=150';
-import {kick,climb,descend,freshRecoil,feelOf} from './gunfeel.js?v=150';
-import {freshWeight,land as weigh,tickWeight} from './weight.js?v=150';
-import {knockdown,tickDown,DOWN} from './knockdown.js?v=150';
-import {hitPart} from './reaction.js?v=150';
-import {ZONES,cameraPose,traceShot,joystick,aimFriction,followThumb,worldHit} from './camera.js?v=150';
-import {makeCaptive,tickCaptive,free,FREE_REACH} from './captive.js?v=150';
-import {sentryPosts,placeSentry,calmSentry,ACTIVE} from './sentries.js?v=150';
-import * as wall from './lean.js?v=150';
-import * as arms from './cadence.js?v=150';
-import * as sense from './instinct.js?v=150';
-import * as corpse from './bodies.js?v=150';
-import {against,hideaway} from './context.js?v=150';
-import {miss,tickAbsent,mate} from './absent.js?v=150';
-import * as under from './under.js?v=150';
-import * as chase from './chase.js?v=150';
-import * as cellar from './cellars.js?v=150';
-import {forget,trail} from './burrow.js?v=150';
-import {discover} from './squad.js?v=150';
-import * as host from './hostage.js?v=150';
-import * as convoy from './convoy.js?v=150';
-import * as radio from './radio.js?v=150';
-import * as doors from './doors.js?v=150';
-import * as deed from './deeds.js?v=150';
-import * as act3 from './phases.js?v=150';
-import {chiefs,crown,chiefReward,chiefXP} from './chiefs.js?v=150';
-import {configureEnemy,updateEnemy,hearAt,route,rouse,nav as paths} from './enemies.js?v=150';
-import * as wild from './fauna.js?v=150';
-import {command,freshSquad} from './squad.js?v=150';
-import {underFire} from './tactics.js?v=150';
-import {DECK,windowFor,hitConfirmed,lowerBy,clamp,norm,modules,freshSave,canBuild,build,bank,canAct,phase,mapData,placeSolid,liftSolid,lineClear,floorAt,createActor,damage,tickActor,blocked} from './world.js?v=150';
-import {createRenderer} from './render.js?v=150';
-import {strip,createTacticalMap,heading} from './tactical-map.js?v=150';
-import {toggleGuard,cancelGuard,maintainGuard} from './guard.js?v=150';
-import {createLayoutEditor} from './control-layout.js?v=150';
-import {soundEngine} from './audio.js?v=150';
+import * as fort from './defences.js?v=151';
+import * as raids from './raids.js?v=151';
+import * as village from './community.js?v=151';
+import * as excel from './excellence.js?v=151';
+import * as habit from './habits.js?v=151';
+import {footstepGate} from './footstep-audio.js?v=151';
+import {mouseControls} from './mouse.js?v=151';
+import {updateNoise,alertLevel,unaware,beds} from './stealth.js?v=151';
+import * as mod from './mods.js?v=151';
+import * as wear from './outfits.js?v=151';
+import * as flame from './wildfire.js?v=151';
+import * as water from './tide.js?v=151';
+import {tide as estero} from './relief.js?v=151';
+import * as nade from './grenades.js?v=151';
+import * as quest from './missions.js?v=151';
+import {campSites,campAt,openCamps,campCrew} from './camps.js?v=151';
+import * as aims from './objectives.js?v=151';
+import {beginAim,endAim,slideTrigger,peekFire} from './cover.js?v=151';
+import {swordPose} from './sword-motion.js?v=151';
+import {tickReaction} from './reaction.js?v=151';
+import * as mortal from './mortality.js?v=151';
+import * as trait from './traits.js?v=151';
+import * as spec from './specialists.js?v=151';
+import {openUp,SHIELD} from './shield.js?v=151';
+import * as peril from './danger.js?v=151';
+import * as road from './trail.js?v=151';
+import {corpseLife,tickCorpse,beginFall} from './balance.js?v=151';
+import {rememberPose,visualPose,resetPose} from './presentation.js?v=151';
+import {rangeDamage,hitSnapshot,hitResult,spreadPose,scatter,reticleGap,addImpact,addStain,updateFeedback} from './feedback.js?v=151';
+import * as baseSys from './safehouse.js?v=151';
+import * as rpg from './progression.js?v=151';
+import * as inv from './inventory.js?v=151';
+import * as up from './upgrades.js?v=151';
+import * as combo from './combo.js?v=151';
+import * as hold from './holdout.js?v=151';
+import {applyEncounter,paceEncounter,rewardFor,applyCrew,paceCrew} from './encounters.js?v=151';
+import {strike,shock,launch,juggle,AMBUSH} from './combat.js?v=151';
+import {SLASH} from './timing.js?v=151';
+import {district,districtSector} from './district.js?v=151';
+import {bounds,regions} from './frontier.js?v=151';
+import {kick,climb,descend,freshRecoil,feelOf} from './gunfeel.js?v=151';
+import {freshWeight,land as weigh,tickWeight} from './weight.js?v=151';
+import {knockdown,tickDown,DOWN} from './knockdown.js?v=151';
+import {hitPart} from './reaction.js?v=151';
+import {ZONES,cameraPose,traceShot,joystick,aimFriction,followThumb,worldHit} from './camera.js?v=151';
+import {makeCaptive,tickCaptive,free,FREE_REACH} from './captive.js?v=151';
+import {sentryPosts,placeSentry,calmSentry,ACTIVE} from './sentries.js?v=151';
+import * as wall from './lean.js?v=151';
+import * as arms from './cadence.js?v=151';
+import * as sense from './instinct.js?v=151';
+import * as corpse from './bodies.js?v=151';
+import {against,hideaway} from './context.js?v=151';
+import {miss,tickAbsent,mate} from './absent.js?v=151';
+import * as under from './under.js?v=151';
+import * as chase from './chase.js?v=151';
+import * as cellar from './cellars.js?v=151';
+import * as home from './returned.js?v=151';
+import {forget,trail} from './burrow.js?v=151';
+import {discover} from './squad.js?v=151';
+import * as host from './hostage.js?v=151';
+import * as convoy from './convoy.js?v=151';
+import * as radio from './radio.js?v=151';
+import * as doors from './doors.js?v=151';
+import * as deed from './deeds.js?v=151';
+import * as act3 from './phases.js?v=151';
+import {chiefs,crown,chiefReward,chiefXP} from './chiefs.js?v=151';
+import {configureEnemy,updateEnemy,hearAt,route,rouse,nav as paths} from './enemies.js?v=151';
+import * as wild from './fauna.js?v=151';
+import {command,freshSquad} from './squad.js?v=151';
+import {underFire} from './tactics.js?v=151';
+import {DECK,windowFor,hitConfirmed,lowerBy,clamp,norm,modules,freshSave,canBuild,build,bank,canAct,phase,mapData,placeSolid,liftSolid,lineClear,floorAt,createActor,damage,tickActor,blocked} from './world.js?v=151';
+import {createRenderer} from './render.js?v=151';
+import {strip,createTacticalMap,heading} from './tactical-map.js?v=151';
+import {toggleGuard,cancelGuard,maintainGuard} from './guard.js?v=151';
+import {createLayoutEditor} from './control-layout.js?v=151';
+import {soundEngine} from './audio.js?v=151';
 const $=id=>document.getElementById(id), empty=()=>({metal:0,circuits:0,supplies:0}), key='riftExtractionV02';
 let save=freshSave();try{let old=JSON.parse(localStorage.getItem(key));if(old){save={...save,...old,stock:{...save.stock,...old.stock},built:{...save.built,...old.built}}}}catch{}
 inv.upgradeSave(save);baseSys.normalizeBase(save);rpg.normalizeProfile(save);up.normalizePlus(save);excel.normalizeMarks(save,inv.gear);mod.normalizeMods(save);camp.normalizeCampaign(save);land.normalizeWorld(save);village.normalizeCamp(save);raids.normalizeRaids(save);tale.normalizeFolk(save);chore.normalizeErrands(save);way.normalizeWayside(save);asks.normalizeAsks(save);foe.normalizeRival(save);job.normalizeHeist(save);gang.normalizeCrew(save);pup.normalizeDog(save);craft.normalizeSkills(save);hide.normalizeLeather(save);ember.normalizeHearth(save);faith.normalizeFaith(save);bond.setTack(hide.bagsMore(save));coach.normalizeLessons(save);plans.normalizePlan(save);wear.normalizeLook(save);
@@ -832,15 +833,15 @@ function errandLine(id,line){
  line(t.title,t.ask+(sack?' Ocupa '+sack.size+' espacios.':'')+' '+pays,fits?'ACEPTAR':out?'SIN LUGAR':'AFUERA',!!fits,()=>{const j=chore.accept(save,id);if(!j)return;if(j.sack)inv.collect(state.run,chore.sackOf(j));state.folkSaid=joined('e-'+id,'Andá con cuidado.');cue();saveSortie()});
 }
 function updateFolk(dt,danger){
- if((state.folkAt=(state.folkAt||0)-dt)<=0){state.folkAt=1;refreshRumor();gatherAskers();gatherFolk()}
+ if((state.folkAt=(state.folkAt||0)-dt)<=0){state.folkAt=1;refreshRumor();gatherAskers();gatherSaved();gatherFolk()}
  for(const c of state.friends)if(c.settler){if(state.mode==='base'&&c.hurt>0){militia.tickFighter(c,[],state.data.solids,dt,folkStrike);continue}if(state.mode==='base'&&c.armed)militia.arm(c,'');if(c.armed||c.hurt>0)continue;const spot=village.post(c.settler-1,save.levels);if(!danger&&walkBack(c,spot,state.data.solids,dt))continue;c.stand=spot.yaw;tickFolk(c,state.p,state.data.solids,dt,danger);if(c.near>.6&&c.near<1&&!(c.said>state.time)&&!state.p.seat){c.said=state.time+75;speak(c,village.words[state.campLine=((state.campLine??-1)+1)%village.words.length])}}
- for(const c of state.friends)if(c.asker)tickFolk(c,state.p,state.data.solids,dt,danger);
+ for(const c of state.friends)if(c.asker||c.saved&&!(c.hurt>0))tickFolk(c,state.p,state.data.solids,dt,danger);
  for(const c of state.friends)if(c.folk){
   if(c.guest){const host=state.p;if(!host.seat||host.seat.up||danger)c.guest.done=true;tickGuest(c,host,state.data.solids,dt)}
   else tickFolk(c,state.p,state.data.solids,dt,danger)}
 }
 // ---- People met on the road, and the favours of each place ----
-state.afford=c=>inv.afford(save,c);state.askStatus=id=>asks.incoming(save,id).length?'ready':asks.status(save,id,state.afford);
+state.afford=c=>inv.afford(save,c);state.askStatus=id=>home.people[id]?save.world.saved[id]&&home.ready(save.world,id)?'offer':'none':asks.incoming(save,id).length?'ready':asks.status(save,id,state.afford);
 // A panel to talk: what the other says, and one row per thing to do.
 function talkPanel(title,render){
  state.folkOpen='';state.panel=render;menu('',true);$('panelTitle').textContent=title;$('baseTabs').hidden=true;$('raidReport').hidden=true;showPane('folkPane');$('overlay').classList.add('talking');refreshTalk();
@@ -852,16 +853,48 @@ function refreshTalk(){
  if(q.foot)box.append(el('p','invSub',q.foot));
 }
 const canTalk=()=>state.alert<3&&!state.siege?.left&&!state.holdout?.left;
-const talkNear=p=>{const c=state.friends.find(c=>(c.asker||c.prisoner&&!c.walking||c.met&&c.met===state.scene&&['open','doubt'].includes(c.met.stage)&&c.first)&&Math.hypot(c.x-p.x,c.z-p.z)<2.3&&Math.abs(c.y-p.y)<1.2);return c&&canTalk()?{type:'talk',who:c,name:c.asker||c.prisoner||c.met.kind==='mercachifle'?c.title.toUpperCase():''}:null};
-function talkTo(c){if(c.prisoner){rivalMenu();return}if(c.asker)askMenu(c.asker);else talkPanel('',()=>sceneView());if(!c.asker)$('panelTitle').textContent=way.view(save,state.scene,sceneCtx()).title}
+const talkNear=p=>{const c=state.friends.filter(c=>(c.asker||c.saved&&!(c.hurt>0)||c.prisoner&&!c.walking||c.met&&c.met===state.scene&&['open','doubt'].includes(c.met.stage)&&c.first)&&Math.hypot(c.x-p.x,c.z-p.z)<2.3&&Math.abs(c.y-p.y)<1.2).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];return c&&canTalk()?{type:'talk',who:c,name:c.asker||c.saved||c.prisoner||c.met.kind==='mercachifle'?c.title.toUpperCase():''}:null};
+function talkTo(c){if(c.saved){savedMenu(c.saved);return}if(c.prisoner){rivalMenu();return}if(c.asker)askMenu(c.asker);else talkPanel('',()=>sceneView());if(!c.asker)$('panelTitle').textContent=way.view(save,state.scene,sceneCtx()).title}
 // The favours.
-const askerSpots={};
+const askerSpots={},savedSpots={};
+// Where one of the freed stands: off the paths and seats, away from the rest.
+function savedSpot(id,place){
+ const key=id+'@'+place;if(savedSpots[key])return savedSpots[key];const at=asks.where(place);
+ if(place===home.CAMP)return savedSpots[key]=campClearing(at,[askerSpot(place),...home.ids.map(o=>savedSpots[o+'@'+place])].filter(Boolean).map(s=>[s.x,s.z]));
+ const solids=state.data.solids,f=folkSpot(solids,at),a=askerSpot(place),v=quest.freeSpots(solids,at.x,at.z,16,[4.4,5.4,6.6,7.8]).find(([x,z])=>(!f||Math.hypot(f.x-x,f.z-z)>3&&Math.hypot(f.stall[0]-x,f.stall[1]-z)>2.2)&&(!a||Math.hypot(a.x-x,a.z-z)>2.6)&&lineClear(solids,at.x+(x-at.x)*.25,1.4,at.z+(z-at.z)*.25,x,1.4,z));
+ return savedSpots[key]=v?{x:v[0],z:v[1],yaw:Math.atan2(at.x-v[0],v[1]-at.z)}:null;
+}
+function gatherSaved(){
+ const w=save.world,p=state.p,far=(o,r)=>Math.hypot(o.x-p.x,o.z-p.z)>r;
+ // He comes and goes while nobody is looking, and the radio tells.
+ const d=state.mode==='raid'&&pace.room(state.pace)&&(state.alert||0)<1&&!w.attack&&!state.siege?.left&&!state.holdout?.left&&home.due(w);
+ if(d&&far(asks.where(d.to),45)&&!state.friends.some(c=>c.saved===d.id&&!far(c,45))){const from=home.settle(w,d);radio.say(state.radio??=radio.freshRadio(),tale.folk[0].name,home.news(d.id,from,d.to,asks.where(d.to).name));pace.tell(state.pace);store()}
+ state.friends=state.friends.filter(c=>!c.saved||!far(c,100)&&(home.where(w,c.saved)===c.livesIn||!far(c,30)));
+ for(const id of home.ids){const place=home.where(w,id);if(!place||far(asks.where(place),85)||state.friends.some(c=>c.saved===id))continue;const s=savedSpot(id,place);if(s)state.friends.push(makeSaved(id,home.people[id],s,place,actor))}
+ for(const c of state.friends)if(c.saved&&!w.saved[c.saved].met&&!c.called&&!far(c,7)&&!p.seat&&(state.alert||0)<2&&!(state.bark?.life>0)){c.called=true;speak(c,home.people[c.saved].call);break}
+}
+function savedMenu(id){
+ const w=save.world,s=w.saved[id],who=home.people[id];let said=home.greet(w,id);const first=!s.met;s.met=true;if(first){save.xp=(save.xp||0)+40;note('+40 XP',1.6)}
+ talkPanel(who.name.toUpperCase()+' · '+who.trade.toUpperCase(),()=>{
+  const ok=home.ready(w,id),rows=[{name:who.give,text:ok?home.list(home.share(w,id)):'Ya te dio lo que tenía. Pasá más tarde.',label:ok?'RECIBIR':'MÁS TARDE',ok,go:()=>{
+   const g=home.take(w,id);if(!g)return;for(const [k,n] of Object.entries(g)){if(k==='fish')save.larder.raw.mojarra=Math.min(99,(save.larder.raw.mojarra||0)+n);else if(k==='meds')state.meds+=n;else save.stock[k]+=n}
+   said='Tomá, lo guardé para vos.';sfx('loot');state.folkAt=0;refreshInventory();saveSortie()}}];
+  rows.push({name:'¿Sabés algo?',text:'Lo que oyó por ahí.',label:'PREGUNTAR',ok:!state.askedSaved?.[id]||state.askedSaved[id]<w.clock,go:()=>{
+   (state.askedSaved??={})[id]=w.clock+120;const t=gossip.ready(w)?gossip.reveal(w,who.name,who.knows,rumorCtx()):null;
+   said=t?t.say:w.rumor.active?'Primero fijate en lo que ya te contaron. Después hablamos.':'Ahora no sé nada nuevo. Si me entero, te cuento.';if(t){joined('rumor');sfx('loot');store()}}});
+  rows.push({name:'Seguir camino',text:'',label:'SALIR',ok:true,go:()=>play()});
+  return {say:said,rows,foot:w.saved[id].at===who.home?'Volvió a su casa.':'Espera en el campamento hasta que '+home.TITLE(land.placeOf(who.home).name)+' esté libre.'};
+ });
+}
 function askerSpot(id){
  if(askerSpots[id])return askerSpots[id];const solids=state.data.solids,at=asks.where(id),face=(x,z)=>({x,z,yaw:Math.atan2(at.x-x,z-at.z)});
  if(id!==asks.CAMPO){const f=folkSpot(solids,at),v=quest.freeSpots(solids,at.x,at.z,12,[3.4,4.4,5.4,6.6]).find(([x,z])=>(!f||Math.hypot(f.x-x,f.z-z)>3.4&&Math.hypot(f.stall[0]-x,f.stall[1]-z)>2.2)&&lineClear(solids,at.x+(x-at.x)*.25,1.4,at.z+(z-at.z)*.25,x,1.4,z));return askerSpots[id]=v?face(...v):null}
- const taken=[...tale.folk.map(f=>tale.campBed(f.id)),...Array.from({length:village.SEEN},(_,i)=>{const s=village.post(i,{huerta:3});return [s.x,s.z]}),...baseSys.refugeStations.map(s=>[s.x,s.z])];
+ return askerSpots[id]=campClearing(at,[]);
+}
+function campClearing(at,extra){
+ const solids=state.data.solids,taken=[...extra,...tale.folk.map(f=>tale.campBed(f.id)),...Array.from({length:village.SEEN},(_,i)=>{const s=village.post(i,{huerta:3});return [s.x,s.z]}),...baseSys.refugeStations.map(s=>[s.x,s.z])];
  const seats=bench.seats(solids,state.data.decor);
- for(const room of [2.7,1.5])for(const r of [3.2,4,5,6,7,8])for(let i=0;i<16;i++){const x=at.x+1.4+Math.cos(i*.393)*r,z=at.z+1.6+Math.sin(i*.393)*r;if(baseSys.insideRefuge(x,z,1.6)&&!blocked(solids,x,z,.1,.6)&&taken.every(([a,b])=>Math.hypot(a-x,b-z)>1.7)&&seats.every(s=>Math.hypot(s.x-x,s.z-z)>room))return askerSpots[id]={x,z,yaw:Math.atan2(at.x+1.4-x,z-at.z-1.6)}}
+ for(const room of [2.7,1.5])for(const r of [3.2,4,5,6,7,8])for(let i=0;i<16;i++){const x=at.x+1.4+Math.cos(i*.393)*r,z=at.z+1.6+Math.sin(i*.393)*r;if(baseSys.insideRefuge(x,z,1.6)&&!blocked(solids,x,z,.1,.6)&&taken.every(([a,b],i)=>Math.hypot(a-x,b-z)>(i<extra.length?2.9:1.7))&&seats.every(s=>Math.hypot(s.x-x,s.z-z)>room))return {x,z,yaw:Math.atan2(at.x+1.4-x,z-at.z-1.6)}}
  return null;
 }
 function gatherAskers(){
@@ -959,7 +992,7 @@ function tipOff(){if(!save.wayside.tip)return foe.favour(save);save.wayside.tip=
 // The neighbours who come along. Nobody joins on his own: he walks up and asks.
 const myCrew=()=>state.friends.filter(c=>c.crew),nameUp=c=>(c.crew?.name||c.title.split(' ')[0]).toUpperCase();
 function crewWho(c){return c.settler?{from:raids.ID,i:c.settler-1,slim:c.slim}:c.num>=0&&land.places.some(v=>v.id===c.villager)?{from:c.villager,i:c.num,slim:c.slim}:null}
-const askable=c=>!c.crew&&!c.armed&&!(c.hurt>0)&&!c.seat&&!c.folk&&!c.asker&&!c.met&&!c.prisoner&&!!crewWho(c);
+const askable=c=>!c.crew&&!c.armed&&!(c.hurt>0)&&!c.seat&&!c.folk&&!c.asker&&!c.saved&&!c.met&&!c.prisoner&&!!crewWho(c);
 const closest=(list,p,r)=>list.filter(c=>Math.hypot(c.x-p.x,c.z-p.z)<r&&Math.abs(c.y-p.y)<1.2).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];
 const facing=(p,c)=>Math.cos(Math.atan2(c.x-p.x,p.z-c.z)-p.yaw)>.55;
 function crewDown(p){if(!p.grounded||state.lift)return null;const c=closest(state.friends.filter(c=>(c.crew||c.preso)&&c.hurt>1&&!c.lifted),p,gang.REACH);return c?{type:'crew',lift:c,name:'LEVANTAR A '+nameUp(c)}:null}
@@ -1157,13 +1190,13 @@ function updateCellars(dt){
  if(f.burnt&&!((w.under?.nafta||0)>w.clock))f.burnt=false;
  const jailer=state.fallen.find(e=>e.jailer);if(jailer&&!j.key){if(!j.keyAt&&!j.open)note('EL CARCELERO TENÍA LA LLAVE DE LA CELDA',3);j.keyAt={x:jailer.x,y:jailer.y,z:jailer.z}}
  let c=j.who;
- if(!c){if(d<J.near&&cellar.held(w)&&!(j.wait>state.time)){const v=cellar.prisoners[(w.jailed||0)%cellar.prisoners.length];c=makeTraveller(null,{x:J.spot[0],z:J.spot[1],yaw:Math.PI/2,rest:'sit',title:v.title,slim:v.slim},actor,v.i);Object.assign(c,{y:-under.DOWN,preso:true,maxHP:chase.CHASE.life,health:chase.CHASE.life});state.friends.push(c);Object.assign(j,{who:c,loose:false});if(j.open)setCell(false)}return}
+ if(!c){if(d<J.near&&cellar.held(w)&&!(j.wait>state.time)){const v=cellar.next(w);c=makeTraveller(null,{x:J.spot[0],z:J.spot[1],yaw:Math.PI/2,rest:'sit',title:v.title,slim:v.slim},actor,v.i);Object.assign(c,{y:-under.DOWN,preso:true,maxHP:chase.CHASE.life,health:chase.CHASE.life});state.friends.push(c);Object.assign(j,{who:c,loose:false});if(j.open)setCell(false)}return}
  if(!state.friends.includes(c)){j.who=null;return}
  if(!j.loose){c.vx=c.vz=0;c.speed=0;tickActor(c,dt,state.data.solids,{x:0,z:0});if(w.places[J.place].free&&!j.open)setCell(true);if(d>110){state.friends=state.friends.filter(o=>o!==c);j.who=null}return}
  if(j.off){walkOff(c,p,state.data.solids,dt);if(Math.hypot(c.x-p.x,c.z-p.z)>45){state.friends=state.friends.filter(o=>o!==c);j.who=null}return}
  // Hunted: seen by somebody, shot at, and down if nobody covers him.
  const h=j.chase??=chase.fresh(),name=nameUp(c),lose=t=>{chase.stop(state.foes,c);state.friends=state.friends.filter(o=>o!==c);Object.assign(j,{who:null,loose:false,chase:null,wait:state.time+60});if(state.lift?.who===c)state.lift=null;warn(name+t,4);cue()};
- if(c.health<=0&&!(c.hurt>0)){gang.drop(c);c.hurt=chase.CHASE.down;c.stair=null;chase.stop(state.foes,c);warn('CAYÓ '+name+' · LEVANTALO ANTES DE QUE SE LO LLEVEN',4);sfx('hit',c)}
+ if(c.health<=0&&!(c.hurt>0)){gang.drop(c);c.fell=true;c.hurt=chase.CHASE.down;c.stair=null;chase.stop(state.foes,c);warn('CAYÓ '+name+' · LEVANTALO ANTES DE QUE SE LO LLEVEN',4);sfx('hit',c)}
  if(c.hurt>0){
   c.hurt-=dt;c.down.age=c.hurt>1?Math.min(1.1,c.down.age+dt):c.down.age+dt;tickActor(c,dt,state.data.solids,{});if(c.hurt>0)return;
   if(!c.lifted){lose(' VOLVIÓ A LA CELDA · PODÉS VOLVER A BUSCARLO');return}c.hurt=0;c.down=null;c.lifted=false;c.health=Math.round(c.maxHP*.6);c.easy=0;speak(c,'Estoy. No me sueltes ahora.');
@@ -1178,8 +1211,8 @@ function updateCellars(dt){
  c.yaw+=clamp(angleTo(c.yaw,face),-dt*7,dt*7);tickActor(c,dt,state.data.solids,go?{x:go[0]*k,z:go[1]*k}:{x:0,z:0});
  if(gap>70){lose(' QUEDÓ ATRÁS · LO VOLVIERON A ENCERRAR');return}
  if(!under.below(c)&&!under.below(p)&&Math.hypot(c.x-J.x,c.z-J.z)>J.free&&gap<9&&state.alert<3&&!h.on){
-  cellar.release(w);j.off=true;chase.stop(state.foes,c);save.xp+=J.xp;endRumor('preso','');const at={x:p.x,z:p.z},told=w.rumor.active?null:gossip.reveal(w,c.title,'nafta',{from:at});
-  speak(c,told?'Gracias. Oíme: '+told.say.charAt(0).toLowerCase()+told.say.slice(1):'Gracias. De acá sigo solo por el monte.'.replace('solo',c.slim?'sola':'solo'));state.folkAt=0;favour('mission');sfx('loot');note(c.title.toUpperCase()+' QUEDÓ LIBRE · +'+J.xp+' XP'+(told?' · TE MARCÓ LA BODEGA':''),5);store();
+  cellar.release(w);const lives=home.free(w,c.title,c.fell);j.off=true;chase.stop(state.foes,c);save.xp+=J.xp;endRumor('preso','');const at={x:p.x,z:p.z},told=w.rumor.active?null:gossip.reveal(w,c.title,'nafta',{from:at});
+  speak(c,told?'Gracias. Oíme: '+told.say.charAt(0).toLowerCase()+told.say.slice(1):'Gracias. De acá sigo solo por el monte.'.replace('solo',c.slim?'sola':'solo')+(lives?' Nos vemos en tu campamento.':' Me vuelvo con los míos.'));state.folkAt=0;favour('mission');sfx('loot');note(c.title.toUpperCase()+' QUEDÓ LIBRE · +'+J.xp+' XP'+(told?' · TE MARCÓ LA BODEGA':''),5);store();
  }
 }
 function setHatch(open){const s=under.shaftOf('tunel');s.open=open;setPlug('tunel',!open);if(state.fort)state.fort.tunel=open}
@@ -1387,6 +1420,7 @@ function refreshFolk(){
 function folkCard(){
  const box=el('div','operationCard'),list=el('ul'),known=tale.folk.filter(f=>save.folk[f.id].met);box.append(el('small','','VECINOS · '+known.length+' DE '+tale.folk.length),el('strong','','Gente que conocés'));
  for(const f of known){const q=tale.questOf(save,f.id),s=tale.status(save,f.id),at=tale.whereIs(save,f.id);list.append(el('li',s==='none'?'done':'',f.name+', '+f.trade.toLowerCase()+' · '+(at==='campamento'?'en el campamento':land.placeOf(at)?.name||'')+(s==='none'?' · amigo de la casa'.replace('amigo',f.slim?'amiga':'amigo'):s==='offer'?' · tiene algo para pedirte':' · '+q.title+': '+tale.taskText(save,f.id))))}
+ for(const id of home.ids){const at=home.where(save.world,id),v=home.people[id];if(at&&save.world.saved[id].met)list.append(el('li',home.ready(save.world,id)?'':'done',v.name+', '+v.trade.toLowerCase()+' · '+(at===home.CAMP?'en el campamento':land.placeOf(at).name)+' · '+(v.slim?'la':'lo')+' sacaste del Casco'+(home.ready(save.world,id)?' · te guardó algo':'')))}
  if(!known.length)list.append(el('li','','Hablá con Silvio, junto al fogón del campamento'));box.append(list);return box;
 }
 function updateRaise(dt){
@@ -1417,7 +1451,7 @@ function repopulate(){
 function updateWorld(dt){
  if(!state.run)return;const w=save.world;
  updateRoads(dt);updateSiege(dt);worldEvent(land.tickWorld(w,dt,{fighting:!!state.siege||state.trek?.kind==='column'&&state.trek.held,room:pace.room(state.pace)&&!save.camp.raid.until,warning:240+baseSys.baseBonus(save).seconds}));updateRaise(dt);
- updateCampRaid(dt);const tense=state.alert>1||!!state.siege?.left||!!state.holdout?.left;village.grow(save,dt);updateFolk(dt,tense);updateScene(dt);updateRival(dt);updateMarsh(dt);tickPrisoner(dt);updateHeist(dt);if(!running)return;for(const c of state.friends)if(c.villager&&!c.folk&&!c.settler&&!c.asker&&!c.met&&!c.prisoner&&!c.preso&&!c.crew&&!c.leaving)tickNeighbor(c,state.data.solids,dt,tense);
+ updateCampRaid(dt);const tense=state.alert>1||!!state.siege?.left||!!state.holdout?.left;village.grow(save,dt);updateFolk(dt,tense);updateScene(dt);updateRival(dt);updateMarsh(dt);tickPrisoner(dt);updateHeist(dt);if(!running)return;for(const c of state.friends)if(c.villager&&!c.folk&&!c.settler&&!c.asker&&!c.saved&&!c.met&&!c.prisoner&&!c.preso&&!c.crew&&!c.leaving)tickNeighbor(c,state.data.solids,dt,tense);
  if(state.radio&&radio.tickRadio(state.radio,dt,state.alert>1))sound.radio?.(settings.volume);{const far=t=>t?Math.hypot(t.x-state.p.x,t.z-state.p.z):Infinity,t=far((state.trucks||[]).find(t=>!t.halted)),l=state.launch&&!state.launch.adrift?far(state.launch):Infinity;t<48||t<l?sound.motor?.(settings.volume,t):sound.motor?.(settings.volume,l,true)}
  updateTrail(dt);if((state.worldAt=(state.worldAt||0)-dt)<=0){state.worldAt=1;repopulate();kitUp();warnDanger();introduce()}
  if((state.saveAt=(state.saveAt||0)-dt)<=0){state.saveAt=6;saveSortie()}
@@ -1590,45 +1624,45 @@ $('settingsOpen').onclick=()=>{$('controlSettings').hidden=!$('controlSettings')
 const layoutEditor=createLayoutEditor({load:()=>settings.layout,save:v=>{settings.layout=v;saveSettings()},onOpen:()=>{running=false;resetInput();hud();$('overlay').classList.add('hidden');$('hud').classList.add('on');$('controls').classList.add('on')},onClose:()=>{running=false;$('hud').classList.remove('on');$('controls').classList.remove('on');$('overlay').classList.remove('hidden')}});
 const queue=new Set(),keys=new Set();let joy={x:0,y:0,id:null,sx:0,sy:0,r:44},aimId=null,aimX=0,aimY=0;
 function resetJoyVisual(){let j=$('joy');if(!layoutEditor.customJoy()){j.style.left=j.style.top=j.style.bottom=''}}
-import {controller,bindButtons,buttonName,actionMap,migrateBindings,evades} from './gamepad.js?v=150';
-import {chooseAction,canReload} from './action.js?v=150';
-import * as heat from './pressure.js?v=150';
-import * as camp from './campaign.js?v=150';
-import * as land from './territory.js?v=150';
-import * as militia from './militia.js?v=150';
-import * as gang from './crew.js?v=150';
-import {steer as steerTo} from './enemies.js?v=150';
-import {skyAt,senses,air,hourText,torchOn,shadeOf} from './weather.js?v=150';
-import {freshAwareness,tickAwareness,hear} from './awareness.js?v=150';
-import {createAmbience} from './ambience.js?v=150';
-import {treadOf,groundUnder,roofed} from './ground.js?v=150';
-import {makeNeighbors,tickNeighbor,makeFolk,makeAsker,makeTraveller,walkOff,makeSettler,walkBack,tickFolk,folkSpot,campSpot} from './neighbors.js?v=150';
-import * as tale from './folk.js?v=150';
-import * as craft from './skills.js?v=150';
-import * as rod from './fishing.js?v=150';
-import * as bench from './mate.js?v=150';
-import * as gossip from './rumor.js?v=150';
-import {invite,tickGuest} from './neighbors.js?v=150';
-import {outerLoot} from './expanse.js?v=150';
-import {zoneAt} from './expanse.js?v=150';
-import {depthAt} from './relief.js?v=150';
-import * as barn from './stables.js?v=150';import * as post from './watch.js?v=150';import * as chore from './errands.js?v=150';import * as bond from './bond.js?v=150';import * as blackbox from './blackbox.js?v=150';
-import * as stud from './horse.js?v=150';
-import * as boat from './canoe.js?v=150';
-import * as motor from './launch.js?v=150';
-import * as pup from './mutt.js?v=150';
-import {depthAt as waterAt} from './relief.js?v=150';
-import {SLAM} from './moves.js?v=150';
-import {createPadMenu,padNav,backPressed} from './pad-menu.js?v=150';
-import * as voice from './voice.js?v=150';
-import * as pace from './pacing.js?v=150';
-import * as over from './overwatch.js?v=150';
-import * as way from './wayside.js?v=150';import * as faith from './chapels.js?v=150';import * as ember from './hearth.js?v=150';import * as hide from './leather.js?v=150';import * as asks from './asks.js?v=150';import * as foe from './rival.js?v=150';import * as job from './heist.js?v=150';import {sheltered} from './expanse.js?v=150';import {enemyLook} from './uniforms.js?v=150';
-import * as coach from './coach.js?v=150';
-import * as plans from './plan.js?v=150';
-import * as gunSound from './gunsound.js?v=150';
-import {RUSH,rose} from './breacher.js?v=150';
-import {usePadHUD} from './pad-hud.js?v=150';
+import {controller,bindButtons,buttonName,actionMap,migrateBindings,evades} from './gamepad.js?v=151';
+import {chooseAction,canReload} from './action.js?v=151';
+import * as heat from './pressure.js?v=151';
+import * as camp from './campaign.js?v=151';
+import * as land from './territory.js?v=151';
+import * as militia from './militia.js?v=151';
+import * as gang from './crew.js?v=151';
+import {steer as steerTo} from './enemies.js?v=151';
+import {skyAt,senses,air,hourText,torchOn,shadeOf} from './weather.js?v=151';
+import {freshAwareness,tickAwareness,hear} from './awareness.js?v=151';
+import {createAmbience} from './ambience.js?v=151';
+import {treadOf,groundUnder,roofed} from './ground.js?v=151';
+import {makeNeighbors,tickNeighbor,makeFolk,makeAsker,makeTraveller,makeSaved,walkOff,makeSettler,walkBack,tickFolk,folkSpot,campSpot} from './neighbors.js?v=151';
+import * as tale from './folk.js?v=151';
+import * as craft from './skills.js?v=151';
+import * as rod from './fishing.js?v=151';
+import * as bench from './mate.js?v=151';
+import * as gossip from './rumor.js?v=151';
+import {invite,tickGuest} from './neighbors.js?v=151';
+import {outerLoot} from './expanse.js?v=151';
+import {zoneAt} from './expanse.js?v=151';
+import {depthAt} from './relief.js?v=151';
+import * as barn from './stables.js?v=151';import * as post from './watch.js?v=151';import * as chore from './errands.js?v=151';import * as bond from './bond.js?v=151';import * as blackbox from './blackbox.js?v=151';
+import * as stud from './horse.js?v=151';
+import * as boat from './canoe.js?v=151';
+import * as motor from './launch.js?v=151';
+import * as pup from './mutt.js?v=151';
+import {depthAt as waterAt} from './relief.js?v=151';
+import {SLAM} from './moves.js?v=151';
+import {createPadMenu,padNav,backPressed} from './pad-menu.js?v=151';
+import * as voice from './voice.js?v=151';
+import * as pace from './pacing.js?v=151';
+import * as over from './overwatch.js?v=151';
+import * as way from './wayside.js?v=151';import * as faith from './chapels.js?v=151';import * as ember from './hearth.js?v=151';import * as hide from './leather.js?v=151';import * as asks from './asks.js?v=151';import * as foe from './rival.js?v=151';import * as job from './heist.js?v=151';import {sheltered} from './expanse.js?v=151';import {enemyLook} from './uniforms.js?v=151';
+import * as coach from './coach.js?v=151';
+import * as plans from './plan.js?v=151';
+import * as gunSound from './gunsound.js?v=151';
+import {RUSH,rose} from './breacher.js?v=151';
+import {usePadHUD} from './pad-hud.js?v=151';
 const samplePad=controller();let swapHold=-1,diveHold=-1,holdAt=0;
 const padDown=id=>pad.heldButtons.some(i=>actionMap(settings.padBindings)[i]===id);
 let padLearning=null,lastPadButtons=[];
@@ -2231,10 +2265,13 @@ function callRound(p){
  if(p.seat.with.length)speak(p.seat.with[0].e,'¿Hay lugar para uno más?');
 }
 function spreadRumor(p,e){
- const w=save.world;if(!gossip.ready(w))return false;state.rods??=rod.rods(state.data.solids);
- const solids=state.data.solids,open=openCamps(land.epoch(w)).map(c=>({...c,cleared:w.camps[c.id]>w.clock}));
- const told=gossip.tell(w,e.title||'Un vecino',{from:{x:baseSys.refugeGate.x,z:baseSys.refugeGate.z},shores:state.rods,camps:open,spot:(x,z)=>quest.freeSpots(solids,x,z,1,[3.4,4.6,2.8,5.6])[0]||null,route:(a,b)=>{const from=land.placeOf(a),to=land.placeOf(b),v=convoy.way(solids,[from.x,from.z],[to.x,to.z]);if(!v||v.len<150||v.len>560)return null;const [x,z]=convoy.along(v,v.len*.55);return {x,z}}});
+ const w=save.world;if(!gossip.ready(w))return false;
+ const told=gossip.tell(w,e.title||'Un vecino',rumorCtx());
  if(!told)return false;speak(e,told.say);joined('rumor');note('RUMOR · '+told.label.toUpperCase()+' · MARCADO EN EL MAPA',4.5);sfx('loot');store();return true;
+}
+function rumorCtx(){
+ state.rods??=rod.rods(state.data.solids);const w=save.world,solids=state.data.solids,open=openCamps(land.epoch(w)).map(c=>({...c,cleared:w.camps[c.id]>w.clock}));
+ return {from:{x:baseSys.refugeGate.x,z:baseSys.refugeGate.z},shores:state.rods,camps:open,spot:(x,z)=>quest.freeSpots(solids,x,z,1,[3.4,4.6,2.8,5.6])[0]||null,route:(a,b)=>{const from=land.placeOf(a),to=land.placeOf(b),v=convoy.way(solids,[from.x,from.z],[to.x,to.z]);if(!v||v.len<150||v.len>560)return null;const [x,z]=convoy.along(v,v.len*.55);return {x,z}}};
 }
 function endRumor(kind,text){const a=save.world.rumor.active;if(a?.kind!==kind)return;gossip.settle(save.world);if(save.follow==='rumor')save.follow='';state.caches=state.caches.filter(c=>c.id!=='rumor');state.folkAt=0;if(text)note(text,3.5)}
 function refreshRumor(){

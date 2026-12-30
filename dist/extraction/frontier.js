@@ -1,7 +1,7 @@
-import {CAMP} from './safehouse.js?v=150';
-import {campClear,populateCamps} from './camps.js?v=150';
-import {landmarkSites,landmarkFoes,landmarkLoot,landmarkAt,landmarkClear,populateLandmarks} from './landmarks.js?v=150';
-import {world,inner,zones,outerSector,outerFoes,outerLoot,outerExits,populateExpanse} from './expanse.js?v=150';
+import {CAMP} from './safehouse.js?v=151';
+import {campClear,populateCamps} from './camps.js?v=151';
+import {landmarkSites,landmarkFoes,landmarkLoot,landmarkAt,landmarkClear,populateLandmarks} from './landmarks.js?v=151';
+import {world,inner,zones,outerSector,outerFoes,outerLoot,outerExits,populateExpanse} from './expanse.js?v=151';
 // Original connected frontier: one contiguous world, sized for mobile.
 export const bounds={minX:world.minX,maxX:world.maxX,minZ:world.minZ,maxZ:world.maxZ};
 export const regions=[{name:'CAMPAMENTO',x:CAMP.x,z:CAMP.z},{name:'MONTE BAJO',x:-47,z:-18},{name:'RUINAS VIEJAS',x:0,z:-59},{name:'VALLE DEL ESTE',x:46,z:-19},{name:'PUESTO DEL CAMINO',x:-43,z:12},{name:'LA ESTACIÓN',x:0,z:10},{name:'CALLE DE LA ESCUELA',x:0,z:-32},...landmarkSites.map(({name,x,z})=>({name,x,z})),...zones.map(({name,x,z})=>({name,x,z}))];

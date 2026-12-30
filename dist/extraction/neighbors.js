@@ -1,12 +1,12 @@
 // People come back to a freed place: they walk between a few spots around the
 // flag, stop, look around, and crouch out of the way while there is shooting.
-import {tickActor} from './world.js?v=150';
-import {steer} from './enemies.js?v=150';
-import {blocked,lineClear} from './world.js?v=150';
-import {folkOf,campBed} from './folk.js?v=150';
-import {freeSpots} from './missions.js?v=150';
-import {sit,tickSeat,rise} from './mate.js?v=150';
-import {makeCaptive} from './captive.js?v=150';
+import {tickActor} from './world.js?v=151';
+import {steer} from './enemies.js?v=151';
+import {blocked,lineClear} from './world.js?v=151';
+import {folkOf,campBed} from './folk.js?v=151';
+import {freeSpots} from './missions.js?v=151';
+import {sit,tickSeat,rise} from './mate.js?v=151';
+import {makeCaptive} from './captive.js?v=151';
 const angle=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 const women=[{cara:'ana',piel:'joven'},{cara:'india',piel:'morena'},{cara:'rosa',piel:'madura'},{cara:'clara',piel:'madura'}];
 const tops=[['remera','hueso'],['camisa','azul'],['chomba','bordo'],['remera','oliva'],['camisa','hueso']],hairs=['castano','canoso','negro'],cuts=['largo','colita'];
@@ -54,8 +54,12 @@ export function makeAsker(id,who,spot,actor){
  const i=id.length+id.charCodeAt(1),e=makeCaptive(actor(spot.x,spot.z),i),[top,topColor]=tops[i%tops.length];
  return Object.assign(e,{asker:id,villager:'folk',freed:true,rest:'',title:who.name,trade:who.trade,slim:!!who.slim,yaw:spot.yaw,stand:spot.yaw,look:{...e.look,top,topColor,hairColor:hairs[i%3],...(who.slim?{body:'mujer',beard:'sin',head:'pelo',hair:cuts[i%2],...women[i%women.length]}:{})}});
 }
+// Somebody who was freed: the same face he had in the cell, now with his trade.
+export function makeSaved(id,who,spot,place,actor){
+ return Object.assign(makeTraveller(null,{...spot,title:who.name,slim:who.slim},actor,who.i),{saved:id,villager:'folk',livesIn:place,trade:who.trade,chore:who.trade==='Camionero'?'fix':'wait_loop'});
+}
 export function makeTraveller(q,v,actor,i,look){
- const e=makeCaptive(actor(v.x,v.z),i);return Object.assign(e,{met:q,villager:'camino',freed:true,rest:v.rest||'',title:v.title,slim:!!v.slim,yaw:v.yaw,stand:v.yaw,chore:v.act||'wait_loop',look:look||{...e.look,...v.look}});
+ const e=makeCaptive(actor(v.x,v.z),i);return Object.assign(e,{met:q,villager:'camino',freed:true,rest:v.rest||'',title:v.title,slim:!!v.slim,yaw:v.yaw,stand:v.yaw,chore:v.act||'wait_loop',look:look||{...e.look,...(v.slim?{body:'mujer',beard:'sin',head:'pelo',hair:cuts[i%2],...women[i%women.length]}:{}),...v.look}});
 }
 // He walks off, away from whoever he spoke with.
 export function walkOff(e,p,solids,dt,run=false){

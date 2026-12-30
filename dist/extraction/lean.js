@@ -1,7 +1,7 @@
 // Backs to the wall. Walking straight into one leans on it; aiming or firing
 // from there steps out at the nearer corner, or rises over a low wall, and
 // letting go brings him back. He really moves: what shows can be hit.
-import {overTop,blocked} from './world.js?v=150';
+import {overTop,blocked} from './world.js?v=151';
 export const LEAN={enter:.16,reach:1.25,stay:.38};
 const solid=(s,x,z,y,r=.12)=>blocked(s,x,z,y,r,.2);
 const touching=(s,p,n,x=p.x,z=p.z)=>solid(s,x-n[0]*.50,z-n[1]*.50,p.y+.70);

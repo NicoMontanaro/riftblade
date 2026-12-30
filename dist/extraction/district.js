@@ -1,8 +1,8 @@
-import {inWoods} from './monte.js?v=150';
-import {insideRefuge} from './safehouse.js?v=150';
-import {populateParaje,parajeSector,parajeLoot,parajeStreetLoot} from './paraje.js?v=150';
-import {bossPoint} from './encounters.js?v=150';
-import {frontierSector,frontierFoes,frontierLoot,frontierExits,outerFoes,outerLoot,outerExits,populateFrontier} from './frontier.js?v=150';
+import {inWoods} from './monte.js?v=151';
+import {insideRefuge} from './safehouse.js?v=151';
+import {populateParaje,parajeSector,parajeLoot,parajeStreetLoot} from './paraje.js?v=151';
+import {bossPoint} from './encounters.js?v=151';
+import {frontierSector,frontierFoes,frontierLoot,frontierExits,outerFoes,outerLoot,outerExits,populateFrontier} from './frontier.js?v=151';
 // Everything the province holds: who stands where, what can be found, and the
 // way each part of the map is called.
 export const district={

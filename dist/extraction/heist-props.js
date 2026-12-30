@@ -1,8 +1,8 @@
 // The fort's weak points and its store: a rusty grille, a stretch of mended
 // wall, and the crates in the keep.
 import * as T from 'three';
-import {builder} from './marsh-assets.js?v=150';
-import {spots} from './heist.js?v=150';
+import {builder} from './marsh-assets.js?v=151';
+import {spots} from './heist.js?v=151';
 export function heistProps(scene){
  const std=(color,roughness=.9,o={})=>new T.MeshStandardMaterial({color,roughness,...o}),iron=std(0x5a4437,.75,{metalness:.35}),stone=[std(0x5d4c39,.97),std(0x4b3e30,.98),std(0x6e5c45,.96)],green=std(0x4c5538,.85),lid=std(0x5a6443,.85),dark=std(0x25292a,.5,{metalness:.55}),wood=std(0x76583a,.85),brass=std(0xb58a45,.4,{metalness:.7}),red=std(0x9c3a2c,.8);
  const put=(g,geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o};

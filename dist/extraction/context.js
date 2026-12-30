@@ -1,13 +1,13 @@
 // Nothing lies in the middle of nowhere. What can be found leans on something
 // that explains it, or gets a small scene of its own; and wherever a camp is
 // watched there is tall grass to come close through. Pure placement.
-import {beds,plantBeds} from './stealth.js?v=150';
-import {roads,cuts,piers,zoneAt} from './expanse.js?v=150';
-import {campSites} from './camps.js?v=150';
-import {places} from './missions.js?v=150';
-import {basin,depthAt} from './relief.js?v=150';
-import {insideRefuge} from './safehouse.js?v=150';
-import {bodies} from './war.js?v=150';
+import {beds,plantBeds} from './stealth.js?v=151';
+import {roads,cuts,piers,zoneAt} from './expanse.js?v=151';
+import {campSites} from './camps.js?v=151';
+import {places} from './missions.js?v=151';
+import {basin,depthAt} from './relief.js?v=151';
+import {insideRefuge} from './safehouse.js?v=151';
+import {bodies} from './war.js?v=151';
 export const NEAR=1.1,REACH=7;
 const gap=(b,x,z)=>Math.hypot(Math.max(0,Math.abs(x-b.x)-b.w/2),Math.max(0,Math.abs(z-b.z)-b.d/2));
 const stands=b=>b.y+b.h/2>.45&&b.y-b.h/2<1.3;

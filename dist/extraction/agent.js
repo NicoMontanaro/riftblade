@@ -1,10 +1,10 @@
 // The player character: garments of agent.glb worn on one skeleton.
 // It adds wrists, toes and fingers to the 13 joints shared by every other operator.
 import * as T from 'three';
-import {dress,lookKey} from './outfits.js?v=150';
-import {enemyLook} from './uniforms.js?v=150';
+import {dress,lookKey} from './outfits.js?v=151';
+import {enemyLook} from './uniforms.js?v=151';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {jointLimits,minReach} from './stance.js?v=150';
+import {jointLimits,minReach} from './stance.js?v=151';
 let kit=null,woman=null;const maps=new Map(),mats=new Map();let loadMap=null;
 function kitFrom(scene,hair){
  const meshes=new Map();let bones=null,inverses=null;

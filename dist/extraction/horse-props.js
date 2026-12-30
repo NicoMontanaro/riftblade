@@ -2,7 +2,7 @@
 // over bones, planted hooves solved each frame, ten coats, the saddle of the
 // country laid on the real shape of the back, and reins.
 import * as T from 'three';
-import {gait,post} from './horse.js?v=150';
+import {gait,post} from './horse.js?v=151';
 const lerp3=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)},step=lerp3;
 const file=n=>new URL(n+'?v=125',import.meta.url).href;
 let model=null,asked=false;const paints=new Map();

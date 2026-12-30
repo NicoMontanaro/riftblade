@@ -2,12 +2,12 @@
 // place and appears once it is free; if it falls again, whoever you already met
 // takes shelter in the camp. Three favours in a row per person: every one
 // finished makes the service better. Pure rules over the save.
-import {at as onMap} from './layout.js?v=150';
-import {placeOf,places,freed} from './territory.js?v=150';
-import {CAMP} from './safehouse.js?v=150';
-import {zones,zoneAt} from './expanse.js?v=150';
-import {plusPrice,plusOf,workshopFor,upgradable,strike} from './upgrades.js?v=150';
-import {gear,afford,spend} from './inventory.js?v=150';
+import {at as onMap} from './layout.js?v=151';
+import {placeOf,places,freed} from './territory.js?v=151';
+import {CAMP} from './safehouse.js?v=151';
+import {zones,zoneAt} from './expanse.js?v=151';
+import {plusPrice,plusOf,workshopFor,upgradable,strike} from './upgrades.js?v=151';
+import {gear,afford,spend} from './inventory.js?v=151';
 const base={bottom:'jean',bottomColor:'gastado',vest:'sin',vestColor:'coyote',kit:'sin',head:'pelo',hair:'corto',hairColor:'negro',beard:'sin',beardColor:'igual',face:'sin',shoes:'trekking'};
 const find=(title,text,item,x,z,water=false)=>onMap({kind:'find',n:1,title,text,item,x,z,...(water&&{water})}),task=(kind,n,title,text,extra={})=>({kind,n,title,text,...extra});
 export const folk=[

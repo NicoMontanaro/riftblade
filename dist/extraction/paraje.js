@@ -1,7 +1,7 @@
 // La Estación: a stop on a railway that stopped coming. Houses with galleries
 // around the old line, a school, an inn and two wagons nobody took away.
-import {carAt} from './cars.js?v=150';
-import {kit} from './buildings.js?v=150';
+import {carAt} from './cars.js?v=151';
+import {kit} from './buildings.js?v=151';
 export const parajeSpawn=[0,-24.4];
 export const parajeBounds={minX:-24,maxX:24,minZ:-40,maxZ:24};
 export const parajeCars=[[4.9,-34.6,0],[-20.6,-21.6,Math.PI/2]];

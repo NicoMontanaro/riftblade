@@ -1,4 +1,4 @@
-# Riftblade · V150 local para MacBook Pro
+# Riftblade · V151 local para MacBook Pro
 
 Descomprimí el ZIP y abrí la carpeta Riftblade-Mac en tu editor. Necesitás Python 3.9 o posterior. Hacé doble clic en Iniciar.command o abrí Terminal en esta carpeta y ejecutá `python3 servidor.py`. El juego se abre en http://127.0.0.1:8787/ y sólo se sirve en esta Mac. Dejá la terminal abierta y usá Ctrl+C para cerrar. Si el puerto está ocupado, cerrá la instancia anterior.
 
@@ -73,6 +73,15 @@ La ciudad vieja del centro (torres, pasarela, avenida de asfalto) ya no está. E
 ## V89 · Fauna y caza
 
 Hay carpinchos en las orillas, ñandúes en los campos y yacarés al borde del agua. Los dos primeros huyen en manada: acercate agachado. El yacaré solo ataca si te arrimás. Con F (o el botón de acción) se faena, y la carne se asa en el fogón. Oficio nuevo: Caza.
+
+## V151 · los que sacaste vuelven
+
+- **Vicente, Lidia y Tito siguen con su vida.** Un rato después del rescate llegan al campamento y avisa la radio. Cuando liberás su pueblo, vuelven a su casa: Puerto Seco, Barrio Este y El Obraje.
+- **Se acuerdan de vos**, y de si los levantaste cuando cayeron.
+- **Cada uno da lo de su oficio:** pescado, vendas o repuestos. La primera vez, el doble; después, cada 25 minutos de juego.
+- **Preguntales si saben algo:** Vicente sabe de la lancha, Lidia de una caja enterrada y Tito de los camiones. Lo que cuentan queda en el mapa.
+- **A quien ya salvaste no lo encierran de nuevo.** En la celda puede haber otra persona.
+- Corregido: Lidia se veía como un hombre con barba, y al hablar con dos vecinos juntos contestaba el equivocado.
 
 ## V150 · persiguen al vecino
 

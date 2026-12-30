@@ -1,7 +1,7 @@
 // What travels with the people met on the road, and the names of whoever keeps
 // the pot in each place of ours.
 import * as T from 'three';
-import {plate,mark} from './folk-props.js?v=150';
+import {plate,mark} from './folk-props.js?v=151';
 export function waysideProps(scene){
  const std=(color,roughness=.92,o={})=>new T.MeshStandardMaterial({color,roughness,...o});
  const wood=std(0x74563a),dark=std(0x4d3826),iron=std(0x43474a,.55,{metalness:.6}),sack=std(0xb29f78),cloth=std(0x8c3f35),blue=std(0x4d6a7d),wool=std(0xc9bda2,.98,{side:T.DoubleSide}),earth=std(0x5b4331,1),clay=std(0x9a5a3c),petals=[std(0xd8b23c,.8),std(0xc2503f,.8),std(0xe6e0cf,.8)],leaf=std(0x55703a,.9);
@@ -35,8 +35,8 @@ export function waysideProps(scene){
   if(q){let o=made.get(q.kind);if(!o){made.set(q.kind,o=make[q.kind]());scene.add(o.g)}o.g.visible=!(q.kind==='pasajero'&&q.stage!=='open');o.g.position.set(q.x,0,q.z);o.g.rotation.y=-q.yaw;
    if(q.kind==='carro'){if(shown!==q)o.k=0;o.k+=((q.fixed?1:0)-o.k)*(1-Math.exp(-dt*2.2));const k=o.k;o.body.rotation.z=.17*(1-k);o.body.position.y=-.11*(1-k);o.b.position.set(-.8-.55*(1-k),.6*k+.07*(1-k),.1+.5*(1-k));o.b.rotation.set(Math.PI/2*(1-k),Math.PI/2*k,0)}
   }shown=q;
-  const seen=new Set();for(const e of friends){if(!e.asker)continue;seen.add(e.asker);let i=names.get(e.asker);if(!i){i={root:new T.Group(),name:plate({name:e.title,trade:e.trade}),offer:mark('!','#f3c98b'),ready:mark('✓','#8fe39a')};i.root.add(i.name,i.offer,i.ready);scene.add(i.root);names.set(e.asker,i)}
-   const d=Math.hypot(e.x-at.x,e.z-at.z),s=status(e.asker);i.root.visible=d<60;i.root.position.set(e.x,e.y,e.z);i.name.visible=d<13;i.name.position.y=2.12;for(const [m,on] of [[i.offer,s==='offer'],[i.ready,s==='ready']]){m.visible=on;m.position.y=(d<13?2.58:2.2)+.05*Math.sin(time*2.6)}}
+  const seen=new Set();for(const e of friends){const id=e.asker||e.saved;if(!id)continue;seen.add(id);let i=names.get(id);if(!i){i={root:new T.Group(),name:plate({name:e.title,trade:e.trade}),offer:mark('!','#f3c98b'),ready:mark('✓','#8fe39a')};i.root.add(i.name,i.offer,i.ready);scene.add(i.root);names.set(id,i)}
+   const d=Math.hypot(e.x-at.x,e.z-at.z),s=status(id);i.root.visible=d<60;i.root.position.set(e.x,e.y,e.z);i.name.visible=d<13;i.name.position.y=2.12;for(const [m,on] of [[i.offer,s==='offer'],[i.ready,s==='ready']]){m.visible=on;m.position.y=(d<13?2.58:2.2)+.05*Math.sin(time*2.6)}}
   for(const [id,i] of names)if(!seen.has(id))i.root.visible=false;
  };
 }

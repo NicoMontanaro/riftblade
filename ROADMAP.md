@@ -774,6 +774,12 @@ Siguiente propuesto: V93, máquinas grandes con partes que se rompen, zonas por 
 - Referencias: Jaguar (Rexio) figura en registros oficiales argentinos; que ARCA hiciera yuxtapuestas sale sólo de foros. Los modelos son inspirados, no réplicas medidas.
 - Pendiente: balance de los dos tiros con partidas reales.
 
+## V151 (entregada)
+
+- `returned.js` (sin importaciones, para no cerrar un ciclo con `territory`): rescatados en `save.world.saved`. Partidas anteriores: se deducen de `jailed`. `gatherSaved` y `savedMenu` en `game.js`.
+- Se mudan sólo con el jugador lejos y con `pace.room`. `gossip.reveal` ahora también acepta `plan` (convoy).
+- `makeTraveller`: toda persona con `slim` sin aspecto propio usa cuerpo de mujer. `talkNear` elige a la persona más cercana.
+
 ## V150 (entregada)
 
 - `chase.js`: quién lo ve, quién sale (`e.after`), cuándo se cansan y dónde se cubre. `militia.quarry` respeta `e.after` salvo que el jugador le tire (`hurtFrom`).

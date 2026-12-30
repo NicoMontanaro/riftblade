@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,blocked,lineClear,placeSolid,liftSolid} from '../dist/extraction/world.js?v=150';
-import {places,normalizeWorld,tickWorld,settleAttack} from '../dist/extraction/territory.js?v=150';
-import {nav} from '../dist/extraction/enemies.js?v=150';
-import * as C from '../dist/extraction/convoy.js?v=150';
-import * as R from '../dist/extraction/radio.js?v=150';
+import {mapData,blocked,lineClear,placeSolid,liftSolid} from '../dist/extraction/world.js?v=151';
+import {places,normalizeWorld,tickWorld,settleAttack} from '../dist/extraction/territory.js?v=151';
+import {nav} from '../dist/extraction/enemies.js?v=151';
+import * as C from '../dist/extraction/convoy.js?v=151';
+import * as R from '../dist/extraction/radio.js?v=151';
 const S=mapData().solids,fresh=(o={})=>{const s={world:o};normalizeWorld(s);return s.world},at=id=>{const p=places.find(p=>p.id===id);return [p.x,p.z]};
 test('hay camino para un camión entre los nueve lugares y no atraviesa nada',()=>{
  for(const a of places)for(const b of places){if(a===b)continue;const w=C.way(S,[a.x,a.z],[b.x,b.z]);assert.ok(w,a.id+'>'+b.id);for(let s=0;s<w.len;s+=.5){const [x,z]=C.along(w,s);assert.ok(!blocked(S,x,z,.3,.95),`${a.id}>${b.id} ${x},${z}`)}}

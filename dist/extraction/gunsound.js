@@ -1,6 +1,6 @@
 // Which sound belongs to which weapon, and when each part of a reload or of a
 // worked action is heard. Rules only: audio.js plays what this names.
-import {arms,armOf,gapOf} from './cadence.js?v=150';
+import {arms,armOf,gapOf} from './cadence.js?v=151';
 const byKind={carbine:'standard',shotgun:'carpincho',bolt:'yaguarete'},heavy=new Set(['bellringer','sentinel','revolver','carpincho','caulker','yaguarete']);
 export const voices=Object.keys(arms);
 export const works=['grab','magout','magin','charge','gripin','rack','break','snap','shell','bolt','open','cases','loader','close','dry','lock','case','hull','paddle0','paddle1','paddle2','paddle3','paddle4','paddle5','paddle6','paddle7','neigh','whinny','snort','nicker'];

@@ -1,6 +1,6 @@
 // Building kit. Openings are real: every window and door can be crossed by a
 // shot, floors are joined by walkable stairs and pitched roofs hold a body.
-import {addLadder,RUNG,RAIL} from './ladders.js?v=150';
+import {addLadder,RUNG,RAIL} from './ladders.js?v=151';
 export const STEP=.30,TREAD=.46;
 // Every inside stair, so that others than the player can use them.
 export const stairs=new Map();

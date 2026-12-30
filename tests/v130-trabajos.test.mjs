@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as inv from '../dist/extraction/inventory.js?v=150';
-import * as job from '../dist/extraction/errands.js?v=150';
-import {mapData,freshSave} from '../dist/extraction/world.js?v=150';
-import {normalizeFolk} from '../dist/extraction/folk.js?v=150';
-import {normalizeWorld,places,placeOf} from '../dist/extraction/territory.js?v=150';
-import {riverDepth,fords} from '../dist/extraction/river.js?v=150';
-import {assignments} from '../dist/extraction/objectives.js?v=150';
+import * as inv from '../dist/extraction/inventory.js?v=151';
+import * as job from '../dist/extraction/errands.js?v=151';
+import {mapData,freshSave} from '../dist/extraction/world.js?v=151';
+import {normalizeFolk} from '../dist/extraction/folk.js?v=151';
+import {normalizeWorld,places,placeOf} from '../dist/extraction/territory.js?v=151';
+import {riverDepth,fords} from '../dist/extraction/river.js?v=151';
+import {assignments} from '../dist/extraction/objectives.js?v=151';
 mapData();
 function made(free=['obraje','arrocera','astillero','barrio']){const s=inv.upgradeSave(freshSave());normalizeWorld(s);normalizeFolk(s);job.normalizeErrands(s);for(const id of free)s.world.places[id].free=true;for(const id of ['isidro','norma','ceferino'])Object.assign(s.folk[id],{met:true,done:1});return s}
 const dt=1/60;

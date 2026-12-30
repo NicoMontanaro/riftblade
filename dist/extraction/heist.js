@@ -1,7 +1,7 @@
 // A big job, prepared without hurry. Each thing found beforehand opens another
 // way in; one is enough. Rules only: game.js moves the player and the world.
-import {places,freed} from './territory.js?v=150';
-import {campSites} from './camps.js?v=150';
+import {places,freed} from './territory.js?v=151';
+import {campSites} from './camps.js?v=151';
 const nice=t=>t.split(' ').map((w,i)=>i&&/^(DEL?|LA|EL)$/.test(w)?w.toLowerCase():w[0]+w.slice(1).toLowerCase()).join(' ');
 export const FORT='fuerte',TELL=600,NEAR=46,FAR=95,GUARD=30,WAVES=2,BLAST=35;
 export const spots={reja:{x:21.6,z:-258,out:23.2},muro:{x:-20.9,z:-248,out:-22.9},armas:{x:3.2,z:-252.6}};

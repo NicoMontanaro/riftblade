@@ -1,5 +1,5 @@
 // Authored risk gradient: tougher enemies in remote regions, not player-level scaling.
-import {zoneAt,outside} from './expanse.js?v=150';
+import {zoneAt,outside} from './expanse.js?v=151';
 export const bossPoint=[3,-72];
 const outer={2:['scout','Explorador hostil',84,8,10],3:['elite','Guardia de zona',108,24,11],4:['elite','Soldado del cuartel',128,36,12],5:['elite','Guardia del fuerte',148,48,14]};
 export function encounterAt(x,z,i){

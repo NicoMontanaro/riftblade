@@ -1,10 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor,damage} from '../dist/extraction/world.js?v=150';
-import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=150';
-import {chiefs,crown} from '../dist/extraction/chiefs.js?v=150';
-import {strike,launch} from '../dist/extraction/combat.js?v=150';
-import {knockdown} from '../dist/extraction/knockdown.js?v=150';
-import * as P from '../dist/extraction/phases.js?v=150';
+import {createActor,damage} from '../dist/extraction/world.js?v=151';
+import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=151';
+import {chiefs,crown} from '../dist/extraction/chiefs.js?v=151';
+import {strike,launch} from '../dist/extraction/combat.js?v=151';
+import {knockdown} from '../dist/extraction/knockdown.js?v=151';
+import * as P from '../dist/extraction/phases.js?v=151';
 const chief=id=>{const c=chiefs.find(c=>c.id===id),e=crown(configureEnemy(createActor(0,0,true),0,()=>.5),c);Object.assign(e,{x:0,z:0,yaw:Math.PI});e.ai.home=[0,0];e.ai.seen=true;e.ai.memory=5;return e};
 const go=(e,p,t,o)=>{const out=[];for(let i=0;i<t*60;i++){const v=P.tickChief(e,p,1/60,[],o);if(v)out.push(v)}return out};
 test('todos los jefes tienen tres fases con algo propio',()=>{

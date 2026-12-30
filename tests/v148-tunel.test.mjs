@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,createActor,blocked,lineClear} from '../dist/extraction/world.js?v=150';import * as U from '../dist/extraction/under.js?v=150';import {burrow} from '../dist/extraction/burrow.js?v=150';
-import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=150';import {pickSpot} from '../dist/extraction/tactics.js?v=150';import {sweep} from '../dist/extraction/squad.js?v=150';
+import {mapData,createActor,blocked,lineClear} from '../dist/extraction/world.js?v=151';import * as U from '../dist/extraction/under.js?v=151';import {burrow} from '../dist/extraction/burrow.js?v=151';
+import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=151';import {pickSpot} from '../dist/extraction/tactics.js?v=151';import {sweep} from '../dist/extraction/squad.js?v=151';
 const S=mapData({}).solids,F=-U.DOWN;let seed=5;const r=()=>(seed=seed*16807%2147483647)/2147483647;
 const man=(x,z)=>{const e=configureEnemy(createActor(x,z,true),0,r);return Object.assign(e,{weapon:'rifle',gun:'carbine',y:F,ammo:18,reserve:54})};
 test('de cualquier punto del túnel se llega a las dos bocas y al depósito',()=>{const [a,b]=U.places[1].shafts;for(const [x,z] of [[a.x,-264.6],[-40.5,-262],[-30,-264.5],[b.x,-264.6]])for(const [u,v] of [[a.x,-264.6],[b.x,-264.6],[-43.1,-263],[-39.8,-266]]){if(Math.hypot(x-u,z-v)<1)continue;assert.ok(burrow.walkClear(S,x,z,u,v)||burrow.route(S,x,z,u,v).length>0,[x,z,u,v].join())}assert.equal(burrow.route(S,-30,-264.5,-12,-123).length,0)});

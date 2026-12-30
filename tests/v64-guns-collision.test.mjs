@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createActor,tickActor,canAct,blocked,mapData,move,freshSave} from '../dist/extraction/world.js?v=150';
-import {shotSpread,rangeDamage} from '../dist/extraction/feedback.js?v=150';
-import {arms,mayFire,fired,reloadTime} from '../dist/extraction/cadence.js?v=150';
-import * as inv from '../dist/extraction/inventory.js?v=150';
-import {applyEncounter,bossPoint} from '../dist/extraction/encounters.js?v=150';
-import {updateFootwork} from '../dist/extraction/footwork.js?v=150';
+import {createActor,tickActor,canAct,blocked,mapData,move,freshSave} from '../dist/extraction/world.js?v=151';
+import {shotSpread,rangeDamage} from '../dist/extraction/feedback.js?v=151';
+import {arms,mayFire,fired,reloadTime} from '../dist/extraction/cadence.js?v=151';
+import * as inv from '../dist/extraction/inventory.js?v=151';
+import {applyEncounter,bossPoint} from '../dist/extraction/encounters.js?v=151';
+import {updateFootwork} from '../dist/extraction/footwork.js?v=151';
 import {registerHooks} from 'node:module';
 registerHooks({resolve(name,context,next){return name==='three'?{url:new URL('../dist/vendor/three.module.js',import.meta.url).href,shortCircuit:true}:next(name,context)}});
-const {holds,gunKind,outfitFor}=await import('../dist/extraction/field-design.js?v=150');
+const {holds,gunKind,outfitFor}=await import('../dist/extraction/field-design.js?v=151');
 const dt=1/60;
 const reach=(p,solids)=>Math.max(...Array.from({length:16},(_,i)=>{const q=structuredClone(p),a=i*Math.PI/8;for(let k=0;k<60;k++)tickActor(q,dt,solids,{x:Math.cos(a),z:Math.sin(a)});return Math.hypot(q.x-p.x,q.z-p.z)}));
 
