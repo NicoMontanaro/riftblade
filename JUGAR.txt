@@ -1,0 +1,13 @@
+RIFTBLADE
+
+1. Descomprimí el ZIP entero en una carpeta. No lo abras desde adentro del ZIP.
+2. Mac: doble clic en Iniciar.command.
+   Windows: doble clic en Iniciar-Windows.bat.
+3. Se abre el navegador con el juego. Dejá la otra ventana abierta mientras jugás.
+
+Si la Mac no deja abrirlo: Ajustes del Sistema > Privacidad y seguridad > "Abrir de todos modos".
+Si Windows muestra "Windows protegió su PC": Más información > Ejecutar de todas formas.
+Estos avisos salen porque el juego no está firmado por una empresa.
+
+Conviene una computadora con placa de video razonable y Chrome o Edge al día.
+La partida queda guardada en ese navegador.

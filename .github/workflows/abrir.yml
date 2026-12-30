@@ -1,0 +1,33 @@
+# Comprueba que el juego se abra como lo abre cualquiera: con su lanzador.
+name: Abrir el juego
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: |
+          $j = Start-Process cmd -ArgumentList '/c','Iniciar-Windows.bat -SinNavegador' -PassThru
+          $ok = $false; foreach ($i in 1..40) { try { Invoke-WebRequest http://localhost:8787/ -UseBasicParsing | Out-Null; $ok = $true; break } catch { Start-Sleep -Milliseconds 500 } }
+          if (-not $ok) { throw 'No abrio' }
+          $w = New-Object Net.WebClient; $n = 0; $raiz = (Resolve-Path dist).Path
+          foreach ($f in Get-ChildItem dist -Recurse -File) {
+            $u = 'http://localhost:8787/' + $f.FullName.Substring($raiz.Length + 1).Replace('\','/')
+            if ($w.DownloadData($u).Length -ne $f.Length) { throw "Distinto: $u" }
+            if ($f.Extension -eq '.js' -and $w.ResponseHeaders['Content-Type'] -notlike 'text/javascript*') { throw "Tipo: $u" }
+            $n++ }
+          "$n archivos servidos bien"
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ./Iniciar.command --sin-navegador & 
+          RIFTBLADE_PUERTO=8788 /usr/bin/ruby servidor.rb --sin-navegador &
+          sleep 5
+          for p in 8787 8788; do (cd dist; find . -type f | while read -r f; do curl -sf "http://127.0.0.1:$p/${f#./}" | cmp -s - "$f" || { echo "falla $p $f"; exit 1; }; done) || exit 1; echo "$p bien"; done
+          curl -sI http://127.0.0.1:8788/extraction/game.js | grep -i text/javascript

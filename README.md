@@ -6,15 +6,18 @@ Corre en el navegador con JavaScript y [Three.js](https://threejs.org). No hay q
 
 ## Jugar
 
-Hace falta Python 3.9 o posterior y un navegador con WebGL2.
+1. **[Descargar Riftblade.zip](https://github.com/NicoMontanaro/riftblade/releases/latest/download/Riftblade.zip)** y descomprimirlo entero.
+2. En Mac, doble clic en `Iniciar.command`. En Windows, doble clic en `Iniciar-Windows.bat`.
+3. Se abre el navegador con el juego. Hay que dejar la otra ventana abierta mientras se juega.
 
-```sh
-git clone https://github.com/NicoMontanaro/riftblade.git
-cd riftblade
-python3 servidor.py
-```
+No hay que instalar nada. Como el juego no está firmado, el sistema puede pedir confirmación la primera vez:
 
-Se abre en http://127.0.0.1:8787. Se juega con teclado y mouse o con mando. La partida se guarda en el navegador.
+- **Mac:** Ajustes del Sistema → Privacidad y seguridad → **Abrir de todos modos**.
+- **Windows:** Más información → **Ejecutar de todas formas**.
+
+Se juega con teclado y mouse o con mando. La partida se guarda en el navegador.
+
+En Linux, o desde el código: `python3 servidor.py` (Python 3.9 o posterior).
 
 ## Pruebas
 

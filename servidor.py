@@ -1,7 +1,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import webbrowser, sys
+import os, webbrowser, sys
 
 class Juego(SimpleHTTPRequestHandler):
     extensions_map = dict(SimpleHTTPRequestHandler.extensions_map, **{'.js':'text/javascript','.glb':'model/gltf-binary'})
@@ -15,10 +15,12 @@ class Servidor(ThreadingHTTPServer):
     request_queue_size = 128
     daemon_threads = True
 
+PUERTO = int(os.environ.get('RIFTBLADE_PUERTO', 8787))
+
 if __name__ == '__main__':
     handler = partial(Juego, directory=str(Path(__file__).resolve().parent/'dist'))
-    with Servidor(('127.0.0.1',8787), handler) as app:
-        url='http://127.0.0.1:8787/'
+    with Servidor(('127.0.0.1',PUERTO), handler) as app:
+        url=f'http://127.0.0.1:{PUERTO}/'
         print('Riftblade ·',url,'· Ctrl+C para detener',flush=True)
         if '--sin-navegador' not in sys.argv:
             webbrowser.open(url)
