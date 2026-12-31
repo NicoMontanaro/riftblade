@@ -1,8 +1,8 @@
 // Lightweight effects tied to the real skinned actor and weapon, not a
 // screen-space slash graphic. Created lazily and disposed with the actor.
-import {TIP,HEEL} from './machete.js?v=164';
+import {TIP,HEEL} from './machete.js?v=165';
 import * as T from 'three';
-import {swordPose} from './sword-motion.js?v=164';
+import {swordPose} from './sword-motion.js?v=165';
 const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const ray=new T.Raycaster(),normalMatrix=new T.Matrix3();
 export function cutAnchor(o,p,mark){

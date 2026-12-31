@@ -1,10 +1,10 @@
 // The visible hour: sky, sun and moon light, haze, rain and wet surfaces, all
 // driven by weather.js. One dome drawn behind everything and one batch of rain.
 import * as T from 'three';
-import {skyAt} from './weather.js?v=164';
-import {shine} from './bodywork.js?v=164';
-import {weatherUniforms} from './environment.js?v=164';
-import {floorAt} from './world.js?v=164';
+import {skyAt} from './weather.js?v=165';
+import {shine} from './bodywork.js?v=165';
+import {weatherUniforms} from './environment.js?v=165';
+import {floorAt} from './world.js?v=165';
 const C=h=>new T.Color(h),keys={horizon:[C(0xa9b4b6),C(0xe0a274),C(0x18222f)],zenith:[C(0x4d6f91),C(0x47587c),C(0x070c18)],sun:[C(0xfff0d9),C(0xffa765),C(0x9fbbec)],fill:[C(0xd6e2ee),C(0xd9b9a6),C(0x7690c4)],ground:[C(0x716f60),C(0x6c5a4c),C(0x2f3a46)]};
 const grey=C(0x99a1a3),tmp=new T.Color(),white=C(0xcfdcf5),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 export function createSky(scene,renderer,{sun,ambient,bounce,water}){

@@ -1070,6 +1070,15 @@ Daño por zona, tiro y recarga desde la canoa, marcas del mapa revisadas, B cier
 - Pruebas: `v163-catalogo`. El mando se probó sólo simulado.
 - Pendiente: el mueble de arriba que cuenta como pared en el doble salto (`wallNormal`).
 
+## V165 (entregada)
+
+- `muebles.js` y `dist/extraction/muebles/`: modelos CC0 instanciados, dos mallas por pieza, texturas a pedido. `fitting-props.js`: `remade` usa los modelos; `make` queda como respaldo si no cargan.
+- `art/muebles/`: `bajar.py`, `armar.mjs` (necesita meshoptimizer aparte), `texturas.py`, `materiales.py`. Créditos en `art/FREE-ASSETS.md`.
+- Materiales `PH_*` a 1024 con relieve y aspereza propios.
+- `scope-view.js`: los destinos se declaran para compartir los programas de la pantalla; `warm()` los prepara. `render.js`: `updateDetail()` abre lo lejano sólo hacia adelante.
+- Primera apuntada, con la placa en caliente: peor cuadro de 491 a 79 ms.
+- Pruebas nuevas: `tests/v165-muebles.test.mjs`, `tests/v165-mira.test.mjs`.
+
 ## V164 (entregada)
 
 - `rooms.js`: `cuartos`, `plans`, `mains`, `altos`, `pension`; `raise()` comprueba que cada pared deje pasar.

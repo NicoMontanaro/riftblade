@@ -101,3 +101,11 @@ Sonidos CC0 de OpenGameArt, recortados y convertidos en `dist/extraction/audio/`
 | Machete | [machete](https://polyhaven.com/a/machete) | Poly Haven | CC0 |
 
 La IGA no trae texturas y las de la recortada no se usaron porque su origen no es claro: las dos llevan una veta de madera tomada del Mosin de Poly Haven y un acero liso propio.
+
+## Muebles y materiales escaneados (V165)
+
+Todos de [Poly Haven](https://polyhaven.com), licencia [CC0 1.0](https://polyhaven.com/license): se pueden usar, modificar y redistribuir. Cada uno está en `https://polyhaven.com/a/NOMBRE`. Se achicaron con `art/muebles/` (malla de cerca y de lejos con [meshoptimizer](https://github.com/zeux/meshoptimizer), MIT, que no se incluye; texturas a 512 o 1024).
+
+- **Modelos** (`dist/extraction/muebles/`): `Barrel_01`, `GothicCabinet_01`, `Lantern_01`, `Rockingchair_01`, `ammo_box`, `barrel_03`, `bench_vice_01`, `drill_press_01`, `handsaw_wood`, `hanging_industrial_lamp`, `hanging_picture_frame_02`, `jug_01`, `lifebuoy`, `mantel_clock_01`, `medical_box`, `metal_jerrycan`, `metal_office_desk`, `metal_toolbox`, `metal_trash_can`, `old_bed_frame`, `old_military_compressor`, `old_military_crate`, `old_tyre`, `painted_wooden_bench`, `painted_wooden_cabinet_02`, `painted_wooden_chair_01`, `painted_wooden_chair_02`, `painted_wooden_table`, `planter_pot_clay`, `portable_generator`, `round_wooden_table_01`, `rusted_wheel_rim_01`, `small_oil_can_01`, `spinning_wheel_01`, `treasure_chest`, `vintage_cabinet_01`, `vintage_radio_transceiver`, `vintage_suitcase`, `vintage_wooden_drawer_01`, `watering_can_metal_01`, `wicker_basket_01`, `wicker_basket_02`, `wine_barrel_01`, `wooden_axe`, `wooden_bookshelf_worn`, `wooden_bucket_01`, `wooden_crate_01`, `wooden_crate_02`, `wooden_military_crate`, `wooden_stool_01`, `wooden_table_02`, `worn_metal_rack`.
+- **Materiales** (`dist/extraction/city/PH_*`): `clay_roof_tiles_02`, `weathered_brown_planks`, `weathered_planks`, `rustic_stone_wall`, `cobblestone_05`, `medieval_red_brick`, `worn_corrugated_iron`, `white_rough_plaster`, `rusty_metal_sheet`, `grass_path_2`, `dry_mud_field_001`, `brown_mud_dry`.
+- El cuadro lleva pinturas propias en lugar de la foto original; el banco se bajó a la altura de sentarse.

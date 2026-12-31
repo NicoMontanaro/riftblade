@@ -1,6 +1,6 @@
 // A spade and a rake, held where the machete is held.
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
+import {softBox} from './forms.js?v=165';
 const cache=new Map();
 function build(kind){
  const mat=(color,roughness,metalness)=>new T.MeshStandardMaterial({color,roughness,metalness}),wood=mat(0x8a6a43,.85,0),iron=mat(0x5d6260,.55,.55),worn=mat(0xa9aca6,.4,.6),parts=[],Y=.016;

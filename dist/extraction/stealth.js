@@ -1,6 +1,6 @@
 // Same footprints drive the rendered reeds, map and concealment checks.
-import {air} from './weather.js?v=164';
-import {crops} from './expanse.js?v=164';
+import {air} from './weather.js?v=165';
+import {crops} from './expanse.js?v=165';
 export const beds=[[-48,-3,1.18,11],[-52,-13,5,1.25],[-56,-9,1.15,4.2],[-58,-5.6,2.4,1.17],[-59.5,-3,1.4,2.7],[40,-6,1.3,15],[49,-15,1.15,9],[52,-19,3.1,1.22],...crops];
 export function plantBeds(decor,list=beds){
  for(const [x,z,w,d] of list){

@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor,tickActor,blocked} from '../dist/extraction/world.js?v=164';
-import * as L from '../dist/extraction/lean.js?v=164';
+import {createActor,tickActor,blocked} from '../dist/extraction/world.js?v=165';
+import * as L from '../dist/extraction/lean.js?v=165';
 const box=(h=3)=>[{x:0,y:h/2,z:-2,w:4,h,d:.4,solid:true}];
 const play=(p,s,n,wish,want=false)=>{for(let i=0;i<n;i++)tickActor(p,1/60,s,{...L.lean(p,wish,want,s,1/60)})};
 const me=(x=1.4)=>Object.assign(createActor(x,-1.1),{yaw:0,grounded:true});

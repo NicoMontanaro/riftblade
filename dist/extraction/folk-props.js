@@ -1,8 +1,8 @@
 // What makes a neighbour recognisable from afar: a name over the head, a gold
 // mark when there is something to talk about, and the tools of the trade.
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
-import {folkOf} from './folk.js?v=164';
+import {softBox} from './forms.js?v=165';
+import {folkOf} from './folk.js?v=165';
 const label=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}))};
 export function plate(f){const s=label(512,112,(g,w)=>{g.textAlign='center';g.lineWidth=8;g.strokeStyle='#101a18d0';g.font='700 46px system-ui';g.strokeText(f.name,w/2,50);g.fillStyle='#f4f1e4';g.fillText(f.name,w/2,50);g.font='600 32px system-ui';g.strokeText(f.trade,w/2,94);g.fillStyle='#ffd37c';g.fillText(f.trade,w/2,94)});s.scale.set(1.5,.33,1);return s}
 export function mark(text,color){const s=label(96,96,g=>{g.translate(48,48);g.rotate(Math.PI/4);g.fillStyle='#101a18';g.fillRect(-32,-32,64,64);g.fillStyle=color;g.fillRect(-27,-27,54,54);g.rotate(-Math.PI/4);g.fillStyle='#1b1509';g.font='900 46px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(text,0,3)});s.scale.set(.42,.42,1);return s}

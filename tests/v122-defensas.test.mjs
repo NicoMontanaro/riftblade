@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,blocked,freshSave} from '../dist/extraction/world.js?v=164';
-import {modules,normalizeBase,CAMP,refugeStations} from '../dist/extraction/safehouse.js?v=164';
-import {route} from '../dist/extraction/enemies.js?v=164';
-import {lineClear} from '../dist/extraction/world.js?v=164';
-import * as r from '../dist/extraction/raids.js?v=164';
-import * as f from '../dist/extraction/defences.js?v=164';
+import {mapData,blocked,freshSave} from '../dist/extraction/world.js?v=165';
+import {modules,normalizeBase,CAMP,refugeStations} from '../dist/extraction/safehouse.js?v=165';
+import {route} from '../dist/extraction/enemies.js?v=165';
+import {lineClear} from '../dist/extraction/world.js?v=165';
+import * as r from '../dist/extraction/raids.js?v=165';
+import * as f from '../dist/extraction/defences.js?v=165';
 const full=n=>Object.fromEntries(Object.keys(modules).map(k=>[k,n]));
 const camp=(n,l=full(n))=>{const {solids,barriers}=mapData(l),s={levels:l};f.ready(barriers,s);return {solids,list:barriers,gate:f.gateOf(barriers),s}};
 const inside=[CAMP.x+1,CAMP.z-4],way=(c,from=r.approach(1))=>route(c.solids,from[0],from[1],...inside);

@@ -1,8 +1,8 @@
-import {CAMP} from './safehouse.js?v=164';
-import {campClear,populateCamps} from './camps.js?v=164';
-import {NAME as PULPERIA,X as PX,Z as PZ,inside as atPulperia} from './pulperia.js?v=164';
-import {landmarkSites,landmarkFoes,landmarkLoot,landmarkAt,landmarkClear,populateLandmarks} from './landmarks.js?v=164';
-import {world,inner,zones,outerSector,outerFoes,outerLoot,outerExits,populateExpanse} from './expanse.js?v=164';
+import {CAMP} from './safehouse.js?v=165';
+import {campClear,populateCamps} from './camps.js?v=165';
+import {NAME as PULPERIA,X as PX,Z as PZ,inside as atPulperia} from './pulperia.js?v=165';
+import {landmarkSites,landmarkFoes,landmarkLoot,landmarkAt,landmarkClear,populateLandmarks} from './landmarks.js?v=165';
+import {world,inner,zones,outerSector,outerFoes,outerLoot,outerExits,populateExpanse} from './expanse.js?v=165';
 // Original connected frontier: one contiguous world, sized for mobile.
 export const bounds={minX:world.minX,maxX:world.maxX,minZ:world.minZ,maxZ:world.maxZ};
 export const regions=[{name:PULPERIA,x:PX,z:PZ},{name:'CAMPAMENTO',x:CAMP.x,z:CAMP.z},{name:'MONTE BAJO',x:-47,z:-18},{name:'RUINAS VIEJAS',x:0,z:-59},{name:'VALLE DEL ESTE',x:46,z:-19},{name:'PUESTO DEL CAMINO',x:-43,z:12},{name:'LA ESTACIÓN',x:0,z:10},{name:'CALLE DE LA ESCUELA',x:0,z:-32},...landmarkSites.map(({name,x,z})=>({name,x,z})),...zones.map(({name,x,z})=>({name,x,z}))];
@@ -10,7 +10,7 @@ export const frontierFoes=[[-46,-17],[-52,-36],[-32,-45],[-18,-56],[10,-61],[32,
 export const frontierLoot=[[-41,13,0],[-52,-13,0],[-48,-37,0],[-28,-50,0],[-10,-61,0],[14,-61,0],[38,-46,0],[54,-19,0],[50,9,0],[63,-7,0],[-62,-66,0],...landmarkLoot];
 export const frontierExits=[[-63,11],[62,-51],[0,-77]];
 export {outerFoes,outerLoot,outerExits};
-import {sheds} from './sheds.js?v=164';
+import {sheds} from './sheds.js?v=165';
 export function frontierSector(x,z){return atPulperia(x,z)?PULPERIA:outerSector(x,z)||landmarkAt(x,z)?.name||(z<-39?'RUINAS VIEJAS':x<-24?(z>4?'PUESTO DEL CAMINO':'MONTE BAJO'):x>24?'VALLE DEL ESTE':null)}
 export function populateFrontier(place,cover,decor,signs){
  // Camps keep their ground clear; the procedural sequence itself is unchanged.

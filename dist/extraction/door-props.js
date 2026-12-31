@@ -1,7 +1,7 @@
 // The leaves of the back doors: planks, two battens, a latch.
 import * as T from 'three';
-import {builder} from './marsh-assets.js?v=164';
-import {swing} from './doors.js?v=164';
+import {builder} from './marsh-assets.js?v=165';
+import {swing} from './doors.js?v=165';
 export function doorProps(scene){
  const made=new Map();let kits=null;
  const model=(w,h,tone)=>{

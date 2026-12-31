@@ -1,6 +1,6 @@
 // Camp props built once and instanced: canvas, rope, timber, sacking and stone.
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
+import {softBox} from './forms.js?v=165';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 function weave(base,dirt){
  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');let s=4271;const r=()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0)/4294967296;

@@ -1,7 +1,7 @@
 // Barricades, wires with tins and the box of rounds, while they are going up
 // and once they stand.
 import * as T from 'three';
-import {propKit} from './town-props.js?v=164';
+import {propKit} from './town-props.js?v=165';
 export function worksProps(scene,models){
  const {M,kit}=propKit(),made=new Map();
  function pile(){const k=kit();for(let i=0;i<5;i++)k.box(i%2?M.wood:M.dark,1.9-.12*i,.06,.17,.04*(i%3),.04+.06*Math.floor(i/2),-.16+.19*(i%2)+.03*i,.06*(i-2));k.ball(M.sack,.22,-.75,.16,.35,.7,1.3);k.ball(M.sack,.21,-.35,.15,.42,.7,1.3);

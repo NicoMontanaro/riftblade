@@ -2,10 +2,10 @@
 // on top of its case, the vest, the backpack, a tin of rounds, scrap, parts or
 // provisions. Up close a small tag says it in words.
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
-import {newGun,newBlade,modPart} from './field-design.js?v=164';
-import {gear,rarity} from './inventory.js?v=164';
-import {garment} from './agent.js?v=164';
+import {softBox} from './forms.js?v=165';
+import {newGun,newBlade,modPart} from './field-design.js?v=165';
+import {gear,rarity} from './inventory.js?v=165';
+import {garment} from './agent.js?v=165';
 const M=(color,roughness=.8,metalness=0,extra={})=>new T.MeshStandardMaterial({color,roughness,metalness,...extra});let mats=null;
 const box=(m,w,h,d,x,y,z,ry=0,rx=0)=>{const g=new T.Mesh(softBox(w,h,d),m);g.position.set(x,y,z);g.rotation.set(rx,ry,0);return g};
 export const unitsOf=c=>Object.values(c.loot||{}).reduce((a,b)=>a+b,0);

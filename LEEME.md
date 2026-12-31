@@ -1,4 +1,4 @@
-# Riftblade · V164 local para MacBook Pro
+# Riftblade · V165 local para MacBook Pro
 
 Descomprimí el ZIP y abrí la carpeta Riftblade-Mac en tu editor. Necesitás Python 3.9 o posterior. Hacé doble clic en Iniciar.command o abrí Terminal en esta carpeta y ejecutá `python3 servidor.py`. El juego se abre en http://127.0.0.1:8787/ y sólo se sirve en esta Mac. Dejá la terminal abierta y usá Ctrl+C para cerrar. Si el puerto está ocupado, cerrá la instancia anterior.
 
@@ -686,3 +686,8 @@ Mapa: lo que te piden queda marcado con una línea hasta el lugar; en el radar, 
 - **Cosas en su lugar.** Los nidos de bolsas ya no quedan contra las casas, el pasto alto no invade los patios y los carteles no tapan los galpones ni el almacén.
 - **Arreglos.** El salto de pared ya no toca muebles del piso de arriba. Las tareas de la gente del oeste duran lo que deben.
 - El catálogo de lugares se rehízo con fotos nuevas, también de los cuartos.
+
+## V165 · Muebles y materiales escaneados, y la mira sin trabas
+Camas, mesas, sillas, roperos, aparadores, barriles, toneles, cajones, faroles, escritorios, radios, herramientas, baúles, estantes y cubiertas son ahora modelos escaneados de objetos reales (52, de Poly Haven, dominio público). Cada uno tiene una malla de cerca y otra de lejos y se carga cuando te acercás. Las bolsas son de arpillera, con costura y orejas, y los cuadros muestran el estero. Tejas, tablas, piedra, ladrillo, adoquín, chapa, revoque, pasto y barro pasaron a texturas de mayor detalle. Los tamaños y los choques no cambiaron.
+
+Apuntar con mira telescópica congelaba el juego la primera vez, porque la placa volvía a preparar todos los materiales. Ahora la lente usa los mismos programas que la pantalla, se prepara al tomar el arma y el detalle lejano se abre sólo hacia donde mirás.

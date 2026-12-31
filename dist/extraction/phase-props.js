@@ -1,6 +1,6 @@
 // Marks on the ground, falling shells and the mortar of the chiefs.
 import * as T from 'three';
-import {builder} from './marsh-assets.js?v=164';
+import {builder} from './marsh-assets.js?v=165';
 export function phaseProps(scene){
  const marks=[],tubes=new Map();let kit=null;
  const ringGeo=new T.RingGeometry(.94,1,56).rotateX(-Math.PI/2),discGeo=new T.CircleGeometry(1,44).rotateX(-Math.PI/2),shellGeo=new T.CapsuleGeometry(.07,.26,4,8);

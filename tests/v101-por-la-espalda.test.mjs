@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor} from '../dist/extraction/world.js?v=164';
-import {configureEnemy} from '../dist/extraction/enemies.js?v=164';
-import {swordPose} from '../dist/extraction/sword-motion.js?v=164';
-import {beginFall} from '../dist/extraction/balance.js?v=164';
-import * as F from '../dist/extraction/deeds.js?v=164';
+import {createActor} from '../dist/extraction/world.js?v=165';
+import {configureEnemy} from '../dist/extraction/enemies.js?v=165';
+import {swordPose} from '../dist/extraction/sword-motion.js?v=165';
+import {beginFall} from '../dist/extraction/balance.js?v=165';
+import * as F from '../dist/extraction/deeds.js?v=165';
 const foe=yaw=>{const e=configureEnemy(createActor(0,-1.2,true),0,()=>.5);return Object.assign(e,{x:0,z:-1.2,y:0,yaw,armor:0})},me=()=>Object.assign(createActor(0,0),{yaw:0,grounded:true});
 const start=(p,e)=>F.begin(p,'finish',{foe:e,throat:true,yaw:0,spot:F.behindOf(p,e)});
 test('sólo de espaldas; de frente, caído o jefe va el remate común',()=>{const p=me();assert.ok(F.turned(p,foe(0)));assert.ok(!F.turned(p,foe(Math.PI)));const e=foe(0);e.down={age:.5};assert.ok(!F.turned(p,e));const c=foe(0);c.chief='x';assert.ok(!F.turned(p,c))});

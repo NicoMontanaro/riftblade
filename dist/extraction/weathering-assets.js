@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
+import {softBox} from './forms.js?v=165';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 export function weatheringAssets(mats){
  let seed=911;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;

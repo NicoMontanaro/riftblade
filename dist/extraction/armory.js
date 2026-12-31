@@ -1,11 +1,11 @@
 // The armoury of the camp: what he owns, where each piece hangs on the wall of
 // the container, and what a weapon is worth with what it carries.
-import {gear,slotOf} from './inventory.js?v=164';
-import {arms} from './cadence.js?v=164';
-import {fitWeapon,fitsOn,modIds,keyOf,wears} from './mods.js?v=164';
-import {CAMP} from './safehouse.js?v=164';
-import {plusOf} from './upgrades.js?v=164';
-import {marksOf} from './excellence.js?v=164';
+import {gear,slotOf} from './inventory.js?v=165';
+import {arms} from './cadence.js?v=165';
+import {fitWeapon,fitsOn,modIds,keyOf,wears} from './mods.js?v=165';
+import {CAMP} from './safehouse.js?v=165';
+import {plusOf} from './upgrades.js?v=165';
+import {marksOf} from './excellence.js?v=165';
 export const SLOTS=[['rifle','Largas'],['side','Cortas'],['blade','Machetes']];
 export const has=(s,id)=>!!gear[id]&&(gear[id].free||s.gear?.[id]>0);
 export const mine=(s,slot)=>Object.keys(gear).filter(id=>slotOf(gear[id])===slot&&has(s,id));

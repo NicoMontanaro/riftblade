@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,blocked,floorAt,createActor,tickActor,lineClear} from '../dist/extraction/world.js?v=164';
-import {built,runs,rails,STEP,TREAD} from '../dist/extraction/buildings.js?v=164';
-import * as C from '../dist/extraction/chores.js?v=164';import * as R from '../dist/extraction/rooms.js?v=164';
-import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=164';
-import {district} from '../dist/extraction/district.js?v=164';
+import {mapData,blocked,floorAt,createActor,tickActor,lineClear} from '../dist/extraction/world.js?v=165';
+import {built,runs,rails,STEP,TREAD} from '../dist/extraction/buildings.js?v=165';
+import * as C from '../dist/extraction/chores.js?v=165';import * as R from '../dist/extraction/rooms.js?v=165';
+import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=165';
+import {district} from '../dist/extraction/district.js?v=165';
 const d=mapData({}),S=d.solids,list=built.map(b=>({...b})),flights=runs.map(r=>({...r})),fences=rails.length;
 test('cada escalera se sube caminando y termina en un piso firme',()=>{
  assert.ok(flights.length>=36);for(const r of flights){const hor=r.axis==='x',dx=hor?r.dir:0,dz=hor?0:r.dir,n=r.count-1,p=createActor(r.x-dx*1.1,r.z-dz*1.1);p.y=r.y;p.grounded=true;
@@ -34,7 +34,7 @@ test('trabaja con las manos ocupadas, cambia de tarea y suelta todo si lo atacan
  e.ai.memory=5;C.tickChores([e],1/60);assert.ok(!e.busyHands&&!e.tend&&!e.unarmed);
 });
 test('cada campamento del monte tiene lo de su oficio y sus guardias siguen viendo',async()=>{
- const {campSites}=await import('../dist/extraction/camps.js?v=164');for(const c of campSites){const l=d.fittings.filter(f=>f.camp===c.id);assert.ok(l.length>=1,c.id+' pelado');for(const f of l)assert.ok(Math.hypot(f.x-c.x,f.z-c.z)<c.r+1.6,c.id);
+ const {campSites}=await import('../dist/extraction/camps.js?v=165');for(const c of campSites){const l=d.fittings.filter(f=>f.camp===c.id);assert.ok(l.length>=1,c.id+' pelado');for(const f of l)assert.ok(Math.hypot(f.x-c.x,f.z-c.z)<c.r+1.6,c.id);
   for(const [dx,dz,[lx,lz],act] of c.posts){const x=c.x+dx,z=c.z+dz,L=Math.hypot(lx-dx,lz-dz);assert.ok(!blocked(S,x,z,.12,.28)||act!=='guard',c.id+' puesto tapado');if(act==='guard')for(const f of l){const k=((f.x-x)*(lx-dx)+(f.z-z)*(lz-dz))/L;assert.ok(!(k>0&&k<8&&Math.abs((f.x-x)*(lz-dz)-(f.z-z)*(lx-dx))/L<.4),c.id+' guardia tapado')}}}
  assert.equal(d.fittings.filter(f=>f.camp==='carboneros'&&f.kind==='horno').length,2);
 });

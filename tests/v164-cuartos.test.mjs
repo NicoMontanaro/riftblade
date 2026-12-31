@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-const D='../dist/extraction/',q='?v=164';
+const D='../dist/extraction/',q='?v=165';
 const [W,B,R,C,Ch]=await Promise.all(['world','buildings','rooms','camps','chapels'].map(f=>import(D+f+'.js'+q)));
 const d=W.mapData({}),inside=(b,f)=>o=>Math.abs(o.x-b.x)<b.w/2&&Math.abs(o.z-b.z)<b.d/2&&o.y>=f*3-.1&&o.y<f*3+2.95;
 test('cada cuarto tiene su vano y muebles, y se entra caminando',()=>{

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
+import {softBox} from './forms.js?v=165';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 export function landmarkAssets(mats){
  const paint=new T.MeshStandardMaterial({color:0x767f73,roughness:.68,metalness:.45});

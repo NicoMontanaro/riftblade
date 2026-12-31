@@ -1,8 +1,8 @@
 // The arc of what is about to be thrown, its landing mark, and the charges.
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
-import {BOOM} from './toss.js?v=164';
-import {BLAST} from './grenades.js?v=164';
+import {softBox} from './forms.js?v=165';
+import {BOOM} from './toss.js?v=165';
+import {BLAST} from './grenades.js?v=165';
 export function tossProps(scene){
  const white=new T.MeshBasicMaterial({color:0xf4ead0,transparent:true,opacity:.85,depthWrite:false,fog:false}),dots=new T.InstancedMesh(new T.SphereGeometry(.026,8,6),white,80);dots.frustumCulled=false;dots.count=0;scene.add(dots);
  const mark=new T.Group(),ringMat=new T.MeshBasicMaterial({color:0xf4d58a,transparent:true,opacity:.85,depthWrite:false,depthTest:false,side:T.DoubleSide,fog:false}),area=ringMat.clone();area.opacity=.34;

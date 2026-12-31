@@ -3,12 +3,12 @@
 // goes round two or three of them near his post: stirs the pot, looks at the
 // map, tightens an engine, keeps the door. Busy hands see less, and the weapon
 // hangs on the back until it is needed.
-import {blocked} from './world.js?v=164';
-import {built} from './buildings.js?v=164';
-import {tradeOf,sizes as indoor} from './rooms.js?v=164';
-import {sizes as yard} from './yards.js?v=164';
-import {zoneAt} from './expanse.js?v=164';
-import {route} from './enemies.js?v=164';
+import {blocked} from './world.js?v=165';
+import {built} from './buildings.js?v=165';
+import {tradeOf,sizes as indoor} from './rooms.js?v=165';
+import {sizes as yard} from './yards.js?v=165';
+import {zoneAt} from './expanse.js?v=165';
+import {route} from './enemies.js?v=165';
 // Height of the hands and the way they move.
 export const works={cocina:[1.0,'stir'],fogon:[1.05,'stir'],horno:[1.0,'stir'],taller:[1.05,'hammer'],banco_motor:[1.05,'turn'],maquina:[.95,'turn'],motor:[.95,'turn'],banco_sierra:[.98,'turn'],mapas:[.98,'point'],escritorio:[.88,'point'],radio:[1.0,'turn'],
  estante:[1.2,'sort'],estanteria:[1.2,'sort'],armero:[1.1,'sort'],botiquin:[1.2,'sort'],archivo:[1.1,'sort'],municion:[.95,'sort'],requisa:[.95,'sort'],pallet:[1.0,'sort'],bolsas:[.9,'sort'],parva_bolsas:[1.1,'sort'],tolva:[.95,'turn'],bote:[1.08,'hammer'],

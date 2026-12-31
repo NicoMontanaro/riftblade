@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createActor,tickActor,mapData,blocked,damage,canAct} from '../dist/extraction/world.js?v=164';
-import * as M from '../dist/extraction/mortality.js?v=164';
-import {beginFall,tickCorpse} from '../dist/extraction/balance.js?v=164';
+import {createActor,tickActor,mapData,blocked,damage,canAct} from '../dist/extraction/world.js?v=165';
+import * as M from '../dist/extraction/mortality.js?v=165';
+import {beginFall,tickCorpse} from '../dist/extraction/balance.js?v=165';
 const wall=(extra=[])=>[{x:-2.55,y:1.5,z:0,w:4,h:3,d:.28},{x:2.55,y:1.5,z:0,w:4,h:3,d:.28},{x:0,y:.49,z:0,w:1.1,h:.98,d:.28},{x:0,y:2.6,z:0,w:1.1,h:.8,d:.28},...extra];
 const cross=(S,x=.2,hz=60)=>{const p=createActor(x,1);tickActor(p,1/hz,S,{});tickActor(p,1/hz,S,{z:-1,jump:true});const went=!!p.passing;let inside=false;for(let i=0;i<hz*2;i++){tickActor(p,1/hz,S,{});if(p.grounded&&blocked(S,p.x,p.z,p.y+.02))inside=true}return {p,went,inside}};
 test('se entra por una ventana y se cae de pie del otro lado',()=>{for(const hz of [30,60,120]){const {p,went,inside}=cross(wall(),.2,hz);assert.ok(went&&!inside&&p.z<-.4&&p.grounded&&!p.passing&&p.duck===0&&Math.abs(p.y)<.01)}});

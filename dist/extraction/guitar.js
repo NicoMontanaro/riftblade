@@ -1,6 +1,6 @@
 // A classical guitar, modelled along +x: the neck to the player's left.
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
+import {softBox} from './forms.js?v=165';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 let made=null;
 export function guitar(){

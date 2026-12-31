@@ -1,9 +1,9 @@
-import {stanceFor} from './stance.js?v=164';
-import {strideSignal} from './animation.js?v=164';
+import {stanceFor} from './stance.js?v=165';
+import {strideSignal} from './animation.js?v=165';
 // Local foot articulation is driven by a lightweight world-space step planner.
 // Contact points stay fixed while the opposite foot swings, independently
 // of the graphics FPS. Collision and movement remain authoritative in world.js.
-import {angleDelta} from './mobility.js?v=164';
+import {angleDelta} from './mobility.js?v=165';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 const lerp=(a,b,t)=>a+(b-a)*t;

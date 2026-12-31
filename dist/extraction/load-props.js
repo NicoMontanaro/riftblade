@@ -2,7 +2,7 @@
 // a box, a tool case. It hangs from the right hand and stays upright; when he
 // gets to work it stands on the ground beside him.
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
+import {softBox} from './forms.js?v=165';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 const mat=(color,roughness=.85,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
 export function loadProps(scene){

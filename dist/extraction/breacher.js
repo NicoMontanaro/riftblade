@@ -2,8 +2,8 @@
 // head down he runs for the side his wall does not cover. He plants his feet
 // before every shot and has two barrels: once both are spent he must break
 // the weapon open. That is the moment; rounds passing close cost him his run.
-import {armOf,gapOf} from './cadence.js?v=164';
-import {blocked,lineClear,norm} from './world.js?v=164';
+import {armOf,gapOf} from './cadence.js?v=165';
+import {blocked,lineClear,norm} from './world.js?v=165';
 export const RUSH={near:7.6,ring:4.8,aim:.46,cone:.072,pellets:8,range:18,lost:10,shove:5};
 const range=(a,b,r)=>a+(b-a)*r(),direction=(dx,dz)=>Math.atan2(dx,-dz),turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 // Where each pellet goes, as [sideways, up] in radians. An even rose, so that

@@ -1,16 +1,16 @@
 // What stands outside, by the place it is in: a stack of rounds at the fort,
 // firewood by the houses, sacks at the mill. And the yard of each place, laid
 // out by hand: the well, the oven, the sentry box at the gate. Pure placement.
-import {zoneAt,roads} from './expanse.js?v=164';
-import {spot} from './layout.js?v=164';
-import {built,openings} from './buildings.js?v=164';
-import {tradeOf,sizes as inside,flat} from './rooms.js?v=164';
-import {basin,depthAt} from './relief.js?v=164';
-import {parajeSector} from './paraje.js?v=164';
-import {sheds,huts} from './sheds.js?v=164';
-import {beds} from './stealth.js?v=164';
-import {mouthAt} from './under.js?v=164';
-import {campSites} from './camps.js?v=164';
+import {zoneAt,roads} from './expanse.js?v=165';
+import {spot} from './layout.js?v=165';
+import {built,openings} from './buildings.js?v=165';
+import {tradeOf,sizes as inside,flat} from './rooms.js?v=165';
+import {basin,depthAt} from './relief.js?v=165';
+import {parajeSector} from './paraje.js?v=165';
+import {sheds,huts} from './sheds.js?v=165';
+import {beds} from './stealth.js?v=165';
+import {mouthAt} from './under.js?v=165';
+import {campSites} from './camps.js?v=165';
 export const LOAD=[1.55,1.22,1.35];
 export const loads={pueblo:['mercado','lena'],cuartel:['cajones'],fuerte:['cajones'],puerto:['carga'],fluvial:['carga','cajones'],estancia:['fardo','lena'],casco:['fardo','lena'],colonia:['lena','mercado'],barrio:['lena','mercado'],obraje:['troncos'],arrocera:['arpillera'],astillero:['carga','troncos'],paraje:['equipaje']};
 export const loadAt=(x,z)=>{const id=zoneAt(x,z)?.id||(parajeSector(x,z)?'paraje':''),l=loads[id]||['cajones','lena'];return 'bulto_'+l[Math.abs(Math.round(x*3+z*5))%l.length]};

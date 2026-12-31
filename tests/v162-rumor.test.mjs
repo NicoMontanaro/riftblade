@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,createActor,freshSave,blocked} from '../dist/extraction/world.js?v=164';
-import {configureEnemy} from '../dist/extraction/enemies.js?v=164';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=164';
-import {way,along} from '../dist/extraction/convoy.js?v=164';
-import * as R from '../dist/extraction/rumor.js?v=164';
+import {mapData,createActor,freshSave,blocked} from '../dist/extraction/world.js?v=165';
+import {configureEnemy} from '../dist/extraction/enemies.js?v=165';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=165';
+import {way,along} from '../dist/extraction/convoy.js?v=165';
+import * as R from '../dist/extraction/rumor.js?v=165';
 const {solids}=mapData({}),spot={x:-61,z:-24.6};
 const setup=()=>{const s=freshSave();normalizeWorld(s);const w=s.world;w.clock=600;w.rumor.active={kind:'jefe',id:'arrocera',...spot,until:1500,label:'El Patrón',who:'x'};return w};
 const chief=(x,z)=>Object.assign(configureEnemy(createActor(x,z,true),0,()=>.5),{chief:'arrocera',health:100});

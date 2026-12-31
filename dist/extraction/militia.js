@@ -1,9 +1,9 @@
 // The neighbours of a freed place defend it with what they have at hand. How
 // many go out depends on how much of the place the occupier has taken; against
 // rifles they buy time, they do not win on their own.
-import {tickActor,lineClear,canAct,clamp} from './world.js?v=164';
-import {keeps} from './chase.js?v=164';
-import {steer} from './enemies.js?v=164';
+import {tickActor,lineClear,canAct,clamp} from './world.js?v=165';
+import {keeps} from './chase.js?v=165';
+import {steer} from './enemies.js?v=165';
 export const HOLD_RANGE=24,OVERRUN=26,RECOVER=100;
 // No vest and no training: a round does them more harm than it does you.
 export const BARE=2.1;

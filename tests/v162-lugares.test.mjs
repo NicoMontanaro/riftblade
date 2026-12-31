@@ -1,10 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,blocked} from '../dist/extraction/world.js?v=164';
-import {mountedSign,wording} from '../dist/extraction/signage.js?v=164';
-import {isWall,wayOut,tidy} from '../dist/extraction/tidy.js?v=164';
-import {zones} from '../dist/extraction/expanse.js?v=164';
-import {sheds,huts} from '../dist/extraction/sheds.js?v=164';
-import {district} from '../dist/extraction/district.js?v=164';
+import {mapData,blocked} from '../dist/extraction/world.js?v=165';
+import {mountedSign,wording} from '../dist/extraction/signage.js?v=165';
+import {isWall,wayOut,tidy} from '../dist/extraction/tidy.js?v=165';
+import {zones} from '../dist/extraction/expanse.js?v=165';
+import {sheds,huts} from '../dist/extraction/sheds.js?v=165';
+import {district} from '../dist/extraction/district.js?v=165';
 const d=mapData({}),walls=d.items.filter(isWall);
 test('ningún tambor, cajón, bulto ni auto queda metido en una pared',()=>{const bad=[];
  for(const f of d.fittings)if(f.load&&wayOut(walls,f.x,f.z,1.5,1.3,f.y,1))bad.push([f.kind,f.x,f.z]);

@@ -1,9 +1,9 @@
 // Aiming what is thrown by hand: the button held shows where it will land and
 // letting go throws it. And the demolition charge: it sticks where it hits and
 // waits for the detonator.
-import {tickGrenade,FUSE,CARRY} from './grenades.js?v=164';
-import {localSolids,floorAt,lowerBy,clamp} from './world.js?v=164';
-import {worldHit} from './camera.js?v=164';
+import {tickGrenade,FUSE,CARRY} from './grenades.js?v=165';
+import {localSolids,floorAt,lowerBy,clamp} from './world.js?v=165';
+import {worldHit} from './camera.js?v=165';
 export const G=15,TAP=.22,HARD={nade:18.5,c4:12.5},CHARGES=3,RADIO=140;
 export const BOOM={reach:7.6,force:250};
 export const LETHAL={nade:{name:'Granada',max:CARRY},c4:{name:'Carga C4',max:CHARGES}};

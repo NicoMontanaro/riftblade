@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor,mapData,tickActor} from '../dist/extraction/world.js?v=164';import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=164';import * as C from '../dist/extraction/chase.js?v=164';import * as M from '../dist/extraction/militia.js?v=164';
+import {createActor,mapData,tickActor} from '../dist/extraction/world.js?v=165';import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=165';import * as C from '../dist/extraction/chase.js?v=165';import * as M from '../dist/extraction/militia.js?v=165';
 let n=7;const r=()=>(n=n*16807%2147483647)/2147483647,S=[];
 const foe=(x,z,yaw=0,o={})=>{const e=configureEnemy(createActor(x,z,true),0,r);return Object.assign(e,{weapon:'rifle',gun:'carbine',yaw,...o})};
 const ward=(x,z)=>Object.assign(createActor(x,z),{villager:'camino',preso:true,health:110,maxHP:110});

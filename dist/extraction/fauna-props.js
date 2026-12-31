@@ -1,7 +1,7 @@
 // Moves the wild animals: walk, gallop, grazing, fright, and how they fall.
 import * as T from 'three';
-import {makeBeast} from './beasts.js?v=164';
-import {poseLeg} from './hound.js?v=164';
+import {makeBeast} from './beasts.js?v=165';
+import {poseLeg} from './hound.js?v=165';
 const FUR=15;
 export function faunaProps(scene){
  const live=new Map();let last=0;

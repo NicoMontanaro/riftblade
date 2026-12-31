@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,createActor,blocked} from '../dist/extraction/world.js?v=164';
-import {configureEnemy,updateEnemy,nav,rouse} from '../dist/extraction/enemies.js?v=164';
-import {command,freshSquad} from '../dist/extraction/squad.js?v=164';
-import {ladders} from '../dist/extraction/ladders.js?v=164';
+import {mapData,createActor,blocked} from '../dist/extraction/world.js?v=165';
+import {configureEnemy,updateEnemy,nav,rouse} from '../dist/extraction/enemies.js?v=165';
+import {command,freshSquad} from '../dist/extraction/squad.js?v=165';
+import {ladders} from '../dist/extraction/ladders.js?v=165';
 const {solids}=mapData(),dt=1/60,seeded=s=>()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0)/4294967296;
 function chase(l,x,z,o,seconds=30){
  const r=seeded(3),p=createActor(l.x,l.z-l.dir*1.8),e=configureEnemy(createActor(x,z,true),0,r),q=freshSquad(),foes=[e];p.y=l.y1;p.crouched=true;Object.assign(e,o);let top=0,walked=0;

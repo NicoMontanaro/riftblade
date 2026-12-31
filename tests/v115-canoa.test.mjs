@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,blocked,createActor,move,floorAt,freshSave} from '../dist/extraction/world.js?v=164';
-import * as C from '../dist/extraction/canoe.js?v=164';
-import * as L from '../dist/extraction/launch.js?v=164';
-import {FLOAT,isles} from '../dist/extraction/river.js?v=164';
-import {basin} from '../dist/extraction/relief.js?v=164';
-import {concealed} from '../dist/extraction/stealth.js?v=164';
-import {route} from '../dist/extraction/enemies.js?v=164';
-import {district} from '../dist/extraction/district.js?v=164';
-import {normalizeWorld,places} from '../dist/extraction/territory.js?v=164';
-import {used} from '../dist/extraction/inventory.js?v=164';
-import {toDock} from '../dist/extraction/monte.js?v=164';
+import {mapData,blocked,createActor,move,floorAt,freshSave} from '../dist/extraction/world.js?v=165';
+import * as C from '../dist/extraction/canoe.js?v=165';
+import * as L from '../dist/extraction/launch.js?v=165';
+import {FLOAT,isles} from '../dist/extraction/river.js?v=165';
+import {basin} from '../dist/extraction/relief.js?v=165';
+import {concealed} from '../dist/extraction/stealth.js?v=165';
+import {route} from '../dist/extraction/enemies.js?v=165';
+import {district} from '../dist/extraction/district.js?v=165';
+import {normalizeWorld,places} from '../dist/extraction/territory.js?v=165';
+import {used} from '../dist/extraction/inventory.js?v=165';
+import {toDock} from '../dist/extraction/monte.js?v=165';
 const {solids,decor}=mapData(),dt=1/60,boats=()=>C.moor(solids,C.normalizeBoats());
 const row=(p,b,goal,seconds,o={})=>{let n=0;for(;n<seconds*60;n++){const a=goal[0]-b.x,c=goal[1]-b.z,d=Math.hypot(a,c);if(d<4)break;C.tickBoat(p,{x:a/d,z:c/d,...o},dt,solids,[])}return n/60};
 test('las cuatro canoas flotan y se puede subir y bajar de cada una',()=>{

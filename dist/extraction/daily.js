@@ -2,10 +2,10 @@
 // with what is really there: the pot, the well, the workbench, the nets. They
 // carry things from one place to the next, stop to chat, rest after noon, come
 // back to the mast when it gets dark, and get under a roof if there is shooting.
-import {tickActor,blocked} from './world.js?v=164';
-import {steer,route} from './enemies.js?v=164';
-import {built} from './buildings.js?v=164';
-import {spots,handAt,settle} from './chores.js?v=164';
+import {tickActor,blocked} from './world.js?v=165';
+import {steer,route} from './enemies.js?v=165';
+import {built} from './buildings.js?v=165';
+import {spots,handAt,settle} from './chores.js?v=165';
 const turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)),far=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export const REACH=32,HOME=13;
 // What the occupiers brought is not touched.

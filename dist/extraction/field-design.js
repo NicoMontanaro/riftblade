@@ -1,10 +1,10 @@
 // Original ORIÓN field equipment. Materials and geometry are shared per role.
 // Sources are ordinary indexed buffers; art/export_field_design.mjs exports
 // them as glTF so they can also be used in a full game engine.
-import {TINT} from './excellence.js?v=164';
-import {machete,edgeGlow,macheteStyles} from './machete.js?v=164';
-import {engraving} from './firearms.js?v=164';
-import {farmTool} from './farm-tools.js?v=164';
+import {TINT} from './excellence.js?v=165';
+import {machete,edgeGlow,macheteStyles} from './machete.js?v=165';
+import {engraving} from './firearms.js?v=165';
+import {farmTool} from './farm-tools.js?v=165';
 import * as T from 'three';
 import {toCreasedNormals,mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 

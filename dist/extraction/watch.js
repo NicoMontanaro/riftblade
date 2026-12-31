@@ -1,9 +1,9 @@
 // The guard posts mean something: whoever watches from up there raises the
 // alarm if he keeps his eyes on you, and once he is gone the height is yours.
 // Pure rules; game.js puts in the words and the sounds.
-import {ladders} from './ladders.js?v=164';
-import {lineClear} from './world.js?v=164';
-import {hearAt} from './enemies.js?v=164';
+import {ladders} from './ladders.js?v=165';
+import {lineClear} from './world.js?v=165';
+import {hearAt} from './enemies.js?v=165';
 export const WATCH={call:2.6,rest:45,ear:39,look:1.7,range:64,keep:120,again:25,sweep:.35,held:40};
 // How far the camp's own tower reaches during an attack, by level.
 export const reach=level=>48+16*Math.max(1,Math.min(3,level||1));

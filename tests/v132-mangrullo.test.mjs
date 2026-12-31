@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,createActor,tickActor,floorAt,blocked} from '../dist/extraction/world.js?v=164';
-import {ladders} from '../dist/extraction/ladders.js?v=164';
-import {CAMP,LOOK,insideRefuge} from '../dist/extraction/safehouse.js?v=164';
+import {mapData,createActor,tickActor,floorAt,blocked} from '../dist/extraction/world.js?v=165';
+import {ladders} from '../dist/extraction/ladders.js?v=165';
+import {CAMP,LOOK,insideRefuge} from '../dist/extraction/safehouse.js?v=165';
 const ours=()=>[...ladders.values()].filter(l=>l.camp);
 test('sin mangrullo construido no hay escalera',()=>{mapData({mangrullo:2});assert.equal(ours().length,1);mapData({});assert.equal(ours().length,0);assert.equal(ladders.size,9)});
 test('se llega caminando desde el campamento, se sube, se anda arriba y se baja, en cada nivel',()=>{
@@ -14,7 +14,7 @@ test('se llega caminando desde el campamento, se sube, se anda arriba y se baja,
   for(let i=0;i<60&&Math.abs(p.x-l.x)>.15;i++)tickActor(p,1/60,solids,{x:Math.sign(l.x-p.x)*.5,z:0});
   for(let i=0;i<900&&!(p.y<.1&&!p.ladder);i++)tickActor(p,1/60,solids,{x:0,z:-1});assert.ok(p.y<.1,'no baja');assert.ok(insideRefuge(p.x,p.z))}
 });
-import {tickWatch,reach,WATCH} from '../dist/extraction/watch.js?v=164';
+import {tickWatch,reach,WATCH} from '../dist/extraction/watch.js?v=165';
 const up=n=>{const {solids}=mapData({mangrullo:n}),l=ours()[0],p=createActor(l.x,l.z+.75);p.y=l.y1;return {solids,l,p}},foe=(x,z)=>{const e=createActor(x,z,true);e.ai={};e.siege='campamento';return e};
 test('en un ataque marca solo, aun apuntando, y no a quien no se ve',()=>{const {solids,l,p}=up(1),near=foe(l.x,l.z-8),far=foe(l.x,l.z-reach(1)-3),dead=foe(l.x,l.z-7);dead.health=0;p.aiming=true;p.speed=2;
  const wall=[...solids,{x:l.x-6,y:3,z:l.z-3.5,w:3,h:8,d:.3,solid:true}],hid=foe(l.x-12,l.z-8),other=foe(l.x+1,l.z-9),s={at:'',t:0},out=[];other.siege='';for(let i=0;i<90;i++)out.push(...tickWatch(s,[near,far,dead,hid,other],p,1/60,i/60,wall,1));

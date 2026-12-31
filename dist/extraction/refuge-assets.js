@@ -1,9 +1,9 @@
 // A hidden camp made with what was at hand: a shipping container, a tarp, a
 // tent, a radio mast and a wire fence. Geometry is original and batched by
 // material; no external requests.
-import {LOOK} from './safehouse.js?v=164';import {RUNG} from './ladders.js?v=164';
+import {LOOK} from './safehouse.js?v=165';import {RUNG} from './ladders.js?v=165';
 import * as T from 'three';
-import {softBox,edgeOf} from './forms.js?v=164';
+import {softBox,edgeOf} from './forms.js?v=165';
 // The camp is drawn whole and close by: only what has some body is rounded.
 let least=.078;const bevel=(w,h,d)=>Math.min(w,h,d)>=least?edgeOf(w,h,d):0;
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';

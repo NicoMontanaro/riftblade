@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,createActor,tickActor,floorAt,blocked,canAct} from '../dist/extraction/world.js?v=164';
-import {ladders,hold,RUNG} from '../dist/extraction/ladders.js?v=164';
-import {climb} from '../dist/extraction/squad.js?v=164';
-import {crafts} from '../dist/extraction/specialists.js?v=164';
+import {mapData,createActor,tickActor,floorAt,blocked,canAct} from '../dist/extraction/world.js?v=165';
+import {ladders,hold,RUNG} from '../dist/extraction/ladders.js?v=165';
+import {climb} from '../dist/extraction/squad.js?v=165';
+import {crafts} from '../dist/extraction/specialists.js?v=165';
 const {solids,items}=mapData({}),run=(p,n,input)=>{for(let i=0;i<n;i++)tickActor(p,1/60,solids,input)};
 test('cada atalaya tiene una escalera fina y vertical, no una escalinata',()=>{
  assert.equal(ladders.size,9);for(const l of ladders.values()){const near=items.filter(b=>Math.abs(b.x-l.x)<.6&&Math.abs(b.z-l.z)<.1&&b.y<l.y1+1.2);assert.ok(near.filter(b=>b.w>.4&&b.w<.55&&b.h<.06).length>=13,'peldaños');

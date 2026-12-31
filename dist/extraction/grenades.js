@@ -1,5 +1,5 @@
 // Fragmentation grenades: a fixed-step ballistic body with real bounces.
-import {localSolids,floorAt,lineClear,clamp,lowerBy} from './world.js?v=164';
+import {localSolids,floorAt,lineClear,clamp,lowerBy} from './world.js?v=165';
 export const FUSE=2.1,BLAST=5.6,DAMAGE=135,CARRY=4;
 const R=.07,G=15;
 export function throwFrom(p){

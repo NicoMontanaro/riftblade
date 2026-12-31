@@ -1,10 +1,10 @@
 // How a rifleman fights: he takes cover, leans out to fire short bursts, drops
 // to the ground in the open and works with the others. Everything here uses the
 // last position he saw, never the hidden player's current one.
-import {armOf,gapOf} from './cadence.js?v=164';
-import {blocked,clamp,norm,lineClear,lowerBy} from './world.js?v=164';
-import {raised} from './shield.js?v=164';
-import {below,DOWN} from './under.js?v=164';
+import {armOf,gapOf} from './cadence.js?v=165';
+import {blocked,clamp,norm,lineClear,lowerBy} from './world.js?v=165';
+import {raised} from './shield.js?v=165';
+import {below,DOWN} from './under.js?v=165';
 // Cover is measured from the floor he stands on, also in a tunnel.
 const ground=e=>below(e)?-DOWN:0;
 const TAU=2*Math.PI,range=(a,b,r)=>a+(b-a)*r();

@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as crew from '../dist/extraction/crew.js?v=164';
-import * as boat from '../dist/extraction/canoe.js?v=164';
-import {createActor,mapData,freshSave} from '../dist/extraction/world.js?v=164';
-import {updateNoise} from '../dist/extraction/stealth.js?v=164';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=164';
+import * as crew from '../dist/extraction/crew.js?v=165';
+import * as boat from '../dist/extraction/canoe.js?v=165';
+import {createActor,mapData,freshSave} from '../dist/extraction/world.js?v=165';
+import {updateNoise} from '../dist/extraction/stealth.js?v=165';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=165';
 const save=()=>crew.normalizeCrew({world:{clock:100,attack:null}}),mate=(s,i=0,x=0,z=0,gun)=>{const m=crew.ask(s,{from:'barrio',i,slim:i%2===1},{});if(gun)m.gun=gun;return Object.assign(crew.join(createActor(x,z),m),{ai:{path:[],nextPath:0,index:0}})};
 const foe=(x,z,ai={})=>Object.assign(createActor(x,z,true),{health:900,ai:{seen:false,memory:0,...ai}});
 const run=(e,o,t)=>{for(let i=0;i<t*60;i++)crew.tickMate(e,{foes:[],solids:[],dt:1/60,hot:false,fire(){},...o})};

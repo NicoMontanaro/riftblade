@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,createActor,blocked} from '../dist/extraction/world.js?v=164';
-import {makeNeighbors,tickNeighbor} from '../dist/extraction/neighbors.js?v=164';
-import * as daily from '../dist/extraction/daily.js?v=164';import * as L from '../dist/extraction/territory.js?v=164';
+import {mapData,createActor,blocked} from '../dist/extraction/world.js?v=165';
+import {makeNeighbors,tickNeighbor} from '../dist/extraction/neighbors.js?v=165';
+import * as daily from '../dist/extraction/daily.js?v=165';import * as L from '../dist/extraction/territory.js?v=165';
 const d=mapData({}),S=d.solids,crew=(id,level=3)=>{const place=L.placeOf(id);return [place,makeNeighbors({...place,level},3+level,S,createActor)]};
 const run=(place,a,secs,env,each)=>{for(let i=0;i<secs*60;i++)for(const e of a){const x=e.x,z=e.z,own=daily.tick(e,place,d,a,1/60,env);if(!own)tickNeighbor(e,S,1/60,!!env.danger);each?.(e,own,Math.hypot(e.x-x,e.z-z))}};
 test('en cada pueblo hay trabajo y descanso para todos los que vuelven',()=>{for(const p of L.places){const l=daily.around(d,p);assert.ok(l.length>=7&&l.filter(o=>o.act==='work').length>=5,p.id);assert.ok(l.some(o=>o.act==='sit'),p.id);assert.ok(!l.some(o=>/municion|canon|armero|guard/.test(o.kind+o.act)),p.id)}});

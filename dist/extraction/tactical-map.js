@@ -1,11 +1,11 @@
-import {waiting} from './stables.js?v=164';
-import {places} from './territory.js?v=164';
-import {verdict,hues,zoneDanger} from './danger.js?v=164';
-import {campSites} from './camps.js?v=164';
-import {beds} from './stealth.js?v=164';
-import {bounds} from './frontier.js?v=164';
-import {sample,NX,NZ,X0,Z0,DEEP} from './relief.js?v=164';
-import {refugeStations,refugeGate} from './safehouse.js?v=164';
+import {waiting} from './stables.js?v=165';
+import {places} from './territory.js?v=165';
+import {verdict,hues,zoneDanger} from './danger.js?v=165';
+import {campSites} from './camps.js?v=165';
+import {beds} from './stealth.js?v=165';
+import {bounds} from './frontier.js?v=165';
+import {sample,NX,NZ,X0,Z0,DEEP} from './relief.js?v=165';
+import {refugeStations,refugeGate} from './safehouse.js?v=165';
 // The radar turns with the player, like a compass in the hand; the big map stays
 // north-up. Tactical atlas: one cached raster for static geometry, then live markers.
 const groundColors={earth:'#3a4039',trail:'#77715f',paving:'#626963',asphalt:'#393f43',concrete:'#87908b',wood:'#6d6556',marble:'#8b8a7d',roadPaint:'#a6a7a0',ochre:'#b2a17b',cobble:'#7d7a72',gravel:'#6f6d64',soil:'#5a4a39',water:'#4a7286'};

@@ -1,6 +1,6 @@
 // All gear is fictional, and scarce equipment is committed when a raid starts.
 // State is deliberately local and compatible with the existing save format.
-import {imprint} from './excellence.js?v=164';
+import {imprint} from './excellence.js?v=165';
 export const gear={
  blade:{name:'Machete de campo',slot:'blade',rarity:'common',damage:43,desc:'Daño de hoja 43',free:true},
  ashblade:{name:'Machete Ceniza',slot:'blade',rarity:'rare',damage:57,desc:'Daño de hoja 57'},

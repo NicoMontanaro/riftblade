@@ -1,5 +1,5 @@
 // Menu navigation with a gamepad: spatial focus, held repeat and value changes.
-import {actionMap} from './gamepad.js?v=164';
+import {actionMap} from './gamepad.js?v=165';
 const FIRST=.38,NEXT=.12,DIRS=['up','down','left','right'];
 const byAction={torch:'up',bag:'down',grab:'left',map:'right'};
 export function padNav(){

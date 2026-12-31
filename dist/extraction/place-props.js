@@ -2,8 +2,8 @@
 // its sun once it is ours; rust and black for the occupier, an invented faction
 // whose only mark is the wire fence it puts around other people's land.
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
-import {places,MAST,mastAt} from './territory.js?v=164';
+import {softBox} from './forms.js?v=165';
+import {places,MAST,mastAt} from './territory.js?v=165';
 const W=512,H=320;
 function paint(draw){const c=document.createElement('canvas');c.width=W;c.height=H;draw(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
 function ours(g){

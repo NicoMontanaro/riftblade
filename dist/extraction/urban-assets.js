@@ -1,7 +1,7 @@
 import * as T from 'three';
-import {softBox} from './forms.js?v=164';
+import {softBox} from './forms.js?v=165';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {vehicleAssets} from './vehicles.js?v=164';
+import {vehicleAssets} from './vehicles.js?v=165';
 // Original mesh props. Shared material batches are instanced by 24m cell.
 export function urbanAssets(mats){
  const material=(c,r=.8,m=.05)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});

@@ -1,8 +1,8 @@
 // Boards at the way in to each place, on two posts by the side of the road, as
 // anybody finds them on arriving. Never over the door of somebody's house.
-import {zones,roads} from './expanse.js?v=164';
-import {mountedSign,signStyle} from './signage.js?v=164';
-import {basin,depthAt} from './relief.js?v=164';
+import {zones,roads} from './expanse.js?v=165';
+import {mountedSign,signStyle} from './signage.js?v=165';
+import {basin,depthAt} from './relief.js?v=165';
 export function placards({B,signs,solids,items,decor,keep=[]}){
  const out=[];
  for(const s of zones){const found=[];

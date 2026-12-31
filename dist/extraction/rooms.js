@@ -2,9 +2,9 @@
 // it: bunks in a row where the troop sleeps, a stove and a table where a family
 // ate, benches and vices in a workshop. Pure placement: nothing stands in front
 // of a door, a window or a stair, and nobody is ever walled in.
-import {built,stairs,openings,crates} from './buildings.js?v=164';
-import {spot} from './layout.js?v=164';
-import {mouthAt} from './under.js?v=164';
+import {built,stairs,openings,crates} from './buildings.js?v=165';
+import {spot} from './layout.js?v=165';
+import {mouthAt} from './under.js?v=165';
 // [width along the wall, depth, height]. The back is against the wall.
 export const sizes={
  cama:[1,2.05,.6],litera:[1,2.05,1.72],catre:[.8,1.95,.45],camilla:[1.3,2.05,1.0],baul:[.85,.5,.5],ropero:[1.15,.58,1.95],

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-const D='../dist/extraction/',[W,B,R,S,U,St]=await Promise.all(['world','buildings','rooms','signage','under','stables'].map(f=>import(D+f+'.js?v=164')));
+const D='../dist/extraction/',[W,B,R,S,U,St]=await Promise.all(['world','buildings','rooms','signage','under','stables'].map(f=>import(D+f+'.js?v=165')));
 const d=W.mapData({}),list=[...B.built],crates=[...B.crates],inside=(b,o)=>Math.abs(o.x-b.x)<b.w/2&&Math.abs(o.z-b.z)<b.d/2;
 test('ningún edificio queda sin oficio en ninguna planta',()=>{for(const b of list)for(let f=0;f<(b.hall?1:b.floors);f++)assert.ok(R.trades[R.tradeOf(b,f)],[b.x,b.z,f].join())});
 test('la escuela tiene pupitres, pizarrón, libros y luz',()=>{const b=list.find(b=>R.tradeOf(b,0)==='escuela'),n=k=>d.fittings.filter(o=>o.kind===k&&inside(b,o)).length;assert.ok(n('pupitre')>=6);for(const k of ['pizarra','biblioteca','escritorio','farol'])assert.ok(n(k)>=1,k)});

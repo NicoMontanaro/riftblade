@@ -1,6 +1,6 @@
-import {designedSkin,equipmentTemplate,newBlade,bladeKey,newGun,gunKey,fitParts,holds} from './field-design.js?v=164';
-import {agentReady,assembleAgent,wearLook} from './agent.js?v=164';
-import {fitGloves,withoutHands} from './gloves.js?v=164';
+import {designedSkin,equipmentTemplate,newBlade,bladeKey,newGun,gunKey,fitParts,holds} from './field-design.js?v=165';
+import {agentReady,assembleAgent,wearLook} from './agent.js?v=165';
+import {fitGloves,withoutHands} from './gloves.js?v=165';
 import * as T from 'three';
 export const pivots={body:[0,0,0],head:[0,1.56,0],armL:[-.3,1.45,0],foreL:[-.39,1.17,0],armR:[.3,1.45,0],foreR:[.39,1.17,0],thighL:[-.126,.96,0],shinL:[-.145,.52,-.005],thighR:[.126,.96,0],shinR:[.145,.52,-.005],footL:[-.15,.13,0],footR:[.15,.13,0],pelvis:[0,.96,0]};
 export const skinNames=['body','head','armL','foreL','armR','foreR','thighL','shinL','thighR','shinR','footL','footR','pelvis'];

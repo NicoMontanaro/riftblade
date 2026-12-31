@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';import test from 'node:test';
-import * as M from '../dist/extraction/militia.js?v=164';
-import {createActor,mapData,damage,blocked} from '../dist/extraction/world.js?v=164';
-import {configureEnemy,updateEnemy,defend} from '../dist/extraction/enemies.js?v=164';
+import * as M from '../dist/extraction/militia.js?v=165';
+import {createActor,mapData,damage,blocked} from '../dist/extraction/world.js?v=165';
+import {configureEnemy,updateEnemy,defend} from '../dist/extraction/enemies.js?v=165';
 import {encounterAt} from '../dist/extraction/encounters.js';
 const solids=mapData({}).solids,villager=(x,z)=>Object.assign(createActor(x,z),{villager:'pueblo',unarmed:true,weapon:'none',ai:{path:[],nextPath:0,index:0}});
 let s=11;const r=()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0)/4294967296;

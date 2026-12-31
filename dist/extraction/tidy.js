@@ -1,7 +1,7 @@
 // The last look round before anybody comes in. What somebody put down stands
 // clear of the walls, no crown comes in through a stable or a watchtower, and
 // no wire hangs over a hole in the ground.
-import {basin} from './relief.js?v=164';
+import {basin} from './relief.js?v=165';
 const loose={Fuel_Drum:[.62,.62],Fuel_Can:[.4,.4],SimReady_Crate:[1.2,1.2],SimReady_Box:[.7,.7],Camp_Barrel:[.62,.62],Camp_Pack:[.5,.5],Urban_Car:[2.1,4.5],Urban_Car_B:[2.1,4.5],Urban_Car_C:[2.1,4.5],Urban_Pickup:[2.1,4.9],Urban_Pickup_B:[2.1,4.9],War_Auto:[2.1,4.5],War_Cubiertas:[1.5,1.4],Camp_Sandbags:[2.2,.7]};
 export const isWall=b=>!b.hidden&&!b.terrain&&!b.ry&&!b.roof&&!b.shape&&!b.assetKey&&b.h>.7&&Math.min(b.w,b.d)<=.75&&Math.max(b.w,b.d)>.7&&/stucco|rubble|brick|siding|corrug|concrete|stone|cont/.test(b.m);
 const span=([w,d],yaw=0)=>{const c=Math.abs(Math.cos(yaw)),s=Math.abs(Math.sin(yaw));return [w*c+d*s,w*s+d*c]};

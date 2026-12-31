@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as land from '../dist/extraction/territory.js?v=164';
-import {gear,begin,room,settle,upgradeSave,blank} from '../dist/extraction/inventory.js?v=164';
-import {normalizePlus} from '../dist/extraction/upgrades.js?v=164';
-import {mapData,blocked,floorAt,createActor} from '../dist/extraction/world.js?v=164';
-import {route} from '../dist/extraction/enemies.js?v=164';
-import {chiefs} from '../dist/extraction/chiefs.js?v=164';
-import {basin,depthAt} from '../dist/extraction/relief.js?v=164';
-import {makeNeighbors,tickNeighbor} from '../dist/extraction/neighbors.js?v=164';
+import * as land from '../dist/extraction/territory.js?v=165';
+import {gear,begin,room,settle,upgradeSave,blank} from '../dist/extraction/inventory.js?v=165';
+import {normalizePlus} from '../dist/extraction/upgrades.js?v=165';
+import {mapData,blocked,floorAt,createActor} from '../dist/extraction/world.js?v=165';
+import {route} from '../dist/extraction/enemies.js?v=165';
+import {chiefs} from '../dist/extraction/chiefs.js?v=165';
+import {basin,depthAt} from '../dist/extraction/relief.js?v=165';
+import {makeNeighbors,tickNeighbor} from '../dist/extraction/neighbors.js?v=165';
 const {solids}=mapData(),fresh=world=>land.normalizeWorld({stock:{metal:0,circuits:0,supplies:0},world}),rng=n=>()=>(n=n*16807%2147483647)/2147483647;
 test('cada lugar tiene jefe y un mástil accesible y despejado',()=>{
  assert.equal(land.places.length,12);
