@@ -1,11 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as lens from '../dist/extraction/scope.js?v=161';
-import * as toss from '../dist/extraction/toss.js?v=161';
-import * as nade from '../dist/extraction/grenades.js?v=161';
-import {cameraPose} from '../dist/extraction/camera.js?v=161';
-import {createActor} from '../dist/extraction/world.js?v=161';
-import {fitWeapon} from '../dist/extraction/mods.js?v=161';
-import {gear} from '../dist/extraction/inventory.js?v=161';
+import * as lens from '../dist/extraction/scope.js?v=164';
+import * as toss from '../dist/extraction/toss.js?v=164';
+import * as nade from '../dist/extraction/grenades.js?v=164';
+import {cameraPose} from '../dist/extraction/camera.js?v=164';
+import {createActor} from '../dist/extraction/world.js?v=164';
+import {fitWeapon} from '../dist/extraction/mods.js?v=164';
+import {gear} from '../dist/extraction/inventory.js?v=164';
 const D=1/60,armed=()=>{const p=createActor(0,0);p.weapon='rifle';p.rifleId='yaguarete';p.gun='bolt';p.ammo=5;fitWeapon(p,gear.yaguarete,new Set());p.aiming=true;return p},run=(p,s)=>{for(let i=0;i<s*60;i++)lens.peer(p,D);return p};
 const at=(x,y,z,floor=true)=>({at:[x,y,z],floor}),fly=(g,solids=[])=>{while(g.fuse>0)nade.tickGrenade(g,D,solids);return g};
 test('contener el aire deja la mira quieta, se termina y hay que recuperarlo',()=>{
@@ -39,7 +39,7 @@ test('un tiro que la roza la detona, y se ve sólo a plena luz y fuera del pasto
 });
 test('la vista de la mira sigue saliendo del arma',()=>{const p=run(armed(),1),v=cameraPose(p,[]);assert.equal(v.glass,'poste');assert.equal(v.fov,14)});
 test('guardar en un puesto conserva las armas y el equipo puestos',async()=>{
- const inv=await import('../dist/extraction/inventory.js?v=161');
+ const inv=await import('../dist/extraction/inventory.js?v=164');
  const s={gear:{},stock:{metal:0,circuits:0,supplies:0}};inv.upgradeSave(s,{vanguard:1,fieldvest:1,ranger:1});
  const run=inv.begin(s),take=slot=>Object.keys(inv.gear).find(k=>!inv.gear[k].free&&inv.slotOf(inv.gear[k])===slot&&k!=='vanguard');
  assert.equal(run.equipped.rifle,'standard');
@@ -51,7 +51,7 @@ test('guardar en un puesto conserva las armas y el equipo puestos',async()=>{
  for(const slot of ['rifle','side','armor'])assert.equal(s.gear[worn[slot]],['fieldvest','ranger','vanguard'].includes(worn[slot])?1:0,slot);
 });
 test('caer sin rescate no convierte lo perdido en equipo propio',async()=>{
- const inv=await import('../dist/extraction/inventory.js?v=161');
+ const inv=await import('../dist/extraction/inventory.js?v=164');
  const s={gear:{},stock:{metal:0,circuits:0,supplies:0}};inv.upgradeSave(s,{});const run=inv.begin(s);
  const id=Object.keys(inv.gear).find(k=>!inv.gear[k].free&&inv.slotOf(inv.gear[k])==='rifle');run.equipped.rifle=id;
  inv.settle(s,run,false);assert.equal(s.loadout.rifle,'standard');assert.equal(s.gear[id],0);
@@ -61,7 +61,7 @@ test('las dos imágenes de la mira también renuevan los huesos',async()=>{
  for(const cam of ['zoom','eye'])assert.match(s,new RegExp('renderer\\.info\\.render\\.frame\\+\\+;[^\\n]*renderer\\.render\\(scene,'+cam+'\\)'));
 });
 test('un vigía que oyó algo y sigue de espaldas se puede degollar; si vio o pelea, no',async()=>{
- const H=await import('../dist/extraction/hostage.js?v=161');
+ const H=await import('../dist/extraction/hostage.js?v=164');
  const p=createActor(0,0),e=createActor(0,-1.2);Object.assign(p,{grounded:true,yaw:0});Object.assign(e,{enemy:true,health:60,yaw:0,ai:{seen:false,memory:3,heardOnly:true}});
  assert.equal(H.stealthTarget(p,[e],[]),e);
  e.yaw=Math.PI;assert.equal(H.stealthTarget(p,[e],[]),null,'de frente no');e.yaw=0;
@@ -69,7 +69,7 @@ test('un vigía que oyó algo y sigue de espaldas se puede degollar; si vio o pe
  e.ai.engaged=true;assert.equal(H.stealthTarget(p,[e],[]),null,'en combate no');e.ai.engaged=false;e.ai.heardOnly=false;assert.equal(H.stealthTarget(p,[e],[]),null,'si lo vio hace poco no');
 });
 test('quien sube agachado sale agachado de la escalera',async()=>{
- const L=await import('../dist/extraction/ladders.js?v=161');L.addLadder(900,900,1,3);
+ const L=await import('../dist/extraction/ladders.js?v=164');L.addLadder(900,900,1,3);
  for(const low of [true,false]){const p=createActor(900,900.5);Object.assign(p,{y:0,grounded:true,crouched:low});assert.ok(L.catchLadder(p,0,-1));for(let i=0;i<600&&p.ladder;i++)L.tickLadder(p,{z:-1},D);assert.equal(p.ladder,null);assert.equal(!!p.crouched,low)}
  L.ladders.delete('900,900');
 });

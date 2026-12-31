@@ -1,14 +1,14 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor,damage,mapData,tickActor,bodyTop,windowFor} from '../dist/extraction/world.js?v=161';
-import {updateEnemy,configureEnemy} from '../dist/extraction/enemies.js?v=161';
-import {specialize,craftFor,crafts,risen,canRaise,scareDog} from '../dist/extraction/specialists.js?v=161';
-import {raised,openUp,SHIELD} from '../dist/extraction/shield.js?v=161';
-import {openings} from '../dist/extraction/buildings.js?v=161';
+import {createActor,damage,mapData,tickActor,bodyTop,windowFor} from '../dist/extraction/world.js?v=164';
+import {updateEnemy,configureEnemy} from '../dist/extraction/enemies.js?v=164';
+import {specialize,craftFor,crafts,risen,canRaise,scareDog} from '../dist/extraction/specialists.js?v=164';
+import {raised,openUp,SHIELD} from '../dist/extraction/shield.js?v=164';
+import {openings} from '../dist/extraction/buildings.js?v=164';
 import {registerHooks} from 'node:module';
 registerHooks({resolve(n,c,next){return n==='three'?{url:new URL('../dist/vendor/three.module.js',import.meta.url).href,shortCircuit:true}:next(n,c)}});
 const T=await import('three');
-const {loadGuns}=await import('./ayuda/armas.mjs');const {setGuns,newGun,fitParts,holds}=await import('../dist/extraction/field-design.js?v=161');
-const {grips}=await import('../dist/extraction/hands.js?v=161');
+const {loadGuns}=await import('./ayuda/armas.mjs');const {setGuns,newGun,fitParts,holds}=await import('../dist/extraction/field-design.js?v=164');
+const {grips}=await import('../dist/extraction/hands.js?v=164');
 const at=(x,z,craft,o={})=>{const e=configureEnemy(createActor(x,z,true),0,()=>.5);Object.assign(e,{weapon:'rifle',role:'raider',level:1,yaw:0},o);return craft?specialize(e,craft):e};
 const player=(x=0,z=0)=>createActor(x,z);
 const run=(e,p,t,others=[e],actions={},solids=[])=>{for(let i=0;i<t*60;i++)updateEnemy(e,p,solids,others,1/60,actions,()=>.5)};
@@ -56,7 +56,7 @@ test('hay ventanas abiertas registradas y un soldado puede pasar por ellas',()=>
  assert.ok(ok>n*.6,ok+' de '+n);
 });
 test('linterna apagada de noche: de lejos no te ven; prendida, o disparando, sí',async()=>{
- const W=await import('../dist/extraction/weather.js?v=161');
+ const W=await import('../dist/extraction/weather.js?v=164');
  assert.ok(!W.torchOn({health:9},.9,'off'));assert.ok(W.torchOn({health:9,duck:1},.9,'on'));assert.ok(!W.torchOn({health:9,duck:1},.9,'auto'));assert.ok(!W.torchOn({health:9},0,'on'));
  assert.equal(W.shadeOf({},.9,true),0);assert.equal(W.shadeOf({reveal:1},.9,false),0);assert.equal(W.shadeOf({},.9,false),1);assert.equal(W.shadeOf({},.1,false),0);
  const seen=(d,o)=>{const e=at(0,-d),p=Object.assign(player(),o);e.yaw=Math.PI;e.ai.index=1;let s=false;for(let i=0;i<90&&!s;i++){updateEnemy(e,p,[],[e],1/60,{},()=>.5);s=e.ai.seen}return s};

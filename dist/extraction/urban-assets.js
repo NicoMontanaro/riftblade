@@ -1,6 +1,7 @@
 import * as T from 'three';
+import {softBox} from './forms.js?v=164';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {vehicleAssets} from './vehicles.js?v=161';
+import {vehicleAssets} from './vehicles.js?v=164';
 // Original mesh props. Shared material batches are instanced by 24m cell.
 export function urbanAssets(mats){
  const material=(c,r=.8,m=.05)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
@@ -8,7 +9,7 @@ export function urbanAssets(mats){
  const groups={};
  function builder(){let parts=new Map();return {
    add(g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0){g.rotateX(rx);g.rotateY(ry);g.rotateZ(rz);g.translate(x,y,z);if(g.index){let a=g.toNonIndexed();g.dispose();g=a}if(!g.attributes.uv)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));if(!parts.has(m))parts.set(m,[]);parts.get(m).push(g);return g},
-   box(m,w,h,d,x,y,z,rx=0,ry=0,rz=0){return this.add(new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz)},
+   box(m,w,h,d,x,y,z,rx=0,ry=0,rz=0){return this.add(softBox(w,h,d),m,x,y,z,rx,ry,rz)},
    cyl(m,r1,r2,h,x,y,z,rx=0,ry=0,rz=0,n=12){return this.add(new T.CylinderGeometry(r1,r2,h,n),m,x,y,z,rx,ry,rz)},
    done(){let group=new T.Group();for(let [m,arr] of parts){let g=mergeGeometries(arr);arr.forEach(a=>a.dispose());if(g)group.add(new T.Mesh(g,m))}return group}
  }}

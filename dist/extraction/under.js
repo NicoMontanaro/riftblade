@@ -2,7 +2,7 @@
 // one height per spot; here a few rooms lie below it, each covered by a slab.
 // A place is here for a reason: neighbours hid in the cellar, smugglers dug the
 // tunnel. Rules and building only; game.js moves the player and the people.
-import {JAIL,FUEL} from './cellars.js?v=161';
+import {JAIL,FUEL} from './cellars.js?v=164';
 export const DOWN=2.7,STAIRS=10;
 // Rooms and mouths are [x0, x1, z0, z1] on whole metres. The stair of a mouth
 // climbs towards "dir" along z.
@@ -55,7 +55,7 @@ export function tickPower(q,foes,dt,fit=()=>true){
  if((q.look+=dt)<POWER.fix)return [];q.on=true;q.who=null;e.ai.memory=0;return [['fixed',e]];
 }
 // ------------------------------------------------------------------ the light
-export const lamps={tunel:[[-40.6,-.86,-264.4],[-20.6,-.80,-264.5]],calabozo:[[223.8,-.84,-51.6]],bodega:[[4,-.84,185],[-2.2,-.84,185.6]]};
+export const lamps={sotano:[[-11.4,-.84,-123]],tunel:[[-40.6,-.86,-264.4],[-20.6,-.80,-264.5]],calabozo:[[223.8,-.84,-51.6]],bodega:[[4,-.84,185],[-2.2,-.84,185.6]]};
 export const low=Object.values(lamps).flat();
 export const whole=(q,l)=>!q?.broken?.includes(l);
 export const lampsOn=q=>[...low,...(q?.on===false?[]:SHED.lamps)].filter(l=>whole(q,l));
@@ -90,7 +90,7 @@ function openPaving(items){
  }
 }
 const look={sotano:{wall:'rubble',floor:'cobble',roof:'wood'},tunel:{wall:'rubble',floor:'stone',roof:'wood'},calabozo:{wall:'brick',floor:'stone',roof:'wood'},bodega:{wall:'rubble',floor:'stone',roof:'wood'}};
-export function populateUnder(B,decor,items){
+export function populateUnder(B,decor,items,fittings=[]){
  openPaving(items);
  for(let i=decor.length-1;i>=0;i--)if(decor[i][2]>-1&&mouthAt(decor[i][1],decor[i][3],1.3))decor.splice(i,1);
  const box=(x,y,z,w,h,d,m,solid=true)=>B(x,y,z,w,h,d,m,solid),rect=([a,b,c,d],y,h,m,solid)=>box((a+b)/2,y,(c+d)/2,b-a,h,d-c,m,solid);
@@ -112,20 +112,21 @@ export function populateUnder(B,decor,items){
   }
  }
  const hid=(...a)=>{box(...a).hidden=true},F=-DOWN,D=(k,x,z,r=0,y=F)=>decor.push([k,x,y,z,r]);
- const table=(x,z,w,d)=>{box(x,F+.74,z,w,.07,d,'wood',false);for(const a of [-1,1])for(const b of [-1,1])box(x+a*(w/2-.08),F+.35,z+b*(d/2-.08),.08,.7,.08,'wood',false);hid(x,F+.39,z,w,.78,d,'wood')};
- const shelf=(x,z,w,d)=>{for(const h of [.12,.68,1.24,1.8])box(x,F+h,z,w,.05,d,'wood',false);for(const a of [-1,1])for(const b of [-1,1])box(x+a*(w/2-.04),F+.92,z+b*(d/2-.04),.07,1.84,.07,'wood',false);hid(x,F+.92,z,w,1.84,d,'wood')};
- const cot=(x,z,w,d)=>{box(x,F+.22,z,w,.1,d,'wood',false);box(x,F+.33,z,w-.08,.13,d-.08,'contSand',false);hid(x,F+.2,z,w,.4,d,'wood')};
+ // The pieces are the same a house has, drawn by fitting-props; the boxes only stop.
+ const fit=(kind,x,z,yaw=0,form)=>fittings.push({kind,x,y:F,z,yaw,inside:true,under:true,...(form?{form}:{})});
+ const table=(x,z,w,d)=>{fit('mesa_sotano',x,z,0,[w,d]);hid(x,F+.39,z,w,.78,d,'wood')};
+ // Racks with their back to the wall they stand on: "yaw" is where they look.
+ const shelf=(x,z,w,d,yaw)=>{const L=Math.max(w,d),n=Math.max(1,Math.floor(L/1.45));for(let k=0;k<n;k++){const t=((k+.5)/n-.5)*L;fit('estante',x+(w>d?t:0),z+(w>d?0:t),yaw)}hid(x,F+.92,z,w,1.84,d,'wood')};
+ const cot=(x,z,w,d)=>{fit('catre',x,z);hid(x,F+.2,z,w,.4,d,'wood')};
  const beams=(a,b,z0,z1,step)=>{for(let x=a;x<=b;x+=step){box(x,-.39,(z0+z1)/2,.2,.18,z1-z0-.6,'wood',false);for(const z of [z0+.38,z1-.38])box(x,F/2-.2,z,.17,-F-.5,.15,'wood',false)}};
  // The cellar: whoever waited for the patrols to go by slept, ate and drew here.
- shelf(-15.42,-122.6,.46,3.4);shelf(-11.2,-119.55,2.6,.42);cot(-8.85,-125.4,.95,2.1);cot(-8.85,-122.6,.95,2.1);table(-11.6,-122.2,1.6,.9);
- // Jars, tins and what was left of the food.
- const jars=(x,z,w,d)=>{for(const [i,h] of [.12,.68,1.24].entries())for(let k=0;k<5;k++){const t=(k+.5)/5-.5+(i%2?.05:-.03),big=(k*3+i)%4===0,s=big?.26:.13,H=big?.22:.19;box(x+(w>d?t*(w-.3):0),F+h+.025+H/2,z+(w>d?0:t*(d-.3)),s,H,s,big?'wood':['teal','ochre','cream'][(k+i)%3],false)}};
- jars(-15.42,-122.6,.46,3.4);jars(-11.2,-119.55,2.6,.42);jars(-41,-267.55,3,.42);
+ shelf(-15.42,-122.6,.46,3.4,Math.PI/2);shelf(-11.2,-119.55,2.6,.42,Math.PI);cot(-8.85,-125.4,.95,2.1);cot(-8.85,-122.6,.95,2.1);table(-11.6,-122.2,1.6,.9);
  D('Camp_Barrel',-15.3,-120.0);D('Camp_Bedroll',-12.6,-125.6,1.5);D('SimReady_Box',-14.3,-119.8,.3);D('Camp_Pack',-9.9,-119.8,.5);hid(-15.3,F+.45,-120,.6,.9,.6,'metal');
  for(const x of [-14.6,-12,-9.4])box(x,-.39,-123,.2,.18,7.4,'wood',false);
+ fit('taburete',-12.7,-122.9);fit('taburete',-10.5,-121.6);fit('barriles',-10.2,-126.35);hid(-10.2,F+.47,-126.35,1.3,.94,.66,'metal');
  // The tunnel: props every few metres and the smugglers' store half way.
  beams(-49,-45.5,-266,-263,3.4);beams(-35.4,-18.2,-266,-263,3.44);beams(-42.6,-38.4,-268,-261,2.1);
- table(-39.2,-263.4,1.3,.8);box(-39.2,F+.22,-262.5,.42,.44,.42,'wood',false);cot(-37.9,-266.4,.95,2.1);shelf(-41,-267.55,3,.42);
+ table(-39.2,-263.4,1.3,.8);box(-39.2,F+.22,-262.5,.42,.44,.42,'wood',false);cot(-37.9,-266.4,.95,2.1);shelf(-41,-267.55,3,.42,0);
  for(const [x,z] of [[-43.1,-267.1],[-37.9,-261.9]]){D('SimReady_Crate',x,z,0);hid(x,F+.55,z,1.1,1.1,1.1,'wood')}D('Camp_Barrel',-41.9,-261.8);hid(-41.9,F+.45,-261.8,.6,.9,.6,'metal');
  // Somebody's hut stood over the outer mouth: that is why nobody looks there.
  D('War_Muro',-51,-261.9,0,.02);box(-51,.7,-263.9,3.2,1.4,.4,'rubble');D('Weather_Rubble',-48.6,-261,.6,.03);for(const [x,z] of [[-53.4,-261.5],[-53.2,-258.6],[-48.7,-257.6]])D('Frontier_Shrub',x,z,x,0);
@@ -135,13 +136,14 @@ export function populateUnder(B,decor,items){
  {const {x,z,w}=JAIL.gate,[a,b,c,d]=JAIL.cell,H=-F-.36,bar=k=>box(x,F+H/2,k,.045,H,.045,'metal');for(let k=c+.36;k<d-.3;k+=.19)if(Math.abs(k-z)>w/2)bar(k);for(const s of [-1,1])box(x,F+H/2,z+s*(w/2+.03),.09,H,.09,'metal');
   for(const y of [F+.06,F+H-.04])for(const [k,l] of [[c+.3,z-w/2],[z+w/2,d-.3]])box(x,y,(k+l)/2,.06,.06,l-k,'metal',false);Object.assign(box(x,F+H/2,z,.08,H,w,'metal'),{hidden:true,plug:'celda'});
   cot(a+.85,c+1.4,.95,2.1);box(JAIL.spot[0]-.06,F+.22,JAIL.spot[1],.44,.44,.50,'wood',false);box(a+.55,F+.17,d-.6,.34,.34,.34,'wood');}
- table(222.9,-48,1.3,.8);box(223.4,F+.22,-49.5,.42,.44,.42,'wood',false);shelf(224.2,-54.45,2.6,.42);jars(224.2,-54.45,2.6,.42);
- D('SimReady_Crate',227.2,-51.2,0);hid(227.2,F+.55,-51.2,1.1,1.1,1.1,'wood');D('SimReady_Crate',224.7,-52.9,0);hid(224.7,F+.55,-52.9,1.1,1.1,1.1,'wood');
+ table(222.9,-48,1.3,.8);box(223.4,F+.22,-49.5,.42,.44,.42,'wood',false);shelf(224.2,-54.45,2.6,.42,0);
+ D('SimReady_Crate',226.9,-51.2,0);hid(226.9,F+.55,-51.2,1.1,1.1,1.1,'wood');D('SimReady_Crate',224.7,-52.9,0);hid(224.7,F+.55,-52.9,1.1,1.1,1.1,'wood');
  for(const k of [-53.6,-51.2,-48.6])box(221.5,-.39,k,12.4,.18,.2,'wood',false);
  // The boat shed's store: fuel along one wall, gear and planks to hide behind.
- for(const [x,z] of FUEL.drums)hid(x,F+.45,z,.62,.9,.62,'metal');box(-1.2,F+.22,187.7,.42,.44,.42,'wood',false);shelf(2.6,188.5,3,.42);jars(2.6,188.5,3,.42);
+ for(const [x,z] of FUEL.drums)hid(x,F+.45,z,.62,.9,.62,'metal');box(-1.2,F+.22,187.7,.42,.44,.42,'wood',false);shelf(2.6,188.5,3,.42,Math.PI);
  for(const [x,z] of [[1.2,184.6],[-1.3,185.7],[6.2,185.2]]){D('SimReady_Crate',x,z,0);hid(x,F+.55,z,1.1,1.1,1.1,'wood')}for(let k=0;k<5;k++)box(-3.4+k*.03,F+.05+k*.09,188.2,3.6,.08,.55-(k%2)*.06,'wood',false);hid(-3.4,F+.24,188.2,3.6,.48,.6,'wood');
  for(const k of [-4,-.6,2.8])box(k,-.39,185,.2,.18,7.4,'wood',false);
+ fit('bolsas',-5.1,183.4,Math.PI/2);hid(-5.1,F+.47,183.4,.84,.94,1.28,'wood');fit('remos',-3.2,181.6);fit('redes',.4,181.62);
  // Racks in the shed: lanes to keep out of sight, once it is dark.
  for(const [x,z,d] of [[112.6,-133.4,5.4],[114.9,-134.2,3.6],[125.9,-131.4,4.6]]){for(const h of [.14,.95,1.76])box(x,h,z,.95,.06,d,'metal',false);for(const a of [-1,1])for(const b of [-1,0,1])box(x+a*.43,1.1,z+b*(d/2-.05),.07,2.2,.07,'metal',false);const s=box(x,1.1,z,.95,2.2,d,'metal');s.hidden=true;for(let k=0,y=.2;k<4;k++)D('SimReady_Box',x+(k%2?.12:-.1),z-d/2+.6+k*(d-1.2)/3,k,k%2?.98:.17)}
 }

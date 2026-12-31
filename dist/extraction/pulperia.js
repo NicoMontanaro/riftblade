@@ -1,8 +1,8 @@
 // The pulpería at the end of the road from La Estancia: a counter, two tables
 // and somebody with a guitar at dusk. Both sides leave it alone, so it is open
 // from the first day. Pure data and rules; pulperia-props.js dresses it.
-import {kit} from './buildings.js?v=161';
-import {hourAt} from './weather.js?v=161';
+import {kit} from './buildings.js?v=164';
+import {hourAt} from './weather.js?v=164';
 export const ID='pulperia',NAME='PULPERÍA DEL CAMINO',X=-58,Z=16,W=9.4,D=6.4,FLOOR=.07;
 export const inside=(x,z)=>Math.abs(x-X)<8&&z>Z-6&&z<Z+11;
 export const keeper={x:X+.6,z:14.15,yaw:Math.PI,title:'Braulio Acosta',trade:'Pulpero'};

@@ -1,12 +1,13 @@
 // Camp props built once and instanced: canvas, rope, timber, sacking and stone.
 import * as T from 'three';
+import {softBox} from './forms.js?v=164';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 function weave(base,dirt){
  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');let s=4271;const r=()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0)/4294967296;
  g.fillStyle=base;g.fillRect(0,0,256,256);
- for(let i=0;i<38;i++){const x=r()*256,y=r()*256,q=18+r()*52,a=g.createRadialGradient(x,y,1,x,y,q);a.addColorStop(0,dirt);a.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=.10+r()*.13;g.fillStyle=a;g.fillRect(0,0,256,256)}
- g.globalAlpha=.10;for(let i=0;i<256;i+=2){g.fillStyle=i%4?'#000':'#fff';g.fillRect(i,0,1,256);g.fillRect(0,i,256,1)}
- g.globalAlpha=.32;g.fillStyle='#1b1a14';g.fillRect(0,126,256,2);g.fillRect(126,0,2,256);g.globalAlpha=1;
+ for(let i=0;i<38;i++){const x=r()*256,y=r()*256,q=18+r()*52,a=g.createRadialGradient(x,y,1,x,y,q);a.addColorStop(0,dirt);a.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=.10+r()*.13;g.fillStyle=a;for(const u of [-256,0,256])for(const v of [-256,0,256]){g.save();g.translate(u,v);g.fillRect(x-q,y-q,q*2,q*2);g.restore()}}
+ g.globalAlpha=.045;for(let i=0;i<256;i+=2){g.fillStyle=i%4?'#000':'#fff';g.fillRect(i,0,1,256);g.fillRect(0,i,256,1)}
+ g.globalAlpha=.20;g.fillStyle='#1b1a14';g.fillRect(0,126,256,2);g.globalAlpha=1;
  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
 }
 export function campAssets(mats){
@@ -15,7 +16,7 @@ export function campAssets(mats){
  const plank=mats.wood||bark,V=(...a)=>new T.Vector3(...a);
  const group=parts=>{const o=new T.Group(),by=new Map();for(const [m,g] of parts){const n=g.index?g.toNonIndexed():g;if(!by.has(m))by.set(m,[]);by.get(m).push(n)}for(const [m,l] of by)o.add(new T.Mesh(mergeGeometries(l),m));return o};
  const rod=(a,b,r=.02,r2=r,n=7)=>{const p=V(...a),q=V(...b),d=q.clone().sub(p),g=new T.CylinderGeometry(r2,r,d.length(),n);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));g.translate(...p.add(q).multiplyScalar(.5).toArray());return g};
- const box=(w,h,d,x,y,z,ry=0)=>{const g=new T.BoxGeometry(w,h,d);g.rotateY(ry);g.translate(x,y,z);return g};
+ const box=(w,h,d,x,y,z,ry=0)=>{const g=softBox(w,h,d);g.rotateY(ry);g.translate(x,y,z);return g};
  // Cloth panel between four corners, sagging towards its middle.
  const cloth=(a,b,c,d,sag=.07,n=9)=>{const g=new T.PlaneGeometry(1,1,n,n),p=g.attributes.position,uv=g.attributes.uv,A=V(...a),B=V(...b),C=V(...c),D=V(...d),w=A.distanceTo(B),h=A.distanceTo(D);
   for(let i=0;i<p.count;i++){const u=uv.getX(i),v=uv.getY(i),q=A.clone().lerp(B,u).lerp(D.clone().lerp(C,u),v);q.y-=sag*16*u*(1-u)*v*(1-v)+.012*Math.sin(u*23)*Math.sin(v*3.14);p.setXYZ(i,q.x,q.y,q.z);uv.setXY(i,u*w*.6,v*h*.6)}g.computeVertexNormals();return g};
@@ -40,10 +41,13 @@ export function campAssets(mats){
  const tarp=(w,l,h0,h1)=>[[canvasMat,cloth([-w/2,h0,-l/2],[w/2,h0,-l/2],[w/2,h1,l/2],[-w/2,h1,l/2],.13)],...[-1,1].flatMap(s=>[[bark,rod([s*w/2,0,l/2],[s*w/2,h1+.08,l/2],.028)],[bark,rod([s*w/2,0,-l/2],[s*w/2,h0+.08,-l/2],.028)],[rope,rod([s*w/2,h1,l/2],[s*(w/2+.4),.02,l/2+.75],.007)]])];
  const target=[[bark,rod([0,0,0],[0,1.72,0],.045)],[bark,rod([-.42,1.32,0],[.42,1.32,0],.034)],[sack,lump(.46,.72,.30,0,1.10,0,0,4)],[sack,lump(.25,.29,.25,0,1.60,0,0,7)],[rope,(()=>{const g=new T.TorusGeometry(.20,.017,6,16);g.rotateX(Math.PI/2);g.scale(1.16,1,.80);g.translate(0,.98,0);return g})()]];
  const table=[[plank,box(1.5,.05,.85,0,.80,0)],...[-1,1].flatMap(s=>[-1,1].map(t=>[bark,rod([s*.66,0,t*.34],[s*.62,.79,t*.32],.028)])),[paper,box(.74,.006,.52,-.12,.829,.02,.12)],[paper,box(.3,.007,.2,.46,.83,-.14,-.4)],[iron,rod([.42,.83,.22],[.42,1.03,.22],.05,.035)],[iron,box(.22,.13,.15,-.60,.89,-.24)]];
+ // Low fence: stakes and what was cut from the scrub, woven between them.
+ const cerca=[];for(let i=0;i<5;i++)cerca.push([bark,rod([-1.15+i*.575,-.05,.02*Math.sin(i*3)],[-1.15+i*.575+.04*Math.sin(i*5),.92+.1*Math.sin(i*4),0],.032,.026)]);
+ for(let r=0;r<7;r++)for(let i=0;i<4;i++){const x=-1.15+i*.575,s=(i+r)%2?1:-1;cerca.push([r%3?bark:cut,rod([x-.06,.12+r*.105+.02*Math.sin(i*7+r),s*.035],[x+.635,.12+r*.105+.03*Math.sin(i*5+r*2),-s*.035],.017,.012,6)])}
  // Trodden earth that fades into the surrounding field.
  const gc=document.createElement('canvas');gc.width=gc.height=256;{const g=gc.getContext('2d');let s=977;const r=()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0)/4294967296;for(let i=0;i<420;i++){const a=r()*6.283,q=Math.sqrt(r())*84,x=128+Math.cos(a)*q,y=128+Math.sin(a)*q,w=12+r()*26,v=Math.round(r()*26),d=g.createRadialGradient(x,y,0,x,y,w);d.addColorStop(0,`rgba(${104+v},${88+v},${66+v},.20)`);d.addColorStop(1,`rgba(${104+v},${88+v},${66+v},0)`);g.fillStyle=d;g.fillRect(0,0,256,256)}for(let i=0;i<900;i++){const a=r()*6.283,q=Math.sqrt(r())*92;g.fillStyle=r()<.5?'rgba(58,48,36,.45)':'rgba(150,136,110,.38)';g.fillRect(128+Math.cos(a)*q,128+Math.sin(a)*q,1+r()*1.6,1+r()*1.6)}}
  const gt=new T.CanvasTexture(gc);gt.colorSpace=T.SRGBColorSpace;gt.anisotropy=4;const ground=new T.PlaneGeometry(15,15);ground.rotateX(-Math.PI/2);const dirt=new T.MeshStandardMaterial({map:gt,transparent:true,depthWrite:false,roughness:1,polygonOffset:true,polygonOffsetFactor:-1});
- const models={Camp_Ground:[[dirt,ground]],Camp_Tent:tent(1.95,2.45,1.55),Camp_Fire:fire,Camp_Log:log,Camp_Stump:stump,Camp_Bedroll:bed,Camp_Pack:pack,Camp_Sandbags:bags,Camp_Barrel:barrel,Camp_Tarp:tarp(2.7,2.2,1.05,1.75),Camp_Command:tarp(4.8,3.8,2.35,2.6),Camp_Target:target,Camp_Table:table};
+ const models={Camp_Ground:[[dirt,ground]],Camp_Tent:tent(1.95,2.45,1.55),Camp_Fire:fire,Camp_Log:log,Camp_Stump:stump,Camp_Bedroll:bed,Camp_Pack:pack,Camp_Sandbags:bags,Camp_Barrel:barrel,Camp_Tarp:tarp(2.7,2.2,1.05,1.75),Camp_Command:tarp(4.8,3.8,2.35,2.6),Camp_Target:target,Camp_Table:table,Camp_Cerca:cerca};
  return Object.fromEntries(Object.entries(models).map(([k,v])=>[k,group(v)]));
 }
 // Flames, smoke and one shared light that follows the nearest burning fire.

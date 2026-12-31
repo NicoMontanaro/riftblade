@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+const D='../dist/extraction/',[W,B,R,S,U,St]=await Promise.all(['world','buildings','rooms','signage','under','stables'].map(f=>import(D+f+'.js?v=164')));
+const d=W.mapData({}),list=[...B.built],crates=[...B.crates],inside=(b,o)=>Math.abs(o.x-b.x)<b.w/2&&Math.abs(o.z-b.z)<b.d/2;
+test('ningún edificio queda sin oficio en ninguna planta',()=>{for(const b of list)for(let f=0;f<(b.hall?1:b.floors);f++)assert.ok(R.trades[R.tradeOf(b,f)],[b.x,b.z,f].join())});
+test('la escuela tiene pupitres, pizarrón, libros y luz',()=>{const b=list.find(b=>R.tradeOf(b,0)==='escuela'),n=k=>d.fittings.filter(o=>o.kind===k&&inside(b,o)).length;assert.ok(n('pupitre')>=6);for(const k of ['pizarra','biblioteca','escritorio','farol'])assert.ok(n(k)>=1,k)});
+test('las casas tienen cuartos de verdad, con vano y muebles adentro',()=>{const homes=list.filter(b=>!b.hall&&!b.rooms&&b.w>9.5&&b.d>7.5&&/casa|familia|costurera|fonda/.test(R.tradeOf(b,0)));assert.ok(homes.length>8);for(const b of homes)assert.ok(d.fittings.filter(o=>o.kind==='vano'&&inside(b,o)&&o.y<1).length>=1,[b.x,b.z].join())});
+test('las cortinas y las vigas no son un obstáculo',()=>{for(const k of ['cortina','viga'])assert.ok(!R.sizes[k])});
+test('cada negocio tiene su cartel a la vista',()=>{for(const b of list){const t=R.boardOf(b);if(!t)continue;const s=d.signs.find(s=>s[0]===t&&Math.hypot(s[1]-b.x,s[3]-b.z)<Math.max(b.w,b.d)*.7+3);assert.ok(s&&S.mountedSign(s,d.items),t)}assert.ok(d.signs.some(s=>s[0]==='PUESTO DEL CAMINO'))});
+test('cada contenedor tiene su herraje',()=>{assert.ok(crates.length>20);assert.equal(d.fittings.filter(o=>o.kind==='contenedor').length,crates.length)});
+test('en cada sótano hay muebles y las caballerizas son cinco',()=>{for(const p of U.places)assert.ok(d.fittings.filter(o=>o.under&&U.placeUnder(o.x,o.z)===p).length>=2,p.id);assert.equal(St.stables.filter(s=>!s.of).length,5)});

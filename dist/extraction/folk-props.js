@@ -1,13 +1,14 @@
 // What makes a neighbour recognisable from afar: a name over the head, a gold
 // mark when there is something to talk about, and the tools of the trade.
 import * as T from 'three';
-import {folkOf} from './folk.js?v=161';
+import {softBox} from './forms.js?v=164';
+import {folkOf} from './folk.js?v=164';
 const label=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}))};
 export function plate(f){const s=label(512,112,(g,w)=>{g.textAlign='center';g.lineWidth=8;g.strokeStyle='#101a18d0';g.font='700 46px system-ui';g.strokeText(f.name,w/2,50);g.fillStyle='#f4f1e4';g.fillText(f.name,w/2,50);g.font='600 32px system-ui';g.strokeText(f.trade,w/2,94);g.fillStyle='#ffd37c';g.fillText(f.trade,w/2,94)});s.scale.set(1.5,.33,1);return s}
 export function mark(text,color){const s=label(96,96,g=>{g.translate(48,48);g.rotate(Math.PI/4);g.fillStyle='#101a18';g.fillRect(-32,-32,64,64);g.fillStyle=color;g.fillRect(-27,-27,54,54);g.rotate(-Math.PI/4);g.fillStyle='#1b1509';g.font='900 46px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(text,0,3)});s.scale.set(.42,.42,1);return s}
 export function folkProps(scene){
  const wood=new T.MeshStandardMaterial({color:0x6d4b30,roughness:.9}),iron=new T.MeshStandardMaterial({color:0x4b4f4c,roughness:.6,metalness:.55}),cloth=new T.MeshStandardMaterial({color:0xb9b29c,roughness:.95}),red=new T.MeshStandardMaterial({color:0xa23a2c,roughness:.85}),ember=new T.MeshStandardMaterial({color:0x331008,emissive:0xff6a1f,emissiveIntensity:1.6}),blue=new T.MeshStandardMaterial({color:0x4f7391,roughness:.8});
- const box=(g,m,w,h,d,x,y,z,ry=0,rz=0)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.set(0,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o)},cyl=(g,m,r,h,x,y,z,rx=0,rz=0)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,h,12),m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.castShadow=true;g.add(o)};
+ const box=(g,m,w,h,d,x,y,z,ry=0,rz=0)=>{const o=new T.Mesh(softBox(w,h,d),m);o.position.set(x,y,z);o.rotation.set(0,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o)},cyl=(g,m,r,h,x,y,z,rx=0,rz=0)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,h,12),m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.castShadow=true;g.add(o)};
  const table=g=>{box(g,wood,1.3,.06,.6,0,.78,0);for(const x of [-.56,.56])for(const z of [-.22,.22])box(g,wood,.06,.76,.06,x,.38,z)};
  const kits={
   marks(g){box(g,wood,.05,1.5,.05,0,.75,0);box(g,cloth,.7,.5,.03,0,1.25,.03,0,.04);cyl(g,cloth,.16,.45,.45,.16,.1,0,1.5)},

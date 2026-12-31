@@ -1,19 +1,19 @@
 // Enemy locomotion and perception are separate from the player's arcade controller.
-import {floorAt,lowerBy,blocked,clamp,norm,lineClear,tickActor,canAct,windowFor} from './world.js?v=161';
-import {knockdown,tickDown} from './knockdown.js?v=161';
-import {worldHit} from './camera.js?v=161';
-import {basin,DEEP} from './relief.js?v=161';
-import {pitAt,below,storey} from './under.js?v=161';
-import {burrow,guide} from './burrow.js?v=161';
-import {bounds} from './frontier.js?v=161';
-import {study} from './guise.js?v=161';
-import {bladeGuard,lunge} from './chiefs.js?v=161';
-import {updateSentry} from './sentries.js?v=161';
-import {fight,REACH,reachOf} from './tactics.js?v=161';
-import {climb,indoors,hunting} from './squad.js?v=161';
-import {updateDog,updateSniper,tend} from './specialists.js?v=161';
-import {raised,SHIELD} from './shield.js?v=161';
-import {press} from './breacher.js?v=161';
+import {floorAt,lowerBy,blocked,clamp,norm,lineClear,tickActor,canAct,windowFor} from './world.js?v=164';
+import {knockdown,tickDown} from './knockdown.js?v=164';
+import {worldHit} from './camera.js?v=164';
+import {basin,DEEP} from './relief.js?v=164';
+import {pitAt,below,storey} from './under.js?v=164';
+import {burrow,guide} from './burrow.js?v=164';
+import {bounds} from './frontier.js?v=164';
+import {study} from './guise.js?v=164';
+import {bladeGuard,lunge} from './chiefs.js?v=164';
+import {updateSentry} from './sentries.js?v=164';
+import {fight,REACH,reachOf} from './tactics.js?v=164';
+import {climb,indoors,hunting} from './squad.js?v=164';
+import {updateDog,updateSniper,tend} from './specialists.js?v=164';
+import {raised,SHIELD} from './shield.js?v=164';
+import {press} from './breacher.js?v=164';
 const TAU=2*Math.PI,range=(a,b,r)=>a+(b-a)*r(),angle=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 const direction=(dx,dz)=>Math.atan2(dx,-dz);
 export function turnToward(yaw,target,max){return yaw+clamp(angle(yaw,target),-max,max)}
@@ -22,7 +22,7 @@ export function configureEnemy(e,i=0,r=Math.random){
  return e;
 }
 // Ground-level navigation grid shared by all enemies, rebuilt only when the map changes.
-import {air,carriesLight,nightReach} from './weather.js?v=161';
+import {air,carriesLight,nightReach} from './weather.js?v=164';
 const navCache=new WeakMap(),X0=bounds.minX+1,X1=bounds.maxX-1,Z0=bounds.minZ+1,Z1=bounds.maxZ-1,W=X1-X0+1,H=Z1-Z0+1,key=(x,z)=>(z-Z0)*W+x-X0,coord=k=>[k%W+X0,Math.floor(k/W)+Z0];
 // Soldiers wade, but nobody crosses a lagoon on foot unless something bridges it.
 const sunk=(solids,x,z)=>(basin(x,z)>DEEP||pitAt(x,z)>0)&&floorAt(solids,x,z,.1)<-DEEP;

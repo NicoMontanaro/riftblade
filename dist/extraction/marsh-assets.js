@@ -1,6 +1,7 @@
 // Plants and animals of the flooded land. Instanced, built once.
 import * as T from 'three';
-import * as hulls from './hulls.js?v=161';
+import {softBox} from './forms.js?v=164';
+import * as hulls from './hulls.js?v=164';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 // One normal per place in space: a lump reads as round, not as cut glass.
 function soften(g){
@@ -12,7 +13,7 @@ export function builder(){
  const parts=new Map(),q=new T.Quaternion(),up=new T.Vector3(0,1,0);
  const o={
   add(m,g){if(g.index){const n=g.toNonIndexed();g.dispose();g=n}if(!g.attributes.uv)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));for(const k of Object.keys(g.attributes))if(!['position','normal','uv','color'].includes(k))g.deleteAttribute(k);if(!parts.has(m))parts.set(m,[]);parts.get(m).push(g);return g},
-  box(m,w,h,d,x,y,z,rx=0,ry=0,rz=0){const g=new T.BoxGeometry(w,h,d),u=g.attributes.uv;for(let i=0;i<u.count;i++){const f=Math.floor(i/4);u.setXY(i,u.getX(i)*(f<2?d:w)*.55,u.getY(i)*(f<2?h:f<4?d:h)*.55)}g.rotateX(rx);g.rotateZ(rz);g.rotateY(ry);g.translate(x,y,z);return o.add(m,g)},
+  box(m,w,h,d,x,y,z,rx=0,ry=0,rz=0){const g=softBox(w,h,d),u=g.attributes.uv;for(let i=0;i<u.count;i++){const f=Math.floor(i/4);u.setXY(i,u.getX(i)*(f<2?d:w)*.55,u.getY(i)*(f<2?h:f<4?d:h)*.55)}g.rotateX(rx);g.rotateZ(rz);g.rotateY(ry);g.translate(x,y,z);return o.add(m,g)},
   rod(m,a,b,r=.02,r2=r,n=7){const p=new T.Vector3(...a),v=new T.Vector3(...b).sub(p),g=new T.CylinderGeometry(r2,r,v.length(),n);g.applyQuaternion(q.setFromUnitVectors(up,v.clone().normalize()));g.translate(...p.addScaledVector(v,.5).toArray());return o.add(m,g)},
   lump(m,w,h,d,x,y,z,seed=0,rough=.12,detail=2,ry=0){const g=new T.IcosahedronGeometry(1,detail),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),c=p.getZ(i),f=1+rough*Math.sin(a*7+b*4+seed)+rough*.7*Math.cos(c*9-a*5-seed*2);p.setXYZ(i,a*f*w/2,b*f*h/2,c*f*d/2)}soften(g);g.rotateY(ry);g.translate(x,y,z);return o.add(m,g)},
   mesh(m,pos,colors){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));if(colors)g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();return o.add(m,g)},

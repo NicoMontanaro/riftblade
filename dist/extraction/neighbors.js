@@ -1,12 +1,12 @@
 // People come back to a freed place: they walk between a few spots around the
 // flag, stop, look around, and crouch out of the way while there is shooting.
-import {tickActor} from './world.js?v=161';
-import {steer} from './enemies.js?v=161';
-import {blocked,lineClear} from './world.js?v=161';
-import {folkOf,campBed} from './folk.js?v=161';
-import {freeSpots} from './missions.js?v=161';
-import {sit,tickSeat,rise} from './mate.js?v=161';
-import {makeCaptive} from './captive.js?v=161';
+import {tickActor} from './world.js?v=164';
+import {steer} from './enemies.js?v=164';
+import {blocked,lineClear} from './world.js?v=164';
+import {folkOf,campBed} from './folk.js?v=164';
+import {freeSpots} from './missions.js?v=164';
+import {sit,tickSeat,rise} from './mate.js?v=164';
+import {makeCaptive} from './captive.js?v=164';
 const angle=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 const women=[{cara:'ana',piel:'joven'},{cara:'india',piel:'morena'},{cara:'rosa',piel:'madura'},{cara:'clara',piel:'madura'}];
 const tops=[['remera','hueso'],['camisa','azul'],['chomba','bordo'],['remera','oliva'],['camisa','hueso']],hairs=['castano','canoso','negro'],cuts=['largo','colita'];

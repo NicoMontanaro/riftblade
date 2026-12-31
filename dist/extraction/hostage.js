@@ -1,9 +1,9 @@
 // A living shield: hold the action button on somebody helpless, or on
 // somebody who has not noticed, and keep him between you and the rest.
-import {blocked,lineClear} from './world.js?v=161';
-import {helpless,FINISH,ready} from './deeds.js?v=161';
-import {unaware,offGuard} from './stealth.js?v=161';
-import {knockdown} from './knockdown.js?v=161';
+import {blocked,lineClear} from './world.js?v=164';
+import {helpless,FINISH,ready} from './deeds.js?v=164';
+import {unaware,offGuard} from './stealth.js?v=164';
+import {knockdown} from './knockdown.js?v=164';
 export const GRAB={time:7.5,pace:.50,soak:.55,side:.24,ahead:.40,shove:2.6};
 const human=e=>e.enemy&&e.health>0&&!e.chief&&!e.hunter&&e.role!=='boss'&&e.role!=='machine'&&e.craft!=='dog'&&!e.afloat&&!e.launched&&!e.passing&&!e.ladder;
 // Standing behind a man who suspects nothing.

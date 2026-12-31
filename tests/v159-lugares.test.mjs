@@ -1,13 +1,13 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,blocked} from '../dist/extraction/world.js?v=161';
-import {built,openings,stairs} from '../dist/extraction/buildings.js?v=161';
-import * as R from '../dist/extraction/rooms.js?v=161';import * as Y from '../dist/extraction/yards.js?v=161';
-import {route} from '../dist/extraction/enemies.js?v=161';
-import {places} from '../dist/extraction/territory.js?v=161';
-import {zones} from '../dist/extraction/expanse.js?v=161';
-import {beds} from '../dist/extraction/stealth.js?v=161';
-import * as job from '../dist/extraction/heist.js?v=161';
-import {gaitArm} from '../dist/extraction/bare.js?v=161';
+import {mapData,blocked} from '../dist/extraction/world.js?v=164';
+import {built,openings,stairs} from '../dist/extraction/buildings.js?v=164';
+import * as R from '../dist/extraction/rooms.js?v=164';import * as Y from '../dist/extraction/yards.js?v=164';
+import {route} from '../dist/extraction/enemies.js?v=164';
+import {places} from '../dist/extraction/territory.js?v=164';
+import {zones} from '../dist/extraction/expanse.js?v=164';
+import {beds} from '../dist/extraction/stealth.js?v=164';
+import * as job from '../dist/extraction/heist.js?v=164';
+import {gaitArm} from '../dist/extraction/bare.js?v=164';
 const d=mapData({}),S=d.solids,list=built.map(b=>({...b})),inside=(b,o,m=0)=>Math.abs(o.x-b.x)<b.w/2+m&&Math.abs(o.z-b.z)<b.d/2+m;
 test('cada edificio tiene un oficio y sus cosas, menos la escuela, que ya las tenía',()=>{
  let none=0;for(const b of list)for(let f=0;f<(b.hall?1:b.floors);f++){const t=R.tradeOf(b,f);if(!t){none++;continue}assert.ok(R.trades[t],t);const n=d.fittings.filter(o=>o.inside&&o.trade===t&&inside(b,o)&&Math.abs(o.y-f*3)<2.6).length;assert.ok(n>=5,t+' '+[b.x,b.z,f]+' '+n)}assert.ok(none<=1,'sin oficio: '+none);

@@ -1,8 +1,8 @@
 // Work that keeps coming: three neighbours of the south ask for something of
 // their own trade, again and again. Pure rules over the save.
-import {folkOf,bond,whereIs} from './folk.js?v=161';
-import {freed,placeOf} from './territory.js?v=161';
-import {towers} from './watch.js?v=161';
+import {folkOf,bond,whereIs} from './folk.js?v=164';
+import {freed,placeOf} from './territory.js?v=164';
+import {towers} from './watch.js?v=164';
 export const REST=600,SACK=4,NEAR=4.5,LINE=2.8;
 export const trades={
  isidro:{kind:'watch',title:'Ojos en el monte',ask:'Tienen un vigía en una atalaya. Sacalo, subí y mirá con calma. Lo que veas de ahí, yo lo sigo.',thanks:'YA SÉ POR DÓNDE ANDAN',pay:{metal:6,circuits:5}},

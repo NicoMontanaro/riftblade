@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,createActor,tickActor,floorAt,blocked,lineClear} from '../dist/extraction/world.js?v=161';
-import * as U from '../dist/extraction/under.js?v=161';import {worldHit} from '../dist/extraction/camera.js?v=161';import {configureEnemy,updateEnemy,nav} from '../dist/extraction/enemies.js?v=161';
-import {district} from '../dist/extraction/district.js?v=161';import {burrow} from '../dist/extraction/burrow.js?v=161';import * as job from '../dist/extraction/heist.js?v=161';import {depthAt} from '../dist/extraction/relief.js?v=161';import {places as towns} from '../dist/extraction/territory.js?v=161';
+import {mapData,createActor,tickActor,floorAt,blocked,lineClear} from '../dist/extraction/world.js?v=164';
+import * as U from '../dist/extraction/under.js?v=164';import {worldHit} from '../dist/extraction/camera.js?v=164';import {configureEnemy,updateEnemy,nav} from '../dist/extraction/enemies.js?v=164';
+import {district} from '../dist/extraction/district.js?v=164';import {burrow} from '../dist/extraction/burrow.js?v=164';import * as job from '../dist/extraction/heist.js?v=164';import {depthAt} from '../dist/extraction/relief.js?v=164';import {places as towns} from '../dist/extraction/territory.js?v=164';
 const d=mapData({}),S=d.solids,shafts=U.places.flatMap(p=>p.shafts),lid=S.find(b=>b.plug==='tunel');lid.home=lid.y;
 const hatch=open=>{U.shaftOf('tunel').open=open;lid.y=open?-50:lid.home;nav.retouch(S,[lid])};
 const walk=(a,x,z,n=900)=>{for(let i=0;i<n&&Math.hypot(a.x-x,a.z-z)>.12;i++){const k=Math.hypot(x-a.x,z-a.z);tickActor(a,1/60,S,{x:(x-a.x)/k*.6,z:(z-a.z)/k*.6})}return a};

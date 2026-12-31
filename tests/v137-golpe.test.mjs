@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,blocked,createActor} from '../dist/extraction/world.js?v=161';
-import {route,nav} from '../dist/extraction/enemies.js?v=161';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=161';
-import {study,passes,closest} from '../dist/extraction/guise.js?v=161';
-import * as job from '../dist/extraction/heist.js?v=161';
+import {mapData,blocked,createActor} from '../dist/extraction/world.js?v=164';
+import {route,nav} from '../dist/extraction/enemies.js?v=164';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=164';
+import {study,passes,closest} from '../dist/extraction/guise.js?v=164';
+import * as job from '../dist/extraction/heist.js?v=164';
 const fresh=o=>{const s={stock:{metal:0,circuits:0,supplies:0},gear:{},world:{},xp:0,camp:{raid:{next:0}},...o};normalizeWorld(s);job.normalizeHeist(s);s.heist.known=true;return s};
 test('la reja y el muro flojo cierran el paso, y al abrirse se cruza a pie',()=>{const {solids}=mapData({}),{reja,muro}=job.spots,plug=k=>solids.find(b=>b.plug===k);assert.ok(plug('reja')&&plug('muro')&&plug('armas'));
  assert.ok(blocked(solids,21.6,-258,0,.3)&&blocked(solids,-20.9,-248,0,.3));const long=route(solids,24,-258,18,-258,60000).length;for(const k of ['reja','muro']){const b=plug(k);b.y=-50;nav.retouch(solids,[b])}
@@ -13,5 +13,5 @@ test('se cuenta con un lugar libre; una sola herramienta alcanza',()=>{const s=f
 test('cada decisión cambia algo distinto, y caer no pierde lo preparado',()=>{for(const k of Object.keys(job.choices)){const s=fresh();s.world.places.estancia.free=true;s.world.tide=3;job.find(s,'carga');job.enter(s,'frente');assert.ok(job.fail(s));assert.deepEqual(s.heist.have,['carga']);job.enter(s,'frente');assert.equal(job.finish(s),null);assert.ok(job.choose(s,k));const r=job.finish(s);assert.ok(r.clean&&r.xp>400&&s.stock.metal>0);assert.equal(s.world.places.estancia.guard||0,k==='vecinos'?2:0);assert.equal(s.gear.vanguard||0,k==='mejores'?1:0);assert.equal(s.world.tide,k==='volar'?1:3);assert.ok(!job.open(s));assert.equal(job.goal(s),null);assert.equal(job.finish(s),null)}});
 test('partida rara o fuerte ya libre',()=>{const s=fresh({heist:{known:true,stage:'out',have:['carga','carga','luna'],aim:'luna'}});assert.equal(s.heist.stage,'prep');assert.deepEqual(s.heist.have,['carga']);s.world.places.fuerte.free=true;assert.ok(!job.open(s)&&!job.goal(s))});
 test('el uniforme engaña de lejos y caminando, no de cerca ni con un arma en alto',()=>{const e=createActor(0,0,true),p=createActor(0,5);Object.assign(e,{role:'patrol'});e.ai={guess:0};p.guise={};p.speed=1.5;assert.ok(passes(e,p,5));assert.ok(!passes(e,p,2));p.speed=5;assert.ok(!passes(e,p,5));p.speed=1;p.aiming=true;assert.ok(closest(e,p)>20);p.aiming=false;assert.ok(closest({craft:'dog'},p)>closest(e,p));let t=0;while(study(e,p,2,.2)&&t<9)t+=.2;assert.ok(t>1&&t<2.5,'da tiempo a alejarse '+t);p.guise=null;assert.ok(!passes(e,p,50))});
-import {alertLevel} from '../dist/extraction/stealth.js?v=161';
+import {alertLevel} from '../dist/extraction/stealth.js?v=164';
 test('el mortero de un jefe no cuenta como alguien que te busca',()=>{const m={health:9,craft:'mortar',ai:{memory:1e9}};assert.equal(alertLevel({},[m]),0);assert.equal(alertLevel({},[m,{health:9,ai:{memory:2}}]),2)});

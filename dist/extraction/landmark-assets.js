@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {softBox} from './forms.js?v=164';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 export function landmarkAssets(mats){
  const paint=new T.MeshStandardMaterial({color:0x767f73,roughness:.68,metalness:.45});
@@ -8,7 +9,7 @@ export function landmarkAssets(mats){
  function batch(){
   let sets=new Map();
   const add=(g,m,x=0,y=0,z=0,q=null)=>{if(q)g.applyQuaternion(q);g.translate(x,y,z);if(g.index){let next=g.toNonIndexed();g.dispose();g=next}if(!g.attributes.uv)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));if(!sets.has(m))sets.set(m,[]);sets.get(m).push(g)};
-  const box=(m,x,y,z,w,h,d)=>add(new T.BoxGeometry(w,h,d),m,x,y,z);
+  const box=(m,x,y,z,w,h,d)=>add(softBox(w,h,d),m,x,y,z);
   const cylinder=(m,x,y,z,r,h,n=16,r2=r)=>add(new T.CylinderGeometry(r,r2,h,n),m,x,y,z);
   const rod=(m,a,b,r=.07,n=8)=>{let p=new T.Vector3(...a),q=new T.Vector3(...b),delta=q.clone().sub(p),mid=p.lerp(q,.5);add(new T.CylinderGeometry(r,r,delta.length(),n),m,...mid.toArray(),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize()))};
   const done=()=>{let group=new T.Group();for(let [m,arr] of sets){let g=mergeGeometries(arr);arr.forEach(x=>x.dispose());group.add(new T.Mesh(g,m))}return group};

@@ -1,6 +1,6 @@
 // Where each flight and each railing goes, and on which sides a flight needs a
 // handrail. The models are in fitting-props.js.
-import {STEP,TREAD} from './buildings.js?v=161';
+import {STEP,TREAD} from './buildings.js?v=164';
 const style=m=>/stone|concrete|rubble/.test(m)?'piedra':m==='metal'?'hierro':'madera';
 export function stairwork(runs,rails,solids){
  const out=[];

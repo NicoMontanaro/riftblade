@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as rack from '../dist/extraction/armory.js?v=161';
-import * as mod from '../dist/extraction/mods.js?v=161';
-import {gear,slotOf} from '../dist/extraction/inventory.js?v=161';
-import {refugeStations,CAMP} from '../dist/extraction/safehouse.js?v=161';
-import {mapData,blocked} from '../dist/extraction/world.js?v=161';
+import * as rack from '../dist/extraction/armory.js?v=164';
+import * as mod from '../dist/extraction/mods.js?v=164';
+import {gear,slotOf} from '../dist/extraction/inventory.js?v=164';
+import {refugeStations,CAMP} from '../dist/extraction/safehouse.js?v=164';
+import {mapData,blocked} from '../dist/extraction/world.js?v=164';
 const G=id=>({...gear[id],id}),full=()=>mod.normalizeMods({mods:{silencer:true,scope:true,extmag:true,grip:true},gear:Object.fromEntries(Object.keys(gear).map(k=>[k,1])),stock:{},levels:{}});
 test('cada arma recuerda sus accesorios sin tocar a las demás',()=>{
  const s=full();assert.equal(mod.keyOf(s,G('standard')),'silencer+scope+extmag+grip');mod.toggleMod(s,'silencer','standard');assert.equal(mod.keyOf(s,G('standard')),'scope+extmag+grip');assert.match(mod.keyOf(s,G('twins')),/silencer/);

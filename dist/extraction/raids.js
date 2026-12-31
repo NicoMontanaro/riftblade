@@ -1,9 +1,9 @@
 // The camp can be found. The bigger it gets the more smoke and tracks it leaves:
 // now and then a patrol comes up the trail. Losing costs stores, never the place.
-import {CAMP,refugeGate} from './safehouse.js?v=161';
-import {size} from './community.js?v=161';
-import {trail,toDock} from './monte.js?v=161';
-import {blocked} from './world.js?v=161';
+import {CAMP,refugeGate} from './safehouse.js?v=164';
+import {size} from './community.js?v=164';
+import {trail,toDock} from './monte.js?v=164';
+import {blocked} from './world.js?v=164';
 export const ID='campamento',NEAR=75,FIRST=900,CALM=45,CAP=15;
 export const place={id:ID,name:'EL CAMPAMENTO',x:CAMP.x,z:CAMP.z};
 const lv=(s,id)=>Math.max(0,Math.min(3,s.levels?.[id]||0)),num=(v,lo,hi,or=lo)=>Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):or;

@@ -1,9 +1,9 @@
 // The outer territory: six authored places around the first frontier, joined
 // by roads. Pure data and collision; no import, so any module can ask for it.
-import {carAt} from './cars.js?v=161';
-import {kit} from './buildings.js?v=161';
-import {spot,moved,movedTools} from './layout.js?v=161';
-import {southZones,southRoads,southFoes,southLoot,southExits,southPiers,southSector,populateSouth} from './south.js?v=161';
+import {carAt} from './cars.js?v=164';
+import {kit} from './buildings.js?v=164';
+import {spot,moved,movedTools} from './layout.js?v=164';
+import {southZones,southRoads,southFoes,southLoot,southExits,southPiers,southSector,populateSouth} from './south.js?v=164';
 export const world={minX:-296,maxX:276,minZ:-272,maxZ:300};
 export const inner={minX:-72,maxX:72,minZ:-84,maxZ:116};
 export const zones=[
@@ -100,7 +100,7 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
   for(const zz of [-171,-175,-179,-183])B(0,6.6,zz,w-.4,.24,.24,'wood').roof=true;
   solid(0,.5,-185.4,2.4,1,.9,'marble');B(0,.14,-184.9,6,.2,3.2,'stone',true);
   {const top=K.tower({x:-9,z:-170,w:5.4,h:9});D('Fe_Hierro',-9,top+7.5,-170,0,1.7,1.7,1.7)}}
- S('PUEBLO VIEJO',-11,2.72,-117.8,0);
+ 
  // ------------------------------------------------------------ barracks
  ground(-99.5,-149,56,72,'gravel',.03);ground(-98,-141,7,56,'asphalt',.05);
  const X0=-127.5,X1=-71.5,Z0=-184.5,Z1=-113.5,W=(axis,f,a,b,holes)=>{K.wall(axis,f,a,b,0,2.7,.34,'concrete',holes.map(c=>({c,w:6.5,lo:0,hi:2.7,plain:true})));};
@@ -112,7 +112,7 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
  K.building({x:-85,z:-175,w:15,d:9.5,floors:2,mat:'stuccoGreen',trim:'metal',roof:'flat',access:true,shutter:null,bars:true,inner:'paving'});
  K.watchtower(-125.5,-117.2,-1);K.watchtower(-74.8,-181,1);K.watchtower(-124,-153.5,-1);
  for(const [x,z] of [[-101.5,-117],[-94.5,-117],[-94,-145],[-103,-150],[-90,-154],[-76,-146]])D('Camp_Sandbags',x,.03,z,0),solid(x,.46,z,2.1,.92,.62,'wood').hidden=true;
- B(-98,3.6,-160,.1,7.2,.1,'metal');for(const [x,z] of [[-88,-143],[-106,-156],[-80,-161]])cover(x,z);S('CUARTEL / 04',-90,2.05,Z1+.18,0);
+ B(-98,3.6,-160,.1,7.2,.1,'metal');for(const [x,z] of [[-88,-143],[-106,-156],[-80,-161]])cover(x,z);
  // ------------------------------------------------------------ dry port
  ground(100,-150,57,75,'asphalt',.03);
  K.hall({x:115,z:-130,w:22,d:26});K.hall({x:84,z:-130,w:20,d:18,mat:'brick'});K.hall({x:85,z:-176,w:20,d:17,mat:'corrug'});
@@ -121,7 +121,7 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
  for(const [x,z] of [[99.8,-153.6],[108.2,-153.6],[114.2,-159],[100.6,-178.2],[86.8,-157]])cover(x,z);
  for(const x of [94,113.6])for(const z of [-146,-168])solid(x,5.2,z,.5,10.4,.5,'ochre');for(const z of [-146,-168])B(103.8,10.2,z,21,.7,.6,'ochre');B(103,10.3,-157,1.6,.6,22.6,'metal');B(103,8.4,-155,.08,3.4,.08,'dark');
  for(const [a,b,f] of [[71.8,94,-112.6],[102,128.4,-112.6],[71.8,128.4,-187.4]])K.wall('x',f,a,b,0,2.4,.2,'corrug');K.wall('z',128.4,-187.3,-112.7,0,2.4,.2,'corrug');K.wall('z',71.8,-187.3,-153.4,0,2.4,.2,'corrug');K.wall('z',71.8,-146.6,-112.7,0,2.4,.2,'corrug');
- S('PUERTO SECO',115,3.4,-116.85,0);car(91,-145,Math.PI/2);car(106,-119,0);
+ car(91,-145,Math.PI/2);car(100.6,-121,0);
  // ---------------------------------------------------------------- farm
  ground(-101,-16,24,26,'trail',.03);ground(-86.5,-18,14,5,'trail',.034);ground(-113,-56.5,30,18,'soil',.026);
  K.hall({x:-115,z:-30,w:15,d:20,h:5.6,mat:'siding',base:'rubble',roof:'tile',gate:3.6});crate(-110,-24);crate(-110,-36.5);for(const [x,z] of [[-118.6,-36.6],[-109.6,-31]])solid(x,.5,z,1.6,1,1.1,'straw');for(const [x,z,y] of [[-120.8,-37,3],[-120.8,-34.8,3]])solid(x,y+.5,z,1.6,1,1.1,'straw');
@@ -133,7 +133,7 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
  // ------------------------------------------------- low houses to the east
  ground(95,-32,6.4,62,'cobble',.045);ground(110,-19.5,30,3.4,'trail',.036);ground(110,-43,30,3.4,'trail',.034);
  for(const [x,z,w,d,o] of [[107,-10,13,9,{floors:2,mat:'stuccoOchre',balcony:true}],[121,-10,10,8.5,{mat:'stucco'}],[112,-29,12,9,{floors:2,mat:'stuccoRose',balcony:true}],[124,-29,8.5,8.5,{mat:'stuccoSand',tiles:'corrug',rise:1.5}],
-  [108,-54,11,8.6,{mat:'stuccoBlue'}],[121.5,-54.5,10,9,{mat:'stuccoGreen',leaf:false}],[91,-66,12,8,{mat:'brick',tiles:'corrug',rise:1.5,shutter:null,bars:true}]]){
+  [108,-54,11,8.6,{mat:'stuccoBlue'}],[121.5,-54.5,10,9,{mat:'stuccoGreen',leaf:false}],[91,-66,12,8,{mat:'brick',tiles:'corrug',rise:1.5,shutter:null,bars:true,inner:'concrete'}]]){
   const b=K.building({x,z,w,d,rise:2,...o});
   if(!(o.floors>1)){
    // Shaded front, as in every house of the province.
@@ -145,7 +145,7 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
  fence('z',128.6,-60,-6);fence('x',-61.4,104,128);
  for(const [x,z,r] of [[93,-8,0],[97,-47,Math.PI]])car(x,z,r);for(const [x,z] of [[99.8,-20.5],[99.8,-43.5]])lamp(x,z);
  for(const [x,z] of [[86.5,-12],[86.5,-34],[104,-22],[126,-20.6],[114.6,-39.6],[125,-40],[114.4,-61]])tree(x,z,1.05);palm(101,-3,1);palm(126.6,-3.4,1.1);for(const [x,z] of [[101,-26],[92,-28],[110,-45.4],[99,-60.6]])cover(x,z);
- S('BARRIO ESTE',94.2,2.66,-61.8,0);
+ 
  // ---------------------------------------------------------------- fort
  {const x0=-22,x1=22,z1=-200,z2=-227,h=3.6,t=2.2;ground(0,-213.5,42,25,'cobble',.03);
   for(const [a,b] of [[x0,-2.4],[2.4,x1]])for(const z of [z1,z2])solid((a+b)/2,h/2,z,b-a,h,t,'rubble');for(const z of [z1,z2]){solid(0,3.25,z,4.8,.7,t,'rubble');for(const s of [-1,1])B(s*2.5,1.45,z,.24,2.9,t+.2,'cream')}
@@ -162,7 +162,7 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
   for(const s of [-1,1]){const z=s>0?z1:z2;K.flight('x',s*(x1-2.3-.23-4*.46),z,h,5,s,1.2,'stone')}
   K.building({x:0,z:-216,w:11,d:10,floors:2,mat:'rubble',roof:'flat',access:true,shutter:null,bars:true,inner:'wood',side:true});
   for(const [x,z] of [[-9,-206],[9,-206],[-12,-218],[13,-220],[-8,-222]])cover(x,z);for(const [x,z] of [[-5,-207.5],[5,-207.5]])D('Camp_Sandbags',x,.03,z,0),solid(x,.46,z,2.1,.92,.62,'wood').hidden=true;
-  S('FUERTE DEL PASO',-6,2.4,z1+1.13,0);}
+  }
  // ------------------------------------------------------------------ wild
  B=rawB;cover=rawCover;decor=rawDecor;signs=rawSigns;
  let seed=90217;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;

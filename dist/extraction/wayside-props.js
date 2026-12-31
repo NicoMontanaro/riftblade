@@ -1,12 +1,13 @@
 // What travels with the people met on the road, and the names of whoever keeps
 // the pot in each place of ours.
 import * as T from 'three';
-import {plate,mark} from './folk-props.js?v=161';
+import {softBox} from './forms.js?v=164';
+import {plate,mark} from './folk-props.js?v=164';
 export function waysideProps(scene){
  const std=(color,roughness=.92,o={})=>new T.MeshStandardMaterial({color,roughness,...o});
  const wood=std(0x74563a),dark=std(0x4d3826),iron=std(0x43474a,.55,{metalness:.6}),sack=std(0xb29f78),cloth=std(0x8c3f35),blue=std(0x4d6a7d),wool=std(0xc9bda2,.98,{side:T.DoubleSide}),earth=std(0x5b4331,1),clay=std(0x9a5a3c),petals=[std(0xd8b23c,.8),std(0xc2503f,.8),std(0xe6e0cf,.8)],leaf=std(0x55703a,.9);
  const put=(g,geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o};
- const box=(w,h,d)=>new T.BoxGeometry(w,h,d),rod=(r,l)=>new T.CylinderGeometry(r,r,l,14),ball=r=>new T.SphereGeometry(r,24,16);
+ const box=(w,h,d)=>softBox(w,h,d),rod=(r,l)=>new T.CylinderGeometry(r,r,l,14),ball=r=>new T.SphereGeometry(r,24,16);
  const v2=(x,y)=>new T.Vector2(x,y);
  // Cloth bag tied at the neck, sagging on the ground.
  const pouch=(g,m,x,z,k=1,y=0)=>{const b=new T.LatheGeometry(new T.SplineCurve([v2(.001,0),v2(.17,.01),v2(.235,.09),v2(.22,.22),v2(.13,.33),v2(.05,.385),v2(.07,.43),v2(.1,.475)]).getPoints(26),28),p=b.attributes.position;for(let i=0;i<p.count;i++){const a=Math.atan2(p.getZ(i),p.getX(i)),h=p.getY(i),f=1+.05*Math.sin(a*3+h*9)+(h>.28?.09:.025)*Math.sin(a*9);p.setX(i,p.getX(i)*f);p.setZ(i,p.getZ(i)*f)}b.computeVertexNormals();const o=put(g,b,m,x,y,z,0,x*5,.06);o.scale.setScalar(k);const t=put(g,new T.TorusGeometry(.055*k,.014*k,8,20),dark,x-.02*k,y+.385*k,z,Math.PI/2);return t};

@@ -1,20 +1,21 @@
 // What stands outside, by the place it is in: a stack of rounds at the fort,
 // firewood by the houses, sacks at the mill. And the yard of each place, laid
 // out by hand: the well, the oven, the sentry box at the gate. Pure placement.
-import {zoneAt,roads} from './expanse.js?v=161';
-import {spot} from './layout.js?v=161';
-import {built,openings} from './buildings.js?v=161';
-import {tradeOf} from './rooms.js?v=161';
-import {basin,depthAt} from './relief.js?v=161';
-import {parajeSector} from './paraje.js?v=161';
-import {beds} from './stealth.js?v=161';
-import {mouthAt} from './under.js?v=161';
-import {campSites} from './camps.js?v=161';
+import {zoneAt,roads} from './expanse.js?v=164';
+import {spot} from './layout.js?v=164';
+import {built,openings} from './buildings.js?v=164';
+import {tradeOf,sizes as inside,flat} from './rooms.js?v=164';
+import {basin,depthAt} from './relief.js?v=164';
+import {parajeSector} from './paraje.js?v=164';
+import {sheds,huts} from './sheds.js?v=164';
+import {beds} from './stealth.js?v=164';
+import {mouthAt} from './under.js?v=164';
+import {campSites} from './camps.js?v=164';
 export const LOAD=[1.55,1.22,1.35];
 export const loads={pueblo:['mercado','lena'],cuartel:['cajones'],fuerte:['cajones'],puerto:['carga'],fluvial:['carga','cajones'],estancia:['fardo','lena'],casco:['fardo','lena'],colonia:['lena','mercado'],barrio:['lena','mercado'],obraje:['troncos'],arrocera:['arpillera'],astillero:['carga','troncos'],paraje:['equipaje']};
 export const loadAt=(x,z)=>{const id=zoneAt(x,z)?.id||(parajeSector(x,z)?'paraje':''),l=loads[id]||['cajones','lena'];return 'bulto_'+l[Math.abs(Math.round(x*3+z*5))%l.length]};
 // [width, depth, height of the body].
-export const sizes={garita:[1.3,1.3,2.35],canon:[1.4,2.3,1.1],aljibe:[1.6,1.6,.95],lenera:[1.9,.8,1.15],gallinero:[2.1,1.3,1.25],carro:[1.7,3.0,1.2],horno:[1.6,1.45,1.6],banco_plaza:[1.7,.6,.85],bebedero:[1.9,.7,.55],tanque:[1.6,1.6,3.0],letrina:[1.15,1.15,2.15],redes:[1.5,.6,1.7],pallet:[1.35,1.15,1.3],barriles:[1.35,.68,.95],municion:[1.3,.8,.95],mesada:[2.6,1.95,.8],gomas:[.8,.8,.95],blanco:[.9,.5,1.8],
+export const sizes={garita:[1.3,1.3,2.35],canon:[1.4,2.3,1.1],aljibe:[1.6,1.6,.95],lenera:[1.9,.8,1.15],gallinero:[2.1,1.3,1.25],carro:[1.7,3.0,1.2],horno:[1.6,1.45,1.6],banco_plaza:[1.7,.6,.85],bebedero:[1.9,.7,.55],tanque:[1.6,1.6,3.0],letrina:[1.15,1.15,2.15],redes:[1.5,.6,1.7],pallet:[1.35,1.15,1.3],barriles:[1.35,.68,.95],toneles:[1.35,.68,1.0],municion:[1.3,.8,.95],mesada:[2.6,1.95,.8],gomas:[.8,.8,.95],blanco:[.9,.5,1.8],
  bicicleta:[1.75,.5,1.05],tacho:[.62,.62,.95],macetas:[1.3,.42,.8],tendedero:[3.0,.5,1.85],remos:[1.6,.45,1.95],banco:[1.58,.45,.85],cajonada:[1.5,.8,1.15]};
 const Q=Math.PI/2,P=Math.PI;
 export const north={
@@ -29,9 +30,9 @@ export const north={
  fluvial:[['garita',175.8,-158.4,Q],['tanque',196.2,-135.4,0],['letrina',175.8,-172.6,Q],['banco_plaza',186.4,-151.4,P],['barriles',189,-175,P],['redes',195.4,-175,0]]};
 export const south={
  obraje:[['lenera',-162.8,95,Q],['lenera',-162.8,97.4,Q],['carro',-135.4,101.4,.2],['horno',-120.6,106,-Q],['aljibe',-137.6,107,0],['bebedero',-145.6,119,0],['letrina',-163.4,119,Q]],
- arrocera:[['carro',156,86,Q],['tanque',139.4,97,0],['letrina',139,111,Q],['banco_plaza',147,98,P],['aljibe',156.6,68,0],['garita',138,89.4,Q]],
+ arrocera:[['carro',156,86,Q],['tanque',139.4,97,0],['letrina',139,111,Q],['aljibe',156.6,68,0],['garita',138,89.4,Q]],
  astillero:[['redes',14,170.6,0],['redes',16.6,170.6,0],['lenera',49,205,-Q],['letrina',48.6,180,-Q],['tanque',-12.4,195.4,0],['banco_plaza',41,205.4,P],['aljibe',8,212,0]],
- paraje:[['gallinero',-21.6,5.4,Q],['lenera',-21.8,10.6,Q],['horno',21.6,8.4,-Q],['banco_plaza',-6.6,-25.6,0],['aljibe',7.4,-7.6,0],['lenera',21,-13,-Q]]};
+ paraje:[['gallinero',-21.6,5.4,Q],['lenera',-21.8,10.6,Q],['horno',21.6,8.4,-Q],['aljibe',7.4,-7.6,0],['lenera',21,-13,-Q]]};
 // The masts: the same points as in territory.js, which cannot be read from here.
 export const masts=[[0,-144],[-99,-148],[103,-156],[-101,-32],[105,-40],[0,-207],[-239,-96],[198,-47],[192,-153]].map(p=>spot(...p)).concat([[-135,97],[156,86],[20,204]]);
 export function populateYards({B,solids,items,fittings,decor,keep=[]}){
@@ -47,23 +48,31 @@ export function populateYards({B,solids,items,fittings,decor,keep=[]}){
  }
  return out;
 }
+export function furnishSheds({B,solids,fittings}){
+ for(const [kind,x,z,yaw] of huts){if(flat[kind]){fittings.push({kind,x,y:flat[kind][1],z,yaw});continue}const [W,D,H]=sizes[kind]||inside[kind];fittings.push({kind,x,y:.06,z,yaw});B(x,H/2+.06,z,W-.06,H,D-.04,'wood',true).hidden='prop'}
+ for(const [x,z,w,d,list] of sheds){fittings.push({kind:'farol',x,y:2.12,z,yaw:0,floor:0,inside:true});const back=z-d/2+.14;let u=x-w/2+.24;for(const kind of list){const [W,D,H]=sizes[kind]||inside[kind];
+  for(;u+W<x+w/2-.2;u+=.2){const X=u+W/2,Z=back+D/2+.04;if(solids.some(b=>b.y+b.h/2>.2&&b.y-b.h/2<2&&Math.abs(b.x-X)<(b.w+W)/2+.04&&Math.abs(b.z-Z)<(b.d+D)/2))continue;fittings.push({kind,x:X,y:.05,z:Z,yaw:0});B(X,H/2+.05,Z,W-.06,H,D-.04,'wood',true).hidden='prop';u+=W+.12;break}}}
+}
 // What each trade leaves against its own walls, outside: [piece, how many].
-const L=(...l)=>l,house=L(['macetas',1],['banco',1],['tacho',1],['lenera',1]);
-export const against={casa:L(['bicicleta',1],...house),familia:house,costurera:L(['macetas',2],['banco',1]),pescador:L(['redes',1],['remos',1],['barriles',1]),puestero:L(['lenera',1],['banco',1],['barriles',1]),
- cuadra:L(['banco',1],['tacho',1],['barriles',1]),rancho:L(['tacho',2],['cajonada',1],['barriles',1]),oficina:L(['bicicleta',1],['banco',1],['tacho',1]),arsenal:L(['municion',1],['cajonada',1]),enfermeria:L(['banco',1],['tacho',1],['macetas',1]),panaderia:L(['lenera',1],['cajonada',1],['bicicleta',1]),
- almacen:L(['cajonada',2],['barriles',1],['bicicleta',1]),correo:L(['bicicleta',2],['banco',1]),fonda:L(['banco',2],['barriles',1],['macetas',1]),carpintero:L(['lenera',1],['cajonada',1]),estacion:L(['banco',2],['macetas',1],['tacho',1]),
+const L=(...l)=>l,house=L(['macetas',1],['banco',1],['lenera',1],['tacho',1],['bicicleta',1],['toneles',1]);
+export const against={casa:house,familia:house,costurera:L(['macetas',2],['banco',1]),pescador:L(['redes',1],['remos',1],['toneles',1]),puestero:L(['lenera',1],['banco',1],['toneles',1]),
+ cuadra:L(['tacho',1],['municion',1],['barriles',1]),rancho:L(['tacho',2],['cajonada',1],['barriles',1]),oficina:L(['bicicleta',1],['banco',1],['tacho',1]),arsenal:L(['municion',1],['cajonada',1]),enfermeria:L(['banco',1],['tacho',1],['macetas',1]),panaderia:L(['lenera',1],['cajonada',1],['bicicleta',1]),
+ almacen:L(['cajonada',2],['toneles',1],['bicicleta',1]),correo:L(['bicicleta',2],['banco',1]),fonda:L(['banco',2],['toneles',1],['macetas',1]),carpintero:L(['lenera',1],['cajonada',1]),estacion:L(['banco',2],['macetas',1],['tacho',1]),
  garaje:L(['gomas',2],['barriles',2],['cajonada',1]),deposito:L(['cajonada',2],['barriles',1],['pallet',1]),saqueo:L(['cajonada',2],['tacho',1]),galpon:L(['barriles',1],['lenera',1]),aserradero:L(['lenera',2],['barriles',1]),arrocera:L(['barriles',1],['cajonada',1]),astillero:L(['remos',1],['redes',1],['barriles',1]),lanchas:L(['redes',1],['remos',1],['gomas',1])};
 export function dressWalls({B,solids,items,fittings,decor,keep=[]}){
  // The street of the colony is no road, but trucks use it.
  const lanes=[...roads.filter(r=>Math.min(r[2],r[3])>=3),[-271.5,-108,5,30]],wins=[...openings.values()],out=[];
  for(const b of built){
-  const trade=tradeOf(b,0),list=against[trade];if(!list)continue;const s=b.front||1,x0=b.x-b.w/2-.2,x1=b.x+b.w/2+.2,z0=b.z-b.d/2-.2,z1=b.z+b.d/2+.2,c=b.x+(b.doorAt||0),half=(b.gate?b.gate+.4:1.35/2);
+  const trade=tradeOf(b,0),held=/^(cuartel|fuerte|puerto|fluvial)$/.test(zoneAt(b.x,b.z)?.id||''),own=Math.abs(Math.round(b.x*3+b.z*5));let list=against[trade];if(!list)continue;
+  // Three things of the six a house may have, and nothing cosy where the troop is.
+  if(list===house)list=[0,2,3].map(k=>house[(own+k)%6]);if(held)list=[...list.filter(([k])=>!/banco|bicicleta|macetas/.test(k)),['cajonada',1]];const s=b.front||1,x0=b.x-b.w/2-.2,x1=b.x+b.w/2+.2,z0=b.z-b.d/2-.2,z1=b.z+b.d/2+.2,c=b.x+(b.doorAt||0),half=(b.gate?b.gate+.4:1.35/2);
   // [fixed, from, to, runs along x, side it looks to]
   const F=s>0?[z1,x0,x1,true,1]:[z0,x0,x1,true,-1],K=s>0?[z0,x0,x1,true,-1]:[z1,x0,x1,true,1],E=[x1,z0,z1,false,1],W=[x0,z0,z1,false,-1],near=/^(banco|macetas|bicicleta)$/;let turn=Math.abs(Math.round(b.x+b.z*3));
   const doors=[[c,z1],[c,z0]];const sideDoor=b.side?b.z:b.hall?b.z+b.d*.27:null;
   const free=(kind,x,z,w,d,h,[fix,,,hor])=>{
    if(basin(x,z)>=.03||depthAt(x,z)>=.05||mouthAt(x,z,1.7))return false;
    if(hor&&Math.abs(x-c)<half+w/2+.75||!hor&&sideDoor!==null&&fix===x1&&Math.abs(z-sideDoor)<d/2+1.5)return false;
+   if(h>.5&&fittings.some(f=>f.kind==='macetero'&&Math.abs(f.x-x)<w/2+.75&&Math.abs(f.z-z)<d/2+.75&&f.y<2.2))return false;
    if(h>.95&&wins.some(([a,q,sill,along])=>sill<2&&along===hor&&Math.abs((along?q:a)-fix)<.5&&Math.abs((along?a:q)-(along?x:z))<(along?w:d)/2+.7))return false;
    if(lanes.some(([a,q,p,r])=>Math.abs(x-a)<p/2+w/2+.9&&Math.abs(z-q)<r/2+d/2+.9)||masts.some(([a,q])=>Math.hypot(a-x,q-z)<5)||beds.some(([a,q,p,r])=>Math.abs(a-x)<p+w/2+.2&&Math.abs(q-z)<r+d/2+.2)||keep.some(([a,q,k=0])=>k<1&&Math.abs(a-x)<w/2+1&&Math.abs(q-z)<d/2+1))return false;
    if(solids.some(o=>o.y+o.h/2>.3&&o.y-o.h/2<2.4&&!(Math.abs(o.x-b.x)<b.w/2+.3&&Math.abs(o.z-b.z)<b.d/2+.3)&&Math.abs(o.x-x)<(o.w+w)/2+1.95&&Math.abs(o.z-z)<(o.d+d)/2+1.95))return false;
@@ -80,24 +89,23 @@ export function dressWalls({B,solids,items,fittings,decor,keep=[]}){
   }
   // On the wall itself: an order of the occupation by the door, a creeper behind.
   const front=(x,y,kind)=>fittings.push({kind,order:zoneAt(b.x,b.z)?.id||'',x,y,z:s>0?z1-.03:z0+.03,yaw:s>0?0:Math.PI,wall:true});
-  if(!b.hall&&(turn%3!==0||/oficina|cuadra|correo|almacen/.test(trade)))front(c+1.02,1.5,'bando');
+  if(held&&(b.hall||/oficina|cuadra|arsenal|rancho|saqueo/.test(trade)))fittings.push({kind:'insignia',order:zoneAt(b.x,b.z)?.id||'',x:b.hall?c+half+1.5:c-1.75,y:1.75,z:s>0?z1-.03:z0+.03,yaw:s>0?0:Math.PI,wall:true});
+  if(!b.hall&&(/oficina|correo|estacion/.test(trade)||/almacen|fonda|panaderia/.test(trade)&&own%2))front(c+1.02,1.5,'bando');
   if(!b.hall&&/casa|familia|costurera|fonda|estacion|oficina|panaderia/.test(trade)&&turn%2)fittings.push({kind:'enredadera',x:turn%4<2?x1-.04:x0+.04,y:.05,z:b.z-s*b.d*.36,yaw:turn%4<2?Math.PI/2:-Math.PI/2,wall:true});
  }
  return out;
 }
 
-// What a camp in the wild keeps at its edge, by what they do there.
-export const wild={fogon:['lenera','cajonada','tendedero'],descanso:['lenera','barriles'],control:['garita','municion','tacho'],instruccion:['municion','banco','barriles'],mando:['municion','pallet','barriles'],aserradero:['lenera','lenera','barriles'],loma:['municion','cajonada'],cumbre:['lenera','municion'],lomas:['municion','banco','pallet'],
- carpincheros:['redes','remos','lenera'],isleta:['municion'],malezal:['lenera','cajonada','carro'],picada:['lenera','lenera','cajonada'],carboneros:['horno','horno','lenera','lenera'],desvio:['garita','municion'],canal:['remos','tendedero','lenera'],vado:['garita','cajonada','tacho'],costanera:['redes','remos','barriles'],cruce:['carro','lenera'],bajo:['municion'],isla:['pallet','municion','remos'],juncal:['redes']};
 export function dressCamps({B,solids,items,fittings,decor,keep=[]}){
- const out=[];for(const c of campSites){let turn=c.id.length*2;for(const kind of wild[c.id]||[]){const [w0,d0,H]=sizes[kind];let done=false;
-  for(const r of [5,5.7,6.4,4.4])for(let i=0;i<16&&!done;i++){
-   const a=(turn+i*5)*Math.PI/8,x=c.x+Math.sin(a)*r,z=c.z-Math.cos(a)*r,yaw=Math.round(Math.atan2(c.x-x,c.z-z)/Q)*Q,s=Math.abs(Math.sin(yaw))>.7,w=s?d0:w0,d=s?w0:d0,near=Math.max(w,d)/2;
+// Each piece goes where the camp was laid out for it, or as near as it fits.
+ const out=[],full={...inside,...sizes};for(const c of campSites)for(const [kind,dx,dz,yaw] of c.kit){const [w0,d0,H]=full[kind],s=Math.abs(Math.sin(yaw))>.7,w=s?d0:w0,d=s?w0:d0,near=Math.max(w,d)/2;let done=false;
+  for(const r of [0,.5,1,1.6,2.4,3.4])for(let i=0;i<(r?12:1)&&!done;i++){
+   const x=c.x+dx+Math.sin(i*.5236)*r,z=c.z+dz+Math.cos(i*.5236)*r;if(Math.hypot(x-c.x,z-c.z)>c.r+1.2)continue;
    if(basin(x,z)>=.03||depthAt(x,z)>=.05||mouthAt(x,z,1.7)||beds.some(([p,q,m,n])=>Math.abs(p-x)<m+w/2+.3&&Math.abs(q-z)<n+d/2+.3)||roads.some(([p,q,m,n])=>Math.abs(x-p)<m/2+w/2+.4&&Math.abs(z-q)<n/2+d/2+.4)||keep.some(([p,q,k=0])=>k<1&&Math.abs(p-x)<w/2+1&&Math.abs(q-z)<d/2+1))continue;
-   if(Math.hypot(c.chest[0]+c.x-x,c.chest[1]+c.z-z)<near+1.2||c.props.some(([,dx,dz])=>Math.hypot(c.x+dx-x,c.z+dz-z)<near+1.5))continue;
+   if(Math.hypot(c.chest[0]+c.x-x,c.chest[1]+c.z-z)<near+.7||c.fire&&Math.hypot(c.x+c.fire[0]-x,c.z+c.fire[1]-z)<near+1)continue;
    // Nobody's back is against it, and no guard has it in front of his eyes.
    if(c.posts.some(([dx,dz,[lx,lz],act])=>{const px=c.x+dx,pz=c.z+dz,L=Math.hypot(lx-dx,lz-dz)||1,u=(lx-dx)/L,v=(lz-dz)/L,k=(x-px)*u+(z-pz)*v;return Math.hypot(px-x,pz-z)<near+1||/guard|drill/.test(act)&&k>0&&k<9&&Math.abs((x-px)*v-(z-pz)*u)<near+.6}))continue;
-   if(solids.some(o=>o.y+o.h/2>.12&&o.y-o.h/2<2.6&&Math.abs(o.x-x)<(o.w+w)/2+.9&&Math.abs(o.z-z)<(o.d+d)/2+.9)||items.some(o=>o.roof&&o.y<5&&Math.abs(o.x-x)<(o.w+w)/2&&Math.abs(o.z-z)<(o.d+d)/2)||decor.some(v=>v[2]<1&&!/^(Weather_|Street_|Camp_Ground|Frontier_Grass|Urban_Weeds)/.test(v[0])&&Math.abs(v[1]-x)<w/2+.6&&Math.abs(v[3]-z)<d/2+.6))continue;
-   fittings.push({kind,x,y:.03,z,yaw:kind==='garita'?yaw+P:yaw,camp:c.id});B(x,H/2,z,w-.06,H,d-.06,'wood',true).hidden='prop';out.push([c.id,kind,x,z]);done=true;turn+=i*5+5}
- }}return out;
+   if(solids.some(o=>o.y+o.h/2>.12&&o.y-o.h/2<2.6&&Math.abs(o.x-x)<(o.w+w)/2+.22&&Math.abs(o.z-z)<(o.d+d)/2+.22)||items.some(o=>o.roof&&o.y<5&&Math.abs(o.x-x)<(o.w+w)/2&&Math.abs(o.z-z)<(o.d+d)/2)||decor.some(v=>v[2]<1&&!/^(Weather_|Street_|Camp_|Frontier_Grass|Urban_Weeds)/.test(v[0])&&Math.abs(v[1]-x)<w/2+.6&&Math.abs(v[3]-z)<d/2+.6))continue;
+   fittings.push({kind,x,y:.03,z,yaw,camp:c.id});B(x,H/2,z,w-.06,H,d-.06,'wood',true).hidden='prop';out.push([c.id,kind,x,z]);done=true}
+ }return out;
 }

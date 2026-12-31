@@ -2,11 +2,12 @@
 // a box, a tool case. It hangs from the right hand and stays upright; when he
 // gets to work it stands on the ground beside him.
 import * as T from 'three';
+import {softBox} from './forms.js?v=164';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 const mat=(color,roughness=.85,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
 export function loadProps(scene){
  const wood=mat(0x7a5636),bark=mat(0x5a4230),wicker=mat(0xa9824e),steel=mat(0x7f8a8c,.45,.6),dark=mat(0x2c2f30,.6,.3),red=mat(0x7d3328,.6,.2),cloth=mat(0xcfc4a8),water=mat(0x39535a,.15);
- const box=(w,h,d,x,y,z,r=0)=>new T.BoxGeometry(w,h,d).rotateY(r).translate(x,y,z),tube=(a,b,h,x,y,z,n=14,open=false)=>new T.CylinderGeometry(a,b,h,n,1,open).translate(x,y,z),arc=(r,t,y,flat=1)=>new T.TorusGeometry(r,t,6,18,Math.PI).scale(1,flat,1).translate(0,y,0);
+ const box=(w,h,d,x,y,z,r=0)=>softBox(w,h,d).rotateY(r).translate(x,y,z),tube=(a,b,h,x,y,z,n=14,open=false)=>new T.CylinderGeometry(a,b,h,n,1,open).translate(x,y,z),arc=(r,t,y,flat=1)=>new T.TorusGeometry(r,t,6,18,Math.PI).scale(1,flat,1).translate(0,y,0);
  // Everything is drawn from the grip (y=0) down; the last number is its height.
  const make={
   balde:[[[tube(.145,.105,.25,0,-.32,0,16,true),tube(.105,.105,.01,0,-.44,0),new T.TorusGeometry(.145,.008,6,18).rotateX(Math.PI/2).translate(0,-.195,0),arc(.14,.006,-.2,1.4)],steel],[[tube(.132,.132,.008,0,-.235,0)],water],[[tube(.013,.013,.1,0,-.004,0,8).rotateZ(Math.PI/2)],wood],.445],

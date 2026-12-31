@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor,mapData,tickActor,blocked} from '../dist/extraction/world.js?v=161';
-import * as B from '../dist/extraction/bulwark.js?v=161';
-import {places,placeOf} from '../dist/extraction/territory.js?v=161';
-import {configureEnemy,steer,route} from '../dist/extraction/enemies.js?v=161';
-import {depthAt} from '../dist/extraction/relief.js?v=161';
+import {createActor,mapData,tickActor,blocked} from '../dist/extraction/world.js?v=164';
+import * as B from '../dist/extraction/bulwark.js?v=164';
+import {places,placeOf} from '../dist/extraction/territory.js?v=164';
+import {configureEnemy,steer,route} from '../dist/extraction/enemies.js?v=164';
+import {depthAt} from '../dist/extraction/relief.js?v=164';
 const D=1/60,data=mapData({}),dry=(x,z)=>depthAt(x,z)<=.3,soldier=(x,z)=>{const e=configureEnemy(createActor(x,z),0,()=>.5);return Object.assign(e,{enemy:true,health:80,maxHP:80,level:1,grounded:true})};
 test('un soldado rodea una pared fina que cae entre dos casillas',()=>{
  const wall={x:0,y:.6,z:.5,w:8,h:1.2,d:.1,solid:true,m:'wood'},solids=[wall],r=route(solids,0,-3,0,4);assert.ok(r.some(([x])=>Math.abs(x)>4),'pasa por el costado');

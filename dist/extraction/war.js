@@ -2,12 +2,13 @@
 // province by road and by water: they hold bridges and crossings, live in the
 // houses they emptied and cart the monuments away. Everything solid here is
 // cover for both sides; nothing is placed where it would seal a way through.
-import {roads,cuts,zones,bridge} from './expanse.js?v=161';
-import {district} from './district.js?v=161';
-import {chiefs} from './chiefs.js?v=161';
-import {campSites,campClear} from './camps.js?v=161';
-import {spot} from './layout.js?v=161';
-import {basin,RAMP} from './relief.js?v=161';
+import {roads,cuts,zones,bridge} from './expanse.js?v=164';
+import {district} from './district.js?v=164';
+import {chiefs} from './chiefs.js?v=164';
+import {campSites,campClear} from './camps.js?v=164';
+import {spot} from './layout.js?v=164';
+import {built} from './buildings.js?v=164';
+import {basin,RAMP} from './relief.js?v=164';
 // Collision of each prop in its own frame: [dx, dz, w, h, d].
 export const bodies={
  War_Gavion:[[0,0,4.5,1.35,1.12]],War_Nido:[[0,-.75,2.9,1.02,.62],[-1.3,.25,.62,1.02,1.5],[1.3,.25,.62,1.02,1.5]],Camp_Sandbags:[[0,0,2.1,.92,.62]],
@@ -52,7 +53,11 @@ export function populateWar(B,decor,signs,solids,items=[]){
   if(burn)fires.push({x:axis==='z'?x-1.2:x,z:axis==='z'?z-2:z+1.2});
  }
  const barricade=(x,z,axis,gap=2.4)=>{[x,z]=spot(x,z);const F=frame(x,z,axis);F('War_Barricada',0,-gap/2-1.7);F('War_Barricada',.4,gap/2+1.7);F('War_Cubiertas',1.6,-gap/2-.8);F('War_Erizo',-1.9,gap/2+1.2,.4)};
- function redoubt(x,z,yaw=0){[x,z]=spot(x,z);const c=Math.cos(yaw),s=Math.sin(yaw),at=(k,a,b,t=0)=>put(k,x+a*c+b*s,z-a*s+b*c,yaw+t);at('War_Nido',0,0);at('Camp_Sandbags',-3.6,1.0,.0);at('Camp_Sandbags',3.6,1.0,.0);at('War_Red',0,1.6);at('War_Alambre',0,-3.4)}
+ // A nest is not dug under somebody's window: it is moved out into the open.
+ const wall=(x,z)=>{let best=[9,0,0];for(const b of built){const u=x-Math.max(b.x-b.w/2,Math.min(b.x+b.w/2,x)),v=z-Math.max(b.z-b.d/2,Math.min(b.z+b.d/2,z)),d=Math.hypot(u,v);if(d<best[0])best=[d,d?u/d:0,d?v/d:1]}return best};
+ function redoubt(x,z,yaw=0){[x,z]=spot(x,z);const c=Math.cos(yaw),s=Math.sin(yaw);
+  for(let n=0;n<12;n++){const near=[[0,0],[-3.6,1],[3.6,1]].map(([a,b])=>wall(x+a*c+b*s,z-a*s+b*c)).sort((p,q)=>p[0]-q[0])[0];if(near[0]>3)break;x+=near[1]*.5;z+=near[2]*.5}
+  const at=(k,a,b,t=0)=>put(k,x+a*c+b*s,z-a*s+b*c,yaw+t);at('War_Nido',0,0);at('Camp_Sandbags',-3.6,1.0,.0);at('Camp_Sandbags',3.6,1.0,.0);at('War_Red',0,1.6);at('War_Alambre',0,-3.4)}
  // A shelled house: stepped corners of wall, open to the sky.
  function ruin(x,z,w=8,d=6.4){
   [x,z]=spot(x,z);if(!campClear(x,z,5))return false;
@@ -65,7 +70,7 @@ export function populateWar(B,decor,signs,solids,items=[]){
  for(const [x,z,w,d,h] of cuts){
   const long=w>d,L=(long?w:d)-1.6,half=(long?d:w)/2;
   for(const s of [-1,1]){
-   const off=s*(half+.5);long?B(x,(.42-h)/2,z+off,L,.42+h,1,'soil',true):B(x+off,(.42-h)/2,z,1,.42+h,L,'soil',true);
+   const off=s*(half+.5);(long?B(x,(.42-h)/2,z+off,L,.42+h,1,'soil',true):B(x+off,(.42-h)/2,z,1,.42+h,L,'soil',true)).mound=s;
    for(let k=-L/2+.3;k<L/2;k+=1.2){const e=s*(half-.03);long?B(x+k,-h/2+.12,z+e,.12,h+.42,.1,'wood'):B(x+e,-h/2+.12,z+k,.1,h+.42,.12,'wood')}
    for(const y of [-h+.2,-h*.35,.1]){const e=s*(half-.01);long?B(x,y,z+e,L,.2,.05,'wood'):B(x+e,y,z,.05,.2,L,'wood')}
    for(let k=-L/2+1.4;k<L/2-1;k+=3.7){const e=s*(half+.55);decor.push(['War_Bolsas',x+(long?k:e),.40,z+(long?e:k),long?0:Q,1,1,1]);long?B(x+k,.55,z+e,1.9,.3,.5,'wood',true).hidden=true:B(x+e,.55,z+k,.5,.3,1.9,'wood',true).hidden=true}
@@ -77,7 +82,7 @@ export function populateWar(B,decor,signs,solids,items=[]){
  ambush(-78,-20,'z');ambush(78,-14,'z',false);ambush(-30,-98,'x');ambush(46,-98,'x',false);ambush(118,-105.5,'x');ambush(169.5,-130,'z',false);ambush(-104,-90,'x',false);
  // Street fighting: the avenue, the town square and the housing block.
  for(const [x,z,a] of [[0,-40.8,'z'],[0,-119,'z'],[-31,-150,'x'],[31,-150,'x'],[95,-24,'z'],[95,-51,'z'],[-98,-125,'z'],[-98,-157,'z'],[0,-201.6,'z']])barricade(x,z,a);
- for(const [x,z,r] of [[-13.5,-48,0],[13.5,-47,0],[-22,-61,Q],[24,-60,-Q],[0,-79,0],[-5,-117.4,0],[86,-20,Q],[100.8,-31,-Q],[88,-58,0],[-88,-142,0],[-106,-160,Q],[92,-165,Q],[-250,-90.5,-Q],[-243,-111,Math.PI],[180,-56,Q],[208,-50,-Q],[178,-154,Q],[197,-172,0],[166,-60,Q],[-150,-97,0],[-40,12,Q],[40,-20,0],[-56,-42,Q],[56,-40,-Q],[24,18,0],[-26,-2,Q]])redoubt(x,z,r);
+ for(const [x,z,r] of [[-13.5,-48,0],[13.5,-47,0],[-22,-61,Q],[24,-60,-Q],[0,-79,0],[-5,-113.4,0],[86,-20,Q],[100.8,-31,-Q],[88,-58,0],[-88,-142,0],[-106,-160,Q],[92,-165,Q],[-250,-90.5,-Q],[-243,-111,Math.PI],[180,-56,Q],[208,-50,-Q],[178,-154,Q],[197,-172,0],[166,-60,Q],[-150,-97,0],[-40,17,Q],[40,-20,0],[-56,-42,Q],[56,-40,-Q],[24,18,0],[-26,-2,Q]])redoubt(x,z,r);
  for(const [x,z] of [[-32,-91],[34,-91],[-62,-150],[62,-146],[-66,-86],[64,-84],[-52,-184],[50,-198],[-86,-78],[90,-79],[-128,-76],[-146,-78],[130,-96],[138,-70],[160,-140],[160,-180],[-206,-206],[-232,-150],[-240,-26],[210,-22],[-30,-74],[28,-74],[-20,-90],[-40,-160],[-128,-98]])ruin(x,z);
  for(const [k,x,z,r] of [['War_Blindado',8.6,-131,.5],['War_Blindado',-104,-126,.2],['War_Blindado',99,-141,.3],['War_Blindado',-18,-98.5,1.2],['War_Blindado',57,-104.5,1.4],['War_Blindado',-78,-52,.25],['War_Blindado',169.6,-60,.1],['War_Blindado',6,-184.5,.6],['War_Blindado',203,-174.2,Q],['War_Camion',13.6,-155,.3],['War_Auto',-12,-128.6,1.2],['War_Auto',40,-151,1.5],['War_Auto',101,-10,.1],['War_Auto',90.6,-36,.1],['War_Camion',-94,-157,.1],['War_Auto',-241,-86.8,1.4],['War_Camion',214,-51,.1],['War_Auto',10.5,-26.8,1.5],['War_Escombro',-9.5,-24.8,0],['War_Muro',-8.6,-84,0],['War_Muro',9,-84.4,Math.PI]])set(k,x,z,r);
  // Bridge: wrecks and sandbags break the longest line of fire in the province.

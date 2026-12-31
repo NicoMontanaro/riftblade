@@ -2,22 +2,22 @@
 // places that change hands, and an occupier who never stops coming back.
 // Freeing everything is not an ending: it raises the tide and brings a great
 // offensive. Pure rules over the save; game.js spawns bodies from the events.
-import {normalizeSaved} from './returned.js?v=161';
-import {normalizeHabits} from './habits.js?v=161';
-import {spend} from './inventory.js?v=161';
-import {normalizeRoads,normalizeColumn} from './convoy.js?v=161';
-import {zones} from './expanse.js?v=161';
-import {normalizeStash,normalizeHunters} from './trail.js?v=161';
+import {normalizeSaved} from './returned.js?v=164';
+import {normalizeHabits} from './habits.js?v=164';
+import {spend} from './inventory.js?v=164';
+import {normalizeRoads,normalizeColumn} from './convoy.js?v=164';
+import {zones} from './expanse.js?v=164';
+import {normalizeStash,normalizeHunters} from './trail.js?v=164';
 // Where the cloth is after hoisting for some seconds: the old one comes down
 // during the first half and ours goes up during the second. Never past the top.
 export function mastAt(time=0){const f=Math.max(0,Math.min(1,time/RAISE));return {height:1.4+5.9*Math.abs(1-f*2),ours:f>.5}}
 export const RAISE=5,REACH=2.6,MAST=4.5,TOP=5;
-import {spot} from './layout.js?v=161';
-import {normalizeRumor} from './rumor.js?v=161';
-import {normalizeStuds} from './stables.js?v=161';
-import {normalizeHorse} from './horse.js?v=161';
-import {normalizeBoats} from './canoe.js?v=161';
-import {normalizeLaunch} from './launch.js?v=161';
+import {spot} from './layout.js?v=164';
+import {normalizeRumor} from './rumor.js?v=164';
+import {normalizeStuds} from './stables.js?v=164';
+import {normalizeHorse} from './horse.js?v=164';
+import {normalizeBoats} from './canoe.js?v=164';
+import {normalizeLaunch} from './launch.js?v=164';
 export const posts=Object.fromEntries(Object.entries({pueblo:[0,-144],cuartel:[-99,-148],puerto:[103,-156],estancia:[-101,-32],barrio:[105,-40],fuerte:[0,-207],colonia:[-239,-96],casco:[198,-47],fluvial:[192,-153]}).map(([k,p])=>[k,spot(...p)]).concat([['obraje',[-135,97]],['arrocera',[156,86]],['astillero',[20,204]]]));
 export const places=zones.filter(z=>posts[z.id]).map(z=>({id:z.id,name:z.name,level:z.level,x:posts[z.id][0],z:posts[z.id][1],zone:z}));
 export const placeOf=id=>places.find(p=>p.id===id);

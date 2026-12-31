@@ -1,5 +1,5 @@
 // Off their feet: thrown on the back, a moment on the ground, then up again.
-import {tickActor} from './world.js?v=161';
+import {tickActor} from './world.js?v=164';
 export const DOWN={land:.30,lie:.75,end:2.15};
 export function knockdown(e,direction,push=1){
  if(!e.enemy||e.health<=0||e.role==='boss'||e.role==='machine'||e.chief||e.perch||e.down)return false;

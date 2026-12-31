@@ -1,12 +1,13 @@
 // The arc of what is about to be thrown, its landing mark, and the charges.
 import * as T from 'three';
-import {BOOM} from './toss.js?v=161';
-import {BLAST} from './grenades.js?v=161';
+import {softBox} from './forms.js?v=164';
+import {BOOM} from './toss.js?v=164';
+import {BLAST} from './grenades.js?v=164';
 export function tossProps(scene){
  const white=new T.MeshBasicMaterial({color:0xf4ead0,transparent:true,opacity:.85,depthWrite:false,fog:false}),dots=new T.InstancedMesh(new T.SphereGeometry(.026,8,6),white,80);dots.frustumCulled=false;dots.count=0;scene.add(dots);
  const mark=new T.Group(),ringMat=new T.MeshBasicMaterial({color:0xf4d58a,transparent:true,opacity:.85,depthWrite:false,depthTest:false,side:T.DoubleSide,fog:false}),area=ringMat.clone();area.opacity=.34;
  const small=new T.Mesh(new T.RingGeometry(.15,.20,40),ringMat),dot=new T.Mesh(new T.CircleGeometry(.045,20),ringMat),wide=new T.Mesh(new T.RingGeometry(.985,1,72),area);mark.add(small,dot,wide);scene.add(mark);
- const brick=()=>{const g=new T.Group(),add=(w,h,d,x,y,z,c,o={})=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:c,roughness:.8,...o}));m.position.set(x,y,z);m.castShadow=true;g.add(m);return m};
+ const brick=()=>{const g=new T.Group(),add=(w,h,d,x,y,z,c,o={})=>{const m=new T.Mesh(softBox(w,h,d),new T.MeshStandardMaterial({color:c,roughness:.8,...o}));m.position.set(x,y,z);m.castShadow=true;g.add(m);return m};
   for(const s of [-1,0,1])add(.056,.044,.20,s*.059,.022,0,0x6f7148);for(const z of [-.065,.065])add(.184,.048,.020,0,.0235,z,0x23251f);add(.07,.022,.085,0,.055,0,0x1b1d1c,{roughness:.5});
   for(const s of [-1,1]){const w=new T.Mesh(new T.TorusGeometry(.030,.0025,6,14,Math.PI),new T.MeshStandardMaterial({color:s>0?0xa33528:0x2f5a8a}));w.position.set(s*.045,.046,.02);w.castShadow=true;g.add(w)}
   g.led=new T.Mesh(new T.SphereGeometry(.007,10,8),new T.MeshBasicMaterial({color:0xff3b24,fog:false}));g.led.position.set(.02,.068,.02);g.add(g.led);return g};

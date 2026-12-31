@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {freshSave} from '../dist/extraction/world.js?v=161';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=161';
-import {claim,stables,lose} from '../dist/extraction/stables.js?v=161';
-import * as H from '../dist/extraction/horse.js?v=161';
-import * as B from '../dist/extraction/bond.js?v=161';
-import {normalizeStash,holes,HOLES} from '../dist/extraction/trail.js?v=161';
-import * as S from '../dist/extraction/hulls.js?v=161';
-import {HULL} from '../dist/extraction/canoe.js?v=161';
-import {works} from '../dist/extraction/gunsound.js?v=161';
+import {freshSave} from '../dist/extraction/world.js?v=164';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=164';
+import {claim,stables,lose} from '../dist/extraction/stables.js?v=164';
+import * as H from '../dist/extraction/horse.js?v=164';
+import * as B from '../dist/extraction/bond.js?v=164';
+import {normalizeStash,holes,HOLES} from '../dist/extraction/trail.js?v=164';
+import * as S from '../dist/extraction/hulls.js?v=164';
+import {HULL} from '../dist/extraction/canoe.js?v=164';
+import {works} from '../dist/extraction/gunsound.js?v=164';
 const world=()=>{const s=freshSave();normalizeWorld(s);return s.world},thing=(id,size=1)=>({id,name:id,size,rarity:'rare',ammo:0,gear:null,mod:'x',loot:B&&{metal:0,circuits:0,supplies:0}}),mats=n=>({id:'materiales',name:'Materiales',size:1,rarity:'common',ammo:0,loot:{metal:0,circuits:0,supplies:n}});
 test('un caballo recién robado es arisco y con el trato aguanta y carga más',()=>{
  const w=world(),o=claim(w,'estancia',{x:0,z:0,yaw:0}),h=H.steed(o),life=h.life;assert.equal(B.rankName(o),'ARISCO');assert.equal(B.bagSize(o),4);

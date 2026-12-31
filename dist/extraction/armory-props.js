@@ -1,9 +1,10 @@
 // The armoury as it is seen: battens on the container with everything he owns
 // hanging from them, and the piece being looked at turning over the bench.
 import * as T from 'three';
-import {newGun,newBlade,fitParts} from './field-design.js?v=161';
-import {gear} from './inventory.js?v=161';
-import {WALL,BENCH,places} from './armory.js?v=161';
+import {softBox} from './forms.js?v=164';
+import {newGun,newBlade,fitParts} from './field-design.js?v=164';
+import {gear} from './inventory.js?v=164';
+import {WALL,BENCH,places} from './armory.js?v=164';
 const box=new T.Box3(),mid=new T.Vector3();
 export function pieceModel(v){
  const g=gear[v.id],p={gun:g.gun||'carbine',rifleId:v.id,riflePlus:v.plus,rifleEx:v.ex,modKey:v.mods||''},m=g.slot==='blade'?newBlade({bladeId:v.id,bladePlus:v.plus,bladeEx:v.ex}):fitParts(newGun(p),p);if(!m)return null;
@@ -14,9 +15,9 @@ export function pieceModel(v){
 export function armoryProps(scene){
  const root=new T.Group();root.name='Armería del campamento';scene.add(root);
  const wood=new T.MeshStandardMaterial({name:'tablas de la armería',color:0x6b4a30,roughness:.92}),iron=new T.MeshStandardMaterial({name:'ganchos',color:0x3a3d3c,roughness:.6,metalness:.5});
- const add=(w,h,d,x,y,z,m=wood)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;root.add(b)};
+ const add=(w,h,d,x,y,z,m=wood)=>{const b=new T.Mesh(softBox(w,h,d),m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;root.add(b)};
  const back=WALL.x-.052,H=WALL.high-WALL.low;for(const z of [-1.66,-.72,.50,1.72])add(.03,H+.22,.09,back,WALL.low+H/2,WALL.z+z);for(let i=0;i<4;i++)add(.02,.10,WALL.wide,back+.022,WALL.low+.02+i*(H-.04)/3,WALL.z+.03);
- const pegs=new T.Group();root.add(pegs);const pegGeo=new T.BoxGeometry(.085,.012,.012);
+ const pegs=new T.Group();root.add(pegs);const pegGeo=softBox(.085,.012,.012);
  const wall=new T.Group();root.add(wall);let hung='',shown='',piece=null;
  return (state,view)=>{
   const a=state.armory,p=state.p;root.visible=!!a&&Math.hypot(p.x-WALL.x,p.z-WALL.z)<45||!!view.bench;if(!root.visible)return;

@@ -1,7 +1,7 @@
 // War props, original geometry built once and instanced.
 import * as T from 'three';
-import {builder} from './marsh-assets.js?v=161';
-import {kit,lorry,burntCar,carrier} from './vehicles.js?v=161';
+import {builder} from './marsh-assets.js?v=164';
+import {kit,lorry,burntCar,carrier} from './vehicles.js?v=164';
 export function warAssets(mats,statue,sack){
  const mat=(color,roughness=.95,metalness=0,o={})=>new T.MeshStandardMaterial({color,roughness,metalness,...o});
  const burnt=mat(0x4a3b32,.95,.25),soot=mat(0x23211f,1),rust=mat(0x7d5238,.95,.2),olive=mat(0x5c6248,.8,.2),steel=mat(0x6b6d69,.6,.6),rubber=mat(0x1d1e1e,1),glass=mat(0x2a3334,.35,.4),net=mat(0x5f6a44,1,0,{side:T.DoubleSide}),rope=mat(0xa4926d),dirt=mat(0x7c6a4e),rock=mats.rubble||mat(0x9c917f),wood=mats.wood,bags=sack||mat(0x9a8a68);
@@ -25,7 +25,12 @@ export function warAssets(mats,statue,sack){
  // What people had at hand: doors, a cupboard, pallets, a bed frame.
  B('War_Barricada',b=>{b.box(wood,1.1,1.0,.5,-1.0,.5,0,0,.12);b.box(mats.siding||wood,.95,1.95,.07,.05,.62,.12,1.12,.15);b.box(wood,1.2,.12,1.0,1.05,.5,0,1.25,-.1);b.box(wood,1.2,.12,1.0,.95,.52,-.25,1.05,.3);for(let i=0;i<5;i++)b.rod(wood,[-1.6+i*.75,.05,-.4],[-1.2+i*.7,1.2+.1*(i%2),.25],.04,.04,5);for(let i=0;i<3;i++)bag(b,-.5+i*.55,.13,-.45,.1*i,i);b.box(steel,.6,.75,.55,.35,.38,-.1,0,.4);for(let i=0;i<7;i++)b.rod(steel,[.4+i*.17,.3,.45],[.4+i*.17,1.2,.4],.012,.012,4)});
  // Camouflage net over four poles, frayed at the edges.
- B('War_Red',b=>{const pos=[],n=14,m=11,H=(u,v)=>2.42-.32*16*u*(1-u)*v*(1-v)+.05*Math.sin(u*31+v*17);for(let i=0;i<n;i++)for(let j=0;j<m;j++){if((i*7+j*13)%11===0)continue;const P=(a,c)=>{const u=a/n,v=c/m;return [(u-.5)*5.2,H(u,v)-(u<.01||u>.99||v<.01||v>.99?.18:0),(v-.5)*4.2]};const q=[P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)];pos.push(...q[0],...q[3],...q[1],...q[1],...q[3],...q[2])}b.mesh(net,pos);for(const x of [-2.3,2.3])for(const z of [-1.8,1.8]){b.rod(wood,[x,0,z],[x,2.42,z],.045,.035,6);b.rod(rope,[x,2.4,z],[x*1.3,.03,z*1.45],.007,.007,4)}});
+ // The net is cut out of a painted sheet: scraps of cloth tied to the mesh, with
+ // the light coming through between them.
+ {const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.strokeStyle='#4a4a34';g.lineWidth=2.2;for(let i=0;i<=16;i++)for(const v of [0,1]){g.beginPath();g.moveTo(v?0:i*32,v?i*32:0);g.lineTo(v?512:i*32,v?i*32:512);g.stroke()}
+  const tones=['#5d6340','#6f7049','#4b5136','#7f7650','#565a3c','#8a7d58'];for(let i=0;i<430;i++){const x=r()*512,y=r()*512,q=12+r()*19,a=r()*6.283,n=5;g.fillStyle=tones[Math.floor(r()*tones.length)];for(const u of [-512,0,512])for(const v of [-512,0,512]){if(x+u<-40||x+u>552||y+v<-40||y+v>552)continue;g.beginPath();for(let k=0;k<n*2;k++){const t=a+k*Math.PI/n,l=k%2?q*.42:q*(.75+.25*Math.sin(k*2+i));g.lineTo(x+u+Math.cos(t)*l,y+v+Math.sin(t)*l*.8)}g.fill()}}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;net.map=t;net.color.set(0xffffff);net.alphaTest=.42}
+ B('War_Red',b=>{const g=new T.PlaneGeometry(1,1,18,14),p=g.attributes.position,w=g.attributes.uv;for(let i=0;i<p.count;i++){const u=w.getX(i),v=w.getY(i),edge=u<.01||u>.99||v<.01||v>.99,k=edge?.12*Math.sin(u*37+v*29):0;p.setXYZ(i,(u-.5)*5.2+k,2.42-.32*16*u*(1-u)*v*(1-v)+.06*Math.sin(u*17+v*11)-(edge?.2+.1*Math.sin(u*41-v*23):0),(v-.5)*4.2+k);w.setXY(i,u*2.3,v*1.86)}g.computeVertexNormals();b.add(net,g);for(const x of [-2.3,2.3])for(const z of [-1.8,1.8]){b.rod(wood,[x,0,z],[x,2.42,z],.045,.035,6);b.rod(rope,[x,2.4,z],[x*1.3,.03,z*1.45],.007,.007,4)}});
  // Shell hole: scorched disc with a raised, broken rim.
  {const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),a=g.createRadialGradient(64,64,4,64,64,62);a.addColorStop(0,'rgba(18,15,12,.95)');a.addColorStop(.42,'rgba(38,31,24,.85)');a.addColorStop(.7,'rgba(60,49,37,.42)');a.addColorStop(1,'rgba(60,49,37,0)');g.fillStyle=a;g.fillRect(0,0,128,128);g.strokeStyle='rgba(20,16,12,.35)';for(let i=0;i<34;i++){const t=r()*6.283,q=28+r()*30;g.lineWidth=1+r()*2.5;g.beginPath();g.moveTo(64+Math.cos(t)*20,64+Math.sin(t)*20);g.lineTo(64+Math.cos(t)*q,64+Math.sin(t)*q);g.stroke()}
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const burn=new T.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:1,polygonOffset:true,polygonOffsetFactor:-3});

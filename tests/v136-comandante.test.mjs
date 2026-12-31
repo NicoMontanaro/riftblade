@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=161';
-import {freshHabits} from '../dist/extraction/habits.js?v=161';
-import {fightOf} from '../dist/extraction/phases.js?v=161';
-import {gear} from '../dist/extraction/inventory.js?v=161';
-import {createActor} from '../dist/extraction/world.js?v=161';
-import * as foe from '../dist/extraction/rival.js?v=161';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=164';
+import {freshHabits} from '../dist/extraction/habits.js?v=164';
+import {fightOf} from '../dist/extraction/phases.js?v=164';
+import {gear} from '../dist/extraction/inventory.js?v=164';
+import {createActor} from '../dist/extraction/world.js?v=164';
+import * as foe from '../dist/extraction/rival.js?v=164';
 const fresh=o=>{const s={stock:{},world:{},xp:0,camp:{raid:{next:0}},...o};normalizeWorld(s);foe.normalizeRival(s);return s},go=(s,n)=>{s.world.clock+=n};
 test('no habla ni aparece hasta el primer golpe de verdad',()=>{const s=fresh();go(s,9999);assert.equal(foe.voice(s),null);assert.equal(foe.due(s,9),null);foe.hear(s,'caido');go(s,99);assert.equal(foe.voice(s),null);foe.hear(s,'libre','La Estancia');assert.equal(foe.voice(s),null,'se toma su tiempo');go(s,46);const v=foe.voice(s);assert.match(v.text,/La Estancia/);assert.match(v.who,/Sarmel/);assert.equal(foe.due(s,9),null)});
 test('habla de a una cosa, espaciado, y de lo que más le importa',()=>{const s=fresh();foe.hear(s,'libre','X');go(s,50);foe.voice(s);foe.hear(s,'soldado');foe.hear(s,'todo');assert.equal(foe.voice(s),null);go(s,foe.VOICE);assert.match(foe.voice(s).text,/mapa/);go(s,foe.VOICE);assert.match(foe.voice(s).text,/venda/);go(s,foe.VOICE);assert.equal(foe.voice(s),null);s.world.habits=freshHabits();s.world.habits.level.machete=1;const h=foe.voice(s);assert.match(h.text,/machete/);go(s,foe.VOICE);assert.equal(foe.voice(s),null,'no repite la misma costumbre')});

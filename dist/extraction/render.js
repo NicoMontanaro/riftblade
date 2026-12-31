@@ -1,84 +1,88 @@
-import {level} from './relief.js?v=161';
-import {report} from './blackbox.js?v=161';
-import {feelOf} from './gunfeel.js?v=161';
-import {pulperiaProps} from './pulperia-props.js?v=161';
-import {SIZE as KID} from './kids.js?v=161';
-import {setAgent,setChild,setWoman,setFaces,setLow} from './agent.js?v=161';
-import {CAMP,campFire} from './safehouse.js?v=161';
-import {refugeAssets} from './refuge-assets.js?v=161';
-import {landmarkAssets} from './landmark-assets.js?v=161';
-import {makeSky,applyMaterialWeathering,sway} from './environment.js?v=161';
-import {updateCutMarks,updateBladeTrail,releaseBladeEffects,hideBladeTrail} from './blade-effects.js?v=161';
-import {stainScale} from './feedback.js?v=161';
-import {signStyle,paintSign,mountedSign} from './signage.js?v=161';
-import {readMotion} from './performance.js?v=161';
-import {armoryProps} from './armory-props.js?v=161';
-import {tossProps} from './toss-props.js?v=161';
-import {createScopeView} from './scope-view.js?v=161';
-import {watched,lensOf} from './scope.js?v=161';
-import {fallPose,corpseLife} from './balance.js?v=161';
-import {animateOperator} from './operator-motion.js?v=161';
-import {beginCarry,placeCarry} from './carry.js?v=161';
-import {instinctView} from './instinct-view.js?v=161';
-import {visualPose,stableShadowCenter} from './presentation.js?v=161';
-import {lootBody,lootTag} from './loot-props.js?v=161';
-import {newGun,newBlade,fitParts,setArmory,armoryModel,setGuns,setUniforms} from './field-design.js?v=161';
-import {buildOperator,refreshBlade,skinPartsFrom,refreshGun,refreshOutfit} from './operator.js?v=161';
-import {campAssets,campFires} from './camp-assets.js?v=161';
-import {townProps} from './town-props.js?v=161';
-import {folkProps} from './folk-props.js?v=161';
-import {fishingProps} from './fishing-props.js?v=161';
-import {faunaProps} from './fauna-props.js?v=161';
-import {worksProps} from './works-props.js?v=161';
-import {loadProps} from './load-props.js?v=161';
-import {chimneySmoke,litWindows} from './smoke.js?v=161';
-import {fittingProps} from './fitting-props.js?v=161';
-import {barrierProps} from './barrier-props.js?v=161';
-import {doorProps} from './door-props.js?v=161';
-import {air} from './weather.js?v=161';
-import {horseProps} from './horse-props.js?v=161';
-import {boatProps,parts} from './boat-props.js?v=161';
-import {convoyProps} from './convoy-props.js?v=161';
-import {phaseProps} from './phase-props.js?v=161';
-import {bowlProps,dogProps,fitAnswers,fitCraft} from './specialist-props.js?v=161';
-import {placeProps} from './place-props.js?v=161';
-import {errandProps} from './errand-props.js?v=161';
-import {heistProps} from './heist-props.js?v=161';
-import {waysideProps} from './wayside-props.js?v=161';
-import {hideProps} from './hide-props.js?v=161';
-import {underProps} from './under-props.js?v=161';
+import {level} from './relief.js?v=164';
+import {report} from './blackbox.js?v=164';
+import {feelOf} from './gunfeel.js?v=164';
+import {pulperiaProps} from './pulperia-props.js?v=164';
+import {SIZE as KID} from './kids.js?v=164';
+import {setAgent,setChild,setWoman,setFaces,setLow} from './agent.js?v=164';
+import {CAMP,campFire} from './safehouse.js?v=164';
+import {refugeAssets} from './refuge-assets.js?v=164';
+import {landmarkAssets} from './landmark-assets.js?v=164';
+import {makeSky,applyMaterialWeathering,sway} from './environment.js?v=164';
+import {updateCutMarks,updateBladeTrail,releaseBladeEffects,hideBladeTrail} from './blade-effects.js?v=164';
+import {stainScale} from './feedback.js?v=164';
+import {signStyle,paintSign,mountedSign} from './signage.js?v=164';
+import {readMotion} from './performance.js?v=164';
+import {armoryProps} from './armory-props.js?v=164';
+import {tossProps} from './toss-props.js?v=164';
+import {createScopeView} from './scope-view.js?v=164';
+import {watched,lensOf} from './scope.js?v=164';
+import {fallPose,corpseLife} from './balance.js?v=164';
+import {animateOperator} from './operator-motion.js?v=164';
+import {beginCarry,placeCarry} from './carry.js?v=164';
+import {instinctView} from './instinct-view.js?v=164';
+import {visualPose,stableShadowCenter} from './presentation.js?v=164';
+import {lootBody,lootTag,lootGlow} from './loot-props.js?v=164';
+import {newGun,newBlade,fitParts,setArmory,armoryModel,setGuns,setUniforms} from './field-design.js?v=164';
+import {buildOperator,refreshBlade,skinPartsFrom,refreshGun,refreshOutfit} from './operator.js?v=164';
+import {campAssets,campFires} from './camp-assets.js?v=164';
+import {townProps} from './town-props.js?v=164';
+import {folkProps} from './folk-props.js?v=164';
+import {fishingProps} from './fishing-props.js?v=164';
+import {faunaProps} from './fauna-props.js?v=164';
+import {worksProps} from './works-props.js?v=164';
+import {softBox,seamless,roofSkin,mound,frays,patch,strawMap} from './forms.js?v=164';
+import {loadProps} from './load-props.js?v=164';
+import {chimneySmoke,litWindows} from './smoke.js?v=164';
+import {fittingProps} from './fitting-props.js?v=164';
+import {barrierProps} from './barrier-props.js?v=164';
+import {doorProps} from './door-props.js?v=164';
+import {air} from './weather.js?v=164';
+import {horseProps} from './horse-props.js?v=164';
+import {boatProps,parts} from './boat-props.js?v=164';
+import {convoyProps} from './convoy-props.js?v=164';
+import {phaseProps} from './phase-props.js?v=164';
+import {bowlProps,dogProps,fitAnswers,fitCraft} from './specialist-props.js?v=164';
+import {placeProps} from './place-props.js?v=164';
+import {errandProps} from './errand-props.js?v=164';
+import {heistProps} from './heist-props.js?v=164';
+import {waysideProps} from './wayside-props.js?v=164';
+import {hideProps} from './hide-props.js?v=164';
+import {underProps} from './under-props.js?v=164';
 let showUnder=null;
-import {operationProps} from './operation-props.js?v=161';
-import {campSites} from './camps.js?v=161';
-import {weatheringAssets} from './weathering-assets.js?v=161';
-import {urbanAssets} from './urban-assets.js?v=161';
-import {natureAssets,groundTexture} from './nature.js?v=161';
-import {bounds} from './frontier.js?v=161';
-import {graphicsController,framePacer,profile} from './graphics.js?v=161';
-import {DECK,floorAt,lowerBy} from './world.js?v=161';
-import {rarity,gear} from './inventory.js?v=161';
-import {district} from './district.js?v=161';
-import {cameraPose} from './camera.js?v=161';
-import {buildTerrain} from './terrain.js?v=161';
-import {marshAssets} from './marsh-assets.js?v=161';
-import {faithAssets} from './faith-assets.js?v=161';
-import {wildfireProps} from './wildfire-props.js?v=161';
-import {scorched,buoyant} from './environment.js?v=161';
-import {faithProps} from './faith-props.js?v=161';
-import {warAssets} from './war-assets.js?v=161';
-import {fires as wreckFires} from './war.js?v=161';
-import {createSky} from './sky-dome.js?v=161';
-import {createMeadow,leafyTrees,species} from './meadow.js?v=161';
-import {createLights} from './lights.js?v=161';
-import {DAY} from './weather.js?v=161';
+import {operationProps} from './operation-props.js?v=164';
+import {campSites} from './camps.js?v=164';
+import {weatheringAssets} from './weathering-assets.js?v=164';
+import {urbanAssets} from './urban-assets.js?v=164';
+import {natureAssets,groundTexture} from './nature.js?v=164';
+import {bounds} from './frontier.js?v=164';
+import {graphicsController,framePacer,profile} from './graphics.js?v=164';
+import {DECK,floorAt,lowerBy} from './world.js?v=164';
+import {rarity,gear} from './inventory.js?v=164';
+import {district} from './district.js?v=164';
+import {cameraPose} from './camera.js?v=164';
+import {buildTerrain} from './terrain.js?v=164';
+import {marshAssets} from './marsh-assets.js?v=164';
+import {faithAssets} from './faith-assets.js?v=164';
+import {wildfireProps} from './wildfire-props.js?v=164';
+import {scorched,buoyant} from './environment.js?v=164';
+import {faithProps} from './faith-props.js?v=164';
+import {warAssets} from './war-assets.js?v=164';
+import {fires as wreckFires} from './war.js?v=164';
+import {createSky} from './sky-dome.js?v=164';
+import {createMeadow,leafyTrees,species} from './meadow.js?v=164';
+import {createLights} from './lights.js?v=164';
+import {DAY} from './weather.js?v=164';
 import * as T from 'three';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-const palette={stone:0xc9b18b,brick:0xc4a98c,paving:0xb8bab0,metal:0x66716f,cream:0xc9b78f,dark:0x26383e,teal:0x417d7a,ochre:0xb07c44,wood:0x8b6644,marble:0xb8b4a6,plaster:0xc1b28d,brass:0xa7814e,lamp:0xffd28b,earth:0x75834e,trail:0x95815e,asphalt:0x505655,concrete:0x929994,roadPaint:0xc8cbc0,urbanGlass:0x35454a,shutter:0x5a6464,
+const palette={stone:0xc9b18b,brick:0xc4a98c,postigoVerde:0x5f8066,postigoAzul:0x5b7d9c,postigoRojo:0x9c5144,paving:0xb8bab0,metal:0x66716f,cream:0xc9b78f,dark:0x26383e,teal:0x417d7a,ochre:0xb07c44,wood:0x8b6644,marble:0xb8b4a6,plaster:0xc1b28d,brass:0xa7814e,lamp:0xffd28b,earth:0x75834e,trail:0x95815e,asphalt:0x505655,concrete:0x929994,roadPaint:0xc8cbc0,urbanGlass:0x35454a,shutter:0x5a6464,
  tile:0xb5714e,cobble:0x8f8a80,corrug:0x8b9698,stucco:0xe3dccb,stuccoOchre:0xdcb478,stuccoRose:0xd2997f,stuccoBlue:0x93aebb,stuccoGreen:0x9aa587,stuccoSand:0xd6c4a0,rubble:0xa79c89,siding:0x8a7a66,contRed:0xa5493a,contBlue:0x3f6480,contGreen:0x577555,contSand:0xc1a673,gravel:0x9a9384,soil:0x6b5239,straw:0xc7a552,water:0x466a72};
 // Neutral textures that take the colour of their entry above.
-const tinted=/^(stucco|cont|corrug|cream|metal)/;
-const textureKeys={earth:'WeatherSoil',trail:'WeatherGravel',plaster:'WeatherPlaster',stone:'T_Concrete',brick:'T_RedBrick',paving:'PH_Pavement',metal:'PH_Stucco',marble:'T_MarbleFloor',cream:'PH_Stucco',wood:'PH_Planks',concrete:'WeatherPlaster',asphalt:'WeatherAsphalt',tile:'PH_Tiles',cobble:'PH_Cobble',corrug:'PH_Corrugated',contRed:'PH_Corrugated',contBlue:'PH_Corrugated',contGreen:'PH_Corrugated',contSand:'PH_Corrugated',stucco:'PH_Stucco',stuccoOchre:'PH_Stucco',stuccoRose:'PH_Stucco',stuccoBlue:'PH_Stucco',stuccoGreen:'PH_Stucco',stuccoSand:'PH_Stucco',rubble:'PH_Rubble',siding:'PH_Siding',gravel:'WeatherGravel',soil:'WeatherSoil'};
+const tinted=/^(stucco|cont|corrug|cream|metal|postigo)/;
+const textureKeys={earth:'WeatherSoil',trail:'WeatherGravel',plaster:'WeatherPlaster',stone:'T_Concrete',brick:'T_RedBrick',paving:'PH_Pavement',metal:'PH_Stucco',marble:'T_MarbleFloor',cream:'PH_Stucco',wood:'PH_Planks',concrete:'WeatherPlaster',asphalt:'WeatherAsphalt',tile:'PH_Tiles',cobble:'PH_Cobble',corrug:'PH_Corrugated',contRed:'PH_Corrugated',contBlue:'PH_Corrugated',contGreen:'PH_Corrugated',contSand:'PH_Corrugated',stucco:'PH_Stucco',stuccoOchre:'PH_Stucco',stuccoRose:'PH_Stucco',stuccoBlue:'PH_Stucco',stuccoGreen:'PH_Stucco',stuccoSand:'PH_Stucco',rubble:'PH_Rubble',siding:'PH_Siding',postigoVerde:'PH_Siding',postigoAzul:'PH_Siding',postigoRojo:'PH_Siding',gravel:'WeatherGravel',soil:'WeatherSoil'};
+// Trim, posts, beams and slabs have their edges worn; walls are cut in pieces
+// around each window, so theirs stay square and the joints do not show.
+const worn=b=>b.m==='rubble'?Math.max(b.w,b.h,b.d)<2.2:/^(wood|metal|cream|stone|dark|concrete|marble|siding|cont)/.test(b.m)&&Math.min(b.w,b.h,b.d)>.02&&!(Math.max(b.w,b.d)>7&&Math.min(b.w,b.d)>3)&&!(b.m==='concrete'&&b.h>.9&&Math.min(b.w,b.d)<.4);
 // Pitched roofs, their gable ends and spires. The simulation keeps boxes.
 function roofGeometry(b){
  const pos=[],uv=[],idx=[],X=b.w/2,Z=b.d/2,lo=-b.h/2,hi=b.h/2;
@@ -87,13 +91,18 @@ function roofGeometry(b){
   idx.push(n,n+1,n+2);if(v.length===4)idx.push(n,n+2,n+3)};
  // Local frame: r runs along the ridge, s across it.
  const at=(r,y,s)=>b.along?[r,y,s]:[s,y,-r],R=b.along?X:Z,S=b.along?Z:X;
- if(b.shape==='pyramid'){const c=[[-X,lo,Z],[X,lo,Z],[X,lo,-Z],[-X,lo,-Z]];for(let i=0;i<4;i++)face(c[i],c[(i+1)%4],[0,hi,0])}
+ if(b.shape==='arch'){const N=12,D=(b.along?b.d:b.w)/2,W=b.along?X:Z,low=k=>lo-.17*Math.abs(k)**2.4,top=k=>hi+.10*(1-k*k);
+  for(let i=0;i<N;i++){const k0=-1+2*i/N,k1=-1+2*(i+1)/N,P=(k,y,s)=>b.along?[k*W,y,s*D]:[s*D,y,-k*W];
+   face(P(k0,low(k0),1),P(k1,low(k1),1),P(k1,top(k1),1),P(k0,top(k0),1));face(P(k1,low(k1),-1),P(k0,low(k0),-1),P(k0,top(k0),-1),P(k1,top(k1),-1));
+   face(P(k0,top(k0),1),P(k1,top(k1),1),P(k1,top(k1),-1),P(k0,top(k0),-1));face(P(k1,low(k1),1),P(k0,low(k0),1),P(k0,low(k0),-1),P(k1,low(k1),-1))}
+  for(const s of [1,-1]){const P=(y,q)=>b.along?[s*W,y,q*D]:[q*D,y,-s*W],v=[P(lo-.17,1),P(lo-.17,-1),P(hi,-1),P(hi,1)];face(...(s>0?v:v.reverse()))}}
+ else if(b.shape==='pyramid'){const c=[[-X,lo,Z],[X,lo,Z],[X,lo,-Z],[-X,lo,-Z]];for(let i=0;i<4;i++)face(c[i],c[(i+1)%4],[0,hi,0])}
  else if(b.shape==='ends'){face(at(R,lo,S),at(R,lo,-S),at(R,hi,0));face(at(-R,lo,-S),at(-R,lo,S),at(-R,hi,0));
   // Seen from inside as well: no sky through the gable.
   face(at(R,lo,-S),at(R,lo,S),at(R,hi,0));face(at(-R,lo,S),at(-R,lo,-S),at(-R,hi,0))}
- else{const e=lo-(b.eave||0),t=.13;
+ else{const e=lo-(b.eave||0),t=.13,skin=/^(tile|corrug)$/.test(b.m)&&roofSkin(b,at,{R,S,e,hi,t});if(skin){pos.push(...skin.pos);uv.push(...skin.uv);idx.push(...skin.idx)}
   for(const k of [1,-1]){const o=k*R;
-   face(at(-o,e+t,k*S),at(o,e+t,k*S),at(o,hi+t,0),at(-o,hi+t,0));
+   if(!skin)face(at(-o,e+t,k*S),at(o,e+t,k*S),at(o,hi+t,0),at(-o,hi+t,0));
    face(at(o,e,k*S),at(-o,e,k*S),at(-o,hi,0),at(o,hi,0));
    face(at(-o,e,k*S),at(o,e,k*S),at(o,e+t,k*S),at(-o,e+t,k*S));
    for(const q of [1,-1]){const E=q*R,v=[at(E,e,k*S),at(E,hi,0),at(E,hi+t,0),at(E,e+t,k*S)];face(...(q*k>0?v:v.reverse()))}}}
@@ -126,13 +135,14 @@ export async function createRenderer(canvas,settings={}){
  const facesPromise=Promise.all(['caras','caras-mujer'].map(n=>fetch('./extraction/agent/'+n+'.json?v=90').then(r=>r.json()).catch(()=>null))),farPromise=fetch('./extraction/agent/bajo.bin?v=90').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),motionPromise=fetch('./extraction/agent/motion.bin?v=91').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&readMotion(b)).catch(e=>console.warn('motion',e));
  const uniformPromise=Promise.all(['regular','irregular'].map(name=>new T.TextureLoader().loadAsync('./extraction/uniform-'+name+'.jpg?v=64').catch(()=>null)));
  const mats={},images=new T.TextureLoader(),texCache=new Map();
- async function tex(file,color=false){let k=file+color;if(!texCache.has(k))texCache.set(k,images.loadAsync('./extraction/city/'+file+'.jpg').then(t=>{t.wrapS=t.wrapT=file.startsWith('Weather')?T.MirroredRepeatWrapping:T.RepeatWrapping;if(file.startsWith('PH_Corrugated'))t.repeat.set(.42,.42);t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t}).catch(()=>null));return texCache.get(k)}
+ async function tex(file,color=false){let k=file+color;if(!texCache.has(k))texCache.set(k,images.loadAsync('./extraction/city/'+file+'.jpg').then(t=>{t.wrapS=t.wrapT=T.RepeatWrapping;if(file.startsWith('Weather'))t.image=seamless(t.image);if(file.startsWith('PH_Corrugated'))t.repeat.set(.42,.42);t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t}).catch(()=>null));return texCache.get(k)}
  await Promise.all(Object.entries(palette).map(async([key,col])=>{
   let name=textureKeys[key],map=null,norm=null,orm=null;
   if(name){[map,norm,orm]=await Promise.all([tex(name+'_BaseColor',true),tex((name.startsWith('Weather')?'T_Concrete':name)+'_Normal'),tex((name.startsWith('Weather')?'T_Concrete':name)+'_ORM')])}
   mats[key]=new T.MeshStandardMaterial({color:map?(tinted.test(key)?col:key==='soil'?0xa08468:key==='gravel'?0xc9c6bd:key==='brick'?0xdad0c1:key==='tile'?0xb9aa98:key==='cream'?0xe0d0b5:key==='marble'?0xece6dc:key==='earth'?0xc4c6af:name?.startsWith('Weather')?0xffffff:0xd2d1c8):col,map,normalMap:norm,normalScale:new T.Vector2(name==='PH_Pavement'?.72:name?.startsWith('Weather')?.26:.48,name==='PH_Pavement'?.72:name?.startsWith('Weather')?.26:.48),aoMap:name?.startsWith('Weather')?null:orm,aoMapIntensity:.72,roughnessMap:orm,roughness:key==='water'?.12:key==='urbanGlass'?.35:key==='marble'?.60:.9,metalnessMap:null,metalness:key==='urbanGlass'?.32:key==='metal'?.42:key==='brass'?.48:.02,emissive:key==='lamp'?0xffae54:0x000000,emissiveIntensity:key==='lamp'?1.65:0});applyMaterialWeathering(mats[key],key)
  }));
  const shutterCanvas=document.createElement('canvas');shutterCanvas.width=shutterCanvas.height=128;const sg=shutterCanvas.getContext('2d');for(let y=0;y<128;y+=16){let gr=sg.createLinearGradient(0,y,0,y+16);gr.addColorStop(0,'#282e30');gr.addColorStop(.20,'#858c8b');gr.addColorStop(.70,'#626967');gr.addColorStop(.96,'#3b4342');gr.addColorStop(1,'#202526');sg.fillStyle=gr;sg.fillRect(0,y,128,16)}const shTex=new T.CanvasTexture(shutterCanvas);shTex.colorSpace=T.SRGBColorSpace;shTex.wrapS=shTex.wrapT=T.RepeatWrapping;mats.shutter.map=shTex;mats.shutter.color.set(0xffffff);mats.shutter.metalness=.28;mats.shutter.roughness=.68;
+ mats.straw.map=strawMap();mats.straw.color.set(0xe2d3a8);
  if(!mats.earth.map){mats.earth.map=groundTexture();mats.earth.color.set(0xffffff)}if(!mats.trail.map){mats.trail.map=groundTexture(true);mats.trail.color.set(0xffffff)}
  // Subtle warm local fill in the station; no shadowed point lights on mobile.
  const interiors=new T.Group();scene.add(interiors);
@@ -201,18 +211,18 @@ export async function createRenderer(canvas,settings={}){
  for(let [x,z] of district.exits){let ring=new T.Mesh(new T.RingGeometry(2.05,2.2,32),new T.MeshBasicMaterial({color:0x72f2b6,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(x,.075,z);markers.add(ring);let beacon=new T.Mesh(new T.CylinderGeometry(.06,.06,5,8),new T.MeshBasicMaterial({color:0x6ce0b5,transparent:true,opacity:.65}));beacon.position.set(x,2.5,z);markers.add(beacon);beacons.push(beacon)}
  const signMetal=new T.MeshStandardMaterial({color:0x545951,roughness:.87,metalness:.36});
  function sign(args,items){
-  let [txt,x,y,z,ry=0]=args,d=mountedSign(args,items);if(!d)return;let cv=document.createElement('canvas');cv.width=512;cv.height=128;paintSign(cv.getContext('2d'),txt,d.type);
+  let [txt,x,y,z,ry=0]=args,d=mountedSign(args,items);if(!d)return;let cv=document.createElement('canvas');cv.height=192;cv.width=Math.round(192*Math.max(1.4,Math.min(6,d.width/d.height)));paintSign(cv.getContext('2d'),txt,d.type,cv.width,cv.height);
   let tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
   let group=new T.Group();group.userData.sign=true;group.position.set(d.x,d.y,d.z);group.rotation.y=ry;
-  let board=new T.Mesh(new T.BoxGeometry(d.width,d.height,.052),signMetal);board.receiveShadow=true;group.add(board);
-  let face=new T.Mesh(new T.PlaneGeometry(d.width-.016,d.height-.016),new T.MeshStandardMaterial({map:tex,roughness:.89,metalness:.12}));face.position.z=.031;face.receiveShadow=true;group.add(face);
+  let board=new T.Mesh(softBox(d.width+.05,d.height+.05,.052,.012),/tienda|madera|ruta/.test(d.type)?mats.wood:signMetal);board.receiveShadow=true;group.add(board);
+  let face=new T.Mesh(new T.PlaneGeometry(d.width-.01,d.height-.01),new T.MeshStandardMaterial({map:tex,roughness:.89,metalness:.12}));face.position.z=.028;face.receiveShadow=true;group.add(face);
   for(let i=0;i<d.postCount;i++){let h=Math.max(.22,d.centerY-d.height*.18),post=new T.Mesh(new T.BoxGeometry(.065,h,.075),signMetal);post.position.set(d.postCount===1?0:(i?1:-1)*d.width*.33,-d.centerY+h/2,-.065);group.add(post)}
   (z>BASE_Z?baseStatic:staticGroup).add(group)
  }
  function rebuild(data){
   forceShadow=true;rebuildCity(data);try{(fittings||=fittingProps(scene,mats)).rebuild(data.fittings);(chimneys||=chimneySmoke(scene)).rebuild(data.smoke);(panes||=litWindows(scene)).rebuild(data.panes)}catch(e){fault(e)}meadow.rebuild(data.items);lights.rebuild(data.decor||[]);
   for(let group of [staticGroup,baseStatic]){for(let ch of [...group.children]){group.remove(ch);ch.traverse(n=>{n.geometry?.dispose();if(n.material?.map?.isCanvasTexture){n.material.map.dispose();n.material.dispose()}})}
-  let by=new Map();for(let b of data.items){if(b.hidden||b.print||b.terrain||(b.z>BASE_Z)!==(group===baseStatic)||b.assetFallback&&cityModels.SimReady_Crate||b.assetKey&&cityModels[b.assetKey])continue;let g=b.shape?roofGeometry(b):new T.BoxGeometry(b.w,b.h,b.d);let uv=g.attributes.uv;if(!b.shape)for(let i=0;i<uv.count;i++){let f=Math.floor(i/4),u=f<2?b.d:b.w,v=f<2?b.h:f<4?b.d:b.h;uv.setXY(i,uv.getX(i)*u*.55,uv.getY(i)*v*.55)}if(b.ry)g.rotateY(b.ry);g.translate(b.x,b.y,b.z);const cell=b.z<-84||Math.abs(b.x)>72?66:24;let key=b.m+'|'+cell+'|'+Math.floor((b.x+33)/cell)+'|'+Math.floor((b.z+16)/cell);if(!by.has(key))by.set(key,[]);by.get(key).push(g)}
+  let by=new Map();for(let b of data.items){if(b.hidden||b.print||b.terrain||(b.z>BASE_Z)!==(group===baseStatic)||b.assetFallback&&cityModels.SimReady_Crate||b.assetKey&&cityModels[b.assetKey])continue;let g=b.shape?roofGeometry(b):b.mound?mound(b):frays(b)?patch(b):worn(b)?softBox(b.w,b.h,b.d):new T.BoxGeometry(b.w,b.h,b.d);let uv=g.attributes.uv;if(!b.shape&&!b.mound&&!frays(b))for(let i=0;i<uv.count;i++){let f=Math.floor(i/4),u=f<2?b.d:b.w,v=f<2?b.h:f<4?b.d:b.h;const q=/^(concrete|plaster)$/.test(b.m)?.2:.55,o=q<.5?b.x*.37+b.z*.23:0;uv.setXY(i,uv.getX(i)*u*q+o,uv.getY(i)*v*q)}if(b.ry)g.rotateY(b.ry);g.translate(b.x,b.y,b.z);const cell=b.z<-84||Math.abs(b.x)>72?66:24;let key=b.m+'|'+cell+'|'+Math.floor((b.x+33)/cell)+'|'+Math.floor((b.z+16)/cell);if(!by.has(key))by.set(key,[]);by.get(key).push(g)}
   for(let [key,arr] of by){let geo=mergeGeometries(arr);for(let g of arr)g.dispose();let mat=key.split('|')[0];let m=new T.Mesh(geo,mats[mat]);m.receiveShadow=true;m.castShadow=!['paving','earth','trail','asphalt','roadPaint','cobble','gravel','soil','water'].includes(mat);group.add(m)}}
   for(let args of data.signs||[])sign(args,data.items);for(const g of [city,baseDecor,staticGroup,baseStatic])settled(g);
  }
@@ -259,15 +269,12 @@ export async function createRenderer(canvas,settings={}){
  function configure(s){let next=controller.set(s.graphics);cfg=next.cfg;resolution=next.scale;scene.environment=s.graphics==='quality'?sky:null;scene.environmentIntensity=.24;skyDome.configure(s.graphics==='quality'?.78:.96,cfg.particles);meadow.amount({quality:1,auto:.75,performance:.35,battery:0}[s.graphics]??.75);torchMode=s.torch;sun.castShadow=cfg.shadow>0;renderer.shadowMap.enabled=cfg.shadow>0;if(cfg.shadow&&sun.shadow.mapSize.x!==cfg.shadow){sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.mapSize.set(cfg.shadow,cfg.shadow)}pacer=framePacer(cfg.peak);forceShadow=true;shadowAt=null;for(let o of actorMap.values())setActorShadow(o);resize()}
  addEventListener('resize',resize);configure(settings);
  const cacheGeo=new T.BoxGeometry(.75,.44,.55),cacheTop=new T.BoxGeometry(.69,.033,.1),cacheMat=new T.MeshStandardMaterial({color:0x507b78,metalness:.55,roughness:.45}),cacheGlow=glow(0xffc169);const cacheRarity=Object.fromEntries(Object.entries(rarity).map(([id,r])=>[id,glow(r.color)]));const caseHandle=new T.BoxGeometry(.22,.10,.12),latchGeo=new T.BoxGeometry(.09,.11,.045),latchMat=new T.MeshStandardMaterial({color:0x9e9d8b,metalness:.55,roughness:.36});
- // Loot reads by silhouette (crate, weapon case, ammunition) and by a beam in
- // its rarity colour, visible over low cover.
- const beamCanvas=document.createElement('canvas');beamCanvas.width=4;beamCanvas.height=64;{const c=beamCanvas.getContext('2d'),g=c.createLinearGradient(0,0,0,64);g.addColorStop(0,'#000');g.addColorStop(1,'#fff');c.fillStyle=g;c.fillRect(0,0,4,64)}
- const beamMap=new T.CanvasTexture(beamCanvas),beamGeo=new T.CylinderGeometry(.035,.075,1,10,1,true);beamGeo.translate(0,.5,0);
- const beamMats=Object.fromEntries(Object.entries(rarity).map(([id,r])=>[id,new T.MeshBasicMaterial({color:r.color,alphaMap:beamMap,transparent:true,opacity:id==='common'?.30:.62,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false})]));
- const beamHeight={common:.9,rare:2.6,epic:4.2,excel:6,intel:3.4};
+ // Loot reads by silhouette (crate, weapon case, ammunition) and by a low glow
+ // in its rarity colour that ripples outwards over the ground.
+ const glowOf=lootGlow(rarity);
  function lootModel(item){
   const m=new T.Group(),prop=lootBody(item,cityModels);prop.position.y=-.24;m.add(prop);
-  const id=beamMats[item.rarity]?item.rarity:'common',beam=new T.Mesh(beamGeo,beamMats[id]);beam.scale.y=beamHeight[id];m.add(beam);
+  m.add(glowOf(item.rarity,item.x+item.z));
   const tag=m.userData.tag=new T.Sprite();tag.scale.set(1.08,.27,1);tag.position.y=.78;tag.visible=false;tag.renderOrder=5;m.add(tag);return m;
  }
  // Small portraits of the weapons for the menus, drawn once with this renderer.
@@ -397,6 +404,7 @@ export async function createRenderer(canvas,settings={}){
   try{(showUnder||=underProps(scene))(state,p,elapsed/1000);}catch(e){fault(e)}
   try{(showHide||=hideProps(scene))(state.mode==='raid'?state.hideAt:null,state.time);}catch(e){fault(e)}
   try{(showOperation||=operationProps(scene))(state.mode==='raid'?[...(state.opGoals||[]),...(state.missions?.active?.kind==='signal'?[state.missions.active]:[])]:[],state.time);}catch(e){fault(e)}
+  glowOf.tick(performance.now()/1000);
   try{for(let item of state.caches){let m=cacheMeshes.get(item);if(!m&&(m=lootModel(item))){scene.add(m);cacheMeshes.set(item,m)}if(!m){m=new T.Group();let b=new T.Mesh(cacheGeo,cacheMat),g=new T.Mesh(cacheTop,cacheRarity[item.rarity]||cacheGlow);g.position.y=.236;let handle=new T.Mesh(caseHandle,latchMat);handle.position.set(0,.28,0);m.add(b,g,handle);for(let x of [-.23,.23]){let latch=new T.Mesh(latchGeo,latchMat);latch.position.set(x,.13,.292);m.add(latch)}if(item.gear&&cityModels.SimReady_Crate){m.remove(b,handle);for(let ch of [...m.children])if(ch!==g)m.remove(ch);let prop=cityModels.SimReady_Crate.clone(true);prop.position.y=-.24;prop.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});m.add(prop);g.position.y=.14}else if(item.gear)m.scale.set(1.25,.85,1.05);if(item.intel)m.scale.set(.72,.4,.82);scene.add(m);cacheMeshes.set(item,m)}{const d=Math.hypot(item.x-p.x,item.z-p.z),tag=m.userData.tag;m.visible=d<48;if(tag){tag.visible=d<9&&Math.abs(item.y-p.y)<2.4;if(tag.visible){const t=lootTag(item);if(tag.userData.id!==t.id){tag.material=t.material;tag.userData.id=t.id}const s=Math.min(1.5,.75+d*.09);tag.scale.set(1.08*s,.27*s,1)}}}m.position.set(item.x,item.y+.24,item.z);m.rotation.y=item.x*1.7%6.28}}catch(e){fault(e)}
   try{for(let [item,m] of cacheMeshes)if(!state.caches.includes(item)){scene.remove(m);cacheMeshes.delete(item)}}catch(e){fault(e)}
   // What lies in a cellar does not shine through the floor above it.

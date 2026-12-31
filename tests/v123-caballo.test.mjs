@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,blocked,freshSave,createActor} from '../dist/extraction/world.js?v=161';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=161';
-import {insideRefuge,refugeGate} from '../dist/extraction/safehouse.js?v=161';
-import * as H from '../dist/extraction/horse.js?v=161';
+import {mapData,blocked,freshSave,createActor} from '../dist/extraction/world.js?v=164';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=164';
+import {insideRefuge,refugeGate} from '../dist/extraction/safehouse.js?v=164';
+import * as H from '../dist/extraction/horse.js?v=164';
 const {solids}=mapData({}),DT=1/60;
 const ride=(x=3,z=60,yaw=0,world=solids)=>{const h=H.freshHorse({x,z,yaw}),p=createActor(x-1,z);H.mount(p,h);for(let i=0;i<50;i++)H.tickRide(p,{},DT,world);return {h,p}};
 const go=(o,n,i,world=solids)=>{const said=[];for(let k=0;k<n;k++){const s=H.tickRide(o.p,i,DT,world);if(s)said.push(s)}return said};

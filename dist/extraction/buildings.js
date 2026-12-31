@@ -1,6 +1,6 @@
 // Building kit. Openings are real: every window and door can be crossed by a
 // shot, floors are joined by walkable stairs and pitched roofs hold a body.
-import {addLadder,RUNG,RAIL} from './ladders.js?v=161';
+import {addLadder,RUNG,RAIL} from './ladders.js?v=164';
 export const STEP=.30,TREAD=.46;
 // Every inside stair, so that others than the player can use them.
 export const stairs=new Map();
@@ -9,7 +9,7 @@ export const barred=new Map();
 // Every open window: [x, z, sill height, wall runs along x].
 export const openings=new Map();
 // Every whole building, with what is needed to furnish it (rooms.js).
-export const built=[];
+export const built=[],crates=[];
 // Stairs and railings are drawn from these; their boxes only hold a body up.
 export const runs=[],rails=[];
 // Where smoke comes out: [x, y, z, x and z of the house].
@@ -30,7 +30,9 @@ export function kit(B,spot=(x,z)=>[x,z]){
    const lo=o.c-o.w/2,hi=o.c+o.w/2,bottom=y+(o.lo||0),top=y+o.hi;
    if(o.leaf){const r=box(lo+.02,hi-.02,bottom+.08,top-.02,'wood',true,.09);r.hidden=true;r.leaf={hor,w:o.w-.04,open:false,age:0}}
    if(o.plain)continue;
-   box(lo-.10,hi+.10,top-.005,top+.15,trim,false,th+.10);
+   const head=box(lo-.10,hi+.10,top-.005,top+.15,trim,false,th+.10);
+   // Masonry closes in an arch; wood and iron take a straight lintel.
+   if(head&&/^(cream|stone)$/.test(trim)&&!o.bars&&hi-lo<2.6){head.shape='arch';head.along=hor}
    for(const s of [lo,hi])box(s-.05,s+.05,bottom,top,trim,false,th+.05);
    if(o.lo){box(lo-.12,hi+.12,bottom-.085,bottom+.02,trim,false,th+.18);
     if(o.shutter)for(const k of [-1,1]){const s=o.c+k*(o.w*.75+.06);box(s-o.w/4,s+o.w/4,bottom,top,o.shutter,false,.05,o.out*(th/2+.035))}
@@ -61,6 +63,11 @@ export function kit(B,spot=(x,z)=>[x,z]){
  const parapet=(x0,x1,z0,z1,y,mat,h=.8,t=.22)=>{for(const z of [z0,z1])B((x0+x1)/2,y+h/2,z,x1-x0+t,h,t,mat,true);for(const x of [x0,x1])B(x,y+h/2,(z0+z1)/2,t,h,z1-z0-t,mat,true)};
  // Complete building on axis-aligned walls; storeys share a 3 m module.
  function building({x,z,w,d,floors=1,mat='stucco',trim='cream',roof='gable',rise=1.9,tiles='tile',front=1,back=true,side=false,shutter='siding',step=2.7,inner='wood',balcony=false,bars=false,access=false,rooms=false,doorAt=0,leaf=true}){
+  // No two fronts alike: painted shutters or bare ones, masonry or timber round
+  // the openings. Barracks and offices of the occupier stay plain.
+  const own=Math.abs(Math.round(x*3+z*7+w*5)),handrail=trim==='cream'?'wood':'metal';
+  if(shutter==='siding')shutter=['siding','postigoVerde','postigoAzul','siding','postigoRojo'][own%5];
+  if(trim==='cream'&&!/rubble|stone/.test(mat))trim=['cream','stone','cream','wood'][own%4];
   const H=3,th=.28,x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2,flights=floors-1+(roof==='flat'&&access?1:0);{const [mx,mz]=spot(x,z);built.push({x:mx,z:mz,w,d,floors,rooms,front,back,side,doorAt,balcony,roof,mat})}const S={x0,x1,z0,z1,top:floors*H};
   B(x,.035,z,w-th,.07,d-th,inner);B(x,.10,z1+th/2+.03,w+.2,.2,.06,'stone');B(x,.10,z0-th/2-.03,w+.2,.2,.06,'stone');
   for(let f=0;f<floors;f++){
@@ -76,14 +83,14 @@ export function kit(B,spot=(x,z)=>[x,z]){
    if(rooms){const k=f%2?-1:1,xx=x+k*w*.17;wall('z',xx,z0+th/2,z1-th/2,y+(f?0:.07),H-.2-(f?0:.07),.16,mat,[{c:z+d*.12,w:1.3,lo:0,hi:2.25,plain:true}]);}
   }
   for(let f=1;f<=floors;f++){
-   const y=f*H-.1,s=(f-1)%2?1:-1,m=f===floors?'concrete':inner,ax0=x0+th/2,ax1=x1-th/2,az0=z0+th/2,az1=z1-th/2;
+   const y=f*H-.1,s=(f-1)%2?1:-1,m=f===floors?(roof==='flat'||trim==='metal'?'concrete':/siding/.test(mat)?'siding':'stucco'):inner,ax0=x0+th/2,ax1=x1-th/2,az0=z0+th/2,az1=z1-th/2;
    if(f-1<flights){
     const edge=s<0?ax0+1.3:ax1-1.3,sx=s<0?ax0+.62:ax1-.62,from=az1-1.15;
     flight('z',sx,from,f>1?(f-1)*H:0,10,-1,1.22,inner==='wood'?'wood':'concrete');
     const land=from-9.5*TREAD-.02;{const [mx,mz]=spot(x,z),a=mx-x,b=mz-z;stairs.set([sx+a,from+b,f].join(),{x:sx+a,foot:from+.6+b,top:land-.5+b,y0:(f-1)*H,y1:f*H,box:[x0+a,x1+a,z0+b,z1+b]})}
     B((s<0?edge+ax1:ax0+edge)/2,y,z,s<0?ax1-edge:edge-ax0,.2,az1-az0,m,true);
     B(s<0?(ax0+edge)/2:(edge+ax1)/2,y,(az0+land)/2,1.3,.2,land-az0,m,true);
-    rail(edge,y+.55,(land+az1)/2,.08,.9,az1-land,trim==='cream'?'wood':'metal');
+    rail(edge,y+.55,(land+az1)/2,.08,.9,az1-land,handrail);
    }else B(x,y,z,w-th,.2,d-th,m,true);
   }
   dress({x,z,w,d,x0,x1,z0,z1,th,floors,H,mat,trim,roof,rise,front,back,side,doorAt,balcony});
@@ -95,6 +102,8 @@ export function kit(B,spot=(x,z)=>[x,z]){
  // storey, gutters with their pipes, a chimney and a small roof at the door.
  function dress({x,z,w,d,x0,x1,z0,z1,th,floors,H,mat,trim,roof,rise,front,back,side,doorAt,balcony}){
   const rough=/rubble|stone/.test(mat),post=/siding|plank/.test(mat)?'wood':trim==='metal'?'stone':trim,t=th+.10,top=floors*H,c=x+doorAt;
+  // Dressed blocks tie the corners of a rubble house, long and short by turns.
+  if(rough)for(const kx of [x0,x1])for(const kz of [z0,z1]){const n=Math.round(top/.38),h=top/n;for(let i=0;i<n;i++){const L=i%2?.74:.46,W=i%2?.46:.74,sx=kx===x0?1:-1,sz=kz===z0?1:-1;B(kx+sx*(L/2-th/2-.045),(i+.5)*h,kz+sz*(W/2-th/2-.045),L,h-.018,W,'cream')}}
   if(!rough){
    for(const s of [-1,1]){const zz=s>0?z1:z0,gap=s===front||back?.8:0,span=(a,b)=>b-a>.05&&B((a+b)/2,.26,zz,b-a,.52,t,'stone');if(gap){span(x0-t/2,c-gap);span(c+gap,x1+t/2)}else span(x0-t/2,x1+t/2);
     const xx=s>0?x1:x0,run=(a,b)=>b-a>.05&&B(xx,.26,(a+b)/2,t,.52,b-a,'stone');if(side&&s>0){run(z0,z-.8);run(z+.8,z1)}else run(z0,z1);
@@ -131,7 +140,7 @@ export function kit(B,spot=(x,z)=>[x,z]){
  }
  const colours=['contRed','contBlue','contGreen','contSand'];
  function container(x,z,axis='z',level=0,c=0,open=false){
-  const L=6,W=2.4,H=2.6,y=level*H,w=axis==='x'?L:W,d=axis==='x'?W:L,m=colours[c%4];
+  const L=6,W=2.4,H=2.6,y=level*H,w=axis==='x'?L:W,d=axis==='x'?W:L,m=colours[c%4];{const [mx,mz]=spot(x,z);crates.push({x:mx,y,z:mz,axis,open,n:Math.round(Math.abs(x*3+z))+level})}
   if(!open){B(x,y+H/2,z,w,H,d,m,true);return}
   B(x,y+.06,z,w,.12,d,'wood',true);B(x,y+H-.06,z,w,.12,d,m,true);
   for(const s of [-1,1])axis==='x'?B(x,y+H/2,z+s*(W/2-.05),L,H-.24,.1,m,true):B(x+s*(W/2-.05),y+H/2,z,.1,H-.24,L,m,true);

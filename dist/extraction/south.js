@@ -1,9 +1,9 @@
 // The southern half of the province, beyond the woods that hide the refuge:
 // three places, ten camps, two lakes with islands and the roads that join them.
 // Coordinates here are final; layout.js only moves what was drawn before.
-import {carAt} from './cars.js?v=161';
-import {kit} from './buildings.js?v=161';
-import {courses,isles,fords} from './river.js?v=161';
+import {carAt} from './cars.js?v=164';
+import {kit} from './buildings.js?v=164';
+import {courses,isles,fords} from './river.js?v=164';
 export const southZones=[
  {id:'obraje',name:'EL OBRAJE',x:-141,z:97,minX:-165,maxX:-117,minZ:72,maxZ:122,level:3},
  {id:'arrocera',name:'LA ARROCERA',x:163,z:86,minX:136,maxX:190,minZ:60,maxZ:112,level:4},
@@ -63,9 +63,9 @@ export function populateSouth({B,cover,decor,signs,world,free}){
  ground(163,86,52,50,'gravel',.026);S('LA ARROCERA',138.4,2.0,81.6,-Math.PI/2);
  K.hall({x:177,z:92,w:22,d:20,mat:'corrug',gate:5});K.building({x:147,z:105,w:15,d:9.5,floors:2,mat:'stucco',front:-1,side:true});
  K.building({x:149,z:66,w:14,d:8.5,mat:'stuccoGreen'});K.watchtower(186.8,66,1);
- for(const [x,z] of [[164,66],[169.5,66],[175,66],[180.5,66]]){D('Landmark_Tank',x,.05,z,0,1.45,2.1,1.45);hide(x,4.2,z,3.9,8.4,2.7,'metal');hide(x,4.2,z,2.7,8.4,3.9,'metal');B(x,.06,z,4.6,.1,4.6,'concrete')}
+ for(const [x,z] of [[164,66],[169.5,66],[175,66],[180.5,66]]){D('Landmark_Tank',x,-.10,z,0,1.45,2.1,1.45);hide(x,4.2,z,3.9,8.4,2.7,'metal');hide(x,4.2,z,2.7,8.4,3.9,'metal');B(x,.06,z,4.6,.1,4.6,'concrete')}
  B(172.2,8.6,66,20,.35,.6,'metal');for(const x of [164,180.5])B(x,8.0,66,.2,1.2,.2,'metal');
- for(const [x,z,a] of [[160,90,'z'],[163,76,'x']])K.container(x,z,a,0,x);crate(168,88);crate(184,97);crate(172,99);cover(152,78);cover(157,96);cover(170,75);car(142.5,91.5,Math.PI/2);
+ for(const [x,z,a] of [[160,90,'z'],[163,76,'x']])K.container(x,z,a,0,x);crate(168,88);crate(184,97);crate(181.6,98.6);cover(152,78);cover(157,96);cover(170,75);car(142.5,91.5,Math.PI/2);
  wire('x',59.6,137,190);wire('x',112.4,137,190);wire('z',190.4,60,112);for(const [x,z] of [[139,63],[139,109]])palm(x,z,1.1);
  // ------------------------------------------------- old shipyard
  ground(18,194,62,47,'gravel',.026);S('ASTILLERO VIEJO',21.4,2.0,218.6,0);

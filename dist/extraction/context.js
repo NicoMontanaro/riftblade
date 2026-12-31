@@ -1,13 +1,13 @@
 // Nothing lies in the middle of nowhere. What can be found leans on something
 // that explains it, or gets a small scene of its own; and wherever a camp is
 // watched there is tall grass to come close through. Pure placement.
-import {beds,plantBeds} from './stealth.js?v=161';
-import {roads,cuts,piers,zoneAt} from './expanse.js?v=161';
-import {campSites} from './camps.js?v=161';
-import {places} from './missions.js?v=161';
-import {basin,depthAt} from './relief.js?v=161';
-import {insideRefuge} from './safehouse.js?v=161';
-import {bodies} from './war.js?v=161';
+import {beds,plantBeds} from './stealth.js?v=164';
+import {roads,cuts,piers,zoneAt} from './expanse.js?v=164';
+import {campSites} from './camps.js?v=164';
+import {places} from './missions.js?v=164';
+import {basin,depthAt} from './relief.js?v=164';
+import {insideRefuge} from './safehouse.js?v=164';
+import {bodies} from './war.js?v=164';
 export const NEAR=1.1,REACH=7;
 const gap=(b,x,z)=>Math.hypot(Math.max(0,Math.abs(x-b.x)-b.w/2),Math.max(0,Math.abs(z-b.z)-b.d/2));
 const stands=b=>b.y+b.h/2>.45&&b.y-b.h/2<1.3;
@@ -82,7 +82,7 @@ export function growGrass({decor,solids,items,keep=[]}){
   !solids.some(b=>b.y+b.h/2>.1&&b.y-b.h/2<1.6&&Math.abs(x-b.x)<b.w/2+w+.1&&Math.abs(z-b.z)<b.d/2+d+.1)&&
   !items.some(b=>b.y>1.8&&Math.abs(x-b.x)<b.w/2+w&&Math.abs(z-b.z)<b.d/2+d)&&!keep.some(([a,b])=>Math.abs(x-a)<w+1.2&&Math.abs(z-b)<d+1.2)&&
   !beds.some(([a,b,p,q])=>Math.abs(x-a)<p+w+1&&Math.abs(z-b)<q+d+1);
- const sites=[...campSites.filter(c=>!c.water).map(c=>[c.x,c.z,c.r,3]),...places.filter(q=>!campSites.some(c=>c.id===q.id)).map(q=>[q.x,q.z,7,2])];
+ const sites=[...campSites.filter(c=>!c.water).map(c=>[c.x,c.z,c.r,3]),...places.filter(q=>!campSites.some(c=>c.id===q.id)).map(q=>[q.x,q.z,17,2])];
  for(const [x,z,r,want] of sites){
   const used=[];
   for(const far of [4.2,6,8,3])for(let i=0;i<16&&used.length<want;i++){

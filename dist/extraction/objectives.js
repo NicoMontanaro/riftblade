@@ -1,16 +1,16 @@
 // What was asked of the player, as points on the map. The first one is being
 // followed: the radio order while it lasts, then the last favour accepted, then
 // the nearest thing pending.
-import {goal as raidGoal} from './raids.js?v=161';
-import {folk,status,questOf,taskText} from './folk.js?v=161';
-import {places,placeOf} from './territory.js?v=161';
-import {campSites} from './camps.js?v=161';
-import {points} from './errands.js?v=161';
-import {goal as heistGoal} from './heist.js?v=161';
-import {goal as rivalGoal} from './rival.js?v=161';
-import {points as asked} from './asks.js?v=161';
-import {headline} from './plan.js?v=161';
-import {refugeGate} from './safehouse.js?v=161';
+import {goal as raidGoal} from './raids.js?v=164';
+import {folk,status,questOf,taskText} from './folk.js?v=164';
+import {places,placeOf} from './territory.js?v=164';
+import {campSites} from './camps.js?v=164';
+import {points} from './errands.js?v=164';
+import {goal as heistGoal} from './heist.js?v=164';
+import {goal as rivalGoal} from './rival.js?v=164';
+import {points as asked} from './asks.js?v=164';
+import {headline} from './plan.js?v=164';
+import {refugeGate} from './safehouse.js?v=164';
 const gap=(a,p)=>Math.hypot(a.x-p.x,a.z-p.z),nearest=(list,p)=>list.slice().sort((a,b)=>gap(a,p)-gap(b,p))[0]||null;
 export function questPoint(save,id,p,{at,camps=[],foes=[]}){
  const q=questOf(save,id),s=status(save,id);if(s==='ready'){const v=at(id);return v&&{x:v[0],z:v[1],label:'Volvé a hablarle'}}
@@ -26,9 +26,9 @@ export function questPoint(save,id,p,{at,camps=[],foes=[]}){
 }
 export function assignments(save,state,p,at){
  const out=[],m=state.missions?.active,camp=save.camp?.raid?raidGoal(save):null;if(camp)out.push(camp);if(state.cans)out.unshift({id:'cans',who:'LATAS',label:'Cortan el alambre',x:state.cans.x,z:state.cans.z,color:'#ffd083',text:''});if(m)out.push({id:'radio',who:'RADIO',label:m.title,x:m.x,z:m.z,color:'#ffd083',text:m.text||''});
- const u=save.world.rumor?.active,wait=u?.kind==='convoy'?Math.max(0,Math.ceil((save.world.road?.next||0)-save.world.clock)):0,late=wait?' · sale en '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'):'';if(u)out.push({id:'rumor',who:'RUMOR',label:u.label+late,x:u.x,z:u.z,color:'#e3a6ff',text:''});
+ const u=save.world.rumor?.active,wait=u?.kind==='convoy'?Math.max(0,Math.ceil((save.world.road?.next||0)-save.world.clock)):0,late=wait?' · sale en '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'):'';if(u)out.push({id:'rumor',who:'RUMOR',label:u.label+late,x:u.x,z:u.z,color:'#e3a6ff',text:u.kind==='jefe'?'Buscalo y abatilo: su cuartel queda sin jefe.':''});
  const own=folk.map(f=>{const g=questPoint(save,f.id,p,{at,camps:state.camps,foes:state.foes});return g&&{id:f.id,who:f.name,color:'#8fe0c0',text:taskText(save,f.id),...g}}).filter(Boolean).concat(points(save,p),save.asks?asked(save,p,{rods:state.rods||[],fauna:state.fauna||[],caches:state.caches||[],afford:state.afford}):[]).sort((a,b)=>(b.id===save.follow)-(a.id===save.follow)||gap(a,p)-gap(b,p));
- out.push(...own);if(u&&save.follow&&save.follow!=='rumor'&&own[0]?.id===save.follow){out.splice(out.findIndex(o=>o.id==='rumor'),1);out.splice(m?2:1,0,{id:'rumor',who:'RUMOR',label:u.label+late,x:u.x,z:u.z,color:'#e3a6ff',text:''})}
+ out.push(...own);if(u&&save.follow&&save.follow!=='rumor'&&own[0]?.id===save.follow){out.splice(out.findIndex(o=>o.id==='rumor'),1);out.splice(m?2:1,0,{id:'rumor',who:'RUMOR',label:u.label+late,x:u.x,z:u.z,color:'#e3a6ff',text:u.kind==='jefe'?'Buscalo y abatilo: su cuartel queda sin jefe.':''})}
  const fort=placeOf('fuerte'),back=nearest([refugeGate,...places.filter(v=>save.world.places[v.id].free&&gap(v,fort)>110)],p),big=heistGoal(save,{found:state.toolSpots,from:p,home:back});if(big)out.push(big);const enemy=rivalGoal(save);if(enemy)out.push(enemy);
  const met=state.scene?.aim;if(met)out.unshift({id:'scene',color:'#ffffff',text:'',...met});
  const plan=save.plan;if(plan){

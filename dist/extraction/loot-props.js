@@ -2,11 +2,12 @@
 // on top of its case, the vest, the backpack, a tin of rounds, scrap, parts or
 // provisions. Up close a small tag says it in words.
 import * as T from 'three';
-import {newGun,newBlade,modPart} from './field-design.js?v=161';
-import {gear,rarity} from './inventory.js?v=161';
-import {garment} from './agent.js?v=161';
+import {softBox} from './forms.js?v=164';
+import {newGun,newBlade,modPart} from './field-design.js?v=164';
+import {gear,rarity} from './inventory.js?v=164';
+import {garment} from './agent.js?v=164';
 const M=(color,roughness=.8,metalness=0,extra={})=>new T.MeshStandardMaterial({color,roughness,metalness,...extra});let mats=null;
-const box=(m,w,h,d,x,y,z,ry=0,rx=0)=>{const g=new T.Mesh(new T.BoxGeometry(w,h,d),m);g.position.set(x,y,z);g.rotation.set(rx,ry,0);return g};
+const box=(m,w,h,d,x,y,z,ry=0,rx=0)=>{const g=new T.Mesh(softBox(w,h,d),m);g.position.set(x,y,z);g.rotation.set(rx,ry,0);return g};
 export const unitsOf=c=>Object.values(c.loot||{}).reduce((a,b)=>a+b,0);
 export function lootKind(c){
  if(c.quest)return 'encargo';const g=gear[c.gear];if(g)return {rifle:'arma',blade:'machete',armor:'chaleco',pack:'mochila'}[g.slot];if(c.mod)return 'accesorio';
@@ -49,4 +50,17 @@ export function lootTag(c){
   const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;tags.set(id,new T.SpriteMaterial({map,transparent:true,depthWrite:false,fog:false,toneMapped:false}));
  }
  return {id,material:tags.get(id)};
+}
+// A soft light around what lies there: two slow rings opening over the ground
+// and a faint halo that breathes. The rarer, the wider and the clearer.
+const SIZE={common:[.78,.60],rare:[.95,.62],epic:[1.15,.78],excel:[1.4,.95],intel:[1.05,.7]};
+export function lootGlow(rarity){
+ const time={value:0},mats={},flat=new T.PlaneGeometry(2,2);flat.rotateX(-Math.PI/2);
+ const make=(color,power,halo)=>new T.ShaderMaterial({uniforms:{time,color:{value:new T.Color(color)},power:{value:power}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
+  vertexShader:halo?`varying vec2 v;varying float k;void main(){v=position.xz;vec4 o=modelMatrix*vec4(0.,.12,0.,1.);k=o.x+o.z;float s=length(modelMatrix[0].xyz);vec4 q=viewMatrix*o;q.xy+=vec2(position.x,-position.z)*s*vec2(.72,.52);q.z+=.12;gl_Position=projectionMatrix*q;}`
+   :`varying vec2 v;varying float k;void main(){v=position.xz;vec4 o=modelMatrix*vec4(0.,0.,0.,1.);k=o.x+o.z;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float time,power;uniform vec3 color;varying vec2 v;varying float k;void main(){float r=length(v);if(r>1.)discard;float edge=1.-smoothstep(.72,1.,r);${halo?`float a=pow(1.-r,2.)*(.34+.12*sin(time*2.1+k));`:`float a=.34*pow(1.-r,1.6);for(int i=0;i<2;i++){float f=fract(time*.42+k*.13+float(i)*.5),d=(r-f)/.07;a+=exp(-d*d)*(1.-f)*smoothstep(.0,.2,f)*.85;}`}gl_FragColor=vec4(color,a*edge*power);}`});
+ const of=id=>{id=SIZE[id]?id:'common';mats[id]??=[make(rarity[id]?.color??0xffc169,SIZE[id][1],false),make(rarity[id]?.color??0xffc169,SIZE[id][1],true)];
+  const g=new T.Group(),[ring,halo]=mats[id].map(m=>new T.Mesh(flat,m)),w=SIZE[id][0];ring.position.y=-.20;halo.renderOrder=ring.renderOrder=2;halo.frustumCulled=false;for(const m of [ring,halo])m.scale.setScalar(w);g.add(ring,halo);g.name='Loot / glow';return g};
+ of.tick=t=>{time.value=t%1000};return of;
 }

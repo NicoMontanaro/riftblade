@@ -1052,3 +1052,29 @@ Daño por zona, tiro y recarga desde la canoa, marcas del mapa revisadas, B cier
 - `daily.js`: `around`, `choose`, `tick`, `drop`; usa los puestos de `chores.js`. `load-props.js`: objetos en la mano. `enemies.js`: `beside`, último tramo hasta el puesto, sólo para quien va a trabajar.
 - Bandos con `order` (zona) en `yards.js`; `fitting-props.js` los oculta con la zona libre.
 - Pruebas: `v161-vecinos`.
+
+## V162 (entregada)
+
+- `forms.js`: `softBox`, `roofSkin`, `mound`, `patch`, `strawMap`; sólo dibujo, los choques no cambian. `buildings.js`: arcos y esquinas.
+- `tidy.js`: saca de las paredes lo que está suelto. `placards.js`: carteles con postes. `signage.js`: estilos por tipo de lugar. `sheds.js`: galpones y cuartos de trabajo.
+- `rooms.js`: piezas de más en salas grandes. `loot-props.js`: `lootGlow` reemplaza la columna de luz.
+- `rumor.js`: `bring` y `walkIn`; el rumor se cierra si el lugar ya es nuestro o el jefe cayó.
+- Pruebas: `v162-lugares`, `v162-rumor`. El mando se probó sólo simulado.
+- Pendiente: un mueble del piso de arriba puede contar como pared en el doble salto (`wallNormal`).
+
+## V163 (entregada)
+
+- `rooms.js`: tabiques (`divide`), pupitres (`desks`), vigas y cortinas (`finish`), oficio `escuela`. `fitting-props.js`: dibujo de las piezas nuevas. `buildings.js`: `crates` y cielorrasos.
+- `under.js`: los muebles de los sótanos son `fittings` con `under:true`. `paraje.js`: fuera los muebles duplicados. `forms.js`: `seamless`.
+- `art/catalogo/`: fichas, fotos y `armar.py`. No se sube a Git (12 MB).
+- Pruebas: `v163-catalogo`. El mando se probó sólo simulado.
+- Pendiente: el mueble de arriba que cuenta como pared en el doble salto (`wallNormal`).
+
+## V164 (entregada)
+
+- `rooms.js`: `cuartos`, `plans`, `mains`, `altos`, `pension`; `raise()` comprueba que cada pared deje pasar.
+- `camps.js`: ocho clases de puesto. `Camp_Cerca` en `camp-assets.js`.
+- Fachadas: `toldo`, `insignia` (con `order`), postigos `postigo*`. `farol_rueda` en la iglesia.
+- `war.js`: `redoubt()` se corre hasta quedar a tres metros de una casa.
+- `world.js`: `wallNormal` mira sólo la altura del cuerpo. `chores.js`: módulo negativo corregido.
+- Prueba nueva: `tests/v164-cuartos.test.mjs`.

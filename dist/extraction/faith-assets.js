@@ -1,7 +1,8 @@
 // Crosses, altar and the image of the Virgin of the Marshes. Original pieces,
 // smooth and carved by hand; no copy of any existing image.
 import * as T from 'three';
-import {builder} from './marsh-assets.js?v=161';
+import {softBox} from './forms.js?v=164';
+import {builder} from './marsh-assets.js?v=164';
 const V=(...a)=>new T.Vector3(...a),mat=(color,roughness=.85,o={})=>new T.MeshStandardMaterial({color,roughness,...o});
 // A soft body along a path: [x, y, z, half width, half depth].
 export function tube(path,{n=18,m=10,fold=null}={}){
@@ -44,7 +45,7 @@ function corpus(b,c,z){
  // Cloth tied at the hip, with its folds.
  add(m.linen,tube([[0,c-.375,z+.032,.070,.046],[0,c-.335,z+.032,.066,.048],[0,c-.285,z+.034,.061,.048],[0,c-.268,z+.034,.055,.042]],{n:40,fold:(a,u)=>1+.05*Math.sin(a*9+u*3)}));add(m.linen,tube([[.060,c-.280,z+.055,.014,.014],[.074,c-.33,z+.056,.021,.010],[.070,c-.405,z+.050,.016,.006]],{n:16,fold:a=>1+.10*Math.sin(a*4)}));
  for(const s of [-1,1])add(S,tube([[s*.031,c-.345,z+.030,.032,.032],[s*.034-.004,c-.44,z+.056,.026,.027],[s*.028-.008,c-.515,z+.072,.021,.022],[s*.020-.010,c-.60,z+.050,.021,.022],[s*.010-.008,c-.70,z+.034+(s>0?.016:0),.0125,.013]],{n:16}));
- add(S,egg(.017,.034,.013,-.012,c-.735,z+.048,.35));add(S,egg(.017,.034,.013,0,c-.732,z+.032,.35));add(m.iron,egg(.007,.007,.008,-.007,c-.73,z+.066));add(m.wood,new T.BoxGeometry(.075,.022,.05).translate(0,c-.775,z+.022));
+ add(S,egg(.017,.034,.013,-.012,c-.735,z+.048,.35));add(S,egg(.017,.034,.013,0,c-.732,z+.032,.35));add(m.iron,egg(.007,.007,.008,-.007,c-.73,z+.066));add(m.wood,softBox(.075,.022,.05).translate(0,c-.775,z+.022));
 }
 function plaque(){const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');g.fillStyle='#efe4c8';g.fillRect(0,0,128,64);g.strokeStyle='#8a6a3f';g.lineWidth=5;g.strokeRect(3,3,122,58);g.fillStyle='#3a2a1c';g.font='700 38px Georgia,serif';g.textAlign='center';g.fillText('INRI',64,46);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,roughness:.9})}
 // Our Lady of the Marshes, about a metre tall, on an irupé leaf: brown skin,
@@ -81,12 +82,12 @@ export function virgin(){
 }
 export function faithAssets(){
  const m=M(),out={};
- {const b=builder(),H=1.5;b.add(m.wood,cross(H,.042,.045));corpus(b,H*.70,.052);const g=new T.BoxGeometry(.15,.075,.012);g.translate(0,H*.88,.060);b.add(plaque(),g);out.Fe_Crucifijo=b.done()}
+ {const b=builder(),H=1.5;b.add(m.wood,cross(H,.042,.045));corpus(b,H*.70,.052);const g=softBox(.15,.075,.012);g.translate(0,H*.88,.060);b.add(plaque(),g);out.Fe_Crucifijo=b.done()}
  {const b=builder();b.add(m.pale,cross(1.15,.050,.075,1).translate(0,0,-.037));for(const [a,c] of [[[-.075,.745,.045],[.075,.865,.045]],[[.075,.745,.045],[-.075,.865,.045]]])b.rod(m.linen,a,c,.013,.013,10);out.Fe_Palo=b.done()}
  {const b=builder();b.add(m.iron,cross(1.05,.026,.030,1).translate(0,0,-.015));for(const [x,y] of [[0,1.07],[-.33,.735],[.33,.735]])b.add(m.iron,egg(.045,.045,.032,x,y,0));const r=new T.TorusGeometry(.115,.011,10,36);r.translate(0,.735,0);b.add(m.iron,r);b.add(m.iron,new T.SphereGeometry(.075,20,14));out.Fe_Hierro=b.done()}
  // What stands on the altar: cloth to the edge, book, candles and flowers.
- {const b=builder();b.add(m.linen,new T.BoxGeometry(1.80,.018,.72).translate(0,.010,0));{const g=new T.PlaneGeometry(1.8,.30,72,6),p=g.attributes.position;for(let i=0;i<p.count;i++){const k=.5-(p.getY(i)+.15)/.30+.5;p.setZ(i,.012*k*Math.sin(p.getX(i)*31));p.setY(i,p.getY(i)-(k>.97?.014*Math.abs(Math.sin(p.getX(i)*16)):0))}g.computeVertexNormals();g.translate(0,-.132,.364);const mm=m.linen.clone();mm.side=T.DoubleSide;b.add(mm,g)}
-  for(const s of [-1,1]){candle(b,s*.68,.02,0,.24);candle(b,s*.54,.02,.05,.17)}{const g=tube([[-.13,.045,.02,.11,.014],[0,.030,.02,.12,.012],[.13,.045,.02,.11,.014]],{n:12});g.scale(.8,1,1);b.add(m.linen,g)}b.add(m.red,new T.BoxGeometry(.27,.014,.20).translate(0,.026,.02));
+ {const b=builder();b.add(m.linen,softBox(1.80,.018,.72).translate(0,.010,0));{const g=new T.PlaneGeometry(1.8,.30,72,6),p=g.attributes.position;for(let i=0;i<p.count;i++){const k=.5-(p.getY(i)+.15)/.30+.5;p.setZ(i,.012*k*Math.sin(p.getX(i)*31));p.setY(i,p.getY(i)-(k>.97?.014*Math.abs(Math.sin(p.getX(i)*16)):0))}g.computeVertexNormals();g.translate(0,-.132,.364);const mm=m.linen.clone();mm.side=T.DoubleSide;b.add(mm,g)}
+  for(const s of [-1,1]){candle(b,s*.68,.02,0,.24);candle(b,s*.54,.02,.05,.17)}{const g=tube([[-.13,.045,.02,.11,.014],[0,.030,.02,.12,.012],[.13,.045,.02,.11,.014]],{n:12});g.scale(.8,1,1);b.add(m.linen,g)}b.add(m.red,softBox(.27,.014,.20).translate(0,.026,.02));
   b.add(m.gold,new T.CylinderGeometry(.036,.012,.055,22).translate(-.32,.115,.02));b.add(m.gold,new T.CylinderGeometry(.009,.030,.065,18).translate(-.32,.052,.02));out.Fe_Mesa=b.done()}
  {const b=builder(),v=[[.001,0],[.075,0],[.115,.10],[.120,.18],[.070,.27],[.062,.31],[.080,.33]].map(p=>new T.Vector2(...p));const q=m.clay.clone();q.side=T.DoubleSide;b.add(q,new T.LatheGeometry(v,30));flowers(b,0,.29,0,1.5,0);flowers(b,0,.27,0,1.3,1.3);out.Fe_Flores=b.done()}
  // Bell gable of the country chapel, from the ridge upwards.

@@ -1,14 +1,15 @@
 // What the neighbours put up in a freed place: hearth and logs, washing on a
 // line, market stalls, lights over the fire, the long table and the bunting.
 import * as T from 'three';
+import {softBox} from './forms.js?v=164';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {logs,FLAGS} from './town.js?v=161';
+import {logs,FLAGS} from './town.js?v=164';
 // Small things built from boxes, balls and rods, merged by material.
 export function propKit(){
  const mat=(color,o={})=>new T.MeshStandardMaterial({color,roughness:.9,...o}),M={wood:mat(0x77573a),dark:mat(0x4b3626),rope:mat(0xa89a78),sack:mat(0xb29a6c,{roughness:1}),iron:mat(0x555b58,{roughness:.55,metalness:.5}),tomato:mat(0xb5382a,{roughness:.5}),squash:mat(0xc9862f,{roughness:.6}),leaf:mat(0x55753a),root:mat(0x7a5a41),fish:mat(0x9aa5a3,{roughness:.35,metalness:.25}),glass:mat(0x58724f,{roughness:.2}),cream:mat(0xd9cfb4,{side:T.DoubleSide}),red:mat(0x9c3f33,{side:T.DoubleSide}),green:mat(0x4d6b4c,{side:T.DoubleSide}),blue:mat(0x5d7f98,{side:T.DoubleSide}),sky:mat(0x74acdf,{side:T.DoubleSide}),white:mat(0xf1efe6,{side:T.DoubleSide}),rust:mat(0x8a5f3f,{side:T.DoubleSide}),olive:mat(0x6d7350,{side:T.DoubleSide}),amber:mat(0x7a4a1e,{roughness:.2}),clear:mat(0xc9d6d2,{roughness:.1,transparent:true,opacity:.45}),meat:mat(0x6b2a24,{roughness:.6})};
  const bulb=new T.MeshStandardMaterial({color:0xfff0cf,emissive:0xffb95a,emissiveIntensity:0});
  const kit=()=>{const by=new Map(),add=(m,g)=>{g.deleteAttribute?.('uv');if(g.index)g=g.toNonIndexed();if(!by.has(m))by.set(m,[]);by.get(m).push(g)};
-  return {box(m,w,h,d,x,y,z,ry=0,rx=0,rz=0){const g=new T.BoxGeometry(w,h,d);g.rotateX(rx);g.rotateZ(rz);g.rotateY(ry);g.translate(x,y,z);add(m,g)},
+  return {box(m,w,h,d,x,y,z,ry=0,rx=0,rz=0){const g=softBox(w,h,d);g.rotateX(rx);g.rotateZ(rz);g.rotateY(ry);g.translate(x,y,z);add(m,g)},
    ball(m,r,x,y,z,sy=1,sx=1){const g=new T.SphereGeometry(r,10,7);g.scale(sx,sy,1);g.translate(x,y,z);add(m,g)},
    rod(m,a,b,r,r2=r){const v=new T.Vector3(...b).sub(new T.Vector3(...a)),g=new T.CylinderGeometry(r2,r,v.length(),8);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.normalize()));g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);add(m,g)},
    sag(m,a,b,drop,r=.008){let last=a;for(let i=1;i<=8;i++){const u=i/8,q=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u-4*drop*u*(1-u),a[2]+(b[2]-a[2])*u];this.rod(m,last,q,r);last=q}},

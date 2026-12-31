@@ -38,8 +38,7 @@ export function populateLandmarks(B,cover,decor,signs){
  B(cx,3.46,z0,6.5,.16,.21,'dark');B(cx,3.46,z1,6.5,.16,.21,'dark');
  for(let z of [-9.5,-4.2])for(let x of [58.17,63.82])B(x,1.63,z,.10,3.25,.13,'metal');
  for(let i=0;i<6;i++)B(58.6+i*.96,3.40,cz,.07,.12,6.7,'metal').roof=true;
- for(let z of [-8.8,-5.1]){D('Landmark_Control',63.16,.07,z,Math.PI/2);wall(63.18,.65,z,.75,1.3,.8,'metal').hidden=true;B(63.18,.65,z,.75,1.3,.8,'metal').assetKey='Landmark_Control'}
- D('SimReady_Counter',60.3,.06,-9.52,0,1.3,1,1);B(60.3,.46,-9.52,1.2,.92,.6,'wood',true).assetKey='SimReady_Counter';
+ for(let z of [-8.8,-5.1]){D('Landmark_Control',63.36,.07,z,-Math.PI/2);wall(63.38,.65,z,.75,1.3,.8,'metal').hidden=true;B(63.38,.65,z,.75,1.3,.8,'metal').assetKey='Landmark_Control'}
  S('BOMBEO / 04',61,2.81,z0-.16,Math.PI);
  // Maintenance deck. Standard 0.30 m tread rise, with real solid top.
  for(let i=0;i<6;i++){let top=(i+1)*.30,z=pumpStair.startZ-i*.65;wall(54,top/2,z,1.8,top,.70,'concrete');B(54,top+.012,z,1.79,.024,.69,'metal')}
@@ -63,8 +62,7 @@ export function populateLandmarks(B,cover,decor,signs){
  wall(cx,2.96,cz,7.45,.22,6.45,'metal').roof=true;
  for(let i=0;i<8;i++)B(-56.25+i*.92,3.14,cz,.08,.13,6.46,'metal').roof=true;
  B(cx,2.98,z1+.35,7.7,.08,.44,'cream');
- D('Landmark_Control',-50.2,.045,-56.5,Math.PI/2);wall(-50.2,.65,-56.5,.75,1.3,.8,'metal').hidden=true;B(-50.2,.65,-56.5,.75,1.3,.8,'metal').assetKey='Landmark_Control';
- D('SimReady_Counter',-53,.045,-57.48,0,1.6,1.2,1);wall(-53,.53,-57.48,1.5,1.06,.60,'wood').assetKey='SimReady_Counter';
+ D('Landmark_Control',-50.05,.045,-56.5,-Math.PI/2);wall(-50.05,.65,-56.5,.75,1.3,.8,'metal').hidden=true;B(-50.05,.65,-56.5,.75,1.3,.8,'metal').assetKey='Landmark_Control';
  S('RADIO / 07',-53,2.56,z1+.16,0);
  for(let [x,z] of [[-63.2,-60.8],[-57,-49.4]])cover(x,z);
  D('Weather_Rubble',-48.5,.04,-57.9,2,.8,.6,1);

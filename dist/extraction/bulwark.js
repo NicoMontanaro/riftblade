@@ -2,9 +2,9 @@
 // from, wires with tins across the ways in, and a box with rounds by the mast.
 // The neighbours work too. It also makes sure that no wave hangs for ever on
 // one man who got stuck. Pure rules; game.js puts in the words and the sounds.
-import {blocked,floorAt,placeSolid,liftSolid,lineClear,tickActor} from './world.js?v=161';
-import {nav,steer} from './enemies.js?v=161';
-import {knockdown} from './knockdown.js?v=161';
+import {blocked,floorAt,placeSolid,liftSolid,lineClear,tickActor} from './world.js?v=164';
+import {nav,steer} from './enemies.js?v=164';
+import {knockdown} from './knockdown.js?v=164';
 export const REST=32,FIRST=30,READY=4,REACH=2.1;
 export const kinds={
  muro:{name:'BARRICADA',act:'LEVANTAR LA BARRICADA',time:4.2,half:[1.75,.6]},

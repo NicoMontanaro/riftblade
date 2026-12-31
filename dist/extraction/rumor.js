@@ -1,10 +1,10 @@
 // What people tell each other over a mate. Every rumour is true: it is made
 // from what the province holds at that moment, and it changes something real.
 // One at a time; the next one takes a while.
-import {places,placeOf} from './territory.js?v=161';
-import {chiefs} from './chiefs.js?v=161';
-import {JAIL,FUEL,held,fuelOut} from './cellars.js?v=161';
-import {campSites} from './camps.js?v=161';
+import {places,placeOf} from './territory.js?v=164';
+import {chiefs} from './chiefs.js?v=164';
+import {JAIL,FUEL,held,fuelOut} from './cellars.js?v=164';
+import {campSites} from './camps.js?v=164';
 export const LAST={entierro:1500,jefe:1200,convoy:260,preso:1500,nafta:1800},PAUSE=480,LEAD=110,kinds=Object.keys(LAST);
 const dirs=['al norte','al noreste','al este','al sudeste','al sur','al sudoeste','al oeste','al noroeste'];
 export const toward=(a,b)=>dirs[(Math.round(Math.atan2(b.x-a.x,a.z-b.z)/(Math.PI/4))+8)%8];
@@ -57,3 +57,27 @@ export const expire=w=>w.rumor.active&&w.clock>=w.rumor.active.until?settle(w):n
 // Where a chief is instead of at home, if somebody saw him.
 export const chiefAway=(w,id)=>{const a=w.rumor?.active;return a?.kind==='jefe'&&a.id===id?a:null};
 export const box=a=>a?.kind==='entierro'?{id:'rumor',name:'Caja enterrada',x:a.x,y:0,z:a.z,size:2,rarity:'epic',loot:{metal:8,circuits:6,supplies:5},ammo:36,grenades:2}:null;
+// A mark is a promise: whoever it names has to be there. Called once a second.
+// out of sight he is simply there; with somebody watching the spot he comes in
+// on foot; seen at home, the mark goes to him. Returns what was done.
+export const NEAR=75,HIDE=40;
+const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+export function bring(w,foes,p,{make,way,free=()=>true,seen=()=>false}={}){
+ const a=w.rumor.active;if(a?.kind!=='jefe')return '';
+ if(w.places[a.id]?.free)return 'free';if(w.dead['j:'+a.id]>w.clock)return 'dead';
+ const tag=a.id+'|'+a.until;let e=foes.find(e=>e.chief===a.id&&e.health>0);
+ if(e?.told===tag){if(e.arrive&&gap(e,p)>110&&gap(e.arrive.home,p)>NEAR){put(e,e.arrive.home,e.arrive.home)}if(e.arrive||gap(e,a)>9){a.x=e.x;a.z=e.z}return ''}
+ const spot={x:a.x,z:a.z},there=e&&gap(e,spot)<12,close=e&&!there&&gap(e,p)<HIDE;
+ if(close){e.told=tag;a.x=e.x;a.z=e.z;return 'home'}
+ // Far from everything, or already waiting there and not on top of him.
+ if(gap(p,spot)>=(there?14:NEAR)||there&&!e.fresh){e??=make?.();if(!e)return '';put(e,spot,spot);e.told=tag;return 'there'}
+ let best=null;for(let ring=48;ring<=66&&!best;ring+=9)for(let i=0;i<12;i++){const t=i*Math.PI/6,q={x:p.x+Math.cos(t)*ring,z:p.z+Math.sin(t)*ring};if(!free(q.x,q.z)||seen(q.x,q.z))continue;const v=way(q,spot);if(v&&v.len<150&&(!best||v.len<best.v.len))best={q,v}}
+ if(!best)return '';e??=make?.();if(!e)return '';put(e,best.q,spot);e.told=tag;e.arrive={way:best.v,s:0,home:spot};e.marching='llega';a.x=e.x;a.z=e.z;return 'comes';
+}
+function put(e,at,home){Object.assign(e,{x:at.x,z:at.z,y:0,vx:0,vz:0,fresh:false,trail:null,arrive:null,marching:'',stroll:0});if(e.ai)Object.assign(e.ai,{home:[home.x,home.z],path:[],nextPath:0,last:null,memory:0,seen:false,post:null})}
+// His walk in, frame by frame. A fight ends it: from there on he thinks for himself.
+export function walkIn(foes,dt,along){
+ for(const e of foes){const t=e.arrive;if(!t)continue;
+  if(e.health<=0||e.ai.seen||e.ai.memory>0||t.s>=t.way.len-1.2){e.arrive=e.trail=null;e.marching='';e.stroll=0;if(e.health>0&&(e.ai.seen||e.ai.memory>0))e.ai.home=[e.x,e.z];continue}
+  const [x,z]=along(t.way,t.s);if(Math.hypot(x-e.x,z-e.z)<3.2)t.s+=dt*1.9;e.trail=along(t.way,t.s+2.4);e.stroll=.5}
+}

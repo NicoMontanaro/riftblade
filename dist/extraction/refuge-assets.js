@@ -1,10 +1,14 @@
 // A hidden camp made with what was at hand: a shipping container, a tarp, a
 // tent, a radio mast and a wire fence. Geometry is original and batched by
 // material; no external requests.
-import {LOOK} from './safehouse.js?v=161';import {RUNG} from './ladders.js?v=161';
+import {LOOK} from './safehouse.js?v=164';import {RUNG} from './ladders.js?v=164';
 import * as T from 'three';
+import {softBox,edgeOf} from './forms.js?v=164';
+// The camp is drawn whole and close by: only what has some body is rounded.
+let least=.078;const bevel=(w,h,d)=>Math.min(w,h,d)>=least?edgeOf(w,h,d):0;
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 export function refugeAssets(){
+ least=.078;
  const mat=(c,roughness=.86,metalness=.06,extra={})=>new T.MeshStandardMaterial({color:c,roughness,metalness,...extra});
  let seed=819;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
  function texture(w,h,paint){let c=document.createElement('canvas');c.width=w;c.height=h;paint(c.getContext('2d'),w,h);let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=2;return t}
@@ -26,7 +30,7 @@ export function refugeAssets(){
  const groups={},dull=mat(0xffffff,.92,0,{vertexColors:true}),iron=mat(0xffffff,.76,.34,{vertexColors:true});
  function builder(){let parts=new Map();return {
   add(g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0){g.rotateX(rx);g.rotateY(ry);g.rotateZ(rz);g.translate(x,y,z);if(g.index){let n=g.toNonIndexed();g.dispose();g=n}if(!g.attributes.uv)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));if(!parts.has(m))parts.set(m,[]);parts.get(m).push(g);return this},
-  box(m,w,h,d,x,y,z,rx=0,ry=0,rz=0){return this.add(new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz)},
+  box(m,w,h,d,x,y,z,rx=0,ry=0,rz=0){return this.add(softBox(w,h,d,bevel(w,h,d)),m,x,y,z,rx,ry,rz)},
   rod(m,a,b,r=.025){let v=new T.Vector3(...b).sub(new T.Vector3(...a)),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize()),g=new T.CylinderGeometry(r,r,v.length(),8);g.applyQuaternion(q);let p=new T.Vector3(...a).addScaledVector(v,.5);return this.add(g,m,p.x,p.y,p.z)},
   // Plain colours share two materials: the paint travels in the vertices.
   done(){let group=new T.Group();const flat=new Map();for(let [m,arr] of parts){if(m.map||m.side===T.DoubleSide)flat.set(m,[...(flat.get(m)||[]),...arr]);else{const to=m.metalness>.15?iron:dull;for(const g of arr){const n=g.attributes.position.count,c=new Float32Array(n*3);for(let i=0;i<n;i++)m.color.toArray(c,i*3);g.setAttribute('color',new T.BufferAttribute(c,3))}flat.set(to,[...(flat.get(to)||[]),...arr])}}
@@ -106,10 +110,12 @@ export function refugeAssets(){
   const hole=(x,y,r)=>{g.fillStyle='#8e6846';g.beginPath();for(let k=0;k<=14;k++){const a=k/14*6.283,d=r*(.72+rand()*.5);g.lineTo(x+Math.cos(a)*d*1.5,y+Math.sin(a)*d)}g.fill();g.save();g.clip();g.strokeStyle='#5d412a';g.lineWidth=2;for(let v=-r*2;v<r*2;v+=11){g.beginPath();g.moveTo(x-r*3,y+v);g.lineTo(x+r*3,y+v);g.stroke();for(let u=-r*2+(v/11&1)*13;u<r*2;u+=26){g.beginPath();g.moveTo(x+u,y+v);g.lineTo(x+u,y+v+11);g.stroke()}}g.restore()};
   for(let i=0;i<9;i++)hole(rand()*w,h-rand()*46,16+rand()*30);for(let i=0;i<4;i++)hole(rand()*w,rand()*h*.6,8+rand()*15);
  })});
- {let h=builder();const X=2.6,Z=3.7,slab=(w,y0,y1,d,x,z)=>{const g=new T.BoxGeometry(w,y1-y0,d),u=g.attributes.uv,n=g.attributes.normal,p=g.attributes.position;for(let i=0;i<u.count;i++){const a=Math.abs(n.getX(i))>.5?p.getZ(i)+z:p.getX(i)+x;u.setXY(i,a/6+.5,(p.getY(i)+(y0+y1)/2)/3.1)}h.add(g,lime,x,(y0+y1)/2,z)};
+ {let h=builder();const X=2.6,Z=3.7,slab=(w,y0,y1,d,x,z)=>{const g=softBox(w,y1-y0,d),u=g.attributes.uv,n=g.attributes.normal,p=g.attributes.position;for(let i=0;i<u.count;i++){const a=Math.abs(n.getX(i))>.5?p.getZ(i)+z:p.getX(i)+x;u.setXY(i,a/6+.5,(p.getY(i)+(y0+y1)/2)/3.1)}h.add(g,lime,x,(y0+y1)/2,z)};
  for(const s of [-1,1]){slab(.36,0,1.25,7.4,s*X,0);slab(.36,2.15,3,7.4,s*X,0);slab(.36,1.25,2.15,3.4,s*X,-2.0);slab(.36,1.25,2.15,3.3,s*X,2.05);for(const z of [-.18,.28])h.rod(iron2(),[s*X,1.25,z],[s*X,2.15,z],.014);slab(1.95,0,2.35,.36,s*1.62,-Z)}
  function iron2(){return rust}
- slab(5.56,0,3,.36,0,Z);slab(5.56,2.35,3,.36,0,-Z);for(const z of [-Z,Z])for(let i=0;i<6;i++)slab(5.3-i*.86,3+i*.24,3.245+i*.24,.34,0,z);
+ slab(5.56,0,3,.36,0,Z);slab(5.56,2.35,3,.36,0,-Z);// The front rises in one curve to the bells; the back is a plain gable.
+ for(const [z,front] of [[-Z,true],[Z,false]]){const q=new T.Shape();q.moveTo(-2.78,2.98);q.lineTo(2.78,2.98);if(front){q.lineTo(2.78,3.2);q.quadraticCurveTo(1.95,3.22,1.72,3.62);q.quadraticCurveTo(1.5,4.05,.98,4.12);q.lineTo(.86,4.34);q.lineTo(-.86,4.34);q.lineTo(-.98,4.12);q.quadraticCurveTo(-1.5,4.05,-1.72,3.62);q.quadraticCurveTo(-1.95,3.22,-2.78,3.2)}else q.lineTo(0,4.42);q.closePath();
+  const g=new T.ExtrudeGeometry(q,{depth:.30,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2,curveSegments:14}),u=g.attributes.uv,p=g.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,p.getX(i)/6+.5,p.getY(i)/3.1);g.translate(0,0,-.15);h.add(g,lime,0,0,z)}
  // Bell gable: two piers, a lintel, the bell and a plain wooden cross.
  for(const s of [-1,1])slab(.42,4.3,5.35,.40,s*.62,-Z);slab(1.75,5.35,5.62,.44,0,-Z);slab(1.1,5.62,5.84,.40,0,-Z);h.rod(log,[-.45,5.25,-Z],[.45,5.25,-Z],.03);h.add(new T.CylinderGeometry(.09,.23,.36,14),brass,.02,5.02,-Z,0,0,.07);h.rod(edge,[.02,4.9,-Z],[.05,4.76,-Z],.022);
  // Rafters all along; tin only over the front, one sheet hanging loose.
@@ -117,7 +123,7 @@ export function refugeAssets(){
  for(const s of [-1,1])for(let i=0;i<(s<0?21:13);i++)h.box(i%5===2?rust:frame,len,.03,.235,s*1.37,3.78-(i%2)*.022,-3.5+i*.235,0,0,-s*slope);
  h.box(rust,len*.8,.03,.7,1.5,2.7,1.2,.25,.2,-1.02);for(let i=0;i<4;i++)h.box(rust,.8,.03,.24,.9+i*.32,.06+i*.05,1.7+i*.2,.1,i,.12);
  // Door hanging from one hinge, floor boards, pews, altar.
- h.box(deck,1.02,2.2,.06,-1.24,1.12,-Z-.30,0,.16,.05);for(let i=0;i<14;i++)h.box(deck,4.8,.035,.48,0,.03,-3.3+i*.51);
+ for(let i=0;i<5;i++)h.box(i%2?deck:edge,.2,2.2-.03*(i%3),.05,-1.65+i*.205,1.12-.0102*i,-Z-.365+.033*i,0,.16,.05);for(const y of [.42,1.12,1.84])h.box(log,.96,.12,.05,-1.24-.05*(y-1.12),y,-Z-.352,0,.16,.05);h.rod(rust,[-.86,1.0,-Z-.30],[-.86,1.2,-Z-.30],.018);for(let i=0;i<14;i++)h.box(deck,4.8,.035,.48,0,.03,-3.3+i*.51);
  for(const s of [-1,1])for(const z of [-1.7,-.5]){h.box(deck,1.5,.05,.34,s*1.35,.45,z);h.box(deck,1.5,.32,.05,s*1.35,.78,z-.19,-.1);for(const x of [-.65,.65])h.box(log,.06,.45,.34,s*1.35+x,.22,z)}
  h.box(log,1.7,.9,.62,0,.47,2.7);h.box(cloth,1.8,.03,.70,0,.95,2.7);h.box(cloth,.5,.45,.02,0,.74,2.34);for(const x of [-.6,-.48,.55]){h.add(new T.CylinderGeometry(.025,.03,.10+Math.abs(x)*.12,8),paper,x,1.03,2.62)}
  h.box(worn,.92,.16,1.9,-1.6,.13,1.5);h.box(green,.96,.05,1.15,-1.6,.23,1.15);h.box(cloth,.55,.10,.32,-1.6,.26,2.2);crate(h,-1.85,.05,2.95,.55,.3,.4);
@@ -137,6 +143,7 @@ export function refugeAssets(){
  // Trodden earth: a soft-edged print laid over the grass.
  {const print=mat(0xffffff,1,0,{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,map:texture(256,256,(g,w,h)=>{const im=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u=x/w*2-1,v=y/h*2-1,a=Math.atan2(v,u),r=Math.hypot(u,v)+.10*Math.sin(a*3+1)+.06*Math.sin(a*7+2)+(rand()-.5)*.16,n=(rand()-.5)*26+7*Math.sin(x*.11+y*.05)+6*Math.sin(y*.17-x*.04),i=(y*w+x)*4,t=Math.max(0,Math.min(1,(.90-r)/.42));im.data[i]=122+n;im.data[i+1]=97+n*.9;im.data[i+2]=66+n*.7;im.data[i+3]=225*t*t*(3-2*t)}g.putImageData(im,0,0)})});
  const q=new T.PlaneGeometry(1,1);q.rotateX(-Math.PI/2);const m=new T.Group();m.add(new T.Mesh(q,print));groups.Refuge_Huella=m}
+ least=.3;
  // ---- What the camp turns into when people stay.
  const adobe=mat(0xffffff,.98,0,{map:texture(256,256,(g,w,h)=>{g.fillStyle='#a07b56';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){g.fillStyle=rand()>.5?'rgba(222,190,142,.13)':'rgba(66,42,22,.13)';g.fillRect(rand()*w,rand()*h,2+rand()*9,2+rand()*6)}
   for(let i=0;i<520;i++){g.strokeStyle=rand()>.4?'rgba(214,186,122,.55)':'rgba(70,46,26,.45)';g.lineWidth=1;const x=rand()*w,y=rand()*h,a=rand()*3;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*8,y+Math.sin(a)*8);g.stroke()}

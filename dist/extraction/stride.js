@@ -2,9 +2,9 @@
 // people (gait-data.js); supporting feet stay fixed in the world and roll from
 // heel to toe. Returns ankle targets that leg-ik.js solves, plus the motion of
 // the pelvis. Simulation, speed and collision are never changed here.
-import {gaitKeys} from './gait-data.js?v=161';
-import {stanceFor} from './stance.js?v=161';
-import {angleDelta} from './mobility.js?v=161';
+import {gaitKeys} from './gait-data.js?v=164';
+import {stanceFor} from './stance.js?v=164';
+import {angleDelta} from './mobility.js?v=164';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},wrap=x=>((x%1)+1)%1,TAU=Math.PI*2;
 export const leg={thigh:.470,shin:.432,ankle:.130,ball:.128,ballDrop:.096,heel:.060};
 export const playerBody={...leg,hip:1.02,aside:.112,reach:.896,scale:1,sit:.005,jogSit:0};

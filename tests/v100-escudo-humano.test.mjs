@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor,damage,canAct} from '../dist/extraction/world.js?v=161';
-import {configureEnemy} from '../dist/extraction/enemies.js?v=161';
-import * as H from '../dist/extraction/hostage.js?v=161';
+import {createActor,damage,canAct} from '../dist/extraction/world.js?v=164';
+import {configureEnemy} from '../dist/extraction/enemies.js?v=164';
+import * as H from '../dist/extraction/hostage.js?v=164';
 const foe=(x=0,z=-1.2,yaw=Math.PI)=>{const e=configureEnemy(createActor(x,z,true),0,()=>.5);Object.assign(e,{x,z,y:0,yaw,maxHP:100,health:100,armor:0});e.ai.seen=true;return e};
 const me=()=>{const p=createActor(0,0);p.yaw=0;p.grounded=true;p.soak=H.soak;return p};
 test('se agarra al aturdido o por la espalda al que no te vio; no al atento, al jefe ni al perro',()=>{

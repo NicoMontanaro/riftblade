@@ -3,12 +3,12 @@
 // goes round two or three of them near his post: stirs the pot, looks at the
 // map, tightens an engine, keeps the door. Busy hands see less, and the weapon
 // hangs on the back until it is needed.
-import {blocked} from './world.js?v=161';
-import {built} from './buildings.js?v=161';
-import {tradeOf,sizes as indoor} from './rooms.js?v=161';
-import {sizes as yard} from './yards.js?v=161';
-import {zoneAt} from './expanse.js?v=161';
-import {route} from './enemies.js?v=161';
+import {blocked} from './world.js?v=164';
+import {built} from './buildings.js?v=164';
+import {tradeOf,sizes as indoor} from './rooms.js?v=164';
+import {sizes as yard} from './yards.js?v=164';
+import {zoneAt} from './expanse.js?v=164';
+import {route} from './enemies.js?v=164';
 // Height of the hands and the way they move.
 export const works={cocina:[1.0,'stir'],fogon:[1.05,'stir'],horno:[1.0,'stir'],taller:[1.05,'hammer'],banco_motor:[1.05,'turn'],maquina:[.95,'turn'],motor:[.95,'turn'],banco_sierra:[.98,'turn'],mapas:[.98,'point'],escritorio:[.88,'point'],radio:[1.0,'turn'],
  estante:[1.2,'sort'],estanteria:[1.2,'sort'],armero:[1.1,'sort'],botiquin:[1.2,'sort'],archivo:[1.1,'sort'],municion:[.95,'sort'],requisa:[.95,'sort'],pallet:[1.0,'sort'],bolsas:[.9,'sort'],parva_bolsas:[1.1,'sort'],tolva:[.95,'turn'],bote:[1.08,'hammer'],
@@ -45,7 +45,7 @@ export function give(e,data,foes){
 export function employ(foes,data,p,most=4){
  let n=0;for(const e of foes){if(!e.spawnKey||e.tasked)continue;e.tasked=true;give(e,data,foes);const q=e.ai?.post;if(e.ai?.chores&&q&&Math.hypot(e.x-p.x,e.z-p.z)>48&&Math.hypot(q.x-p.x,q.z-p.z)>48)Object.assign(e,{x:q.x,z:q.z,y:0,yaw:q.yaw});if(++n>=most)break}return n;
 }
-function take(e,o){const a=e.ai;a.post={...o};a.settled=false;a.goal=null;a.path=[];a.nextPath=0;a.stay=REST[0]+(o.i*11.7+(e.x*5|0))%(REST[1]-REST[0]);a.at=0}
+function take(e,o){const a=e.ai;a.post={...o};a.settled=false;a.goal=null;a.path=[];a.nextPath=0;a.stay=REST[0]+Math.abs(o.i*11.7+(e.x*5|0))%(REST[1]-REST[0]);a.at=0}
 export function stop(e,startled=false){if(!e.busyHands)return;e.busyHands=false;e.tend=null;if(e.health>0){e.unarmed=false;if(startled)e.ai.react=Math.max(e.ai.react||0,.6)}}
 const sway=(m,t)=>m==='stir'?[.07*Math.cos(t*3.1),0,.07*Math.sin(t*3.1)]:m==='hammer'?[0,.11*Math.abs(Math.sin(t*3.6)),0]:m==='turn'?[.05*Math.sin(t*2.2),.04*Math.cos(t*2.2),0]:m==='sort'?[.17*Math.sin(t*.9),.10*Math.max(0,Math.sin(t*1.8)),.02]:[.16*Math.sin(t*.6),.015*Math.sin(t*2.4),.07*Math.sin(t*.43)];
 // The last hand's breadth, onto the stool and not beside it.

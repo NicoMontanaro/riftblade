@@ -1,8 +1,9 @@
 // What the specialists wear and carry, and the body of the tracking dog.
 import * as T from 'three';
-import {builder} from './marsh-assets.js?v=161';
-import {makeHound,poseLeg} from './hound.js?v=161';
-import {raised} from './shield.js?v=161';
+import {softBox} from './forms.js?v=164';
+import {builder} from './marsh-assets.js?v=164';
+import {makeHound,poseLeg} from './hound.js?v=164';
+import {raised} from './shield.js?v=164';
 const mat=(color,roughness=.95,metalness=0,o={})=>new T.MeshStandardMaterial({color,roughness,metalness,...o});let M=null,cache={};
 const mats=()=>M??={sheet:mat(0x8a8474,.62,.12),steel:mat(0x3b4240,.55,.5,{side:T.DoubleSide}),edge:mat(0x8d918c,.4,.65),rust:mat(0x6e2a20,.75,.2,{side:T.DoubleSide}),leather:mat(0x5a4028),cloth:mat(0xdcd8c8),canvas:mat(0x77704f),green:mat(0x3f7a52),straw:mat(0xa39a5c),reed:mat(0x5f7038),
  fur:mat(0x6b563c),dark:mat(0x2a231d),tan:mat(0x8a7454),nose:mat(0x0f0c0a,.4),red:mat(0x8a3a34),shell:mat(0x9c2a22,.6),brass:mat(0xb08a3e,.4,.7)};
@@ -12,7 +13,7 @@ function plate(){
  arc(m.steel,.50,1.06,0);// Never stripes of blue and white here: at a distance they read as our flag.
  arc(m.rust,.509,.13,-.30);for(const y of [-.215,-.385])arc(m.edge,.510,.012,y);
  for(const y of [-.46,.46])for(const q of [-.5,-.17,.17,.5]){const r=new T.Mesh(new T.SphereGeometry(.016,7,5),m.edge);r.position.set(Math.sin(q)*.505,y,-.37+Math.cos(q)*.505);g.add(r)}
- arc(m.edge,.510,.022,.525);arc(m.edge,.510,.022,-.525);const slot=new T.Mesh(new T.BoxGeometry(.24,.055,.03),m.dark);slot.position.set(0,.38,.125);g.add(slot);
+ arc(m.edge,.510,.022,.525);arc(m.edge,.510,.022,-.525);const slot=new T.Mesh(softBox(.24,.055,.03),m.dark);slot.position.set(0,.38,.125);g.add(slot);
  const grip=new T.Mesh(new T.CylinderGeometry(.016,.016,.20,8),m.leather);grip.rotation.z=Math.PI/2;grip.position.set(0,.14,.03);g.add(grip);return g;
 }
 const satchel=()=>once('medic',b=>{const m=mats();b.lump(m.canvas,.33,.40,.20,0,1.20,-.24,1,.04,2);b.box(m.canvas,.26,.30,.13,0,1.19,-.25);b.box(m.canvas,.27,.05,.15,0,1.33,-.255);b.box(m.cloth,.264,.045,.136,0,1.21,-.25);b.box(m.green,.266,.016,.138,0,1.21,-.25);b.rod(m.cloth,[-.15,1.40,-.25],[.15,1.40,-.25],.042,.042,9);b.box(m.canvas,.10,.16,.18,.24,.93,.02);b.box(m.cloth,.104,.035,.184,.24,.95,.02);b.rod(m.leather,[-.16,1.42,-.20],[.24,1.02,.08],.012,.012,5)});

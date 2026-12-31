@@ -1,7 +1,7 @@
 // Chiefs fight in three acts. Every special move is announced on the ground or
 // by the body, can be avoided in one clear way, and leaves an opening. Rules
 // only: game.js deals the damage, phase-props.js draws it.
-import {blocked,clamp,lineClear,floorAt} from './world.js?v=161';
+import {blocked,clamp,lineClear,floorAt} from './world.js?v=164';
 export const ACTS=[.66,.33],SET=1.1,OPEN=1.5;
 const all={slam:{name:'GOLPE AL SUELO',tip:'SALTÁ O ALEJATE'},rain:{name:'MORTERO',tip:'SALÍ DE LOS CÍRCULOS'},spray:{name:'RÁFAGA',tip:'CUBRITE HASTA QUE RECARGUE'}};
 export const moves=all;

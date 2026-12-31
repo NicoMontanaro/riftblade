@@ -2,7 +2,8 @@
 // its sun once it is ours; rust and black for the occupier, an invented faction
 // whose only mark is the wire fence it puts around other people's land.
 import * as T from 'three';
-import {places,MAST,mastAt} from './territory.js?v=161';
+import {softBox} from './forms.js?v=164';
+import {places,MAST,mastAt} from './territory.js?v=164';
 const W=512,H=320;
 function paint(draw){const c=document.createElement('canvas');c.width=W;c.height=H;draw(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
 function ours(g){
@@ -27,8 +28,8 @@ export function placeProps(scene){
   const add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o};
   add(new T.CylinderGeometry(.42,.5,.22,10),stone,0,.11,0);add(new T.CylinderGeometry(.035,.06,8,8),steel,0,4.1,0);add(new T.SphereGeometry(.08,8,6),steel,0,8.14,0);
   const flag=new T.Group();g.add(flag);const parts=[new T.Mesh(sheet.clone(),foreign)];parts[0].castShadow=true;flag.add(parts[0]);
-  const desk=new T.Group();g.add(desk);for(const [w,h,d,x,y,z] of [[1.5,.07,.7,0,.8,1.1],[.08,.78,.6,-.66,.39,1.1],[.08,.78,.6,.66,.39,1.1],[.4,.3,.34,-.4,.98,1.1]]){const o=new T.Mesh(new T.BoxGeometry(w,h,d),wood);o.position.set(x,y,z);o.castShadow=true;desk.add(o)}
-  const mark=new T.Mesh(new T.RingGeometry(MAST-.12,MAST,40),ring);mark.rotation.x=-Math.PI/2;mark.position.y=.08;g.add(mark);scene.add(g);return {p,g,flag,parts,desk,mark,n}});
+  const desk=new T.Group();g.add(desk);for(const [w,h,d,x,y,z] of [[1.5,.07,.7,0,.8,1.1],[.08,.78,.6,-.66,.39,1.1],[.08,.78,.6,.66,.39,1.1],[.4,.3,.34,-.4,.98,1.1]]){const o=new T.Mesh(softBox(w,h,d),wood);o.position.set(x,y,z);o.castShadow=true;desk.add(o)}
+  const mark=new T.Mesh(new T.RingGeometry(.86,.93,48),ring);mark.rotation.x=-Math.PI/2;mark.position.y=.08;g.add(mark);scene.add(g);return {p,g,flag,parts,desk,mark,n}});
  return (world,raise,time,at,raised)=>{for(const i of items){
   i.g.visible=!!world;if(!world)continue;const own=world.places[i.p.id].free,cloth=mastAt(own?0:raised?.[i.p.id]);
   i.desk.visible=own;i.mark.visible=raise?.id===i.p.id&&raise.ready;

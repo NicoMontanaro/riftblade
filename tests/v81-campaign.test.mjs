@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as heat from '../dist/extraction/pressure.js?v=161';
-import * as camp from '../dist/extraction/campaign.js?v=161';
-import * as quest from '../dist/extraction/missions.js?v=161';
-import {mapData,blocked,floorAt} from '../dist/extraction/world.js?v=161';
-import {depthAt} from '../dist/extraction/relief.js?v=161';
-import {route} from '../dist/extraction/enemies.js?v=161';
-import {chiefs} from '../dist/extraction/chiefs.js?v=161';
+import * as heat from '../dist/extraction/pressure.js?v=164';
+import * as camp from '../dist/extraction/campaign.js?v=164';
+import * as quest from '../dist/extraction/missions.js?v=164';
+import {mapData,blocked,floorAt} from '../dist/extraction/world.js?v=164';
+import {depthAt} from '../dist/extraction/relief.js?v=164';
+import {route} from '../dist/extraction/enemies.js?v=164';
+import {chiefs} from '../dist/extraction/chiefs.js?v=164';
 const {solids}=mapData(),fresh=(c={})=>camp.normalizeCampaign({stock:{metal:0,circuits:0,supplies:0},campaign:c});
 const visit=(s,r,g,t=camp.HOLD+.5)=>{let out=null;for(let i=0;i<t*60;i++)out=camp.tickCampaign(s,r,{x:g.x,z:g.z,y:g.y,health:100},1/60)||out;return out};
 test('el ruido escala la alerta y esconderse la baja, pero solo un escalón',()=>{

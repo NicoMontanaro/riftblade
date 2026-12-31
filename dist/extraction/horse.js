@@ -1,14 +1,14 @@
 // The horse: one mount at a time, stolen from a stable (stables.js). It comes
 // when he whistles, throws him if it is hurt too much, and can be killed. Pure rules, like the
 // canoe: game.js feeds them, horse-props.js draws and moves the legs.
-import {blocked,floorAt} from './world.js?v=161';
-import {depthAt} from './relief.js?v=161';
-import {mouthAt} from './under.js?v=161';
-import {refugeGate,insideRefuge} from './safehouse.js?v=161';
-import {bounds} from './frontier.js?v=161';
-import {stableOf,stallOf,nameOf} from './stables.js?v=161';
-import {normalizeBond,gifts} from './bond.js?v=161';
-import {steer} from './enemies.js?v=161';
+import {blocked,floorAt} from './world.js?v=164';
+import {depthAt} from './relief.js?v=164';
+import {mouthAt} from './under.js?v=164';
+import {refugeGate,insideRefuge} from './safehouse.js?v=164';
+import {bounds} from './frontier.js?v=164';
+import {stableOf,stallOf,nameOf} from './stables.js?v=164';
+import {normalizeBond,gifts} from './bond.js?v=164';
+import {steer} from './enemies.js?v=164';
 export const SADDLE=.62,REACH=2.1,TWIST=1.9,CALL=190,DEEP=1.0,JUMP={v:5.7,g:14.5,least:3.2};
 export const post={x:refugeGate.x+6.6,z:refugeGate.z-4.6,yaw:Math.PI*.5};
 // Pace asked by the rider: speed and how far the hooves are heard.

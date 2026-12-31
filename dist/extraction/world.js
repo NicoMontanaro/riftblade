@@ -1,34 +1,37 @@
-import {catchLadder,tickLadder} from './ladders.js?v=161';
-import {parries} from './habits.js?v=161';
-import {stops,wear} from './shield.js?v=161';
-import {gap} from './danger.js?v=161';
-import {plantBeds} from './stealth.js?v=161';
-import {settleLoot,growGrass} from './context.js?v=161';
-import {district} from './district.js?v=161';
-import {populateUnder,loot as cellarLoot} from './under.js?v=161';
-import {bottomAt,basin,wading,wadePace} from './relief.js?v=161';
-import {FLOAT} from './river.js?v=161';
-import {populateEsteros,settle} from './esteros.js?v=161';
-import {populateWar} from './war.js?v=161';
-import {windowAhead,tickPass} from './windows.js?v=161';
-import {advanceAim} from './cover.js?v=161';
-import {registerImpact,tickReaction} from './reaction.js?v=161';
-import {CLIMB,HANG,climbs,tryHang,trySlam,land} from './moves.js?v=161';
-import {populateStables} from './stables.js?v=161';
-import {populateBase} from './safehouse.js?v=161';
-import {populatePulperia} from './pulperia.js?v=161';
-import {populateChapels} from './chapels.js?v=161';
-import {built,runs,rails,chimneys,openings} from './buildings.js?v=161';
-import {stairwork} from './stairwork.js?v=161';
-import {LOAD,loadAt,populateYards,dressWalls,dressCamps} from './yards.js?v=161';
-import {populateRooms,tradeOf} from './rooms.js?v=161';
-import {populateMonte} from './monte.js?v=161';
-export {modules,canBuild,build} from './safehouse.js?v=161';
-import {armOf,gapOf,cool} from './cadence.js?v=161';
-import {DASH_TIME,SLIDE_TIME,CANCEL_TIME,AIR_DASH_TIME,groundResponse,movementProfile,bufferAction} from './mobility.js?v=161';
-import {SLASH} from './timing.js?v=161';
-import {populateDistrict} from './district.js?v=161';
-import {populateWeathering} from './weathering.js?v=161';
+import {catchLadder,tickLadder} from './ladders.js?v=164';
+import {parries} from './habits.js?v=164';
+import {stops,wear} from './shield.js?v=164';
+import {gap} from './danger.js?v=164';
+import {plantBeds} from './stealth.js?v=164';
+import {settleLoot,growGrass} from './context.js?v=164';
+import {district} from './district.js?v=164';
+import {populateUnder,loot as cellarLoot} from './under.js?v=164';
+import {bottomAt,basin,wading,wadePace} from './relief.js?v=164';
+import {FLOAT} from './river.js?v=164';
+import {populateEsteros,settle} from './esteros.js?v=164';
+import {populateWar} from './war.js?v=164';
+import {windowAhead,tickPass} from './windows.js?v=164';
+import {advanceAim} from './cover.js?v=164';
+import {registerImpact,tickReaction} from './reaction.js?v=164';
+import {CLIMB,HANG,climbs,tryHang,trySlam,land} from './moves.js?v=164';
+import {populateStables,stables} from './stables.js?v=164';
+import {spot} from './layout.js?v=164';
+import {populateBase} from './safehouse.js?v=164';
+import {populatePulperia} from './pulperia.js?v=164';
+import {populateChapels} from './chapels.js?v=164';
+import {built,crates,runs,rails,chimneys,openings} from './buildings.js?v=164';
+import {stairwork} from './stairwork.js?v=164';
+import {tidy} from './tidy.js?v=164';
+import {placards} from './placards.js?v=164';
+import {LOAD,loadAt,populateYards,dressWalls,dressCamps,furnishSheds} from './yards.js?v=164';
+import {populateRooms,tradeOf} from './rooms.js?v=164';
+import {populateMonte} from './monte.js?v=164';
+export {modules,canBuild,build} from './safehouse.js?v=164';
+import {armOf,gapOf,cool} from './cadence.js?v=164';
+import {DASH_TIME,SLIDE_TIME,CANCEL_TIME,AIR_DASH_TIME,groundResponse,movementProfile,bufferAction} from './mobility.js?v=164';
+import {SLASH} from './timing.js?v=164';
+import {populateDistrict} from './district.js?v=164';
+import {populateWeathering} from './weathering.js?v=164';
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const norm=(x,z)=>{let d=Math.max(.0001,Math.hypot(x,z));return [x/d,z/d]};
 export function freshSave(){return {stock:{metal:4,circuits:1,supplies:2},built:{workshop:false,clinic:false,bunker:false},runs:0,extractions:0}}
@@ -47,7 +50,7 @@ export function canAct(p,next){
 // Two of every three windows of a lived-in floor show light at night.
 const litPanes=()=>[...openings.values()].filter(([x,z,sill])=>sill%3<1.3&&Math.abs(Math.round(x*5+z*3+sill))%3&&built.some(b=>!b.hall&&Math.abs(x-b.x)<b.w/2+.3&&Math.abs(z-b.z)<b.d/2+.3&&sill<b.floors*3&&tradeOf(b,Math.floor(sill/3)))).map(([x,z,sill,hor])=>[x,sill,z,hor]);
 export function mapData(levels={}){
- const items=[],solids=[],decor=[],signs=[],fittings=[];built.length=runs.length=rails.length=chimneys.length=0;
+ const items=[],solids=[],decor=[],signs=[],fittings=[];built.length=crates.length=runs.length=rails.length=chimneys.length=0;
  const B=(x,y,z,w,h,d,m,solid=false,ry=0)=>{let o={x,y,z,w,h,d,m,ry,solid};items.push(o);if(solid)solids.push(o);return o}
  // Something to get behind: what it is depends on whose place it is.
  const cover=(x,z,y=0)=>{B(x,y+LOAD[1]/2,z,...LOAD,'wood',true).hidden='prop';fittings.push({kind:loadAt(x,z),x,y,z,yaw:0,load:true})};
@@ -57,13 +60,18 @@ export function mapData(levels={}){
  for(let i=decor.length-1;i>=0;i--){const [k,x,y,z]=decor[i],big=/Tree|Arbol|Palma|Pine|Lapacho|Ceibo/.test(k);if(y<-1||y>1||!big&&!/Shrub|Grass|Pajonal|Juncal|Reeds|Weeds|Monte/.test(k))continue;const m=big?/Palma/.test(k)?.9:1.45:.35;
   if(!built.some(b=>Math.abs(x-b.x)<b.w/2+m&&Math.abs(z-b.z)<b.d/2+m))continue;decor.splice(i,1);if(big)for(const l of [items,solids])for(let j=l.length-1;j>=0;j--)if(l[j].hidden===true&&!l[j].leaf&&Math.abs(l[j].x-x)<.05&&Math.abs(l[j].z-z)<.05&&l[j].w<1.6&&l[j].d<1.6)l.splice(j,1)}
  // What can be found leans on something, and tall grass grows by the camps.
- const keep=[...district.foes,...district.exits,district.spawn],loot=settleLoot(district.loot,{B,decor,solids,items,keep});growGrass({decor,solids,items,keep:[...keep,...loot]});populateUnder(B,decor,items);loot.push(...cellarLoot);populateRooms(B,solids,fittings,signs,[...keep,...loot]);populateYards({B,solids,items,fittings,decor,keep:[...keep,...loot]});
- dressWalls({B,solids,items,fittings,decor,keep:[...keep,...loot]});dressCamps({B,solids,items,fittings,decor,keep:[...keep,...loot]});
+ tidy({items,solids,decor,fittings});furnishSheds({B,solids,fittings});const keep=[...district.foes,...district.exits,district.spawn],loot=settleLoot(district.loot,{B,decor,solids,items,keep});growGrass({decor,solids,items,keep:[...keep,...loot]});populateUnder(B,decor,items,fittings);loot.push(...cellarLoot);populateRooms(B,solids,fittings,signs,[...keep,...loot]);populateYards({B,solids,items,fittings,decor,keep:[...keep,...loot]});
+ dressWalls({B,solids,items,fittings,decor,keep:[...keep,...loot]});dressCamps({B,solids,items,fittings,decor,keep:[...keep,...loot]});placards({B,signs,solids,items,decor,keep:[...keep,...loot]});
  // Hanging cloth: nobody sees or shoots through it, anybody walks through it.
  solids.veils=solids.filter(b=>b.veil);for(const b of solids.veils)solids.splice(solids.indexOf(b),1);
  // No little roof over a door that already opens under a porch.
  for(const a of items.filter(b=>b.awning))if(items.some(b=>!b.awning&&!a.awning.includes(b)&&!b.shape&&b.y>2&&b.y<3.6&&Math.min(b.w,b.d)>1&&Math.abs(b.x-a.x)<(b.w+1.6)/2&&Math.abs(b.z-a.z)<(b.d+.5)/2&&b.h<.6&&b.m!=='wood'))for(const q of a.awning)items.splice(items.indexOf(q),1);
+ // Nor under an eave so low that the hood would come out through the tiles.
+ for(const a of items.filter(b=>b.awning))if(items.some(r=>r.shape==='slopes'&&r.y-r.h/2<a.y+.62&&r.y+r.h/2>a.y&&Math.abs(r.x-a.x)<(r.w+.6)/2&&Math.abs(r.z-a.z)<(r.d+1.2)/2))for(const q of a.awning)if(items.includes(q))items.splice(items.indexOf(q),1);
  fittings.push(...stairwork(runs,rails,solids));
+ // Light where people pray and where the horses stand.
+ for(const [x,z] of [[0,-172.5],[0,-181]]){const [X,Z]=spot(x,z);fittings.push({kind:'farol_rueda',x:X,y:4.1,z:Z,yaw:0,floor:0,inside:true})}
+ for(const s of stables)if(!s.of)fittings.push({kind:'farol',x:s.x,y:2.42,z:s.z,yaw:0,floor:0,inside:true});
  return {items,solids,decor,fittings,panes:litPanes(),smoke:chimneys.filter(c=>/casa|familia|costurera|pescador|puestero|panaderia|fonda|rancho|carpintero/.test(tradeOf(built.find(b=>b.x===c[3]&&b.z===c[4])||{},0)||'')).map(c=>c.slice(0,3)),signs,barriers,loot,doors:solids.filter(b=>b.leaf)}
 }
 const hashes=new WeakMap(),cellSize=8;
@@ -145,7 +153,8 @@ export function lineClear(solids,x,y,z,xx,yy,zz){
  }
  return true;
 }
-export function wallNormal(solids,p){let x=0,z=0;for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]])if(blocked(solids,p.x+dx*.72,p.z+dz*.72,p.y+.85,.11)){x-=dx;z-=dz}return Math.hypot(x,z)>0?norm(x,z):null}
+// Only what the body itself reaches: not the furniture of the storey above.
+export function wallNormal(solids,p){let x=0,z=0;for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]])if(blocked(solids,p.x+dx*.72,p.z+dz*.72,p.y+.85,.11,.75)){x-=dx;z-=dz}return Math.hypot(x,z)>0?norm(x,z):null}
 export function createActor(x,z,enemy=false){return {x,z,y:0,vx:0,vz:0,vy:0,yaw:0,duck:0,crouched:false,grounded:true,jumps:0,health:100,maxHP:100,armor:0,energy:100,ammo:18,reserve:54,weapon:'rifle',attack:'',attackAge:0,hitDone:false,guard:false,guardAge:0,dash:0,dx:0,dz:0,wall:0,kick:0,kx:0,kz:0,inv:0,reload:0,enemy,hit:0,stun:0,chain:0,chainTime:0,speed:0,anim:0,cd:1+Math.random(),dodge:1+Math.random()*3,phase:Math.random()*6.28}}
 export function replenish(p){let n=Math.min((p.mag||18)-p.ammo,p.reserve);p.ammo+=n;p.reserve-=n}
 export function damage(p,n,source,melee=false){if(p.inv>0||p.turning>0||p.health<=0)return 0;if(p.exposed>0)n*=1.5;if(p.holding&&p.soak?.(p,n,source)>=0)return 0;if(p.horse?.soak?.(n,source))return 0;if(!p.enemy)p.hurtBy=source;n*=gap(source,p);if(p.craft&&stops(p,source)){p.blockSerial=(p.blockSerial||0)+1;p.blockPrevented=n;p.blockPerfect=false;p.broke=wear(p,n);registerImpact(p,source,{melee,health:0,armor:0,blocked:true});return 0}let beforeHealth=p.health,beforeArmor=p.armor,blockedHit=false;let [x,z]=norm(source.x-p.x,source.z-p.z),front=Math.sin(p.yaw)*x-Math.cos(p.yaw)*z>.27;if(melee&&p.bracer&&p.enemy&&parries(p,source)){p.bracer=false;p.bracerOff=true;p.blockSerial=(p.blockSerial||0)+1;p.blockPrevented=n;p.blockPerfect=false;p.stun=Math.max(p.stun||0,.22);registerImpact(p,source,{melee,health:0,armor:0,blocked:true});return 0}if(p.guard&&front){blockedHit=true;let incoming=n;n*=melee?(p.guardAge<.115?0:.18):.38;p.blockSerial=(p.blockSerial||0)+1;p.blockPrevented=incoming-n;p.blockPerfect=melee&&n===0;p.energy=Math.max(0,p.energy-(p.enemy?n*.2:Math.max(2,p.blockPrevented*.35)));if(p.energy<5&&!p.enemy)p.guard=false}let absorbed=Math.min(p.armor,n*(source?.pierce?.33:.65));p.armor-=absorbed;n-=absorbed;p.health=Math.max(0,p.health-n);p.hit=.20;registerImpact(p,source,{melee,health:beforeHealth-p.health,armor:beforeArmor-p.armor,blocked:blockedHit});return n}

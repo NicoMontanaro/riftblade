@@ -1,4 +1,4 @@
-# Riftblade · V161 local para MacBook Pro
+# Riftblade · V164 local para MacBook Pro
 
 Descomprimí el ZIP y abrí la carpeta Riftblade-Mac en tu editor. Necesitás Python 3.9 o posterior. Hacé doble clic en Iniciar.command o abrí Terminal en esta carpeta y ejecutá `python3 servidor.py`. El juego se abre en http://127.0.0.1:8787/ y sólo se sirve en esta Mac. Dejá la terminal abierta y usá Ctrl+C para cerrar. Si el puerto está ocupado, cerrá la instancia anterior.
 
@@ -660,3 +660,29 @@ Mapa: lo que te piden queda marcado con una línea hasta el lugar; en el radar, 
 - **Con tiros buscan techo** en vez de agacharse en la calle.
 - **Al liberar un pueblo desaparecen los bandos** de la ocupación; si se pierde, vuelven.
 - **Los soldados y los vecinos llegan bien a su puesto:** antes algunos se frenaban a un metro.
+
+## V162 · Cada cosa en su lugar
+- Se revisó el mapa entero con una medición automática: ya no hay tambores, bultos, cajones ni autos metidos en paredes, ni copas de árboles que entren por los techos.
+- Techos con tejas y chapas de verdad, arcos en puertas y ventanas, piedras en las esquinas, bordes gastados, terraplenes de tierra y patios que se deshacen en el pasto.
+- Carteles propios: cada comercio con su nombre y su color, oficinas con chapa, tropa con letras de molde, controles con ALTO y cada pueblo anunciado en su entrada.
+- Los galpones del camino, la repetidora y la bomba de agua tienen adentro lo que les corresponde.
+- Lo que cae ya no tira una luz al cielo: tiene un brillo alrededor que ondea.
+- Rumor del jefe fuera de su cuartel: ahora está donde dice la marca. Si ya estás ahí, llega caminando y la marca lo sigue.
+
+## V163 · Lugar por lugar
+- Se miraron uno por uno los 131 lugares del mapa con fotos sacadas dentro del juego, y quedó un catálogo con una ficha de cada uno: `art/catalogo/index.html`.
+- Las casas tienen ambientes separados, cortinas, vigas, alfombras y mantas distintas. Cada oficio tiene lo suyo: telar, mesa redonda, biblioteca, pupitres en fila.
+- La escuela rural quedó equipada. Se sacaron muebles viejos repetidos en varios locales.
+- Contenedores con puertas y herrajes, caballerizas con techo a dos aguas, redes de camuflaje y lonas mejor hechas, asfalto y paredes sin manchas espejadas.
+- Los cuatro sótanos tienen estantes, catres, mesas y herramientas de verdad.
+- Más negocios con cartel propio, colgado donde se ve.
+
+## V164 · Cuartos, campamentos y frentes
+
+- **Cuartos de verdad.** Las casas y oficinas tienen paredes completas, vanos con puerta o cortina y piezas con uso: alcoba, cuarto de chicos, despensa, lavadero, despacho, pañol, aseo. Las salas principales se llenan según el tamaño. Ninguna planta alta repite los muebles de otra; arriba de las fondas hay camas de huéspedes.
+- **Campamentos según su función.** Los 22 puestos son vivac, descanso, control de paso, tiro, mando, emboscada, carbonería o depósito, con guardia y cerco de ramas. Las bolsas de arena cubren a alguien.
+- **Frentes distintos.** Postigos de cuatro colores, toldos en los comercios, macetas sólo en algunas casas. Los edificios tomados llevan la insignia invasora, que se saca al liberar el lugar.
+- **Luz.** Arañas en la iglesia, faroles en caballerizas, tinglados y el sótano de Pueblo Viejo.
+- **Cosas en su lugar.** Los nidos de bolsas ya no quedan contra las casas, el pasto alto no invade los patios y los carteles no tapan los galpones ni el almacén.
+- **Arreglos.** El salto de pared ya no toca muebles del piso de arriba. Las tareas de la gente del oeste duran lo que deben.
+- El catálogo de lugares se rehízo con fotos nuevas, también de los cuartos.

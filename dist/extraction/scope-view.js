@@ -2,7 +2,7 @@
 // lives only inside the glass. Around it are the rifle and the hands that hold
 // it, and the world as the bare eye gets it, out of focus.
 import * as T from 'three';
-import {RIM} from './scope.js?v=161';
+import {RIM} from './scope.js?v=164';
 const tan=Math.tan,RAD=Math.PI/180;
 const quadVS='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const quadFS=`varying vec2 u;uniform sampler2D lensMap,outMap,outDepth;uniform vec2 size,shade;uniform float R,near,far,open,blur,dark;

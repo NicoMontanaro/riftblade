@@ -3,8 +3,8 @@
 // value per metre says where it may grow.
 import * as T from 'three';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {X0,Z0,NX,NZ,sample,noise} from './relief.js?v=161';
-import {weatherUniforms,sway} from './environment.js?v=161';
+import {X0,Z0,NX,NZ,sample,noise} from './relief.js?v=164';
+import {weatherUniforms,sway} from './environment.js?v=164';
 export function meadowMask(items){
  const m=new Uint8Array(NX*NZ*2);
  for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=X0+i,z=Z0+j,h=sample(i,j),k=(j*NX+i)*2,n=noise(x/23+3,z/23+3),b=noise(x/6+50,z/6);
@@ -38,7 +38,7 @@ export function createMeadow(scene){
   sh.fragmentShader='varying vec3 blade;\n'+sh.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb=blade;').replace('#include <normal_fragment_begin>','float faceDirection=1.;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};
  const mesh=new T.Mesh(g,mat);mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.visible=false;scene.add(mesh);
  return {rebuild(items){mask=meadowMask(items);u.mask.value?.dispose();const t=new T.DataTexture(mask,NX,NZ,T.RGFormat,T.UnsignedByteType);t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;u.mask.value=t},
-  amount(n){g.setDrawRange(0,Math.round(MAX*n)*BLADES*9);mesh.userData.on=n>0},update(p){mesh.visible=!!mesh.userData.on&&!!mask;u.walker.value.set(p.x,p.y,p.z)},at:(x,z)=>mask?grassAt(mask,x,z):0};
+  amount(n){g.setDrawRange(0,Math.round(MAX*n)*BLADES*9);mesh.userData.on=n>0},update(p){mesh.visible=!!mesh.userData.on&&!!mask&&!(p.y<-1.9);u.walker.value.set(p.x,p.y,p.z)},at:(x,z)=>mask?grassAt(mask,x,z):0};
 }
 // ---- Crowns made of leaf clusters instead of solid lumps.
 function leafMap(kind){

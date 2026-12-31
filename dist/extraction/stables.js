@@ -1,4 +1,4 @@
-import {freshBond} from './bond.js?v=161';
+import {freshBond} from './bond.js?v=164';
 // Where the invaders keep horses. Nobody gives him one: the first is stolen,
 // and so is the next when that one dies. Better horses stand in worse places.
 // Pure data and rules; horse.js moves them and horse-props.js draws them.
@@ -35,10 +35,10 @@ export function populateStables(B,decor,signs){
   if(s.of)continue;const at=(x,y,z,w,h,d,m,solid=false)=>{const [a,b]=turnTo(s.f,x,z);return B(s.x+a,y,s.z+b,s.f%2?d:w,h,s.f%2?w:d,m,solid)};
   at(0,.03,.1,9,.05,5,'trail');at(0,1.25,2.45,9.1,2.5,.14,'siding',true);
   for(const q of [-1,1]){at(q*4.5,.68,.35,.12,1.35,4.2,'wood',true);at(q*4.5,1.62,.35,.10,.10,4.2,'wood');at(q*1.5,.62,1.05,.11,1.24,2.7,'wood',true);for(const x of [1.5,4.5])at(q*x,1.42,-2.3,.17,2.84,.17,'wood',true)}
-  at(0,2.80,-2.3,9.3,.16,.14,'wood');at(0,2.92,-1.15,9.9,.08,3.1,'corrug',true);at(0,2.76,1.6,9.9,.08,2.7,'corrug',true);
+  at(0,2.80,-2.3,9.3,.16,.14,'wood');for(const [shape,m,w,d] of [['slopes','corrug',9.9,5.9],['ends','siding',9.2,5]]){const r=at(0,3.10,.1,w,.76,d,m);r.shape=shape;r.along=s.f%2===0;r.roof=true}at(0,2.80,2.45,9.3,.16,.14,'wood');at(0,2.96,.1,9.9,.12,5.6,'corrug',true).hidden=true;
   // Hay in the empty stalls, a trough and a rail in front.
   for(const [x,z,y] of [[-3.7,1.85,0],[-2.5,1.9,0],[-3.1,1.85,.46],[3.6,1.85,0]])at(x,.25+y,z,1.05,.46,.62,'contSand',!y);
   at(3.2,.34,-1.6,1.7,.10,.6,'wood');for(const q of [-1,1])at(3.2,.44,-1.6+q*.28,1.7,.32,.06,'wood');at(3.2,.30,-1.6,1.7,.55,.6,'wood',true).hidden=true;at(3.2,.50,-1.6,1.6,.02,.48,'water');
-  const [a,b]=turnTo(s.f,-3,-2.4);signs.push(['CABALLERIZA',s.x+a,2.35,s.z+b,-YAW[s.f]]);
+  at(-3,2.46,-2.42,1.7,.5,.05,'wood');const [a,b]=turnTo(s.f,-3,-2.45);signs.push(['CABALLERIZA',s.x+a,2.46,s.z+b,[Math.PI,Math.PI/2,0,-Math.PI/2][s.f]]);
  }
 }

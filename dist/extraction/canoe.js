@@ -1,9 +1,9 @@
 // The canoe: a hull that only goes where there is water under it, moved stroke
 // by stroke. Pure rules: game.js feeds them, operator-motion.js draws the
 // paddler and boat-props.js the boats.
-import {blocked,floorAt,localSolids} from './world.js?v=161';
-import {basin,tide} from './relief.js?v=161';
-import {gear} from './inventory.js?v=161';
+import {blocked,floorAt,localSolids} from './world.js?v=164';
+import {basin,tide} from './relief.js?v=164';
+import {gear} from './inventory.js?v=164';
 // Draft is what lets her slide over a ford. Seat: how far behind the middle.
 export const HULL={half:1.72,draft:.15,seat:.5,floor:-.065,plank:.23},HOLD=10,REACH=2.4;
 // Three ways of paddling: speed, strokes a second and how far they are heard.

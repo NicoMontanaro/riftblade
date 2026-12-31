@@ -1,8 +1,8 @@
 // Boats that move, drawn a touch behind the simulation so that they glide at
 // any refresh rate, and the wake each one leaves.
 import * as T from 'three';
-import {SURFACE,tide,level} from './relief.js?v=161';
-import {shapes,waterline,N} from './hulls.js?v=161';
+import {SURFACE,tide,level} from './relief.js?v=164';
+import {shapes,waterline,N} from './hulls.js?v=164';
 // Water and floating plants give way inside a hull: up to three boats near the
 // viewer, each as centre, heading and half sizes.
 const hulls={value:[0,1,2].map(()=>new T.Vector4(0,-9999,0,1))},sizes={value:[0,1,2].map(()=>new T.Vector2(1,0))},edges={value:new Float32Array(N*3)};
