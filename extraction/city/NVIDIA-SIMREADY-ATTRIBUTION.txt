@@ -1,0 +1,16 @@
+NVIDIA SimReady Assets, storage_crate_plasticBlack_a01
+Copyright / creator: NVIDIA.
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Source: https://huggingface.co/datasets/nvidia/simready-assets/tree/main/storage_crate_plasticBlack_a01
+Source revision: c87614185fef57102b9c9dc1d44b5fa7a2a5d844
+Modifications: USD mesh converted to glTF binary, centered, rotated and scaled; mesh decimated, albedo and normal textures resampled to 512px and JPEG encoded; original MDL/physics data not included. Mobile gameplay uses independent approximate colliders. No endorsement implied.
+
+Additional assets (same creator and CC BY 4.0 license):
+- box_cube_a06 -> SimReady_Box.glb
+  https://huggingface.co/datasets/nvidia/simready-assets/tree/main/box_cube_a06
+- decor_book_taiwanese_c05 -> SimReady_Book.glb
+  https://huggingface.co/datasets/nvidia/simready-assets/tree/main/decor_book_taiwanese_c05
+- fixture_counterTop_laminatedBrown_a02 -> SimReady_Counter.glb
+  https://huggingface.co/datasets/nvidia/simready-assets/tree/main/fixture_counterTop_laminatedBrown_a02
+Converted to glTF binary, mesh reduced, ground-origin centered, original color and normal textures resized to 512px and JPEG encoded. Source physics/MDL excluded. No endorsement implied.
