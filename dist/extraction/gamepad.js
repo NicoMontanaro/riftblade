@@ -79,7 +79,7 @@ export function controller(){
   if(!playing||changed)for(const i of held)if(!['pause','map','bag'].includes(actions[i]))blocked.add(i);
   for(const i of out.pressedButtons)if(actions[i]&&!blocked.has(i))out.pressed.add(actions[i]);
   previous=held;
-  if(!playing){const [x=0,y=0]=pad.axes;out.menuX=Number.isFinite(x)?x:0;out.menuY=Number.isFinite(y)?y:0}
+  if(!playing){const [x=0,y=0]=pad.axes;out.menuX=Number.isFinite(x)?x:0;out.menuY=Number.isFinite(y)?y:0;[out.turnX,out.turnY]=stick(pad.axes[2],pad.axes[3],.14,1.65)}
   if(playing){
    [out.x,out.z]=stick(...pad.axes.slice(0,2));
    [out.h,out.v]=stick(pad.axes[2],pad.axes[3],.14,1.65);

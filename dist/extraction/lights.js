@@ -1,9 +1,9 @@
 // Lights of the night: the player's torch, the beams of the patrols, the lamps
 // of the streets and of the places that are free again.
 import * as T from 'three';
-import {lowerBy} from './world.js?v=156';
-import {places} from './territory.js?v=156';
-import {torchOn,carriesLight} from './weather.js?v=156';
+import {lowerBy} from './world.js?v=157';
+import {places} from './territory.js?v=157';
+import {torchOn,carriesLight} from './weather.js?v=157';
 export function createLights(scene){
  const gv=document.createElement('canvas');gv.width=gv.height=64;{const c=gv.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.12,'rgba(255,255,255,.75)');g.addColorStop(.4,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,64,64)}
  const glowMap=new T.CanvasTexture(gv),lantern=new T.PointLight(0xffb45f,0,17,1.6);scene.add(lantern);

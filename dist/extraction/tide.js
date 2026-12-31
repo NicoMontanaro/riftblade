@@ -1,7 +1,7 @@
 // How high the water stands and how dry the grass is. Both come from the rain
 // of the last while, read off the world clock: nothing is saved. Rules only.
-import {SPELL,spell,kinds} from './weather.js?v=156';
-import {tide} from './relief.js?v=156';
+import {SPELL,spell,kinds} from './weather.js?v=157';
+import {tide} from './relief.js?v=157';
 export const CREST=.085,HIGH=.045;
 const STEP=25,SOAK=1100,DRY=240,SPAN=3000;
 export function rainAt(clock){

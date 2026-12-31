@@ -1,6 +1,6 @@
 // Short committed actions: the finisher and the kick at a door. They can be
 // started out of a cut and left with an evade once the blow has landed.
-import {lineClear,blocked,damage} from './world.js?v=156';
+import {lineClear,blocked,damage} from './world.js?v=157';
 export const FINISH={time:.72,hit:.34,reach:1.95,weak:.28,energy:25,chief:.15},THROAT={time:1.30,hit:.54},BOOT={time:.56,hit:.22},EASE={time:.42,hit:.10};
 // Open to a finisher: on the ground, stunned, exposed, or nearly gone.
 export function helpless(e){

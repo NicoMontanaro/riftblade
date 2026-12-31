@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {freshSave,createActor,mapData,blocked} from '../dist/extraction/world.js?v=156';
-import * as inv from '../dist/extraction/inventory.js?v=156';
-import * as up from '../dist/extraction/upgrades.js?v=156';
-import * as hold from '../dist/extraction/holdout.js?v=156';
-import {district} from '../dist/extraction/district.js?v=156';
-import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=156';
+import {freshSave,createActor,mapData,blocked} from '../dist/extraction/world.js?v=157';
+import * as inv from '../dist/extraction/inventory.js?v=157';
+import * as up from '../dist/extraction/upgrades.js?v=157';
+import * as hold from '../dist/extraction/holdout.js?v=157';
+import {district} from '../dist/extraction/district.js?v=157';
+import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=157';
 
 function profile(){const s=freshSave();inv.upgradeSave(s);s.levels={workshop:0};s.stock={metal:999,circuits:999,supplies:999};return up.normalizePlus(s)}
 test('weapon levels cost materials, need the workshop and stop at +9',()=>{

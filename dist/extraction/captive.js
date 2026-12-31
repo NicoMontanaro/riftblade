@@ -1,7 +1,7 @@
 // A neighbour held by the occupiers. Seated until freed; then he follows the
 // operator on foot, copies his crouch and waits whenever he is left behind.
-import {tickActor} from './world.js?v=156';
-import {steer} from './enemies.js?v=156';
+import {tickActor} from './world.js?v=157';
+import {steer} from './enemies.js?v=157';
 const angle=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 export const NEAR=2.6,FREE_REACH=2.1,HOME_REACH=5;
 const looks=[

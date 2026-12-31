@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {mapData,blocked} from '../dist/extraction/world.js?v=156';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=156';
-import {freeSpots} from '../dist/extraction/missions.js?v=156';
-import {points,normalizeAsks} from '../dist/extraction/asks.js?v=156';
-import * as job from '../dist/extraction/heist.js?v=156';
+import {mapData,blocked} from '../dist/extraction/world.js?v=157';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=157';
+import {freeSpots} from '../dist/extraction/missions.js?v=157';
+import {points,normalizeAsks} from '../dist/extraction/asks.js?v=157';
+import * as job from '../dist/extraction/heist.js?v=157';
 const fresh=()=>{const s={stock:{metal:0,circuits:0,supplies:0},gear:{},world:{},xp:0,camp:{raid:{next:0}}};normalizeWorld(s);job.normalizeHeist(s);s.heist.known=true;return s};
 const {solids}=mapData({});
 test('cada cosa del golpe tiene lugar y la marca cae encima',()=>{const s=fresh(),found={};for(const k of Object.keys(job.tools)){const v=job.placeAt(k);found[k]=freeSpots(solids,v.x,v.z,1,[4,5.5,7,9])[0];assert.ok(found[k],k)}

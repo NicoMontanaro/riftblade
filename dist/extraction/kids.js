@@ -2,11 +2,11 @@
 // mast. They are kept apart from everybody else in the game (state.kids, never
 // state.friends or state.foes): nothing can aim at them, hit them or push them,
 // and at the first sign of danger they run indoors.
-import {blocked,createActor,tickActor} from './world.js?v=156';
-import {steer,nav} from './enemies.js?v=156';
-import {freeSpots} from './missions.js?v=156';
-import {beds} from './stealth.js?v=156';
-import {hourAt} from './weather.js?v=156';
+import {blocked,createActor,tickActor} from './world.js?v=157';
+import {steer,nav} from './enemies.js?v=157';
+import {freeSpots} from './missions.js?v=157';
+import {beds} from './stealth.js?v=157';
+import {hourAt} from './weather.js?v=157';
 export const SIZE=.74,LEVEL=2,CALM=45,ROUND=22,REST=11;
 export const count=level=>level<LEVEL?0:level<4?2:3;
 export const hours=clock=>{const h=hourAt(clock);return h>=8.5&&h<18.8};

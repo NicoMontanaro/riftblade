@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {registerHooks} from 'node:module';import {readFileSync,statSync} from 'node:fs';
 registerHooks({resolve(n,c,x){return n==='three'?{url:new URL('../dist/vendor/three.module.js',import.meta.url).href,shortCircuit:true}:x(n,c)}});
-const T=await import('three'),F=await import('../dist/extraction/field-design.js?v=156'),H=await import('../dist/extraction/hands.js?v=156'),{gear}=await import('../dist/extraction/inventory.js?v=156'),{TIP,outline}=await import('../dist/extraction/machete.js?v=156');
+const T=await import('three'),F=await import('../dist/extraction/field-design.js?v=157'),H=await import('../dist/extraction/hands.js?v=157'),{gear}=await import('../dist/extraction/inventory.js?v=157'),{TIP,outline}=await import('../dist/extraction/machete.js?v=157');
 await (await import('./ayuda/armas.mjs')).loadGuns(F);
 const box=o=>{o.updateMatrixWorld(true);return new T.Box3().setFromObject(o)},all=Object.entries(gear).filter(([,g])=>g.slot==='rifle').map(([id,g])=>({id,gun:g.gun||'carbine',rifleId:id}));
 test('cada arma usa un modelo real, con su agarre y la boca donde sale el tiro',()=>{for(const p of all){const g=F.newGun(p),k=g.userData.kind,h=F.holds[k];assert.ok(h&&H.grips[k].L&&H.grips[k].R,p.id);const b=box(g);assert.ok(Math.abs(b.max.z-h.muzzle.z-(g.userData.reach||0))<.02,p.id+' '+b.max.z);

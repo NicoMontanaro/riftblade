@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import * as L from '../dist/extraction/launch.js?v=156';import {berths} from '../dist/extraction/canoe.js?v=156';import {southPiers} from '../dist/extraction/south.js?v=156';
+import * as L from '../dist/extraction/launch.js?v=157';import {berths} from '../dist/extraction/canoe.js?v=157';import {southPiers} from '../dist/extraction/south.js?v=157';
 const made=yaw=>Object.assign(L.freshLaunch(L.normalizeLaunch(null)),{x:10,z:20,yaw,crew:L.crewSeats.map(()=>({health:100,yaw:0,ai:{}}))});
 const aim=(l,side,fwd,y)=>{const [x,z]=L.seatAt(l,[side,fwd]),[a,b]=L.seatAt(l,[side+12,fwd]);return L.hitBoat(l,[a,1.4,b],[a+(x-a)*1.5,1.4+(y-1.4)*1.5,b+(z-b)*1.5])};
 test('dos a bordo: uno al timón y otro en la proa',()=>{assert.equal(L.crewSeats.length,2);assert.ok(L.crewSeats[0][1]>0&&L.crewSeats[1][1]<0)});

@@ -1,10 +1,10 @@
 // What this outing is for. Three ways out, each with its own place, risk, pay
 // and mark on the province. Optional: with no plan the gate opens just the
 // same, and a plan waits until it is done, dropped, or the player falls.
-import {places,placeOf,BACK} from './territory.js?v=156';
-import {chiefs} from './chiefs.js?v=156';
-import {campSites,openCamps} from './camps.js?v=156';
-import {dangerAt} from './danger.js?v=156';
+import {places,placeOf,BACK} from './territory.js?v=157';
+import {chiefs} from './chiefs.js?v=157';
+import {campSites,openCamps} from './camps.js?v=157';
+import {dangerAt} from './danger.js?v=157';
 export const HEARD=4,NEAR=60,GUARDS=2;
 export const kinds={
  silencio:{name:'Golpe silencioso',how:'Vaciá el campamento sin que te descubran más de 4 segundos.',risk:'Si te descubren, cobrás la mitad.',effect:'El campamento queda vacío el doble de tiempo.',pay:{metal:4,circuits:8,supplies:4},xp:90},

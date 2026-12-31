@@ -2,7 +2,7 @@
 // south of everything, with a container, a tarp, a tent and a radio mast around
 // it inside a wire fence. Upgrades add a corner of their own. Positions are relative
 // to the middle of the clearing (x east, z south; the gate looks north).
-import {addLadder,ladders} from './ladders.js?v=156';import {stairs} from './buildings.js?v=156';
+import {addLadder,ladders} from './ladders.js?v=157';import {stairs} from './buildings.js?v=157';
 export const CAMP={x:3,z:91,w:26,d:28};
 export const refugeGate={x:CAMP.x,z:CAMP.z-CAMP.d/2};
 export const refugeSpawn=[CAMP.x+.8,CAMP.z+6.2];
@@ -10,7 +10,7 @@ export function insideRefuge(x,z,pad=0){return Math.abs(x-CAMP.x)<CAMP.w/2-pad&&
 const at=(x,z)=>({x:CAMP.x+x,z:CAMP.z+z});
 export const refugeStations=[
  {id:'command',name:'RADIO',tag:'RADIO',pane:'missionPane',...at(7.6,-2.6)},
- {id:'equipment',name:'BANCO DE EQUIPO',tag:'EQUIPO',pane:'gearPane',...at(-3.9,.8)},
+ {id:'equipment',name:'ARMERÍA',tag:'ARMERÍA',pane:'gunPane',...at(-3.9,.8)},
  {id:'storage',name:'CONTAINER',tag:'DEPÓSITO',pane:'basePane',...at(-8.2,-3.0)},
  {id:'fire',name:'FOGÓN',tag:'FOGÓN',pane:'cookPane',...at(1.4,1.6)}
 ];
@@ -18,7 +18,7 @@ export function refugeStationAt(x,z,y=0){return y<1.25?refugeStations.find(s=>Ma
 export const modules={
  workshop:{name:'Taller',cost:{metal:8,circuits:2},effect:'+36 cartuchos por nivel'},
  clinic:{name:'Enfermería',cost:{metal:5,supplies:4},effect:'+25 vida por nivel'},
- bunker:{name:'Armería',cost:{metal:10,circuits:3},effect:'+30 armadura por nivel'},
+ bunker:{name:'Placas y blindaje',cost:{metal:10,circuits:3},effect:'+30 armadura por nivel'},
  generator:{name:'Generador',cost:{metal:7,circuits:3},effect:'+10 energía por nivel'},
  comms:{name:'Enlace de radio',cost:{metal:6,circuits:4},effect:'Avisa 30 s antes de cada ataque, por nivel'},
  storage:{name:'Acopio',cost:{metal:7,supplies:3},effect:'+2 espacios de mochila por nivel'},

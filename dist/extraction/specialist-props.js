@@ -1,8 +1,8 @@
 // What the specialists wear and carry, and the body of the tracking dog.
 import * as T from 'three';
-import {builder} from './marsh-assets.js?v=156';
-import {makeHound,poseLeg} from './hound.js?v=156';
-import {raised} from './shield.js?v=156';
+import {builder} from './marsh-assets.js?v=157';
+import {makeHound,poseLeg} from './hound.js?v=157';
+import {raised} from './shield.js?v=157';
 const mat=(color,roughness=.95,metalness=0,o={})=>new T.MeshStandardMaterial({color,roughness,metalness,...o});let M=null,cache={};
 const mats=()=>M??={sheet:mat(0x8a8474,.62,.12),steel:mat(0x3b4240,.55,.5,{side:T.DoubleSide}),edge:mat(0x8d918c,.4,.65),rust:mat(0x6e2a20,.75,.2,{side:T.DoubleSide}),leather:mat(0x5a4028),cloth:mat(0xdcd8c8),canvas:mat(0x77704f),green:mat(0x3f7a52),straw:mat(0xa39a5c),reed:mat(0x5f7038),
  fur:mat(0x6b563c),dark:mat(0x2a231d),tan:mat(0x8a7454),nose:mat(0x0f0c0a,.4),red:mat(0x8a3a34),shell:mat(0x9c2a22,.6),brass:mat(0xb08a3e,.4,.7)};

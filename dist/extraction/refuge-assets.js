@@ -1,7 +1,7 @@
 // A hidden camp made with what was at hand: a shipping container, a tarp, a
 // tent, a radio mast and a wire fence. Geometry is original and batched by
 // material; no external requests.
-import {LOOK} from './safehouse.js?v=156';import {RUNG} from './ladders.js?v=156';
+import {LOOK} from './safehouse.js?v=157';import {RUNG} from './ladders.js?v=157';
 import * as T from 'three';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 export function refugeAssets(){
@@ -60,8 +60,8 @@ export function refugeAssets(){
  // Tarp tied from the container roof to two crooked poles, with the workbench.
  let t=builder();sheet(t,fabric,[[-.15,2.56,-2.1],[3.9,2.20,-2.35],[3.95,2.12,2.4],[-.15,2.56,2.1]],.22,16,12);
  for(const [z,h] of [[-2.35,2.24],[2.4,2.16]]){t.rod(log,[4.0,0,z],[3.9,h,z],.05);t.rod(rope,[3.9,h-.03,z],[5.2,.03,z*1.25],.011);t.rod(log,[5.15,.16,z*1.24],[5.24,-.05,z*1.26],.022)}
- table(t,1.5,0,1.0,2.5,.88);crate(t,1.45,.93,-.65,.5,.24,.62);t.box(edge,.09,.07,.9,1.6,.965,.45,0,.12);t.box(deck,.075,.10,.24,1.655,.95,.88,0,.12);t.box(green,.42,.015,.62,1.4,.915,.5);for(let i=0;i<6;i++)t.box(brass,.018,.05,.018,1.25+i*.03,.94,.98);
- t.rod(frame,[1.75,2.35,-.2],[1.75,1.95,-.2],.006);t.add(new T.ConeGeometry(.12,.14,10,1,true),frame,1.75,1.9,-.2);
+ table(t,1.5,0,1.0,2.5,.88);crate(t,1.45,.93,-.65,.5,.24,.62);t.box(green,.42,.015,.62,1.4,.945,.5);for(let i=0;i<6;i++)t.box(brass,.018,.05,.018,1.25+i*.03,.94,.98);
+ t.rod(frame,[2.3,2.30,-1.75],[2.3,2.14,-1.75],.006);t.add(new T.ConeGeometry(.12,.14,10,1,true),frame,2.3,2.09,-1.75);
  groups.Refuge_Toldo=t.done();
  // Ridge tent, open to the north.
  let q=builder();const hw=1.7,ln=2.1,hh=2.05;

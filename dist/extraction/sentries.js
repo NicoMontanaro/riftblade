@@ -1,11 +1,11 @@
 // Marksmen on fixed high posts. They never walk: they sweep an arc, and before
 // every shot a glint grows for more than a second. The aim is frozen shortly
 // before firing, so changing direction or reaching cover always avoids it.
-import {DECK,clamp,lineClear,lowerBy,tickActor} from './world.js?v=156';
-import {zoneAt} from './expanse.js?v=156';
-import {air,nightReach} from './weather.js?v=156';
-import {study} from './guise.js?v=156';
-import {moved} from './layout.js?v=156';
+import {DECK,clamp,lineClear,lowerBy,tickActor} from './world.js?v=157';
+import {zoneAt} from './expanse.js?v=157';
+import {air,nightReach} from './weather.js?v=157';
+import {study} from './guise.js?v=157';
+import {moved} from './layout.js?v=157';
 const TAU=2*Math.PI,turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)),direction=(dx,dz)=>Math.atan2(dx,-dz),range=(a,b,r)=>a+(b-a)*r();
 export const SIGHT=38,CHARGE=1.35,LOCK=.38,ACTIVE=52;
 // [x, z, floor height, facing, half arc]. Every one can be reached on foot.

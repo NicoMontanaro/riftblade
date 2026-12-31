@@ -1,9 +1,9 @@
-import {NAME as PULPERIA,inside as atPulperia} from './pulperia.js?v=156';
-import {inWoods} from './monte.js?v=156';
-import {insideRefuge} from './safehouse.js?v=156';
-import {populateParaje,parajeSector,parajeLoot,parajeStreetLoot} from './paraje.js?v=156';
-import {bossPoint} from './encounters.js?v=156';
-import {frontierSector,frontierFoes,frontierLoot,frontierExits,outerFoes,outerLoot,outerExits,populateFrontier} from './frontier.js?v=156';
+import {NAME as PULPERIA,inside as atPulperia} from './pulperia.js?v=157';
+import {inWoods} from './monte.js?v=157';
+import {insideRefuge} from './safehouse.js?v=157';
+import {populateParaje,parajeSector,parajeLoot,parajeStreetLoot} from './paraje.js?v=157';
+import {bossPoint} from './encounters.js?v=157';
+import {frontierSector,frontierFoes,frontierLoot,frontierExits,outerFoes,outerLoot,outerExits,populateFrontier} from './frontier.js?v=157';
 // Everything the province holds: who stands where, what can be found, and the
 // way each part of the map is called.
 export const district={

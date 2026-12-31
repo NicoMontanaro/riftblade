@@ -35,7 +35,7 @@ test('roles retain restrained tints and share the licensed body geometry',()=>{
  assert.notDeepEqual(a.material.color.toArray(),b.material.color.toArray());
  assert.equal(a.geometry,b.geometry);assert.equal(a.material.map,b.material.map);
 });
-const {TIP}=await import('../dist/extraction/machete.js?v=156');
+const {TIP}=await import('../dist/extraction/machete.js?v=157');
 test('new blade preserves the actual combat tip and portable geometry',async()=>{
  const blade=newBlade({}),box=new T.Box3().setFromObject(blade),tip=new T.Vector3(...TIP);
  assert.ok(box.distanceToPoint(tip)<.002);assert.ok(Math.abs(box.max.z-TIP[2])<.006);

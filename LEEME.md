@@ -1,4 +1,4 @@
-# Riftblade · V156 local para MacBook Pro
+# Riftblade · V157 local para MacBook Pro
 
 Descomprimí el ZIP y abrí la carpeta Riftblade-Mac en tu editor. Necesitás Python 3.9 o posterior. Hacé doble clic en Iniciar.command o abrí Terminal en esta carpeta y ejecutá `python3 servidor.py`. El juego se abre en http://127.0.0.1:8787/ y sólo se sirve en esta Mac. Dejá la terminal abierta y usá Ctrl+C para cerrar. Si el puerto está ocupado, cerrá la instancia anterior.
 
@@ -34,7 +34,7 @@ Se retiraron la máscara y el equipo cúbico de V59, se restauraron las texturas
 Katana, estoque, escudo, cajas militares, tambores y estatuas de Poly Haven; disparos, cortes, choques y pasos grabados de OpenGameArt (todo CC0). El botín se distingue por su forma y por un haz con el color de su rareza. Salir y volver al refugio sin botín ni bajas ya no da experiencia, y las paredes finas detienen cortes y visión. El servidor local ya no corta conexiones durante la carga.
 
 ## V62 · Mejora de armas y extracción disputada
-En el banco de equipo podés mejorar la hoja y el arma principal hasta +7 con materiales; desde +4 hace falta taller nivel 1 y desde +6, nivel 2. Cada nivel suma 6 % de daño y la hoja gana aura en +3, +5 y +7. Si perdés la última copia de un arma especial, perdés su nivel.
+En la armería del campamento podés mejorar la hoja y el arma principal hasta +7 con materiales; desde +4 hace falta taller nivel 1 y desde +6, nivel 2. Cada nivel suma 6 % de daño y la hoja gana aura en +3, +5 y +7. Si perdés la última copia de un arma especial, perdés su nivel.
 (La extracción disputada se retiró en V83: se vuelve caminando al campamento o se guarda en un puesto liberado.)
 
 ## V63 · Combos y cancelaciones
@@ -343,7 +343,7 @@ Desde la V124 el caballo se roba (ver arriba).
 - **Patrullas:** cuando el campamento ya tiene vecinos y varias construcciones, cada 25 a 40 minutos de salida puede encontrarlo una patrulla. Un refugio chico pasa desapercibido. Volver con la alarma al máximo adelanta la siguiente.
 - **Aviso:** 2 minutos, y 1 más por cada nivel de Mangrullo. Se ve la cuenta y la marca roja en el mapa. Si los esperás adentro, llegan antes.
 - **La pelea es ahí mismo:** vienen por el sendero; si el campamento es grande, una segunda oleada llega por el camino del muelle. El que pierde de vista a todos entra a registrar los rincones.
-- **Los vecinos defienden** con palas, rastrillos y machetes; cada nivel de Armería suma machetes. Compran tiempo: solos no le ganan a los fusiles. Heridos, se recuperan.
+- **Los vecinos defienden** con palas, rastrillos y machetes; cada nivel de Placas y blindaje suma machetes. Compran tiempo: solos no le ganan a los fusiles. Heridos, se recuperan.
 - **Si ganás:** materiales, experiencia y lo que dejaron. **Si perdés o no llegás a tiempo y no aguantan:** se llevan la cuarta parte del depósito (15 de cada material como máximo) y la cosecha. Nunca se pierden construcciones, vecinos ni equipo guardado.
 - Si caés adentro, la mochila queda afuera de la tranquera.
 
@@ -360,7 +360,7 @@ Desde la V124 el caballo se roba (ver arriba).
 
 Los jefes sueltan a veces su arma en versión **Excelente** (columna de luz verde), con una a tres propiedades. Probabilidad: 40 %, y sube 20 puntos por cada jefe que no la suelte; al cuarto sale segura. Los rastreadores la sueltan la mitad de las veces y la guardia de élite de zonas de peligro 7 o más, un arma común excelente el 4 %.
 
-Al equiparla, entregarla o volver al campamento, las propiedades quedan grabadas en ese tipo de arma, hasta tres (◆◆◆). Nunca se pisan solas: en Equipo se borra una con doble toque. Si caés con la única, viajan con ella en la mochila tirada.
+Al equiparla, entregarla o volver al campamento, las propiedades quedan grabadas en ese tipo de arma, hasta tres (◆◆◆). Nunca se pisan solas: en la Armería se borra una con doble toque. Si caés con la única, viajan con ella en la mochila tirada.
 
 Propiedades: Golpe fuerte, Golpe certero, Punta de acero, Segundo aire, Codicia; fusiles: Manos rápidas, Cargador previsor; machetes: Aliento, Quite. Reglas en `dist/extraction/excellence.js`; se guarda en `marks` y `exLuck`.
 
@@ -607,3 +607,12 @@ Mapa: lo que te piden queda marcado con una línea hasta el lugar; en el radar, 
 - **El pulso se nota**. Quieto, al segundo se calma por unos cinco; después hay que respirar. Agachado tiembla menos, cuerpo a tierra casi nada y a caballo mucho más. Al recargar se sale de la mira.
 - **Los soldados lejanos ya no son estatuas**: por la mira se los ve hacer su vida. Si un tiro cae cerca, se cubren y salen a buscarte. Cuantos más tiros desde el mismo lugar, mejor saben dónde estás: conviene moverse.
 - **Las armas de los caídos** quedan apoyadas de plano al costado del cuerpo, no debajo ni atravesadas. Las dos pistolas caen una de cada lado.
+
+## V157 · La armería
+
+- **Tus armas, a la vista:** cuelgan de unas tablas contra el container, debajo del toldo. Está todo lo que tenés, menos lo que llevás encima.
+- **La mesa:** acercate y tocá acción (X en el mando, F en el teclado). El arma aparece grande; se gira arrastrando con el mouse o con el stick derecho.
+- **Accesorios por arma:** cada una recuerda los suyos. Podés dejar la AKM sin silenciador y la carabina con él. Sólo aparecen los que le van a esa arma, y si no le van dice por qué.
+- **Ficha:** daño, cadencia, alcance, control, cartuchos y ruido, ya contando los accesorios puestos.
+- **Desde ahí** la elegís para salir, la mejorás o fabricás otra. La ropa, el chaleco y la mochila están en la pestaña **Ropa**.
+- La mejora del campamento que se llamaba "Armería" ahora es **Placas y blindaje**, que es lo que da. Conservás los niveles.

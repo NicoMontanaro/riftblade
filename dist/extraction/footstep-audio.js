@@ -1,4 +1,4 @@
-import {cadenceFor} from './footwork.js?v=156';
+import {cadenceFor} from './footwork.js?v=157';
 
 // Animation contacts include small corrections while turning or crouching.
 // Only travelled, grounded walking contacts are audible. Missed contacts are

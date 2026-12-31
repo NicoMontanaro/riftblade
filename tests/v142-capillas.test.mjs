@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,blocked,createActor} from '../dist/extraction/world.js?v=156';
-import {depthAt} from '../dist/extraction/relief.js?v=156';
-import {route} from '../dist/extraction/enemies.js?v=156';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=156';
-import * as quest from '../dist/extraction/missions.js?v=156';
-import * as faith from '../dist/extraction/chapels.js?v=156';
+import {mapData,blocked,createActor} from '../dist/extraction/world.js?v=157';
+import {depthAt} from '../dist/extraction/relief.js?v=157';
+import {route} from '../dist/extraction/enemies.js?v=157';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=157';
+import * as quest from '../dist/extraction/missions.js?v=157';
+import * as faith from '../dist/extraction/chapels.js?v=157';
 const fresh=o=>{const s={stock:{metal:0,circuits:0,supplies:0},gear:{},world:{},camp:{raid:{next:0}},...o};normalizeWorld(s);faith.normalizeFaith(s);return s};
 const {solids,decor}=mapData({}),free=(x,z)=>!blocked(solids,x,z,.07,.3)&&depthAt(x,z)<.1;
 test('en cada lugar se puede rezar de pie firme, y hay una cruz a la vista',()=>{for(const s of Object.values(faith.sites)){const [x,z]=s.pray;assert.ok(free(x,z),s.id);assert.equal(faith.prayAt({x,z,y:0}).id,s.id);assert.ok(decor.some(d=>/Fe_Crucifijo|Fe_Gruta/.test(d[0])&&Math.hypot(d[1]-x,d[3]-z)<6),s.id)}assert.equal(faith.prayAt({x:0,z:0,y:0}),null)});

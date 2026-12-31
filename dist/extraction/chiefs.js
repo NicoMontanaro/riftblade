@@ -1,6 +1,6 @@
 // One named chief per zone. Each guards a piece of equipment found nowhere else
 // and calls for help once when badly hurt.
-import {at as onMap} from './layout.js?v=156';
+import {at as onMap} from './layout.js?v=157';
 export const chiefs=[
  {id:'estancia',x:-101,z:-20,title:'El Capataz',level:4,hp:295,armor:65,weapon:'katana',bladeDamage:30,run:4.4,gear:'foreman'},
  {id:'barrio',x:97,z:-29,title:'El Casero',level:4,hp:195,armor:35,weapon:'rifle',gun:'smg',rifleDamage:12,run:2.9,gear:'duet'},

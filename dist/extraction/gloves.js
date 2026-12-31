@@ -3,7 +3,7 @@
 // into a field glove, on a wrist and fifteen finger bones per side. The hand is
 // the one the weapon grips were fitted to, so those grips work unchanged.
 import * as T from 'three';
-import {handKit,paint} from './agent.js?v=156';
+import {handKit,paint} from './agent.js?v=157';
 // Height of the cuff on the body, and what carries the open hand onto it.
 const CUFF=.962,shift=[-.052,-.005,.001],V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const cuts=new WeakMap();

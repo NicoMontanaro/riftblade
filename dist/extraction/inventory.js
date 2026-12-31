@@ -1,6 +1,6 @@
 // All gear is fictional, and scarce equipment is committed when a raid starts.
 // State is deliberately local and compatible with the existing save format.
-import {imprint} from './excellence.js?v=156';
+import {imprint} from './excellence.js?v=157';
 export const gear={
  blade:{name:'Machete de campo',slot:'blade',rarity:'common',damage:43,desc:'Daño de hoja 43',free:true},
  ashblade:{name:'Machete Ceniza',slot:'blade',rarity:'rare',damage:57,desc:'Daño de hoja 57'},
@@ -17,12 +17,12 @@ export const gear={
  foreman:{name:'Machete del Capataz',slot:'blade',rarity:'epic',damage:65,desc:'Daño de hoja 65 · del jefe de La Estancia'},
  duet:{name:'Pistolas Walther P38 del Casero',slot:'rifle',rarity:'epic',gun:'twins',mag:32,damage:28,spread:1,kick:.2,falloff:14,agile:true,short:true,desc:'32 cartuchos · daño 28 · precisas en el aire',use:'Las dos pistolas de El Casero, que manda en Barrio Este.'},
  dockhand:{name:'Subfusil Škorpion del Estibador',slot:'rifle',rarity:'epic',gun:'smg',mag:42,damage:14,spread:.75,kick:.15,falloff:17,desc:'42 cartuchos · daño 14 · ráfaga rápida',use:'El de El Estibador, jefe del puerto. Tira y tira sin recargar.'},
- bellringer:{name:'Fusil AKM del Campanero',slot:'rifle',rarity:'epic',mag:10,damage:52,desc:'10 cartuchos · daño 52',use:'El de El Campanero, que vigilaba Pueblo Viejo desde la torre. Pocos tiros, muy fuertes.'},
+ bellringer:{name:'Fusil AKM del Campanero',rail:false,slot:'rifle',rarity:'epic',mag:10,damage:52,desc:'10 cartuchos · daño 52',use:'El de El Campanero, que vigilaba Pueblo Viejo desde la torre. Pocos tiros, muy fuertes.'},
  deed:{name:'Carabina M4A1 del Escribano',slot:'rifle',rarity:'epic',mag:22,damage:26,desc:'22 cartuchos · daño 26',use:'La de El Escribano, que se quedaba con los campos en la Colonia del Agua. Para pegar primero.'},
  heiress:{name:'Subfusil Škorpion de la Administradora',slot:'rifle',rarity:'epic',gun:'smg',mag:36,damage:17,spread:.7,kick:.15,falloff:18,desc:'36 cartuchos · daño 17',use:'El de La Administradora, dueña del Casco del Estero. Cuanto más acertás, más pega.'},
  ferryman:{name:'Machete del Lanchero',slot:'blade',rarity:'epic',damage:69,desc:'Daño de hoja 69 · del Destacamento Fluvial'},
  logger:{name:'Machetón del Obrajero',slot:'blade',rarity:'epic',damage:67,desc:'Daño de hoja 67 · del Obraje'},
- sower:{name:'Fusil AKM del Patrón',slot:'rifle',rarity:'epic',mag:30,damage:22,desc:'30 cartuchos · daño 22',use:'El de El Patrón del arroz, de La Arrocera. Cargador largo, para cuando son muchos.'},
+ sower:{name:'Fusil AKM del Patrón',rail:false,slot:'rifle',rarity:'epic',mag:30,damage:22,desc:'30 cartuchos · daño 22',use:'El de El Patrón del arroz, de La Arrocera. Cargador largo, para cuando son muchos.'},
  caulker:{name:'Escopeta recortada del Astillero',slot:'rifle',rarity:'epic',gun:'shotgun',mag:2,damage:20,pellets:10,cone:.046,spread:1.2,kick:.90,falloff:6,desc:'Dos caños cortos · 10 perdigones de 20 · no lleva accesorios',use:'La de La Calafate, que arreglaba los barcos en el Astillero Viejo. Encima del otro, no perdona.'},
  garrison:{name:'Blindaje de guarnición',slot:'armor',rarity:'epic',armor:75,desc:'+75 armadura'},
  command:{name:'Mochila de mando',slot:'pack',rarity:'epic',capacity:18,desc:'18 espacios de carga'},

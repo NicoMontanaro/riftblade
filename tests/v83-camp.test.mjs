@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
-import {mapData,blocked,createActor,tickActor,freshSave} from '../dist/extraction/world.js?v=156';
-import {CAMP,CHAPEL,insideRefuge,refugeGate,refugeSpawn,refugeStations,normalizeBase} from '../dist/extraction/safehouse.js?v=156';
-import {trail,toTrail,clearing} from '../dist/extraction/monte.js?v=156';
-import {route} from '../dist/extraction/enemies.js?v=156';
-import {district,districtSector} from '../dist/extraction/district.js?v=156';
-import * as land from '../dist/extraction/territory.js?v=156';
+import {mapData,blocked,createActor,tickActor,freshSave} from '../dist/extraction/world.js?v=157';
+import {CAMP,CHAPEL,insideRefuge,refugeGate,refugeSpawn,refugeStations,normalizeBase} from '../dist/extraction/safehouse.js?v=157';
+import {trail,toTrail,clearing} from '../dist/extraction/monte.js?v=157';
+import {route} from '../dist/extraction/enemies.js?v=157';
+import {district,districtSector} from '../dist/extraction/district.js?v=157';
+import * as land from '../dist/extraction/territory.js?v=157';
 const {solids,decor}=mapData({});
 test('el campamento queda lejos y se llega a pie por el sendero, ida y vuelta',()=>{
  const p=createActor(...refugeSpawn),go=(x,z)=>{for(let i=0;i<600;i++){const a=x-p.x,b=z-p.z,d=Math.hypot(a,b);if(d<.4)return;tickActor(p,1/60,solids,{x:a/Math.max(1,d),z:b/Math.max(1,d)})}assert.fail('trabado en '+[p.x,p.z])};

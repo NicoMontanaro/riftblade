@@ -1,7 +1,7 @@
 // What travels with the people met on the road, and the names of whoever keeps
 // the pot in each place of ours.
 import * as T from 'three';
-import {plate,mark} from './folk-props.js?v=156';
+import {plate,mark} from './folk-props.js?v=157';
 export function waysideProps(scene){
  const std=(color,roughness=.92,o={})=>new T.MeshStandardMaterial({color,roughness,...o});
  const wood=std(0x74563a),dark=std(0x4d3826),iron=std(0x43474a,.55,{metalness:.6}),sack=std(0xb29f78),cloth=std(0x8c3f35),blue=std(0x4d6a7d),wool=std(0xc9bda2,.98,{side:T.DoubleSide}),earth=std(0x5b4331,1),clay=std(0x9a5a3c),petals=[std(0xd8b23c,.8),std(0xc2503f,.8),std(0xe6e0cf,.8)],leaf=std(0x55703a,.9);

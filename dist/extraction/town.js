@@ -2,15 +2,15 @@
 // the war left and put up a hearth, washing, two market stalls, lights and a
 // long table. This decides what stands, where it fits and at what hours it is
 // used; town-props.js draws it.
-import {placeSolid,liftSolid,lineClear} from './world.js?v=156';
-import {nav} from './enemies.js?v=156';
-import {places} from './territory.js?v=156';
-import {roads} from './expanse.js?v=156';
-import {district} from './district.js?v=156';
-import {basin} from './relief.js?v=156';
-import {riverDepth} from './river.js?v=156';
-import {ID as PULPERIA} from './pulperia.js?v=156';
-import {hourAt} from './weather.js?v=156';
+import {placeSolid,liftSolid,lineClear} from './world.js?v=157';
+import {nav} from './enemies.js?v=157';
+import {places} from './territory.js?v=157';
+import {roads} from './expanse.js?v=157';
+import {district} from './district.js?v=157';
+import {basin} from './relief.js?v=157';
+import {riverDepth} from './river.js?v=157';
+import {ID as PULPERIA} from './pulperia.js?v=157';
+import {hourAt} from './weather.js?v=157';
 // Half sizes of the ground each piece needs, and the boxes a body runs into:
 // [x, z, w, h, d], with +z towards the mast.
 export const kinds={

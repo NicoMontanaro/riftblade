@@ -1,69 +1,70 @@
-import {level} from './relief.js?v=156';
-import {report} from './blackbox.js?v=156';
-import {feelOf} from './gunfeel.js?v=156';
-import {pulperiaProps} from './pulperia-props.js?v=156';
-import {SIZE as KID} from './kids.js?v=156';
-import {setAgent,setChild,setWoman,setFaces,setLow} from './agent.js?v=156';
-import {CAMP,campFire} from './safehouse.js?v=156';
-import {refugeAssets} from './refuge-assets.js?v=156';
-import {landmarkAssets} from './landmark-assets.js?v=156';
-import {makeSky,applyMaterialWeathering,sway} from './environment.js?v=156';
-import {updateCutMarks,updateBladeTrail,releaseBladeEffects,hideBladeTrail} from './blade-effects.js?v=156';
-import {stainScale} from './feedback.js?v=156';
-import {signStyle,paintSign,mountedSign} from './signage.js?v=156';
-import {readMotion} from './performance.js?v=156';
-import {watched,lensOf} from './scope.js?v=156';
-import {fallPose,corpseLife} from './balance.js?v=156';
-import {animateOperator} from './operator-motion.js?v=156';
-import {beginCarry,placeCarry} from './carry.js?v=156';
-import {instinctView} from './instinct-view.js?v=156';
-import {visualPose,stableShadowCenter} from './presentation.js?v=156';
-import {lootBody,lootTag} from './loot-props.js?v=156';
-import {newGun,newBlade,setArmory,armoryModel,setGuns,setUniforms} from './field-design.js?v=156';
-import {buildOperator,refreshBlade,skinPartsFrom,refreshGun,refreshOutfit} from './operator.js?v=156';
-import {campAssets,campFires} from './camp-assets.js?v=156';
-import {townProps} from './town-props.js?v=156';
-import {folkProps} from './folk-props.js?v=156';
-import {fishingProps} from './fishing-props.js?v=156';
-import {faunaProps} from './fauna-props.js?v=156';
-import {barrierProps} from './barrier-props.js?v=156';
-import {doorProps} from './door-props.js?v=156';
-import {air} from './weather.js?v=156';
-import {horseProps} from './horse-props.js?v=156';
-import {boatProps,parts} from './boat-props.js?v=156';
-import {convoyProps} from './convoy-props.js?v=156';
-import {phaseProps} from './phase-props.js?v=156';
-import {bowlProps,dogProps,fitAnswers,fitCraft} from './specialist-props.js?v=156';
-import {placeProps} from './place-props.js?v=156';
-import {errandProps} from './errand-props.js?v=156';
-import {heistProps} from './heist-props.js?v=156';
-import {waysideProps} from './wayside-props.js?v=156';
-import {hideProps} from './hide-props.js?v=156';
-import {underProps} from './under-props.js?v=156';
+import {level} from './relief.js?v=157';
+import {report} from './blackbox.js?v=157';
+import {feelOf} from './gunfeel.js?v=157';
+import {pulperiaProps} from './pulperia-props.js?v=157';
+import {SIZE as KID} from './kids.js?v=157';
+import {setAgent,setChild,setWoman,setFaces,setLow} from './agent.js?v=157';
+import {CAMP,campFire} from './safehouse.js?v=157';
+import {refugeAssets} from './refuge-assets.js?v=157';
+import {landmarkAssets} from './landmark-assets.js?v=157';
+import {makeSky,applyMaterialWeathering,sway} from './environment.js?v=157';
+import {updateCutMarks,updateBladeTrail,releaseBladeEffects,hideBladeTrail} from './blade-effects.js?v=157';
+import {stainScale} from './feedback.js?v=157';
+import {signStyle,paintSign,mountedSign} from './signage.js?v=157';
+import {readMotion} from './performance.js?v=157';
+import {armoryProps} from './armory-props.js?v=157';
+import {watched,lensOf} from './scope.js?v=157';
+import {fallPose,corpseLife} from './balance.js?v=157';
+import {animateOperator} from './operator-motion.js?v=157';
+import {beginCarry,placeCarry} from './carry.js?v=157';
+import {instinctView} from './instinct-view.js?v=157';
+import {visualPose,stableShadowCenter} from './presentation.js?v=157';
+import {lootBody,lootTag} from './loot-props.js?v=157';
+import {newGun,newBlade,fitParts,setArmory,armoryModel,setGuns,setUniforms} from './field-design.js?v=157';
+import {buildOperator,refreshBlade,skinPartsFrom,refreshGun,refreshOutfit} from './operator.js?v=157';
+import {campAssets,campFires} from './camp-assets.js?v=157';
+import {townProps} from './town-props.js?v=157';
+import {folkProps} from './folk-props.js?v=157';
+import {fishingProps} from './fishing-props.js?v=157';
+import {faunaProps} from './fauna-props.js?v=157';
+import {barrierProps} from './barrier-props.js?v=157';
+import {doorProps} from './door-props.js?v=157';
+import {air} from './weather.js?v=157';
+import {horseProps} from './horse-props.js?v=157';
+import {boatProps,parts} from './boat-props.js?v=157';
+import {convoyProps} from './convoy-props.js?v=157';
+import {phaseProps} from './phase-props.js?v=157';
+import {bowlProps,dogProps,fitAnswers,fitCraft} from './specialist-props.js?v=157';
+import {placeProps} from './place-props.js?v=157';
+import {errandProps} from './errand-props.js?v=157';
+import {heistProps} from './heist-props.js?v=157';
+import {waysideProps} from './wayside-props.js?v=157';
+import {hideProps} from './hide-props.js?v=157';
+import {underProps} from './under-props.js?v=157';
 let showUnder=null;
-import {operationProps} from './operation-props.js?v=156';
-import {campSites} from './camps.js?v=156';
-import {weatheringAssets} from './weathering-assets.js?v=156';
-import {urbanAssets} from './urban-assets.js?v=156';
-import {natureAssets,groundTexture} from './nature.js?v=156';
-import {bounds} from './frontier.js?v=156';
-import {graphicsController,framePacer,profile} from './graphics.js?v=156';
-import {DECK,floorAt,lowerBy} from './world.js?v=156';
-import {rarity,gear} from './inventory.js?v=156';
-import {district} from './district.js?v=156';
-import {cameraPose} from './camera.js?v=156';
-import {buildTerrain} from './terrain.js?v=156';
-import {marshAssets} from './marsh-assets.js?v=156';
-import {faithAssets} from './faith-assets.js?v=156';
-import {wildfireProps} from './wildfire-props.js?v=156';
-import {scorched,buoyant} from './environment.js?v=156';
-import {faithProps} from './faith-props.js?v=156';
-import {warAssets} from './war-assets.js?v=156';
-import {fires as wreckFires} from './war.js?v=156';
-import {createSky} from './sky-dome.js?v=156';
-import {createMeadow,leafyTrees,species} from './meadow.js?v=156';
-import {createLights} from './lights.js?v=156';
-import {DAY} from './weather.js?v=156';
+import {operationProps} from './operation-props.js?v=157';
+import {campSites} from './camps.js?v=157';
+import {weatheringAssets} from './weathering-assets.js?v=157';
+import {urbanAssets} from './urban-assets.js?v=157';
+import {natureAssets,groundTexture} from './nature.js?v=157';
+import {bounds} from './frontier.js?v=157';
+import {graphicsController,framePacer,profile} from './graphics.js?v=157';
+import {DECK,floorAt,lowerBy} from './world.js?v=157';
+import {rarity,gear} from './inventory.js?v=157';
+import {district} from './district.js?v=157';
+import {cameraPose} from './camera.js?v=157';
+import {buildTerrain} from './terrain.js?v=157';
+import {marshAssets} from './marsh-assets.js?v=157';
+import {faithAssets} from './faith-assets.js?v=157';
+import {wildfireProps} from './wildfire-props.js?v=157';
+import {scorched,buoyant} from './environment.js?v=157';
+import {faithProps} from './faith-props.js?v=157';
+import {warAssets} from './war-assets.js?v=157';
+import {fires as wreckFires} from './war.js?v=157';
+import {createSky} from './sky-dome.js?v=157';
+import {createMeadow,leafyTrees,species} from './meadow.js?v=157';
+import {createLights} from './lights.js?v=157';
+import {DAY} from './weather.js?v=157';
 import * as T from 'three';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
@@ -136,7 +137,7 @@ export async function createRenderer(canvas,settings={}){
  // Downtown City MegaKit (Quaternius, CC0): original modular assets, instanced
  // so the additional facade detail costs only a few draw calls per material.
  const city=new T.Group(),baseDecor=new T.Group();scene.add(city,baseDecor);
- let showPub=null,showTowns=null,showFaith=null,showBlaze=null,showInstinct=null,showWayside=null,showHeist=null,showErrands=null,showHide=null,showOperation=null,showPhases=null,showDoors,showBarriers=null,showTrucks=null,showBoats=null,showHorse=null,showDogs=null,showBowl=null,showFauna,showRods,showFolk,showPlaces=null;
+ let showArmory=null,showPub=null,showTowns=null,showFaith=null,showBlaze=null,showInstinct=null,showWayside=null,showHeist=null,showErrands=null,showHide=null,showOperation=null,showPhases=null,showDoors,showBarriers=null,showTrucks=null,showBoats=null,showHorse=null,showDogs=null,showBowl=null,showFauna,showRods,showFolk,showPlaces=null;
  const cityModels={};const nature=natureAssets();Object.assign(cityModels,nature,urbanAssets(mats),weatheringAssets(mats),landmarkAssets(mats),refugeAssets(),campAssets(mats),marshAssets(),faithAssets());const terrain=buildTerrain(mats,sky);scene.add(terrain.root);
  Object.assign(cityModels,leafyTrees(mats.wood.clone()));for(const [key,amount] of [['Palma',.035],['Pajonal',.10],['Juncal',.10],['Frontier_Shrub',.06],['Frontier_Grass',.12],['Lapacho',.02]])for(const k of [key,key+'_Low'])cityModels[k]?.traverse(m=>{const q=m.material;if(m.isMesh&&!Array.isArray(q)&&!Object.hasOwn(q,'onBeforeCompile'))sway(q,amount,key==='Palma'?1.2:0)});
  for(const k of ['Pajonal','Frontier_Grass','Frontier_Shrub','Reeds'])for(const n of [k,k+'_Low'])cityModels[n]?.traverse(m=>{if(m.isMesh)for(const q of [m.material].flat())scorched(q)});for(const k of ['Camalote','Camalote_Low'])cityModels[k]?.traverse(m=>{if(m.isMesh)for(const q of [m.material].flat())buoyant(q)});
@@ -265,8 +266,8 @@ export async function createRenderer(canvas,settings={}){
  }
  // Small portraits of the weapons for the menus, drawn once with this renderer.
  const portraits=new Map();
- function portrait(slot,id,plus=0,ex=false){
-  const key=slot+id+(plus>=3?plus:'')+(ex?'e':'');if(portraits.has(key))return portraits.get(key);const obj=slot==='rifle'?newGun({gun:gear[id].gun,rifleId:id,riflePlus:plus,rifleEx:ex}):newBlade({bladeId:id,bladePlus:plus,bladeEx:ex});if(!obj)return '';
+ function portrait(slot,id,plus=0,ex=false,mods=''){
+  const key=slot+id+(plus>=3?plus:'')+(ex?'e':'')+mods;if(portraits.has(key))return portraits.get(key);const obj=slot==='rifle'?fitParts(newGun({gun:gear[id].gun,rifleId:id,riflePlus:plus,rifleEx:ex}),{gun:gear[id].gun,rifleId:id,modKey:mods}):newBlade({bladeId:id,bladePlus:plus,bladeEx:ex});if(!obj)return '';
   const W=320,H=128,stage=new T.Scene();stage.add(new T.HemisphereLight(0xffffff,0xa8a493,4.2),obj);const key1=new T.DirectionalLight(0xfff2dc,4.6);key1.position.set(3,5,2);stage.add(key1);
   const b=new T.Box3().setFromObject(obj),c=b.getCenter(new T.Vector3()),s=b.getSize(new T.Vector3()),half=Math.max(s.z/2*1.08,s.y/2*1.12*W/H),cam=new T.OrthographicCamera(-half,half,half*H/W,-half*H/W,.01,9);cam.position.copy(c).add(new T.Vector3(3,.5,0));cam.lookAt(c);
   const rt=new T.WebGLRenderTarget(W,H,{samples:4}),px=new Uint8Array(W*H*4),shadow=renderer.shadowMap.needsUpdate,color=renderer.getClearColor(new T.Color()),alpha=renderer.getClearAlpha();
@@ -360,13 +361,14 @@ export async function createRenderer(canvas,settings={}){
   camera.position.fromArray(view.eye);camera.lookAt(view.eye[0]+view.dir[0]*12,view.eye[1]+view.dir[1]*12,view.eye[2]+view.dir[2]*12);if(state.jolt?.live){const k=view.glass?.35:1;camera.rotateX(state.jolt.x*k);camera.rotateY(state.jolt.y*k);camera.rotateZ(state.jolt.roll*k)}
   if((view.glass||'')!==lensWas){lensWas=view.glass||'';closer=lensWas?53/view.fov:1;detailAt=null;camera.fov=lensWas?view.fov:43}
   camera.fov+=(view.fov-camera.fov)*(1-Math.exp(-Math.min(.08,elapsed/1000)*9));camera.updateProjectionMatrix();
-  try{skyDome.update(view.fitting?DAY*.17:state.world?.clock||0,state.time,camera,p,state.data.solids,state.mode==='raid'&&!view.fitting?state.gloom||0:0);if(view.glass)scene.fog.density*=.62;meadow.update(p);lights.update(state,p,view,view.fitting?0:skyDome.state.dark,elapsed/1000,torchMode);}catch(e){fault(e)}
-  try{updateDetail();{const h=state.horse;if(h){const k=state.alpha??1,q=h.was||h;h.drawn={x:q.x+(h.x-q.x)*k,y:q.y+(h.y-q.y)*k,z:q.z+(h.z-q.z)*k,yaw:q.yaw+Math.atan2(Math.sin(h.yaw-q.yaw),Math.cos(h.yaw-q.yaw))*k}}}{const b=p.boat;if(b){const k=state.alpha??1,s=b.was||b;b.drawn={x:s.x+(b.x-s.x)*k,z:s.z+(b.z-s.z)*k,yaw:s.yaw+Math.atan2(Math.sin(b.yaw-s.yaw),Math.cos(b.yaw-s.yaw))*k}}}{const l=state.launch;if(l){const k=state.alpha??1,q=l.was||l;l.drawn={x:q.x+(l.x-q.x)*k,z:q.z+(l.z-q.z)*k,yaw:q.yaw+Math.atan2(Math.sin(l.yaw-q.yaw),Math.cos(l.yaw-q.yaw))*k};for(const e of l.crew)e.deck=l.drawn}}terrain.update(state.time,[p,...(state.horse?[state.horse]:[]),...(state.studs||[]).filter(h=>Math.hypot(h.x-p.x,h.z-p.z)<60),...state.foes.filter(e=>!e.afloat),...(state.boats||[]),...(state.launch?[state.launch]:[])]);state.playerFootContacts=pose(p,state.time,state.data.solids,state.alpha,elapsed/1000)||0;if(view.safe<.85||view.glass){const o=actorMap.get(p);o.root.visible=false;if(view.glass)hideBladeTrail(o)}for(let e of [...state.foes,...state.fallen,...(state.friends||[]),...(state.kids||[])]){if(e.craft==='dog'||e.craft==='mortar')continue;if(Math.hypot(e.x-p.x,e.z-p.z)<(watched(p,e)?150:e.marching?92:(e.perch?56:42)+(lensOf(p)?30:0)))pose(e,state.time,state.data.solids,state.alpha,elapsed/1000,p);else if(actorMap.has(e)){let o=actorMap.get(e);o.root.visible=false;o.shadow.visible=false;hideBladeTrail(o)}}for(let [a,o] of actorMap)if(a!==p&&!state.foes.includes(a)&&!state.fallen.includes(a)&&!state.friends?.includes(a)&&!state.kids?.includes(a)){releaseBladeEffects(o,scene);scene.remove(o.root);if(o.shadow)scene.remove(o.shadow);o.shadow?.material.dispose();o.skeleton?.dispose();actorMap.delete(a)}}catch(e){fault(e)}
+  try{skyDome.update(view.fitting?DAY*.17:state.world?.clock||0,state.time,camera,p,state.data.solids,state.mode==='raid'&&!view.fitting?state.gloom||0:0);if(view.glass)scene.fog.density*=.62;if(view.bench){ambient.intensity*=2.3;bounce.intensity*=2.3}meadow.update(p);lights.update(state,p,view,view.fitting?0:skyDome.state.dark,elapsed/1000,torchMode);}catch(e){fault(e)}
+  try{updateDetail();{const h=state.horse;if(h){const k=state.alpha??1,q=h.was||h;h.drawn={x:q.x+(h.x-q.x)*k,y:q.y+(h.y-q.y)*k,z:q.z+(h.z-q.z)*k,yaw:q.yaw+Math.atan2(Math.sin(h.yaw-q.yaw),Math.cos(h.yaw-q.yaw))*k}}}{const b=p.boat;if(b){const k=state.alpha??1,s=b.was||b;b.drawn={x:s.x+(b.x-s.x)*k,z:s.z+(b.z-s.z)*k,yaw:s.yaw+Math.atan2(Math.sin(b.yaw-s.yaw),Math.cos(b.yaw-s.yaw))*k}}}{const l=state.launch;if(l){const k=state.alpha??1,q=l.was||l;l.drawn={x:q.x+(l.x-q.x)*k,z:q.z+(l.z-q.z)*k,yaw:q.yaw+Math.atan2(Math.sin(l.yaw-q.yaw),Math.cos(l.yaw-q.yaw))*k};for(const e of l.crew)e.deck=l.drawn}}terrain.update(state.time,[p,...(state.horse?[state.horse]:[]),...(state.studs||[]).filter(h=>Math.hypot(h.x-p.x,h.z-p.z)<60),...state.foes.filter(e=>!e.afloat),...(state.boats||[]),...(state.launch?[state.launch]:[])]);state.playerFootContacts=pose(p,state.time,state.data.solids,state.alpha,elapsed/1000)||0;if(view.safe<.85||view.glass||view.bench){const o=actorMap.get(p);o.root.visible=false;if(view.glass)hideBladeTrail(o)}for(let e of [...state.foes,...state.fallen,...(state.friends||[]),...(state.kids||[])]){if(e.craft==='dog'||e.craft==='mortar')continue;if(!(view.bench&&Math.hypot(e.x-view.eye[0]+.8,e.z-view.eye[2])<2.6)&&Math.hypot(e.x-p.x,e.z-p.z)<(watched(p,e)?150:e.marching?92:(e.perch?56:42)+(lensOf(p)?30:0)))pose(e,state.time,state.data.solids,state.alpha,elapsed/1000,p);else if(actorMap.has(e)){let o=actorMap.get(e);o.root.visible=false;o.shadow.visible=false;hideBladeTrail(o)}}for(let [a,o] of actorMap)if(a!==p&&!state.foes.includes(a)&&!state.fallen.includes(a)&&!state.friends?.includes(a)&&!state.kids?.includes(a)){releaseBladeEffects(o,scene);scene.remove(o.root);if(o.shadow)scene.remove(o.shadow);o.shadow?.material.dispose();o.skeleton?.dispose();actorMap.delete(a)}}catch(e){fault(e)}
   try{renderGlints(state);}catch(e){fault(e)}
   try{if(showBoats||state.boats?.length||state.launch)(showBoats||=boatProps(scene,cityModels))([...(state.mode==='raid'?state.boats||[]:[]),...(state.launch?[state.launch]:[])],p);}catch(e){fault(e)}
   try{{const o=actorMap.get(p),hands=p.horse&&!(p.horse.gun>.02)&&p.horse.k>.9&&o?.joints?.handL?[o.joints.handL.getWorldPosition(new T.Vector3()),o.joints.handR.getWorldPosition(new T.Vector3())]:null;(showHorse||=horseProps(scene))(state.horse,p,state.time,elapsed/1000,hands,state.studs)}}catch(e){fault(e)}
   try{if(showTrucks||state.trucks?.length)(showTrucks||=convoyProps(scene,cityModels))(state.trucks||[],p,air.dark||0);}catch(e){fault(e)}
   try{if(state.data.towns)(showTowns||=townProps(scene,cityModels))(state.mode==='raid'?state.data.towns:null,p,state.time,skyDome.state.dark)}catch(e){fault(e)}
+  try{(showArmory||=armoryProps(scene))(state,view)}catch(e){fault(e)}
   try{(showPub||=pulperiaProps(scene))(p,skyDome.state.dark)}catch(e){fault(e)}
   try{if(state.data.barriers?.length)(showBarriers||=barrierProps(scene,cityModels))(state.data.barriers,p,elapsed/1000);}catch(e){fault(e)}
   try{if(state.data.doors?.length)(showDoors||=doorProps(scene))(state.data.doors,p);}catch(e){fault(e)}

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as pup from '../dist/extraction/mutt.js?v=156';import {createActor} from '../dist/extraction/world.js?v=156';import {ration,hasRation} from '../dist/extraction/bond.js?v=156';
+import * as pup from '../dist/extraction/mutt.js?v=157';import {createActor} from '../dist/extraction/world.js?v=157';import {ration,hasRation} from '../dist/extraction/bond.js?v=157';
 const game=(o={})=>pup.normalizeDog({world:{clock:100},dog:{coat:'bayo',...o}}),dt=1/60;
 const born=(d,x=0,z=0)=>pup.freshMutt(createActor(x,z),d,[x,z]);
 const run=(e,d,o,t)=>{const said=[];for(let i=0;i<t*60;i++){const w=pup.tickMutt(e,d,{solids:[],dt,r:()=>.5,...o});if(w)said.push(w)}return said};

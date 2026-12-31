@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,createActor,blocked,floorAt} from '../dist/extraction/world.js?v=156';
-import {configureEnemy,updateEnemy,nav,rouse} from '../dist/extraction/enemies.js?v=156';
-import {command,freshSquad,STRIKERS,stairTo} from '../dist/extraction/squad.js?v=156';
-import {stairs} from '../dist/extraction/buildings.js?v=156';
+import {mapData,createActor,blocked,floorAt} from '../dist/extraction/world.js?v=157';
+import {configureEnemy,updateEnemy,nav,rouse} from '../dist/extraction/enemies.js?v=157';
+import {command,freshSquad,STRIKERS,stairTo} from '../dist/extraction/squad.js?v=157';
+import {stairs} from '../dist/extraction/buildings.js?v=157';
 const dt=1/60,seeded=s=>()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0)/4294967296;
 function scene(list,solids,{p=createActor(0,-6),seconds=20,seed=3,each,fallen=[],face=true,squad=true}={}){
  const r=seeded(seed),said=[],q=freshSquad(),foes=list.map(([x,z,o={}],i)=>{const e=configureEnemy(createActor(x,z,true),i,r);Object.assign(e,o);if(face)e.yaw=Math.atan2(p.x-x,z-p.z);return e});

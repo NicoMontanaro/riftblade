@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,blocked,freshSave,createActor,tickActor} from '../dist/extraction/world.js?v=156';
-import {CAMP,CHAPEL,corners,stages,modules,normalizeBase,refugeSpawn,refugeStations,insideRefuge,campFire} from '../dist/extraction/safehouse.js?v=156';
-import {folk,campBed,normalizeFolk} from '../dist/extraction/folk.js?v=156';
-import {normalizeWorld} from '../dist/extraction/territory.js?v=156';
-import {seats} from '../dist/extraction/mate.js?v=156';
-import {route} from '../dist/extraction/enemies.js?v=156';
-import * as v from '../dist/extraction/community.js?v=156';
+import {mapData,blocked,freshSave,createActor,tickActor} from '../dist/extraction/world.js?v=157';
+import {CAMP,CHAPEL,corners,stages,modules,normalizeBase,refugeSpawn,refugeStations,insideRefuge,campFire} from '../dist/extraction/safehouse.js?v=157';
+import {folk,campBed,normalizeFolk} from '../dist/extraction/folk.js?v=157';
+import {normalizeWorld} from '../dist/extraction/territory.js?v=157';
+import {seats} from '../dist/extraction/mate.js?v=157';
+import {route} from '../dist/extraction/enemies.js?v=157';
+import * as v from '../dist/extraction/community.js?v=157';
 const full=Object.fromEntries(Object.keys(modules).map(k=>[k,3])),save=(o={})=>{const s=freshSave();normalizeBase(s);normalizeWorld(s);Object.assign(s.levels,o);v.normalizeCamp(s);return s};
 test('el que rescatás se queda si hay techo, y si no, espera',()=>{
  const s=save();s.camp.people=0;assert.equal(v.join(s),'in');assert.equal(v.join(s),'in');assert.equal(v.join(s),'wait');for(let i=0;i<3;i++)v.join(s);assert.equal(v.join(s),'full');

@@ -1,6 +1,6 @@
-import {groundHit,bottomAt} from './relief.js?v=156';
-import {bodyTop,lowerBy,clamp,segmentSolids} from './world.js?v=156';
-import {through,lensOf,turnRate} from './scope.js?v=156';
+import {groundHit,bottomAt} from './relief.js?v=157';
+import {bodyTop,lowerBy,clamp,segmentSolids} from './world.js?v=157';
+import {through,lensOf,turnRate} from './scope.js?v=157';
 export const unit3=v=>{let n=Math.hypot(...v)||1;return v.map(x=>x/n)};
 const add=(a,b,t=1)=>a.map((v,i)=>v+b[i]*t);
 export function rayBox(origin,dir,lo,hi,limit=Infinity){

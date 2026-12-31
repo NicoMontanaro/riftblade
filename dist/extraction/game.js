@@ -1,83 +1,84 @@
-import * as fort from './defences.js?v=156';
-import * as raids from './raids.js?v=156';
-import * as village from './community.js?v=156';
-import * as excel from './excellence.js?v=156';
-import * as habit from './habits.js?v=156';
-import {footstepGate} from './footstep-audio.js?v=156';
-import {mouseControls} from './mouse.js?v=156';
-import {updateNoise,alertLevel,unaware,beds} from './stealth.js?v=156';
-import * as mod from './mods.js?v=156';
-import * as wear from './outfits.js?v=156';
-import * as flame from './wildfire.js?v=156';
-import * as water from './tide.js?v=156';
-import {tide as estero} from './relief.js?v=156';
-import * as nade from './grenades.js?v=156';
-import * as quest from './missions.js?v=156';
-import {campSites,campAt,openCamps,campCrew} from './camps.js?v=156';
-import * as aims from './objectives.js?v=156';
-import {beginAim,endAim,slideTrigger,peekFire} from './cover.js?v=156';
-import {swordPose} from './sword-motion.js?v=156';
-import {tickReaction} from './reaction.js?v=156';
-import * as mortal from './mortality.js?v=156';
-import * as trait from './traits.js?v=156';
-import * as spec from './specialists.js?v=156';
-import {openUp,SHIELD} from './shield.js?v=156';
-import * as peril from './danger.js?v=156';
-import * as road from './trail.js?v=156';
-import {corpseLife,tickCorpse,beginFall} from './balance.js?v=156';
-import {rememberPose,visualPose,resetPose} from './presentation.js?v=156';
-import {rangeDamage,hitSnapshot,hitResult,spreadPose,scatter,reticleGap,addImpact,addStain,updateFeedback} from './feedback.js?v=156';
-import * as baseSys from './safehouse.js?v=156';
-import * as rpg from './progression.js?v=156';
-import * as inv from './inventory.js?v=156';
-import * as up from './upgrades.js?v=156';
-import * as combo from './combo.js?v=156';
-import * as hold from './holdout.js?v=156';
-import {applyEncounter,paceEncounter,rewardFor,applyCrew,paceCrew} from './encounters.js?v=156';
-import {strike,shock,launch,juggle,AMBUSH} from './combat.js?v=156';
-import {SLASH} from './timing.js?v=156';
-import {district,districtSector} from './district.js?v=156';
-import {bounds,regions} from './frontier.js?v=156';
-import {kick,climb,descend,freshRecoil,feelOf} from './gunfeel.js?v=156';
-import {freshWeight,land as weigh,tickWeight} from './weight.js?v=156';
-import {knockdown,tickDown,DOWN} from './knockdown.js?v=156';
-import {hitPart} from './reaction.js?v=156';
-import {ZONES,cameraPose,traceShot,joystick,aimFriction,followThumb,worldHit} from './camera.js?v=156';
-import {makeCaptive,tickCaptive,free,FREE_REACH} from './captive.js?v=156';
-import {sentryPosts,placeSentry,calmSentry,ACTIVE} from './sentries.js?v=156';
-import * as wall from './lean.js?v=156';
-import * as arms from './cadence.js?v=156';
-import * as lens from './scope.js?v=156';
-import * as sense from './instinct.js?v=156';
-import * as corpse from './bodies.js?v=156';
-import {against,hideaway} from './context.js?v=156';
-import {miss,tickAbsent,mate} from './absent.js?v=156';
-import * as under from './under.js?v=156';
-import * as chase from './chase.js?v=156';
-import * as cellar from './cellars.js?v=156';
-import * as home from './returned.js?v=156';
-import * as kids from './kids.js?v=156';
-import * as pub from './pulperia.js?v=156';
-import * as town from './town.js?v=156';
-import {forget,trail} from './burrow.js?v=156';
-import {discover} from './squad.js?v=156';
-import * as host from './hostage.js?v=156';
-import * as convoy from './convoy.js?v=156';
-import * as radio from './radio.js?v=156';
-import * as doors from './doors.js?v=156';
-import * as deed from './deeds.js?v=156';
-import * as act3 from './phases.js?v=156';
-import {chiefs,crown,chiefReward,chiefXP} from './chiefs.js?v=156';
-import {rattle as shotFrom,configureEnemy,updateEnemy,hearAt,route,rouse,nav as paths} from './enemies.js?v=156';
-import * as wild from './fauna.js?v=156';
-import {command,freshSquad} from './squad.js?v=156';
-import {underFire} from './tactics.js?v=156';
-import {DECK,windowFor,hitConfirmed,lowerBy,clamp,norm,modules,freshSave,canBuild,build,bank,canAct,phase,mapData,placeSolid,liftSolid,lineClear,floorAt,createActor,damage,tickActor,blocked} from './world.js?v=156';
-import {createRenderer} from './render.js?v=156';
-import {strip,createTacticalMap,heading} from './tactical-map.js?v=156';
-import {toggleGuard,cancelGuard,maintainGuard} from './guard.js?v=156';
-import {createLayoutEditor} from './control-layout.js?v=156';
-import {soundEngine} from './audio.js?v=156';
+import * as fort from './defences.js?v=157';
+import * as raids from './raids.js?v=157';
+import * as village from './community.js?v=157';
+import * as excel from './excellence.js?v=157';
+import * as habit from './habits.js?v=157';
+import {footstepGate} from './footstep-audio.js?v=157';
+import {mouseControls} from './mouse.js?v=157';
+import {updateNoise,alertLevel,unaware,beds} from './stealth.js?v=157';
+import * as mod from './mods.js?v=157';
+import * as rack from './armory.js?v=157';
+import * as wear from './outfits.js?v=157';
+import * as flame from './wildfire.js?v=157';
+import * as water from './tide.js?v=157';
+import {tide as estero} from './relief.js?v=157';
+import * as nade from './grenades.js?v=157';
+import * as quest from './missions.js?v=157';
+import {campSites,campAt,openCamps,campCrew} from './camps.js?v=157';
+import * as aims from './objectives.js?v=157';
+import {beginAim,endAim,slideTrigger,peekFire} from './cover.js?v=157';
+import {swordPose} from './sword-motion.js?v=157';
+import {tickReaction} from './reaction.js?v=157';
+import * as mortal from './mortality.js?v=157';
+import * as trait from './traits.js?v=157';
+import * as spec from './specialists.js?v=157';
+import {openUp,SHIELD} from './shield.js?v=157';
+import * as peril from './danger.js?v=157';
+import * as road from './trail.js?v=157';
+import {corpseLife,tickCorpse,beginFall} from './balance.js?v=157';
+import {rememberPose,visualPose,resetPose} from './presentation.js?v=157';
+import {rangeDamage,hitSnapshot,hitResult,spreadPose,scatter,reticleGap,addImpact,addStain,updateFeedback} from './feedback.js?v=157';
+import * as baseSys from './safehouse.js?v=157';
+import * as rpg from './progression.js?v=157';
+import * as inv from './inventory.js?v=157';
+import * as up from './upgrades.js?v=157';
+import * as combo from './combo.js?v=157';
+import * as hold from './holdout.js?v=157';
+import {applyEncounter,paceEncounter,rewardFor,applyCrew,paceCrew} from './encounters.js?v=157';
+import {strike,shock,launch,juggle,AMBUSH} from './combat.js?v=157';
+import {SLASH} from './timing.js?v=157';
+import {district,districtSector} from './district.js?v=157';
+import {bounds,regions} from './frontier.js?v=157';
+import {kick,climb,descend,freshRecoil,feelOf} from './gunfeel.js?v=157';
+import {freshWeight,land as weigh,tickWeight} from './weight.js?v=157';
+import {knockdown,tickDown,DOWN} from './knockdown.js?v=157';
+import {hitPart} from './reaction.js?v=157';
+import {ZONES,cameraPose,traceShot,joystick,aimFriction,followThumb,worldHit} from './camera.js?v=157';
+import {makeCaptive,tickCaptive,free,FREE_REACH} from './captive.js?v=157';
+import {sentryPosts,placeSentry,calmSentry,ACTIVE} from './sentries.js?v=157';
+import * as wall from './lean.js?v=157';
+import * as arms from './cadence.js?v=157';
+import * as lens from './scope.js?v=157';
+import * as sense from './instinct.js?v=157';
+import * as corpse from './bodies.js?v=157';
+import {against,hideaway} from './context.js?v=157';
+import {miss,tickAbsent,mate} from './absent.js?v=157';
+import * as under from './under.js?v=157';
+import * as chase from './chase.js?v=157';
+import * as cellar from './cellars.js?v=157';
+import * as home from './returned.js?v=157';
+import * as kids from './kids.js?v=157';
+import * as pub from './pulperia.js?v=157';
+import * as town from './town.js?v=157';
+import {forget,trail} from './burrow.js?v=157';
+import {discover} from './squad.js?v=157';
+import * as host from './hostage.js?v=157';
+import * as convoy from './convoy.js?v=157';
+import * as radio from './radio.js?v=157';
+import * as doors from './doors.js?v=157';
+import * as deed from './deeds.js?v=157';
+import * as act3 from './phases.js?v=157';
+import {chiefs,crown,chiefReward,chiefXP} from './chiefs.js?v=157';
+import {rattle as shotFrom,configureEnemy,updateEnemy,hearAt,route,rouse,nav as paths} from './enemies.js?v=157';
+import * as wild from './fauna.js?v=157';
+import {command,freshSquad} from './squad.js?v=157';
+import {underFire} from './tactics.js?v=157';
+import {DECK,windowFor,hitConfirmed,lowerBy,clamp,norm,modules,freshSave,canBuild,build,bank,canAct,phase,mapData,placeSolid,liftSolid,lineClear,floorAt,createActor,damage,tickActor,blocked} from './world.js?v=157';
+import {createRenderer} from './render.js?v=157';
+import {strip,createTacticalMap,heading} from './tactical-map.js?v=157';
+import {toggleGuard,cancelGuard,maintainGuard} from './guard.js?v=157';
+import {createLayoutEditor} from './control-layout.js?v=157';
+import {soundEngine} from './audio.js?v=157';
 const $=id=>document.getElementById(id), empty=()=>({metal:0,circuits:0,supplies:0}), key='riftExtractionV02';
 let save=freshSave();try{let old=JSON.parse(localStorage.getItem(key));if(old){save={...save,...old,stock:{...save.stock,...old.stock},built:{...save.built,...old.built}}}}catch{}
 inv.upgradeSave(save);baseSys.normalizeBase(save);rpg.normalizeProfile(save);up.normalizePlus(save);excel.normalizeMarks(save,inv.gear);mod.normalizeMods(save);camp.normalizeCampaign(save);land.normalizeWorld(save);town.normalizeFair(save.world);village.normalizeCamp(save);raids.normalizeRaids(save);tale.normalizeFolk(save);chore.normalizeErrands(save);way.normalizeWayside(save);asks.normalizeAsks(save);foe.normalizeRival(save);job.normalizeHeist(save);gang.normalizeCrew(save);pup.normalizeDog(save);craft.normalizeSkills(save);hide.normalizeLeather(save);ember.normalizeHearth(save);faith.normalizeFaith(save);bond.setTack(hide.bagsMore(save));coach.normalizeLessons(save);plans.normalizePlan(save);wear.normalizeLook(save);
@@ -107,7 +108,7 @@ const padMenu=createPadMenu({root:$('overlay'),hint:$('padHint'),back(){
 }});
 let menuAt=0;
 let pane='basePane',forgeOpen=false;
-function showPane(next){pane=next;for(let id of ['basePane','gearPane','missionPane','profilePane','cargoPane','postPane','folkPane','cookPane'])$(id).hidden=id!==next;for(let b of document.querySelectorAll('[data-pane]'))b.classList.toggle('active',b.dataset.pane===next)}
+function showPane(next){pane=next;for(let id of ['basePane','gunPane','gearPane','missionPane','profilePane','cargoPane','postPane','folkPane','cookPane'])$(id).hidden=id!==next;for(let b of document.querySelectorAll('[data-pane]'))b.classList.toggle('active',b.dataset.pane===next)}
 for(let b of document.querySelectorAll('[data-pane]'))b.onclick=()=>{showPane(b.dataset.pane);refreshBase();refreshInventory()};
 function menu(result='',access=false){padMenu.reset();$('overlay').classList.remove('talking');$('mapPanel').hidden=true;running=false;resetInput();$('overlay').classList.remove('hidden');$('hud').classList.remove('on');$('controls').classList.remove('on');$('result').textContent=result;let raid=state.mode==='raid';$('raid').hidden=raid;$('outfit').hidden=raid||access;$('resume').hidden=!state.entered;$('basecard').hidden=!raid&&!access;$('overlay').classList.toggle('singleMenu',!raid&&!access);$('abandon').hidden=!raid;$('intro').textContent=raid?('Pausa. El mundo te espera donde lo dejaste: se guarda solo. Si volvés sin la mochila, queda tirada donde estás y la podés ir a buscar.'):'Los invasores ocuparon nuestra tierra. Fuiste agente de fuerzas especiales y volviste a buscarla. Liberá sus lugares, ayudá a los vecinos a reconstruir y defendé lo que recuperes: van a querer volver.';$('raid').textContent=save.world.sortie?'CONTINUAR DONDE QUEDASTE':'ENTRAR AL CAMPAMENTO';if(!raid&&save.world.sortie)$('outfit').hidden=true;if(state.entered&&!raid)$('raid').hidden=true;$('baseTabs').hidden=raid;$('panelTitle').textContent=raid?'TU MOCHILA':'CAMPAMENTO';$('raidReport').hidden=raid||!state.report;showPane(raid?'cargoPane':['cargoPane','folkPane','postPane','cookPane'].includes(pane)?'basePane':pane);refreshBase();refreshInventory()}
 function refreshBase(){
@@ -122,34 +123,96 @@ function refreshBase(){
 }
 // Changing room: the menu opens a gap and the camera faces the character.
 function fittingRoom(){
- const on=!running&&state.mode==='base'&&pane==='gearPane'&&!$('basecard').hidden&&!$('overlay').classList.contains('hidden');
- $('overlay').classList.toggle('fitting',on);if(!on)return null;
- const p=state.p,yaw=p.visualYaw??p.yaw,turn=yaw+.42,fx=Math.sin(turn),fz=-Math.cos(turn),at=[p.x,p.y+.98,p.z],far=Math.min(3.7,Math.max(1.5,worldHit(at,[fx,.04,fz],state.data.solids,3.9,.1)-.1));
+ const bench=pane==='gunPane',on=!running&&state.mode==='base'&&(pane==='gearPane'||bench)&&!$('basecard').hidden&&!$('overlay').classList.contains('hidden');
+ $('overlay').classList.toggle('fitting',on);$('overlay').classList.toggle('bench',on&&bench);if(!on)return null;
+ if(bench){turnPiece();const a=$('raid').getBoundingClientRect(),b=$('resume').getBoundingClientRect(),c=$('basecard').getBoundingClientRect();return rack.benchView(state.eyed,innerWidth/innerHeight,[Math.max(a.right,b.right)/innerWidth,c.left/innerWidth])}
+ const p=state.p,yaw=p.visualYaw??p.yaw,at=[p.x,p.y+.98,p.z];let far=0,fx=0,fz=0;
+ // In front of him; with a wall or a bench there, from whichever side has room.
+ for(const t of [.42,-.42,.95,-.95,1.5,-1.5,2.2,-2.2]){const x=Math.sin(yaw+t),z=-Math.cos(yaw+t),d=Math.min(3.7,Math.max(1.5,worldHit(at,[x,.04,z],state.data.solids,3.9,.1)-.1));if(d>far+.05){far=d;fx=x;fz=z}if(far>=3.3)break}
  return {fitting:true,actor:null,eye:[p.x+fx*far,p.y+1.12,p.z+fz*far],dir:[-fx,-.045,-fz],fov:36};
 }
 function updateBaseWorld(){store();state.data=mapData(save.levels);fort.ready(state.data.barriers,save);syncTowns(true);renderer.rebuild(state.data);refreshBase();refreshInventory();sfx('loot')}
 function el(tag,className,value){let e=document.createElement(tag);if(className)e.className=className;if(value!==undefined)e.textContent=value;return e}
 function materials(loot){return Object.entries(loot||{}).filter(([,n])=>n>0).map(([k,n])=>n+' '+({metal:'metal',circuits:'circuitos',supplies:'suministros'}[k])).join(' · ')||'Sin materiales'}
 const foundWith={foreman:'el Capataz, en La Estancia',duet:'el Casero, en el Barrio Este',dockhand:'el Estibador, en el Puerto Seco',bellringer:'el jefe del Pueblo',deed:'el jefe de la Colonia del Agua',heiress:'la Administradora, en el Casco',ferryman:'el Lanchero, en el Destacamento',logger:'el Obrajero, en El Obraje',sower:'el Patrón, en La Arrocera',caulker:'la Calafate, en el Astillero Viejo',umbral:'el Guardián'};
-// Every weapon you own, with its portrait. One press puts it in your hands.
-function gunRack(slot,label){
- const box=el('div','rackBox'),rack=el('div','rack'),missing=[];box.append(el('label','',label));
- for(const [id,g] of Object.entries(inv.gear)){
-  if(inv.slotOf(g)!==slot)continue;const have=g.free||save.gear[id]>0,on=save.loadout[slot]===id;
-  if(!have){missing.push(g.name+(inv.recipes[id]?' (se fabrica)':foundWith[id]?' (la lleva '+foundWith[id]+')':''));continue}
-  const now=up.enhanced(save,id),b=el('button','rackItem'+(on?' on':'')),src=renderer.portrait?.(g.slot,id,now.plus,!!now.ex.length);b.type='button';b.setAttribute('aria-label',label+' '+g.name);b.setAttribute('aria-pressed',String(on));
-  if(src){const im=el('img');im.src=src;im.alt='';im.draggable=false;b.append(im)}
-  b.append(el('strong','rare-'+g.rarity,now.name),el('small','',(g.slot==='rifle'?{smg:'Subfusil',twins:'Dos pistolas',shotgun:'Escopeta',bolt:'Fusil de precisión',revolver:'Revólver'}[g.gun]||'Fusil':'Machete')+' · daño '+now.damage+(g.pellets?' × '+g.pellets:'')+(g.slot==='rifle'?' · '+arms.text(arms.arms[id]||arms.arms.standard):'')+(g.mag?' · '+g.mag+' balas':'')),...g.use?[el('small','',g.use)]:[],el('small','trait',trait.traitText(id)),...now.ex.length?[el('small','rare-excel','◆ '+excel.text(now.ex))]:[],el('i','',on?'LA LLEVÁS':g.free?'ELEGIR':'ELEGIR · x'+save.gear[id]));
-  b.onclick=()=>{if(inv.select(save,slot,id)){state.p.weapon=slot==='blade'?'katana':'rifle';state.p.bare='';state.p.unarmed=false;if(slot!=='blade')state.hand=slot;armUp();store();refreshInventory();unsling(p)}};rack.append(b);
- }
- box.append(rack);if(missing.length)box.append(el('small','rackMissing','Por conseguir: '+missing.join(' · ')));return box;
+// ---- The armoury: every weapon he owns, one at a time over the bench.
+function syncArmory(){
+ const run=state.mode==='raid'&&state.run,worn=run?run.equipped:save.loadout;if(!rack.has(save,state.eyed))state.eyed=worn.rifle;
+ state.armory={...state.armory,wall:rack.onWall(save,worn,!run&&!running&&pane==='gunPane'?state.eyed:''),eyed:rack.viewOf(save,state.eyed)||rack.viewOf(save,'standard')};
 }
+// It swings by itself until he turns it with the mouse or the right stick.
+function turnPiece(){
+ const a=state.armory;if(!a)return;const now=performance.now(),dt=Math.min(.05,(now-(a.at||now))/1000);a.at=now;
+ const h=pad.turnX||0,v=pad.turnY||0;if(h||v){a.held=true;a.spin=(a.spin||0)+h*2.6*dt;a.lean=clamp((a.lean||0)+v*1.6*dt,-.9,.9)}
+ a.swing=(a.swing||0)+(a.held?0:dt);a.turn=(a.spin||0)+.38*Math.sin(a.swing*.55);a.tilt=a.lean||0;
+}
+{let from=null;const box=$('overlay');box.addEventListener('pointerdown',e=>{if(box.classList.contains('bench')&&!e.target.closest('section')&&state.armory){from=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId);state.armory.held=true}});
+ box.addEventListener('pointermove',e=>{if(!from||!state.armory)return;const a=state.armory;a.spin=(a.spin||0)+(e.clientX-from[0])*.009;a.lean=clamp((a.lean||0)+(e.clientY-from[1])*.006,-.9,.9);from=[e.clientX,e.clientY]});for(const k of ['pointerup','pointercancel'])box.addEventListener(k,()=>{from=null})}
+function eye(id){state.eyed=id;Object.assign(state.armory??={},{held:false,spin:0,lean:0,swing:0});sound.work('grab',settings.volume*.6,state.p,state.p,{rate:1.05});refreshInventory()}
+function carryGun(id){
+ const g=inv.gear[id],slot=inv.slotOf(g);if(state.mode!=='base'||!inv.select(save,slot,id))return;
+ state.p.weapon=slot==='blade'?'katana':'rifle';state.p.bare='';state.p.unarmed=false;if(slot!=='blade')state.hand=slot;armUp();store();refreshInventory();unsling(state.p);
+}
+const kindName=g=>g.slot==='blade'?'Machete':{smg:'Subfusil',twins:'Dos pistolas',shotgun:'Escopeta',bolt:'Fusil de precisión',revolver:'Revólver'}[g.gun]||'Fusil';
+// One press looks at it; pressing the one being looked at takes it along.
+function gunRack(slot,label){
+ const box=el('div','rackBox'),row=el('div','rack'),missing=[];box.append(el('label','',label));
+ for(const [id,g] of Object.entries(inv.gear)){
+  if(inv.slotOf(g)!==slot)continue;const on=save.loadout[slot]===id,seen=state.eyed===id;
+  if(!rack.has(save,id)){missing.push(g.name+(inv.recipes[id]?' (se fabrica)':foundWith[id]?' (la lleva '+foundWith[id]+')':''));continue}
+  const v=rack.viewOf(save,id),b=el('button','rackItem'+(on?' on':'')+(seen?' seen':'')),src=renderer.portrait?.(g.slot,id,v.plus,v.ex,v.mods);b.type='button';b.setAttribute('aria-label',label+' '+g.name);b.setAttribute('aria-pressed',String(seen));
+  if(src){const im=el('img');im.src=src;im.alt='';im.draggable=false;b.append(im)}
+  b.append(el('strong','rare-'+g.rarity,up.enhanced(save,id).name),el('i','',on?'LA LLEVÁS':seen?'OTRA VEZ: LLEVARLA':g.free||save.gear[id]<2?kindName(g):kindName(g)+' · x'+save.gear[id]));
+  b.onclick=()=>seen?on||carryGun(id):eye(id);row.append(b);
+ }
+ box.append(row);if(missing.length)box.append(el('small','rackMissing','Por conseguir: '+missing.join(' · ')));return box;
+}
+function forgeRows(box,wanted){
+ box.append(el('div','invSub','Disponibles: '+materials(save.stock)));
+ for(const [id,r] of Object.entries(inv.recipes)){
+  const g=inv.gear[id];if(!wanted(g))continue;const row=el('div','inventoryRow'),info=el('div'),b=el('button','','FABRICAR');b.setAttribute('aria-label','Fabricar '+g.name);
+  info.append(el('strong','rare-'+g.rarity,g.name+' · '+g.desc),el('small','',materials(r.cost)+(r.workshop&&!(save.levels.workshop>=r.workshop)?' · Requiere taller':'')),el('small','trait',trait.traitText(id)));b.disabled=!inv.canCraft(save,id);
+  b.onclick=()=>{if(state.mode!=='base'||!inv.craft(save,id))return;if(g.slot==='rifle'||g.slot==='blade'){state.eyed=id;armUp()}else inv.select(save,g.slot,id);store();refreshBase();refreshInventory();sfx('loot')};row.append(info,b);box.append(row);
+ }
+}
+function refreshArmory(){
+ const box=$('gunPane'),card=$('basecard'),top=card.scrollTop;box.replaceChildren();syncArmory();
+ const id=state.armory.eyed.id;state.eyed=id;const g=inv.gear[id],now=up.enhanced(save,id),slot=inv.slotOf(g),on=save.loadout[slot]===id,head=el('div','gunCard'),bars=el('div','gunBars'),take=el('button','primary',on?'LA LLEVÁS PUESTA':'LLEVAR ESTA');
+ head.append(el('small','',kindName(g).toUpperCase()),el('strong','rare-'+g.rarity,now.name),el('p','',g.use||g.desc),el('small','trait',trait.traitText(id)));
+ for(const w of rack.worth(save,id)){const b=el('div','gunBar'),m=el('i'),f=el('b');f.style.width=(w.k*100).toFixed(0)+'%';m.append(f);b.append(el('span','',w.name),m,el('em','',w.text));bars.append(b)}
+ take.type='button';take.setAttribute('aria-label','Llevar esta arma');take.classList.toggle('worn',on);take.onclick=()=>on||carryGun(id);const all=rack.SLOTS.flatMap(([k])=>rack.mine(save,k)),turn=el('div','gunTurn');for(const [d,t] of [[-1,'◂ ANTERIOR'],[1,'SIGUIENTE ▸']]){const b=el('button','secondary',t);b.type='button';b.setAttribute('aria-label',d<0?'Arma anterior':'Arma siguiente');b.onclick=()=>eye(all[(all.indexOf(id)+d+all.length)%all.length]);turn.append(b)}head.prepend(turn);head.append(bars,take);box.append(head);
+ if(g.slot==='rifle'){
+  box.append(el('div','cargoTitle','Accesorios de esta arma'));const no=[];
+  for(const k of mod.modIds){
+   const m=mod.mods[k];if(!mod.fitsOn({...g,id},k)){no.push(rack.whyNot(g,k));continue}
+   const own=save.mods[k],put=own&&mod.wears(save,id,k),row=el('div','inventoryRow'),info=el('div'),b=el('button','',own?put?'QUITAR':'PONER':'FABRICAR');b.setAttribute('aria-label',m.name);
+   info.append(el('strong',put?'rare-rare':'',m.name+(own?put?' · Puesto':' · Guardado':'')),el('small','',m.desc+(own?'':' · '+materials(m.cost)+((save.levels.workshop||0)<m.workshop?' · Requiere taller':'')+' · También aparece en la provincia')));
+   b.disabled=!own&&!mod.canBuildMod(save,k);b.onclick=()=>{if(state.mode!=='base')return;if(own?mod.toggleMod(save,k,id):mod.buildMod(save,k)){armUp();store();refreshBase();refreshInventory();sound.work(own&&put?'grab':'lock',settings.volume*.8,state.p,state.p)}};row.append(info,b);box.append(row);
+  }
+  for(const t of new Set(no))box.append(el('p','invSub',t));
+ }
+ box.append(el('div','cargoTitle','Trabajo de herrero'));
+ {const cost=up.plusPrice(save,id),need=cost?up.workshopFor(now.plus+1):0,row=el('div','inventoryRow'),info=el('div'),b=el('button','',cost?'MEJORAR A +'+(now.plus+1)+oddsText(id):'MÁXIMO');b.setAttribute('aria-label','Mejorar arma');
+  info.append(el('strong',now.plus>=5?'rare-epic':now.plus>=3?'rare-rare':'',now.name),el('small','','Daño sin accesorios '+now.damage+(cost?' → '+up.plusDamage(g.damage,now.plus+1)+' · '+materials(cost)+(up.chanceOf(save,id)<1?' · Si falla se pierden sólo los materiales, y la próxima sale mejor':'')+((save.levels.workshop||0)<need?' · Requiere taller NV '+need:''):'')));
+  b.disabled=!up.canEnhance(save,id);b.onclick=()=>{const done=state.mode==='base'&&up.enhance(save,id);if(done){forged(id,done);armUp();train('herreria',45);store();refreshBase();refreshInventory();sfx('clash')}};row.append(info,b);box.append(row);
+  // The first press asks, the second erases: nothing is lost by accident.
+  for(const k of now.ex){
+   const o=excel.options[k],sure=state.erasing===id+k,line=el('div','inventoryRow'),what=el('div'),x=el('button','secondary',sure?'¿SEGURO? BORRAR':'BORRAR');what.append(el('strong','rare-excel','◆ '+o.name),el('small','',o.text));
+   x.onclick=()=>{if(state.mode!=='base')return;if(!sure)state.erasing=id+k;else{state.erasing='';excel.erase(save,id,k);armUp();store();sfx('clash')}refreshInventory()};line.append(what,x);box.append(line);
+  }}
+ box.append(el('div','cargoTitle','Tus armas'));for(const [slot,label] of rack.SLOTS)box.append(gunRack(slot,label));
+ const forge=el('button','secondary',gunForge?'CERRAR FABRICACIÓN':'FABRICAR UN ARMA');forge.onclick=()=>{gunForge=!gunForge;refreshInventory()};box.append(forge);
+ if(gunForge)forgeRows(box,g=>g.slot==='rifle'||g.slot==='blade');
+ card.scrollTop=top;
+}
+let gunForge=false;
 const oddsText=id=>{const c=up.chanceOf(save,id);return c<1?' · '+Math.round(c*100)+' %':''};
 function forged(id,done){const now=up.enhanced(save,id);note(done==='ok'?'QUEDÓ · '+now.name.toUpperCase():'NO TOMÓ EL TEMPLE · EL ARMA ESTÁ INTACTA · PRÓXIMA '+Math.round(up.chanceOf(save,id)*100)+' %',3.2);if(done==='fail')sfx('reload')}
 function refreshInventory(){
  if(state.mode==='base')armUp();
  let load=$('loadout');load.replaceChildren();let cs=$('contractOptions');cs.replaceChildren();
- if(state.mode==='base'){
+ syncArmory();if(state.mode==='base'){
+  refreshArmory();
   let op=$('operatorProgress'),list=$('talentList');op.replaceChildren();list.replaceChildren();let lv=rpg.levelAt(save.xp),start=rpg.threshold(lv),end=rpg.threshold(lv+1),points=rpg.available(save),line=el('div','operator-level'),meter=el('div','talent-bar'),bar=el('i');
   line.append(el('strong','','NIVEL '+lv),el('span','talent-points',points+' puntos disponibles'));bar.style.width=((save.xp-start)/(end-start)*100)+'%';meter.append(bar);op.append(line,el('div','invSub',save.xp+' XP / '+end+' XP'),meter);
   for(let [id,t] of Object.entries(rpg.talents)){let row=el('div','inventoryRow'),info=el('div');info.append(el('strong','',t.name+' · '+save.talents[id]+'/5'),el('small','',t.desc));let b=el('button','','+ 1 PUNTO');b.disabled=!points||save.talents[id]>=5;b.onclick=()=>{if(rpg.invest(save,id)){store();refreshInventory()}};row.append(info,b);list.append(row)}
@@ -162,30 +225,14 @@ function refreshInventory(){
   }
   load.append(el('div','cargoTitle','Equipo · fuerza '+peril.power(save)),el('p','invSub',trait.wayLine(trait.kitOf(save.loadout))));
   for(let [slot,label] of Object.entries(inv.slots)){
-   if(inv.defaults[slot]){load.append(gunRack(slot,label));continue}
+   if(inv.defaults[slot])continue;
    let row=el('div','inventoryRow'),info=el('div'),head=el('label','',label),id=save.loadout[slot],g=inv.gear[id];info.append(head,el('small','',g?.desc||(slot==='pack'?'8 espacios de carga':'Sin armadura adicional')),el('small','trait',trait.traitText(id)));
    let sel=el('select');sel.setAttribute('aria-label',label);if(slot!=='rifle'&&slot!=='blade'){let o=el('option','','Sin equipo especial');o.value='';sel.append(o)}
    for(let [gid,item] of Object.entries(inv.gear))if(item.slot===slot&&(item.free||save.gear[gid]>0)){let count=save.gear[gid]||0,o=el('option','',item.name+(item.free?' · Libre':' · x'+count));o.value=gid;o.disabled=!item.free&&!count;sel.append(o)}
    sel.value=id||'';sel.onchange=()=>{if(inv.select(save,slot,sel.value||null)){store();refreshInventory()}};row.append(info,sel);load.append(row);
   }
-  for(const slot of ['blade','rifle','side']){
-   const id=save.loadout[slot],now=up.enhanced(save,id),cost=up.plusPrice(save,id),need=cost?up.workshopFor(now.plus+1):0,row=el('div','inventoryRow'),info=el('div'),b=el('button','',cost?'MEJORAR A +'+(now.plus+1)+oddsText(id):'MÁXIMO');
-   info.append(el('strong',now.plus>=5?'rare-epic':now.plus>=3?'rare-rare':'',now.name),el('small','','Daño '+now.damage+(cost?' → '+up.plusDamage(inv.gear[id].damage,now.plus+1)+' · '+materials(cost)+(up.chanceOf(save,id)<1?' · Si falla se pierden sólo los materiales, y la próxima sale mejor':'')+((save.levels.workshop||0)<need?' · Requiere taller NV '+need:''):'')));
-   b.disabled=!up.canEnhance(save,id);b.onclick=()=>{const done=state.mode==='base'&&up.enhance(save,id);if(done){forged(id,done);state.p.bladeId=save.loadout.blade;armUp();train('herreria',45);store();refreshBase();refreshInventory();sfx('clash')}};row.append(info,b);load.append(row);
-   // The first press asks, the second erases: nothing is lost by accident.
-   for(const k of now.ex){
-    const o=excel.options[k],sure=state.erasing===id+k,line=el('div','inventoryRow'),what=el('div'),x=el('button','secondary',sure?'¿SEGURO? BORRAR':'BORRAR');what.append(el('strong','rare-excel','◆ '+o.name),el('small','',o.text));
-    x.onclick=()=>{if(state.mode!=='base')return;if(!sure)state.erasing=id+k;else{state.erasing='';excel.erase(save,id,k);armUp();store();sfx('clash')}refreshInventory()};line.append(what,x);load.append(line);
-   }
-  }
-  load.append(el('div','cargoTitle','Accesorios'));
-  for(const id of mod.modIds){
-   const m=mod.mods[id],own=save.mods[id],on=own&&!save.modsOff[id],row=el('div','inventoryRow'),info=el('div'),b=el('button','',own?(on?'QUITAR':'PONER'):'FABRICAR');
-   info.append(el('strong',on?'rare-rare':'',m.name+(own?on?' · Puesto':' · Guardado':'')),el('small','',m.desc+(own?'':' · '+materials(m.cost)+((save.levels.workshop||0)<m.workshop?' · Requiere taller':'')+' · También aparece en la provincia')));
-   b.disabled=!own&&!mod.canBuildMod(save,id);b.onclick=()=>{if(state.mode!=='base')return;if(own?mod.toggleMod(save,id):mod.buildMod(save,id)){store();refit();refreshBase();refreshInventory();sfx('loot')}};row.append(info,b);load.append(row);
-  }
   let forge=el('button','secondary',forgeOpen?'CERRAR FABRICACIÓN':'FABRICAR EQUIPO');forge.onclick=()=>{forgeOpen=!forgeOpen;refreshInventory()};load.append(forge);
-  if(forgeOpen){let stocks=el('div','invSub','Disponibles: '+materials(save.stock));load.append(stocks);for(let [id,r] of Object.entries(inv.recipes)){let g=inv.gear[id],row=el('div','inventoryRow'),info=el('div'),b=el('button','','FABRICAR');info.append(el('strong','rare-'+g.rarity,g.name+' · '+g.desc),el('small','',materials(r.cost)+(r.workshop&&!(save.levels.workshop>=r.workshop)?' · Requiere taller':'')),el('small','trait',trait.traitText(id)));b.disabled=!inv.canCraft(save,id);b.onclick=()=>{if(state.mode==='base'&&inv.craft(save,id)){inv.select(save,g.slot,id);store();refreshBase();refreshInventory();sfx('loot')}};row.append(info,b);load.append(row)}}
+  if(forgeOpen)forgeRows(load,g=>g.slot!=='rifle'&&g.slot!=='blade');
   if(forgeOpen){load.append(el('div','cargoTitle','Cueros · '+save.leather.hides+' de '+hide.TOP),el('p','invSub','Se consiguen faenando lo que cazás en los esteros.'));for(const w of hide.works){const n=hide.made(save,w),full=!w.gear&&n>=w.max,row=el('div','inventoryRow'),info=el('div'),b=el('button','',full?'HECHO':'COSER');info.append(el('strong','',w.name(Math.min(n,w.max-1))),el('small','',w.text+(full?'':' · '+hide.costOf(save,w)+' cueros')));b.disabled=full||!hide.canWork(save,w);b.onclick=()=>{if(state.mode==='base'&&hide.work(save,w.id)){bond.setTack(hide.bagsMore(save));if(w.gear)inv.select(save,'armor','coleto');store();refreshBase();refreshInventory();sfx('loot')}};row.append(info,b);load.append(row)}}
   {const q=camp.progress(save),box=el('div','operationCard'),list=el('ul');box.append(el('small','','OPERACIÓN · ETAPA '+(q.index+1)+' DE '+camp.stages.length+(q.cycle?' · OCUPACIÓN REFORZADA +'+q.cycle:'')),el('strong','',q.stage.name),el('p','invSub',q.stage.text));for(const g of q.stage.goals||[])list.append(el('li',save.campaign.done.includes(g.id)?'done':'',(save.campaign.done.includes(g.id)?'✓ ':'○ ')+g.label));if(!q.stage.goals)list.append(el('li','',q.n+' de '+q.of+' derrotados'));box.append(list,el('small','rare-intel','Al completar la etapa: '+materials(q.stage.reward)));cs.append(planCard(),heistCard()||'',provinceCard(),folkCard(),box)}
   if(state.report){let r=state.report,box=$('raidReport');box.replaceChildren(el('strong','',r.success?(inv.productive(r)||r.operation?'VOLVISTE CON LO TUYO':'DE VUELTA EN EL CAMPAMENTO'):'CAÍSTE EN EL ESTERO'),el('div','',r.kills+' hostiles neutralizados · '+r.used+' espacios de botín'),el('div','',(r.success?'Recuperado: ':r.left?'Quedó en tu mochila: ':'Perdido: ')+materials(r.loot)));if(r.found.length)box.append(el('div','',(r.success?'Equipo recuperado: ':r.left?'Equipo en tu mochila: ':'Equipo perdido: ')+r.found.map(id=>inv.gear[id].name).join(', ')));if(!r.success&&r.equipped.length)box.append(el('div','',(r.left?'También quedó ahí: ':'Equipo equipado perdido: ')+r.equipped.map(id=>inv.gear[id].name).join(', ')));if(r.style)box.append(el('div','rare-intel','Mejor estilo: '+combo.RANKS[r.style].name+(r.success?' · +'+10*r.style+' XP':'')));if(r.haul)box.append(el('div','rare-intel','Trajiste una carga '+road.names[r.haul].toLowerCase()+' · +'+road.haulXP(r.haul)+' XP'));if(r.missions)box.append(el('div','rare-intel','Misiones cumplidas: '+r.missions+(r.success?' · +'+quest.missionXP*r.missions+' XP':'')));if(r.chiefs?.length)box.append(el('div','rare-epic','Jefes derrotados: '+r.chiefs.map(id=>chiefs.find(c=>c.id===id).title).join(', ')+(r.success?' · +'+chiefXP*r.chiefs.length+' XP':'')));if(r.newMods?.length)box.append(el('div','rare-rare','Accesorios nuevos: '+r.newMods.map(id=>mod.mods[id].name).join(', ')));if(r.risk)box.append(el('div','rare-intel','Riesgo: alerta '+heat.names[r.risk].toLowerCase()+' · '+materials(heat.riskReward({max:r.risk}))));if(r.operation){const o=r.operation;box.append(el('div',o.lost?'':'rare-epic',o.lost?'Avance de la operación perdido: '+o.lost:o.completed?'ETAPA COMPLETA · '+o.name+' · '+materials(o.reward)+(o.freed?' · PROVINCIA LIBERADA: VUELVEN MÁS FUERTES':''):'Operación «'+o.name+'» · '+(o.left===1?'falta 1 objetivo':'faltan '+o.left+' objetivos')))}if(r.plan&&!r.plan.open)box.append(el('div',r.plan.lost?'':'rare-epic',r.plan.lost?'Plan perdido: '+r.plan.name:'Plan cumplido: '+r.plan.name+' · '+materials(r.plan.got)));for(const t of r.changes||[])box.append(el('div','',t));if(r.xp)box.append(el('div','rare-intel','+'+r.xp.gain+' XP · Nivel '+r.xp.level+(r.xp.leveled?' · NUEVO NIVEL':'')))}
@@ -212,7 +259,7 @@ function play(){state.sight=null;state.entered=true;audio();resetPose(state.p);f
 // Weapon as carried right now: owned attachments plus those found this raid.
 function refit(){
  const p=state.p,run=state.run;if(state.mode!=='raid'||!run)return;
- mod.fitWeapon(p,run.rifle,mod.activeMods(save,run));p.aiming&&=p.weapon==='rifle';
+ mod.fitWeapon(p,run.rifle,mod.activeMods(save,run,p.rifleId));p.aiming&&=p.weapon==='rifle';
 }
 const reinforced=(c,i)=>camp.reinforce(recruit(c,i),save.campaign.cycle);
 function recruit(c,i){const e=actor(c.x,c.z,true);applyCrew(e,c,i);configureEnemy(e,i);paceCrew(e);return peril.harden(e,peril.dangerAt(c.x,c.z),c.level||0)}
@@ -620,8 +667,8 @@ function stowSpare(n){
 function armUp(){
  const p=state.p,run=state.mode==='raid'&&state.run,worn=run?run.equipped:save.loadout,mine=inv.gunOf(worn,gunHand()),rest=inv.gunOf(worn,gunHand()==='side'?'rifle':'side'),rifle=run?run.rifle:up.enhanced(save,mine),blade=run?run.blade:up.enhanced(save,save.loadout.blade),g=inv.gear[mine];
  p.rifleId=mine;p.gun=g.gun||'carbine';p.rifleName=rifle.name;p.bladeId=run?run.equipped.blade:save.loadout.blade;p.bladePlus=blade.plus||0;p.riflePlus=rifle.plus||0;p.rifleEx=!!rifle.ex?.length;p.bladeEx=!!blade.ex?.length;p.bladeName=blade.name;p.agile=!!g.agile;p.muzzleSide=undefined;
- {const o=up.enhanced(save,rest);p.spareGun={gun:inv.gear[rest].gun||'carbine',rifleId:rest,riflePlus:o.plus||0,rifleEx:!!o.ex?.length,ammo:0,reserve:0};if(run)mod.fitWeapon(p.spareGun,o,mod.activeMods(save,run))}
- if(run){p.bladeDamage=blade.damage;refit()}kitUp();
+ {const o=up.enhanced(save,rest);p.spareGun={gun:inv.gear[rest].gun||'carbine',rifleId:rest,riflePlus:o.plus||0,rifleEx:!!o.ex?.length,ammo:0,reserve:0};if(run)mod.fitWeapon(p.spareGun,o,mod.activeMods(save,run,rest));else{p.spareGun.modKey=mod.keyOf(save,o);p.modKey=mod.keyOf(save,rifle);p.silenced=p.modKey.includes('silencer')}}
+ if(run){p.bladeDamage=blade.damage;refit()}kitUp();syncArmory();
 }
 function saveSortie(){
  if(state.mode!=='raid'||!state.run||state.run.closed||state.p.health<=0)return;
@@ -1738,46 +1785,46 @@ $('settingsOpen').onclick=()=>{$('controlSettings').hidden=!$('controlSettings')
 const layoutEditor=createLayoutEditor({load:()=>settings.layout,save:v=>{settings.layout=v;saveSettings()},onOpen:()=>{running=false;resetInput();hud();$('overlay').classList.add('hidden');$('hud').classList.add('on');$('controls').classList.add('on')},onClose:()=>{running=false;$('hud').classList.remove('on');$('controls').classList.remove('on');$('overlay').classList.remove('hidden')}});
 const queue=new Set(),keys=new Set();let joy={x:0,y:0,id:null,sx:0,sy:0,r:44},aimId=null,aimX=0,aimY=0;
 function resetJoyVisual(){let j=$('joy');if(!layoutEditor.customJoy()){j.style.left=j.style.top=j.style.bottom=''}}
-import {controller,bindButtons,buttonName,actionMap,migrateBindings,evades} from './gamepad.js?v=156';
-import {chooseAction,canReload} from './action.js?v=156';
-import * as heat from './pressure.js?v=156';
-import * as camp from './campaign.js?v=156';
-import * as land from './territory.js?v=156';
-import * as militia from './militia.js?v=156';
-import * as bare from './bare.js?v=156';
-import * as gang from './crew.js?v=156';
-import {steer as steerTo} from './enemies.js?v=156';
-import {skyAt,senses,air,hourText,torchOn,shadeOf} from './weather.js?v=156';
-import {freshAwareness,tickAwareness,hear} from './awareness.js?v=156';
-import {createAmbience} from './ambience.js?v=156';
-import {treadOf,groundUnder,roofed} from './ground.js?v=156';
-import {makeNeighbors,tickNeighbor,makeFolk,makeAsker,makeTraveller,makeSaved,walkOff,makeSettler,walkBack,tickFolk,folkSpot,campSpot} from './neighbors.js?v=156';
-import * as tale from './folk.js?v=156';
-import * as craft from './skills.js?v=156';
-import * as rod from './fishing.js?v=156';
-import * as bench from './mate.js?v=156';
-import * as gossip from './rumor.js?v=156';
-import {invite,tickGuest} from './neighbors.js?v=156';
-import {outerLoot} from './expanse.js?v=156';
-import {zoneAt} from './expanse.js?v=156';
-import {depthAt} from './relief.js?v=156';
-import * as barn from './stables.js?v=156';import * as post from './watch.js?v=156';import * as chore from './errands.js?v=156';import * as bond from './bond.js?v=156';import * as blackbox from './blackbox.js?v=156';
-import * as stud from './horse.js?v=156';
-import * as boat from './canoe.js?v=156';
-import * as motor from './launch.js?v=156';
-import * as pup from './mutt.js?v=156';
-import {depthAt as waterAt} from './relief.js?v=156';
-import {SLAM} from './moves.js?v=156';
-import {createPadMenu,padNav,backPressed} from './pad-menu.js?v=156';
-import * as voice from './voice.js?v=156';
-import * as pace from './pacing.js?v=156';
-import * as over from './overwatch.js?v=156';
-import * as way from './wayside.js?v=156';import * as faith from './chapels.js?v=156';import * as ember from './hearth.js?v=156';import * as hide from './leather.js?v=156';import * as asks from './asks.js?v=156';import * as foe from './rival.js?v=156';import * as job from './heist.js?v=156';import {sheltered} from './expanse.js?v=156';import {enemyLook} from './uniforms.js?v=156';
-import * as coach from './coach.js?v=156';
-import * as plans from './plan.js?v=156';
-import * as gunSound from './gunsound.js?v=156';
-import {RUSH,rose} from './breacher.js?v=156';
-import {usePadHUD} from './pad-hud.js?v=156';
+import {controller,bindButtons,buttonName,actionMap,migrateBindings,evades} from './gamepad.js?v=157';
+import {chooseAction,canReload} from './action.js?v=157';
+import * as heat from './pressure.js?v=157';
+import * as camp from './campaign.js?v=157';
+import * as land from './territory.js?v=157';
+import * as militia from './militia.js?v=157';
+import * as bare from './bare.js?v=157';
+import * as gang from './crew.js?v=157';
+import {steer as steerTo} from './enemies.js?v=157';
+import {skyAt,senses,air,hourText,torchOn,shadeOf} from './weather.js?v=157';
+import {freshAwareness,tickAwareness,hear} from './awareness.js?v=157';
+import {createAmbience} from './ambience.js?v=157';
+import {treadOf,groundUnder,roofed} from './ground.js?v=157';
+import {makeNeighbors,tickNeighbor,makeFolk,makeAsker,makeTraveller,makeSaved,walkOff,makeSettler,walkBack,tickFolk,folkSpot,campSpot} from './neighbors.js?v=157';
+import * as tale from './folk.js?v=157';
+import * as craft from './skills.js?v=157';
+import * as rod from './fishing.js?v=157';
+import * as bench from './mate.js?v=157';
+import * as gossip from './rumor.js?v=157';
+import {invite,tickGuest} from './neighbors.js?v=157';
+import {outerLoot} from './expanse.js?v=157';
+import {zoneAt} from './expanse.js?v=157';
+import {depthAt} from './relief.js?v=157';
+import * as barn from './stables.js?v=157';import * as post from './watch.js?v=157';import * as chore from './errands.js?v=157';import * as bond from './bond.js?v=157';import * as blackbox from './blackbox.js?v=157';
+import * as stud from './horse.js?v=157';
+import * as boat from './canoe.js?v=157';
+import * as motor from './launch.js?v=157';
+import * as pup from './mutt.js?v=157';
+import {depthAt as waterAt} from './relief.js?v=157';
+import {SLAM} from './moves.js?v=157';
+import {createPadMenu,padNav,backPressed} from './pad-menu.js?v=157';
+import * as voice from './voice.js?v=157';
+import * as pace from './pacing.js?v=157';
+import * as over from './overwatch.js?v=157';
+import * as way from './wayside.js?v=157';import * as faith from './chapels.js?v=157';import * as ember from './hearth.js?v=157';import * as hide from './leather.js?v=157';import * as asks from './asks.js?v=157';import * as foe from './rival.js?v=157';import * as job from './heist.js?v=157';import {sheltered} from './expanse.js?v=157';import {enemyLook} from './uniforms.js?v=157';
+import * as coach from './coach.js?v=157';
+import * as plans from './plan.js?v=157';
+import * as gunSound from './gunsound.js?v=157';
+import {RUSH,rose} from './breacher.js?v=157';
+import {usePadHUD} from './pad-hud.js?v=157';
 const samplePad=controller();let swapHold=-1,torchHold=-1,diveHold=-1,holdAt=0;
 const padDown=id=>pad.heldButtons.some(i=>actionMap(settings.padBindings)[i]===id);
 let padLearning=null,lastPadButtons=[];

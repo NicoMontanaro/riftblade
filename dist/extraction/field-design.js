@@ -1,10 +1,10 @@
 // Original ORIÓN field equipment. Materials and geometry are shared per role.
 // Sources are ordinary indexed buffers; art/export_field_design.mjs exports
 // them as glTF so they can also be used in a full game engine.
-import {TINT} from './excellence.js?v=156';
-import {machete,edgeGlow,macheteStyles} from './machete.js?v=156';
-import {engraving} from './firearms.js?v=156';
-import {farmTool} from './farm-tools.js?v=156';
+import {TINT} from './excellence.js?v=157';
+import {machete,edgeGlow,macheteStyles} from './machete.js?v=157';
+import {engraving} from './firearms.js?v=157';
+import {farmTool} from './farm-tools.js?v=157';
 import * as T from 'three';
 import {toCreasedNormals,mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 
@@ -231,6 +231,8 @@ export function fitParts(group,p){
   const guns=hold.pair?group.children.slice(0,2):[null];
   for(const gun of guns){const m=part('silencer');m.position.set(0,hold.muzzle.y,hold.muzzle.z-.015+(group.userData.reach||0));if(gun){m.scale.set(.74,.74,.9);m.position.y-=gun.position.y;m.position.z-=gun.position.z;gun.add(m)}else group.add(m)}
  }
+ // A longer magazine: the same one, stretched downwards.
+ if(on.includes('extmag'))group.getObjectByName('magazine')?.traverse(m=>{if(!m.isMesh)return;m.geometry.boundingBox||m.geometry.computeBoundingBox();const k=1.24,top=m.geometry.boundingBox.max.y;m.scale.y=k;m.position.y+=top*(1-k)});
  for(const id of ['scope','grip']){const at=on.includes(id)&&rails[kind]?.[id];if(at){const m=part(id);m.position.set(...at);group.add(m)}}
  return group;
 }

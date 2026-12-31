@@ -1,8 +1,8 @@
 // Where a wave can appear around a place: near, reachable and out of sight.
-import {bounds} from './frontier.js?v=156';
-import {sheltered} from './expanse.js?v=156';
-import {blocked,lineClear} from './world.js?v=156';
-import {route} from './enemies.js?v=156';
+import {bounds} from './frontier.js?v=157';
+import {sheltered} from './expanse.js?v=157';
+import {blocked,lineClear} from './world.js?v=157';
+import {route} from './enemies.js?v=157';
 // Reachable places near the pad, outside the operator's sight when possible.
 export function arrivalPoints(solids,pad,p,count=3,r=Math.random){
  const found=[];const start=r()*Math.PI*2;

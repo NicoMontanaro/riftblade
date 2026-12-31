@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor,tickActor,canAct,overTop} from '../dist/extraction/world.js?v=156';import {beginAim,endAim} from '../dist/extraction/cover.js?v=156';
+import {createActor,tickActor,canAct,overTop} from '../dist/extraction/world.js?v=157';import {beginAim,endAim} from '../dist/extraction/cover.js?v=157';
 const go=(p,n,solids=[],i={})=>{for(let k=0;k<n;k++)tickActor(p,1/60,solids,{x:0,z:0,...i})};
 const down=(o={},solids=[])=>{const p=createActor(0,0);Object.assign(p,{grounded:true,weapon:'rifle',yaw:0,crouched:true},o);go(p,60,solids);return p};
 test('agachado en campo abierto, apunta y tira sin levantarse',()=>{const p=down();beginAim(p);go(p,90);assert.ok(p.aiming&&!p.peeking&&p.duck===1&&p.crouched);assert.ok(canAct(p,'shot'));p.attack='shot';p.attackAge=0;go(p,60);assert.equal(p.duck,1);endAim(p);go(p,30);assert.ok(p.crouched)});

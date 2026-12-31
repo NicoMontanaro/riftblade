@@ -1,7 +1,7 @@
 // What stands on the shelves, the counter and the tables of the pulpería.
 import * as T from 'three';
-import {propKit} from './town-props.js?v=156';
-import {X,Z,D,lamps} from './pulperia.js?v=156';
+import {propKit} from './town-props.js?v=157';
+import {X,Z,D,lamps} from './pulperia.js?v=157';
 export function pulperiaProps(scene){
  const {kit,M,bulb,rnd}=propKit(),k=kit(),r=rnd(77),z=13.14;
  const bottle=(m,x,y,z,s=1)=>{k.rod(m,[x,y,z],[x,y+.18*s,z],.037);k.rod(m,[x,y+.18*s,z],[x,y+.28*s,z],.015,.012)};

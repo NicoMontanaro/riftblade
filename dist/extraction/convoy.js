@@ -1,10 +1,10 @@
 // What moves on the roads: supply trucks between the places the occupier still
 // holds, and the columns that walk to take one back. Far away they are a point
 // on a path; game.js gives them bodies when the operator comes near.
-import {blocked,floorAt} from './world.js?v=156';
-import {bounds} from './frontier.js?v=156';
-import {roads,outerExits} from './expanse.js?v=156';
-import {places,placeOf} from './territory.js?v=156';
+import {blocked,floorAt} from './world.js?v=157';
+import {bounds} from './frontier.js?v=157';
+import {roads,outerExits} from './expanse.js?v=157';
+import {places,placeOf} from './territory.js?v=157';
 export const PACE=2.1,FIRST=240,PAUSE=[420,240],WIDE=1.15,NEAR=92,LOST=132;
 const X0=bounds.minX+2,X1=bounds.maxX-2,Z0=bounds.minZ+2,Z1=bounds.maxZ-2,W=X1-X0+1,H=Z1-Z0+1,maps=new WeakMap(),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // Ground a truck fits on: 0 closed, 1 open country, 2 road.

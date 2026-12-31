@@ -2,12 +2,12 @@
 // province by road and by water: they hold bridges and crossings, live in the
 // houses they emptied and cart the monuments away. Everything solid here is
 // cover for both sides; nothing is placed where it would seal a way through.
-import {roads,cuts,zones,bridge} from './expanse.js?v=156';
-import {district} from './district.js?v=156';
-import {chiefs} from './chiefs.js?v=156';
-import {campSites,campClear} from './camps.js?v=156';
-import {spot} from './layout.js?v=156';
-import {basin,RAMP} from './relief.js?v=156';
+import {roads,cuts,zones,bridge} from './expanse.js?v=157';
+import {district} from './district.js?v=157';
+import {chiefs} from './chiefs.js?v=157';
+import {campSites,campClear} from './camps.js?v=157';
+import {spot} from './layout.js?v=157';
+import {basin,RAMP} from './relief.js?v=157';
 // Collision of each prop in its own frame: [dx, dz, w, h, d].
 export const bodies={
  War_Gavion:[[0,0,4.5,1.35,1.12]],War_Nido:[[0,-.75,2.9,1.02,.62],[-1.3,.25,.62,1.02,1.5],[1.3,.25,.62,1.02,1.5]],Camp_Sandbags:[[0,0,2.1,.92,.62]],

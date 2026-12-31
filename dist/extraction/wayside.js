@@ -1,12 +1,12 @@
 // People met on the way. Nobody announces them: they call out when the player
 // passes, and he may stop or go on. What he decides is remembered and comes
 // back later. Pure rules: game.js gives them bodies, sound and the panel.
-import {depthAt} from './relief.js?v=156';
-import {blocked,lineClear} from './world.js?v=156';
-import {bounds} from './frontier.js?v=156';
-import {sheltered,zones,roads} from './expanse.js?v=156';
-import {groundUnder} from './ground.js?v=156';
-import {campSites} from './camps.js?v=156';
+import {depthAt} from './relief.js?v=157';
+import {blocked,lineClear} from './world.js?v=157';
+import {bounds} from './frontier.js?v=157';
+import {sheltered,zones,roads} from './expanse.js?v=157';
+import {groundUnder} from './ground.js?v=157';
+import {campSites} from './camps.js?v=157';
 export const FIRST=90,GAP=330,NEAR=26,GONE=130,GUARD=34,GUARD_REACH=22,STILL=13;
 export const order=['carro','mercachifle','auxilio','despedida','rendido','pasajero'];
 const men=['Rogelio','Tito','Marcial','Abel','Quique','Hilario'],women=['Mabel','Irma','Zulma','Delia','Carmen','Lidia'];

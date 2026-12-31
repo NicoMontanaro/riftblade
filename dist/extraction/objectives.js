@@ -1,16 +1,16 @@
 // What was asked of the player, as points on the map. The first one is being
 // followed: the radio order while it lasts, then the last favour accepted, then
 // the nearest thing pending.
-import {goal as raidGoal} from './raids.js?v=156';
-import {folk,status,questOf,taskText} from './folk.js?v=156';
-import {places,placeOf} from './territory.js?v=156';
-import {campSites} from './camps.js?v=156';
-import {points} from './errands.js?v=156';
-import {goal as heistGoal} from './heist.js?v=156';
-import {goal as rivalGoal} from './rival.js?v=156';
-import {points as asked} from './asks.js?v=156';
-import {headline} from './plan.js?v=156';
-import {refugeGate} from './safehouse.js?v=156';
+import {goal as raidGoal} from './raids.js?v=157';
+import {folk,status,questOf,taskText} from './folk.js?v=157';
+import {places,placeOf} from './territory.js?v=157';
+import {campSites} from './camps.js?v=157';
+import {points} from './errands.js?v=157';
+import {goal as heistGoal} from './heist.js?v=157';
+import {goal as rivalGoal} from './rival.js?v=157';
+import {points as asked} from './asks.js?v=157';
+import {headline} from './plan.js?v=157';
+import {refugeGate} from './safehouse.js?v=157';
 const gap=(a,p)=>Math.hypot(a.x-p.x,a.z-p.z),nearest=(list,p)=>list.slice().sort((a,b)=>gap(a,p)-gap(b,p))[0]||null;
 export function questPoint(save,id,p,{at,camps=[],foes=[]}){
  const q=questOf(save,id),s=status(save,id);if(s==='ready'){const v=at(id);return v&&{x:v[0],z:v[1],label:'Volvé a hablarle'}}

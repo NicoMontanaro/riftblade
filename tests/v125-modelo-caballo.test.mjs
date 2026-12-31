@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {stables} from '../dist/extraction/stables.js?v=156';
+import {stables} from '../dist/extraction/stables.js?v=157';
 const at=f=>new URL('../dist/extraction/'+f,import.meta.url);
 test('el archivo del caballo está completo, es liviano y sus pesos suman uno',()=>{
  const b=fs.readFileSync(at('horse.bin')),n=b.readUInt32LE(0),h=JSON.parse(b.subarray(4,4+n)),o=4+n,c=h.count;assert.equal(o%4,0);assert.equal(b.length,o+c*(12+8+4+4+4)+h.index*2);assert.ok(h.index/3<=16000&&c<65536);

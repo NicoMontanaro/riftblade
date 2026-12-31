@@ -1,9 +1,9 @@
 // Wild animals of the marshes. Herds graze, take fright and run to safety;
 // caimans keep to the shore and only bite whoever steps too close.
-import {blocked,lineClear} from './world.js?v=156';
-import {basin,depthAt} from './relief.js?v=156';
-import {bounds} from './frontier.js?v=156';
-import {outerClear,outside,sheltered} from './expanse.js?v=156';
+import {blocked,lineClear} from './world.js?v=157';
+import {basin,depthAt} from './relief.js?v=157';
+import {bounds} from './frontier.js?v=157';
+import {outerClear,outside,sheltered} from './expanse.js?v=157';
 const TAU=Math.PI*2,turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)),direction=(dx,dz)=>Math.atan2(dx,-dz);
 export const kinds={
  carpincho:{name:'Carpincho',hp:45,radius:.42,height:.42,walk:.7,run:5.4,wary:8,herd:4,meat:'carpincho',xp:16,hide:1},

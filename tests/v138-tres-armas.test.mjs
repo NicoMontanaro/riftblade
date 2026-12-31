@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as inv from '../dist/extraction/inventory.js?v=156';import {defaultActions,buttonName} from '../dist/extraction/gamepad.js?v=156';
+import * as inv from '../dist/extraction/inventory.js?v=157';import {defaultActions,buttonName} from '../dist/extraction/gamepad.js?v=157';
 const fresh=o=>inv.upgradeSave({loadout:o,stock:{},levels:{}},{});
 test('se llevan a la vez un arma larga, una corta y el machete',()=>{const s=fresh();assert.deepEqual([s.loadout.rifle,s.loadout.side,s.loadout.blade],['standard','twins','blade']);const r=inv.begin(s);assert.equal(inv.gunOf(r.equipped,'side'),'twins');assert.equal(inv.gunOf(r.equipped),'standard')});
 test('una partida vieja con pistolas en la mano conserva las pistolas y recupera la carabina',()=>{const s=fresh({rifle:'revolver'});assert.equal(s.loadout.side,'revolver');assert.equal(s.loadout.rifle,'standard')});

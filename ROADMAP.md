@@ -774,6 +774,12 @@ Siguiente propuesto: V93, máquinas grandes con partes que se rompen, zonas por 
 - Referencias: Jaguar (Rexio) figura en registros oficiales argentinos; que ARCA hiciera yuxtapuestas sale sólo de foros. Los modelos son inspirados, no réplicas medidas.
 - Pendiente: balance de los dos tiros con partidas reales.
 
+## V157 (entregada)
+
+- `armory.js` (sin `three`): qué hay en la pared, dónde cuelga, cámara de la mesa según el espacio libre y ficha del arma. `armory-props.js`: tablas, armas colgadas y la pieza sobre la mesa; lee `state.armory`.
+- `mods.js`: `save.fitted[arma][accesorio]` manda sobre el viejo `modsOff`, que queda como valor inicial. `fitsOn`, `wears`, `keyOf`; `activeMods(s,run,arma)`.
+- Panel `gunPane` (ARMERÍA) y `gearPane` (ROPA). El stick derecho llega a los menús como `pad.turnX/turnY`. El módulo `bunker` conserva su id y se llama Placas y blindaje.
+
 ## V156 (entregada)
 
 - `scope.js` (sin importaciones): `lenses`, `peer` (entrada, salida y pulso), `through`, `watched`, `turnRate`, `nestShots`. `gear.glass` dice qué arma la lleva. En `camera.js` la vista sale del arma (`view.glass`) y `traceShot` recibe `range`.

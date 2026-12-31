@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';
-import {treadOf} from '../dist/extraction/ground.js?v=156';import {defaultActions,buttonName} from '../dist/extraction/gamepad.js?v=156';import {lessons} from '../dist/extraction/coach.js?v=156';import {mixOf} from '../dist/extraction/ambience.js?v=156';
+import {treadOf} from '../dist/extraction/ground.js?v=157';import {defaultActions,buttonName} from '../dist/extraction/gamepad.js?v=157';import {lessons} from '../dist/extraction/coach.js?v=157';import {mixOf} from '../dist/extraction/ambience.js?v=157';
 const game=readFileSync('dist/extraction/game.js','utf8');
 test('el machete siempre tiene un botón, haya o no clic de palanca',()=>{assert.equal(defaultActions[11],'blade');assert.ok(buttonName({},'blade'));assert.equal(lessons.find(l=>l.id==='machete').act,'blade');assert.ok(lessons.some(l=>l.id==='guns'))});
 test('sólo el machete suena a acero',()=>{assert.equal(game.split("sfx('draw')").length-1,2);assert.ok(game.includes("deed.standFor(p,e)});sfx('draw')"));for(const n of ['grab','snap','lock','close'])assert.ok(existsSync('dist/extraction/audio/work-'+n+'.wav'))});

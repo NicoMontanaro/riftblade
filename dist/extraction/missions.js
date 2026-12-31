@@ -1,13 +1,13 @@
 // Field missions that show up during a raid, and the squads that keep it alive.
 // Rules only: the game supplies spawning, sound and messages through "world".
-import {depthAt} from './relief.js?v=156';
-import {blocked,lineClear} from './world.js?v=156';
-import {at as onMap} from './layout.js?v=156';
-import {campSites} from './camps.js?v=156';
-import {bounds} from './frontier.js?v=156';
-import {sheltered} from './expanse.js?v=156';
-import {threats,tickThreat,progressText,sites} from './chapels.js?v=156';
-import {delivered} from './captive.js?v=156';
+import {depthAt} from './relief.js?v=157';
+import {blocked,lineClear} from './world.js?v=157';
+import {at as onMap} from './layout.js?v=157';
+import {campSites} from './camps.js?v=157';
+import {bounds} from './frontier.js?v=157';
+import {sheltered} from './expanse.js?v=157';
+import {threats,tickThreat,progressText,sites} from './chapels.js?v=157';
+import {delivered} from './captive.js?v=157';
 export const ESCORT=300,FIRST=75,PAUSE=150,LIMIT=420,SIGNAL_TIME=9,SIGNAL_RADIUS=3.2,MIN_FOES=12,NEARBY=75,MAX_FOES=28,SQUAD_EVERY=80,missionXP=50;
 export const kinds={
  hunt:{title:'CAZA',text:'Eliminá al oficial. Tiene escolta'},
