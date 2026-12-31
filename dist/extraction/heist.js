@@ -1,7 +1,7 @@
 // A big job, prepared without hurry. Each thing found beforehand opens another
 // way in; one is enough. Rules only: game.js moves the player and the world.
-import {places,freed} from './territory.js?v=157';
-import {campSites} from './camps.js?v=157';
+import {places,freed} from './territory.js?v=161';
+import {campSites} from './camps.js?v=161';
 const nice=t=>t.split(' ').map((w,i)=>i&&/^(DEL?|LA|EL)$/.test(w)?w.toLowerCase():w[0]+w.slice(1).toLowerCase()).join(' ');
 export const FORT='fuerte',TELL=600,NEAR=46,FAR=95,GUARD=30,WAVES=2,BLAST=35;
 export const spots={reja:{x:21.6,z:-258,out:23.2},muro:{x:-20.9,z:-248,out:-22.9},armas:{x:3.2,z:-252.6}};
@@ -36,10 +36,16 @@ export const doors={
 export function goal(save,{found=null,from=null,home=null}={}){
  const h=save.heist;if(!open(save))return null;const base={id:'golpe',who:'EL ARSENAL',color:'#ffc46b',text:''};
  if(h.stage==='out')return {...base,label:'Alejate del fuerte y volvé con lo tuyo',x:home?.x??0,z:home?.z??-150};
- if(h.stage==='in')return {...base,label:'Abrí el depósito, en el torreón',x:spots.armas.x,z:spots.armas.z};
+ // From the yard the mark is the way into the keep; the store is marked only
+ // once inside, where it can be seen.
+ if(h.stage==='in'){if(!from||inKeep(from.x,from.z))return {...base,label:'Abrí el depósito: los cajones de fusiles, contra la ventana',x:spots.armas.x,z:spots.armas.z};
+  const k=keepDoors.map(q=>[Math.hypot(q.x-from.x,q.z-from.z),q]).sort((a,b)=>a[0]-b[0])[0][1];return {...base,label:'Entrá al torreón: el depósito de armas está adentro',x:k.x,z:k.z}}
  if(tools[h.aim]&&!h.have.includes(h.aim)){const v=found?.[h.aim]?{x:found[h.aim][0],z:found[h.aim][1]}:placeAt(h.aim);return {...base,label:tools[h.aim].name,x:v.x,z:v.z}}
  if(h.aim===FORT&&h.have.length){const far=k=>from?Math.hypot(doors[k].x-from.x,doors[k].z-from.z):0,k=h.have.slice().sort((a,b)=>far(a)-far(b))[0];return {...base,...doors[k]}}return null;
 }
+// The keep in the middle of the yard, and its three ways in.
+export const inKeep=(x,z)=>x>-5.4&&x<5.4&&z>-260.9&&z<-251.1;
+export const keepDoors=[{x:0,z:-250.3},{x:0,z:-261.7},{x:6.2,z:-256}];
 export const inside=(x,z)=>x>-20&&x<20&&z>-266&&z<-241;
 export function enter(save,way){const h=save.heist;if(h.stage!=='prep'||!open(save))return false;Object.assign(h,{stage:'in',way,clean:true,choice:''});return true}
 export const choices={

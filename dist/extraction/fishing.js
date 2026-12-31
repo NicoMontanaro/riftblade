@@ -1,7 +1,7 @@
 // Rods left standing on the shore of every lagoon. Cast, wait for the pull and
 // strike in time. Walking off or being hunted loses the catch.
-import {pools,depthAt} from './relief.js?v=157';
-import {blocked} from './world.js?v=157';
+import {pools,depthAt} from './relief.js?v=161';
+import {blocked} from './world.js?v=161';
 export const REACH=1.9,WINDOW=1.15;
 // One rod for a pool, up to four around a big lagoon, always from dry ground.
 export function rods(solids){

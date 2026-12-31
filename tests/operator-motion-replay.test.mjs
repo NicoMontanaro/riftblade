@@ -51,7 +51,7 @@ function replay(speed,refresh,jitter){
 }
 for(let speed of [1.5,3.2,6.5])for(let hz of [24,30,60,120])replay(speed,hz,hz===60);
 
-await (await import('./ayuda/armas.mjs')).loadGuns(await import('../dist/extraction/field-design.js?v=157'));
+await (await import('./ayuda/armas.mjs')).loadGuns(await import('../dist/extraction/field-design.js?v=161'));
 const gunBytes=readFileSync(new URL('../dist/extraction/field-carbine.glb',import.meta.url));
 const gun=await new GLTFLoader().parseAsync(gunBytes.buffer.slice(gunBytes.byteOffset,gunBytes.byteOffset+gunBytes.byteLength),'');
 const shooter=createActor(0,0),rig=buildOperator(gltf.scene,skin,shooter,undefined,[],gun.scene);

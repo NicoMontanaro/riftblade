@@ -1,8 +1,8 @@
 // What the player adds to hold the camp: a gate that shuts and takes blows,
 // and fence panels the enemy may cut. Each barrier owns its collision box.
-import {CAMP} from './safehouse.js?v=157';
-import {placeSolid,liftSolid} from './world.js?v=157';
-import {nav,steer} from './enemies.js?v=157';
+import {CAMP} from './safehouse.js?v=161';
+import {placeSolid,liftSolid} from './world.js?v=161';
+import {nav,steer} from './enemies.js?v=161';
 export const REACH=2.3,LEAF=3.62,CUT=5,BLOW=9;
 export const HP=[0,80,150,240];
 const lv=(s,id)=>Math.max(0,Math.min(3,s.levels?.[id]||0));
@@ -27,6 +27,10 @@ export const sealed=list=>!!gateOf(list)?.closed&&!list.some(b=>b.broken);
 export function hurt(b,dt,solids){
  if(b.broken)return '';const first=!b.used;b.used=true;b.hp-=dt*(b.id==='gate'?BLOW:1);b.shake=1;
  if(b.hp>0)return first?'first':'';b.hp=0;b.broken=true;b.closed=false;swap(solids,b.box,null);return 'down';
+}
+// Between waves the neighbours put back what was knocked down.
+export function patch(list,dt,solids){
+ let up=0;for(const b of list||[]){if(b.hp>=b.max)continue;b.hp=Math.min(b.max,b.hp+b.max/14*dt);if(b.broken&&b.hp>=b.max){b.broken=false;swap(solids,null,b.id==='gate'?b.openBox:b.box);up++}}return up;
 }
 export function mend(list,solids){
  for(const b of list||[]){if(b.broken){b.broken=false;swap(solids,null,b.id==='gate'?b.openBox:b.box)}b.used=false;b.hp=b.max;b.shake=0}

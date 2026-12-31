@@ -1,9 +1,9 @@
 // The southern half of the province, beyond the woods that hide the refuge:
 // three places, ten camps, two lakes with islands and the roads that join them.
 // Coordinates here are final; layout.js only moves what was drawn before.
-import {carAt} from './cars.js?v=157';
-import {kit} from './buildings.js?v=157';
-import {courses,isles,fords} from './river.js?v=157';
+import {carAt} from './cars.js?v=161';
+import {kit} from './buildings.js?v=161';
+import {courses,isles,fords} from './river.js?v=161';
 export const southZones=[
  {id:'obraje',name:'EL OBRAJE',x:-141,z:97,minX:-165,maxX:-117,minZ:72,maxZ:122,level:3},
  {id:'arrocera',name:'LA ARROCERA',x:163,z:86,minX:136,maxX:190,minZ:60,maxZ:112,level:4},
@@ -54,24 +54,23 @@ export function populateSouth({B,cover,decor,signs,world,free}){
  for(const [x,z,l] of fords)for(const s of [-1,1])for(const q of [-1,1]){const a=l>4?s*3.6:s*9,b=l>4?q*10.5:q*3;B(x+a,.55,z+b,.14,1.5,.14,'wood');B(x+a,1.18,z+b,.16,.16,.16,'cream')}
  // ------------------------------------------------- sawmill
  ground(-141,97,46,48,'soil',.026);ground(-128,97,20,5,'trail',.036);S('EL OBRAJE',-119.5,2.0,101.2,Math.PI/2);
- K.hall({x:-150,z:84,w:22,d:17,h:5.6,mat:'siding',base:'rubble',roof:'corrug',gate:4});K.building({x:-129,z:108,w:13,d:9.5,floors:2,mat:'stuccoSand',side:true});table(-126,105.5);bed(-124.6,111.2,3);table(-130.5,105.4,3,1.2,.7);
- K.building({x:-154,z:114,w:15,d:8,mat:'siding',tiles:'corrug',rise:1.4,shutter:null,front:-1});bed(-160,116);bed(-158.4,116);table(-150,112.5);K.watchtower(-120.6,119,-1);
+ K.hall({x:-150,z:84,w:22,d:17,h:5.6,mat:'siding',base:'rubble',roof:'corrug',gate:4});K.building({x:-129,z:108,w:13,d:9.5,floors:2,mat:'stuccoSand',side:true});
+ K.building({x:-154,z:114,w:15,d:8,mat:'siding',tiles:'corrug',rise:1.4,shutter:null,front:-1});K.watchtower(-120.6,119,-1);
  for(const [x,z,a,n] of [[-139,86,0,4],[-136.4,86,0,3],[-138,75,1,3],[-131,75,1,4],[-148,102,1,3],[-158,99,0,4],[-122,87,1,3],[-140,115,0,3]])boards(x,z,a,n);
- for(const [x,z] of [[-153,81],[-146,88]]){solid(x,.55,z,1.1,1.1,2.6,'metal');B(x,1.14,z,.05,.62,.62,'metal')}
  car(-133,91,.2);cover(-143,93);cover(-125.5,82);for(const [x,z] of [[-163,74],[-119,111],[-163,104]])tree(x,z,1.2,'Lapacho');
  wire('x',122.4,-166,-117);wire('x',71.6,-166,-117);wire('z',-165.6,72,122);
  // ------------------------------------------------- rice mill
  ground(163,86,52,50,'gravel',.026);S('LA ARROCERA',138.4,2.0,81.6,-Math.PI/2);
- K.hall({x:177,z:92,w:22,d:20,mat:'corrug',gate:5});K.building({x:147,z:105,w:15,d:9.5,floors:2,mat:'stucco',front:-1,side:true});table(150,103);bed(141.6,107.4,3);table(148.6,103,3,1.2,.7);
- K.building({x:149,z:66,w:14,d:8.5,mat:'stuccoGreen'});table(152,64.4);bed(143.8,68);K.watchtower(186.8,66,1);
+ K.hall({x:177,z:92,w:22,d:20,mat:'corrug',gate:5});K.building({x:147,z:105,w:15,d:9.5,floors:2,mat:'stucco',front:-1,side:true});
+ K.building({x:149,z:66,w:14,d:8.5,mat:'stuccoGreen'});K.watchtower(186.8,66,1);
  for(const [x,z] of [[164,66],[169.5,66],[175,66],[180.5,66]]){D('Landmark_Tank',x,.05,z,0,1.45,2.1,1.45);hide(x,4.2,z,3.9,8.4,2.7,'metal');hide(x,4.2,z,2.7,8.4,3.9,'metal');B(x,.06,z,4.6,.1,4.6,'concrete')}
  B(172.2,8.6,66,20,.35,.6,'metal');for(const x of [164,180.5])B(x,8.0,66,.2,1.2,.2,'metal');
  for(const [x,z,a] of [[160,90,'z'],[163,76,'x']])K.container(x,z,a,0,x);crate(168,88);crate(184,97);crate(172,99);cover(152,78);cover(157,96);cover(170,75);car(142.5,91.5,Math.PI/2);
  wire('x',59.6,137,190);wire('x',112.4,137,190);wire('z',190.4,60,112);for(const [x,z] of [[139,63],[139,109]])palm(x,z,1.1);
  // ------------------------------------------------- old shipyard
  ground(18,194,62,47,'gravel',.026);S('ASTILLERO VIEJO',21.4,2.0,218.6,0);
- K.hall({x:-1,z:180,w:22,d:18,mat:'corrug',gate:6});K.building({x:-2,z:205,w:16,d:9.5,floors:2,mat:'brick',tiles:'corrug',bars:true,side:true});table(1,202.6);bed(-8.4,207.6,3);table(-.5,202.6,3,1.2,.7);
- K.building({x:41,z:211,w:13,d:8,mat:'stuccoBlue',front:-1});table(44,209.6);bed(36.2,213);K.watchtower(47,171.5,1);
+ K.hall({x:-1,z:180,w:22,d:18,mat:'corrug',gate:6});K.building({x:-2,z:205,w:16,d:9.5,floors:2,mat:'brick',tiles:'corrug',bars:true,side:true});
+ K.building({x:41,z:211,w:13,d:8,mat:'stuccoBlue',front:-1});K.watchtower(47,171.5,1);
  // Hulls on their blocks.
  for(const [k,x,z,r,w,d] of [['Lancha',24,176,0,2.3,6.2],['Lancha',33,190,.0,2.3,6.2],['Bote',16,206,1.57,3.9,1.2],['Bote',-4,192.5,1.3,3.9,1.2]]){const y=k==='Lancha'?.42:.30;D(k,x,y+(k==='Lancha'?.22:.16),z,r);for(const q of [-1.3,1.3])B(x+(d<2?q:0),y/2+.05,z+(d<2?0:q),d<2?.25:1.7,y+.1,d<2?1.0:.25,'wood');hide(x,k==='Lancha'?.75:.4,z,w,k==='Lancha'?1.5:.8,d)}
  for(const [x,z,a,n] of [[14,182,1,3],[42,190,0,3],[28,212,1,3]])boards(x,z,a,n);crate(38,196);crate(39.4,196.6);crate(8,172);cover(20,200);cover(34,204);cover(9,194);car(30,216,Math.PI/2);
@@ -80,7 +79,7 @@ export function populateSouth({B,cover,decor,signs,world,free}){
  // The dock of the refuge, a fisherman's hut on the reed island and a cache of
  // the old smugglers where nobody walks to.
  S('RIACHO GUAZÚ',6.2,1.9,122.6,0);
- K.building({x:193,z:229,w:9,d:7,mat:'siding',shutter:null,tiles:'corrug',rise:1.3,front:-1});bed(196,230.4);table(191,230);
+ K.building({x:193,z:229,w:9,d:7,mat:'siding',shutter:null,tiles:'corrug',rise:1.3,front:-1});
  for(const [x,z] of [[183,227],[198,220]])tree(x,z,1.1,'Lapacho');palm(186,232,1.1);
  for(const [x,z,s] of [[-238,252,1.2],[-219,254,1.1],[-222,237,1.2],[-236,238,1],[-204,265,1.1],[-197,258,1],[-252,229,1.1]])tree(x,z,s,s>1.15?'Lapacho':'Frontier_Tree');palm(-205,259,1.1);palm(-247.6,223,1);palm(-240,245,1.1);
  for(const [x,z] of [[-203,263],[-199,259.6]])crate(x,z);

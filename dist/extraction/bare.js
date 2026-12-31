@@ -23,3 +23,11 @@ export function wants(p,queue,firing,raid){
  if(['swap','other'].some(k=>queue.has(k))||raid&&(firing||queue.has('fire'))||p.holding)return p.holding?'rifle':p.bare;
  return '';
 }
+// An empty arm swings from the shoulder, against the leg of its side. "beat"
+// goes from −1 (arm back) to 1 (arm ahead). Walking it hangs almost straight;
+// running the elbow closes to a right angle, drives back past the ribs and the
+// fist comes up in front of the chest, a little towards the middle.
+export function gaitArm(v,beat,duck=0){
+ const ramp=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},run=ramp((v-2.1)/3.2),walk=ramp(v/1.2),b=Math.max(-1,Math.min(1,beat)),f=(b+1)/2,mix=(a,c)=>a+(c-a)*run;
+ return {shoulder:mix(.02+.36*b*walk,-.24+(b>0?.62:.72)*b)+.12*duck,elbow:mix(.20+.24*f*walk,1.52+.30*f-.10*(1-f))+.25*duck*(1-run),out:mix(.10,.13-.05*f),inward:mix(.04,.12+.34*f)};
+}

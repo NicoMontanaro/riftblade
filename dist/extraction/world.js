@@ -1,30 +1,34 @@
-import {catchLadder,tickLadder} from './ladders.js?v=157';
-import {parries} from './habits.js?v=157';
-import {stops,wear} from './shield.js?v=157';
-import {gap} from './danger.js?v=157';
-import {plantBeds} from './stealth.js?v=157';
-import {settleLoot,growGrass} from './context.js?v=157';
-import {district} from './district.js?v=157';
-import {populateUnder,loot as cellarLoot} from './under.js?v=157';
-import {bottomAt,basin,wading,wadePace} from './relief.js?v=157';
-import {FLOAT} from './river.js?v=157';
-import {populateEsteros,settle} from './esteros.js?v=157';
-import {populateWar} from './war.js?v=157';
-import {windowAhead,tickPass} from './windows.js?v=157';
-import {advanceAim} from './cover.js?v=157';
-import {registerImpact,tickReaction} from './reaction.js?v=157';
-import {CLIMB,HANG,climbs,tryHang,trySlam,land} from './moves.js?v=157';
-import {populateStables} from './stables.js?v=157';
-import {populateBase} from './safehouse.js?v=157';
-import {populatePulperia} from './pulperia.js?v=157';
-import {populateChapels} from './chapels.js?v=157';
-import {populateMonte} from './monte.js?v=157';
-export {modules,canBuild,build} from './safehouse.js?v=157';
-import {armOf,gapOf,cool} from './cadence.js?v=157';
-import {DASH_TIME,SLIDE_TIME,CANCEL_TIME,AIR_DASH_TIME,groundResponse,movementProfile,bufferAction} from './mobility.js?v=157';
-import {SLASH} from './timing.js?v=157';
-import {populateDistrict} from './district.js?v=157';
-import {populateWeathering} from './weathering.js?v=157';
+import {catchLadder,tickLadder} from './ladders.js?v=161';
+import {parries} from './habits.js?v=161';
+import {stops,wear} from './shield.js?v=161';
+import {gap} from './danger.js?v=161';
+import {plantBeds} from './stealth.js?v=161';
+import {settleLoot,growGrass} from './context.js?v=161';
+import {district} from './district.js?v=161';
+import {populateUnder,loot as cellarLoot} from './under.js?v=161';
+import {bottomAt,basin,wading,wadePace} from './relief.js?v=161';
+import {FLOAT} from './river.js?v=161';
+import {populateEsteros,settle} from './esteros.js?v=161';
+import {populateWar} from './war.js?v=161';
+import {windowAhead,tickPass} from './windows.js?v=161';
+import {advanceAim} from './cover.js?v=161';
+import {registerImpact,tickReaction} from './reaction.js?v=161';
+import {CLIMB,HANG,climbs,tryHang,trySlam,land} from './moves.js?v=161';
+import {populateStables} from './stables.js?v=161';
+import {populateBase} from './safehouse.js?v=161';
+import {populatePulperia} from './pulperia.js?v=161';
+import {populateChapels} from './chapels.js?v=161';
+import {built,runs,rails,chimneys,openings} from './buildings.js?v=161';
+import {stairwork} from './stairwork.js?v=161';
+import {LOAD,loadAt,populateYards,dressWalls,dressCamps} from './yards.js?v=161';
+import {populateRooms,tradeOf} from './rooms.js?v=161';
+import {populateMonte} from './monte.js?v=161';
+export {modules,canBuild,build} from './safehouse.js?v=161';
+import {armOf,gapOf,cool} from './cadence.js?v=161';
+import {DASH_TIME,SLIDE_TIME,CANCEL_TIME,AIR_DASH_TIME,groundResponse,movementProfile,bufferAction} from './mobility.js?v=161';
+import {SLASH} from './timing.js?v=161';
+import {populateDistrict} from './district.js?v=161';
+import {populateWeathering} from './weathering.js?v=161';
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const norm=(x,z)=>{let d=Math.max(.0001,Math.hypot(x,z));return [x/d,z/d]};
 export function freshSave(){return {stock:{metal:4,circuits:1,supplies:2},built:{workshop:false,clinic:false,bunker:false},runs:0,extractions:0}}
@@ -40,17 +44,27 @@ export function canAct(p,next){
  if(p.slam||p.slamRest>0||p.hang>0&&next!=='jump'&&next!=='dash')return false;
  const stepping=p.dashCancel&&next==='slash'&&p.dash<=p.dashDuration-.07;
  if((p.swapTime>0||p.dashGround&&p.dash>.08&&!stepping)&&['shot','slash','reload'].includes(next))return false;let st=phase(p);if(st==='active'&&hitConfirmed(p)&&['dash','jump','guard'].includes(next))return true;return st==='idle'||st==='recovery'&&(next!=='shot'||p.attack!=='shot'||(p.shotWait||0)<=1e-6)&&(next!=='slash'||p.attack!=='slash'||p.attackAge>=.46)}
+// Two of every three windows of a lived-in floor show light at night.
+const litPanes=()=>[...openings.values()].filter(([x,z,sill])=>sill%3<1.3&&Math.abs(Math.round(x*5+z*3+sill))%3&&built.some(b=>!b.hall&&Math.abs(x-b.x)<b.w/2+.3&&Math.abs(z-b.z)<b.d/2+.3&&sill<b.floors*3&&tradeOf(b,Math.floor(sill/3)))).map(([x,z,sill,hor])=>[x,sill,z,hor]);
 export function mapData(levels={}){
- const items=[],solids=[],decor=[],signs=[];
+ const items=[],solids=[],decor=[],signs=[],fittings=[];built.length=runs.length=rails.length=chimneys.length=0;
  const B=(x,y,z,w,h,d,m,solid=false,ry=0)=>{let o={x,y,z,w,h,d,m,ry,solid};items.push(o);if(solid)solids.push(o);return o}
- const cover=(x,z,y=0)=>{B(x,y+.61,z,1.55,1.22,1.35,'wood',true);for(let s of [-1,1]){B(x+s*.65,y+.61,z,.12,1.26,1.4,'metal');B(x,y+.20,z+s*.69,1.6,.13,.07,'metal');B(x,y+1.0,z+s*.69,1.6,.12,.07,'metal')}};
+ // Something to get behind: what it is depends on whose place it is.
+ const cover=(x,z,y=0)=>{B(x,y+LOAD[1]/2,z,...LOAD,'wood',true).hidden='prop';fittings.push({kind:loadAt(x,z),x,y,z,yaw:0,load:true})};
  populateDistrict(B,cover,decor,signs);populateEsteros(B,cover,decor,signs);populateWeathering(decor);settle(decor,items,solids);populateWar(B,decor,signs,solids,items);plantBeds(decor);
  populateStables(B,decor,signs);populateMonte(B,decor);populateChapels(B,decor);populatePulperia(B,decor,signs);const barriers=populateBase(B,decor,levels);
+ // Nothing grows through a floor, and no crown comes in through a wall.
+ for(let i=decor.length-1;i>=0;i--){const [k,x,y,z]=decor[i],big=/Tree|Arbol|Palma|Pine|Lapacho|Ceibo/.test(k);if(y<-1||y>1||!big&&!/Shrub|Grass|Pajonal|Juncal|Reeds|Weeds|Monte/.test(k))continue;const m=big?/Palma/.test(k)?.9:1.45:.35;
+  if(!built.some(b=>Math.abs(x-b.x)<b.w/2+m&&Math.abs(z-b.z)<b.d/2+m))continue;decor.splice(i,1);if(big)for(const l of [items,solids])for(let j=l.length-1;j>=0;j--)if(l[j].hidden===true&&!l[j].leaf&&Math.abs(l[j].x-x)<.05&&Math.abs(l[j].z-z)<.05&&l[j].w<1.6&&l[j].d<1.6)l.splice(j,1)}
  // What can be found leans on something, and tall grass grows by the camps.
- const keep=[...district.foes,...district.exits,district.spawn],loot=settleLoot(district.loot,{B,decor,solids,items,keep});growGrass({decor,solids,items,keep:[...keep,...loot]});populateUnder(B,decor,items);loot.push(...cellarLoot);
+ const keep=[...district.foes,...district.exits,district.spawn],loot=settleLoot(district.loot,{B,decor,solids,items,keep});growGrass({decor,solids,items,keep:[...keep,...loot]});populateUnder(B,decor,items);loot.push(...cellarLoot);populateRooms(B,solids,fittings,signs,[...keep,...loot]);populateYards({B,solids,items,fittings,decor,keep:[...keep,...loot]});
+ dressWalls({B,solids,items,fittings,decor,keep:[...keep,...loot]});dressCamps({B,solids,items,fittings,decor,keep:[...keep,...loot]});
  // Hanging cloth: nobody sees or shoots through it, anybody walks through it.
  solids.veils=solids.filter(b=>b.veil);for(const b of solids.veils)solids.splice(solids.indexOf(b),1);
- return {items,solids,decor,signs,barriers,loot,doors:solids.filter(b=>b.leaf)}
+ // No little roof over a door that already opens under a porch.
+ for(const a of items.filter(b=>b.awning))if(items.some(b=>!b.awning&&!a.awning.includes(b)&&!b.shape&&b.y>2&&b.y<3.6&&Math.min(b.w,b.d)>1&&Math.abs(b.x-a.x)<(b.w+1.6)/2&&Math.abs(b.z-a.z)<(b.d+.5)/2&&b.h<.6&&b.m!=='wood'))for(const q of a.awning)items.splice(items.indexOf(q),1);
+ fittings.push(...stairwork(runs,rails,solids));
+ return {items,solids,decor,fittings,panes:litPanes(),smoke:chimneys.filter(c=>/casa|familia|costurera|pescador|puestero|panaderia|fonda|rancho|carpintero/.test(tradeOf(built.find(b=>b.x===c[3]&&b.z===c[4])||{},0)||'')).map(c=>c.slice(0,3)),signs,barriers,loot,doors:solids.filter(b=>b.leaf)}
 }
 const hashes=new WeakMap(),cellSize=8;
 function spatial(solids){let h=hashes.get(solids);if(h)return h;h=new Map();for(let b of solids)for(let x=Math.floor((b.x-b.w/2-1)/cellSize);x<=Math.floor((b.x+b.w/2+1)/cellSize);x++)for(let z=Math.floor((b.z-b.d/2-1)/cellSize);z<=Math.floor((b.z+b.d/2+1)/cellSize);z++){let k=x+','+z;if(!h.has(k))h.set(k,[]);h.get(k).push(b)}hashes.set(solids,h);return h}

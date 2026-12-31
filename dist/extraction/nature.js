@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {sway} from './environment.js?v=157';
+import {sway} from './environment.js?v=161';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 export function natureAssets(){
  const leaf=new T.MeshStandardMaterial({color:0x607d44,roughness:1}),leaf2=new T.MeshStandardMaterial({color:0x839956,roughness:1}),bark=new T.MeshStandardMaterial({color:0x685744,roughness:1}),stone=new T.MeshStandardMaterial({color:0x8e8b79,roughness:1}),ridgeMat=new T.MeshStandardMaterial({color:0x68766a,roughness:1}),grass=new T.MeshStandardMaterial({color:0x7b8e48,roughness:1,side:T.DoubleSide});

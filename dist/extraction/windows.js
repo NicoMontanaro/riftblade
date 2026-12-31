@@ -1,7 +1,7 @@
 // Going through a window: where there is one within reach, and the way through.
 // The opening is read from the walls themselves, so it works on every building;
 // the only thing walls cannot tell is whether it has bars.
-import {barred} from './buildings.js?v=157';
+import {barred} from './buildings.js?v=161';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 export const PASS={time:.72,reach:1.45,low:.36,high:1.22,clear:.98,width:.80};
 /** The window ahead of `p` looking along (dx,dz), or null; `{bars:true}` if it cannot be crossed. `hit(x,z,y,r,h)` and `floor(x,z,y)` query the walls. */

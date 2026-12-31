@@ -1,8 +1,8 @@
 // The boards over the smugglers' mouth, the lamps below, and the switch and the
 // wires of the shed.
 import * as T from 'three';
-import {JAIL,FUEL} from './cellars.js?v=157';
-import {shaftOf,low as lights,DOWN,SHED,whole} from './under.js?v=157';
+import {JAIL,FUEL} from './cellars.js?v=161';
+import {shaftOf,low as lights,DOWN,SHED,whole} from './under.js?v=161';
 export function underProps(scene){
  const std=(color,roughness=.9,o={})=>new T.MeshStandardMaterial({color,roughness,...o}),wood=[std(0x6d5438,.95),std(0x5c4630,.96),std(0x7b6243,.94)],iron=std(0x3f4442,.6,{metalness:.5}),tin=std(0x6f7a70,.6,{metalness:.35}),glass=new T.MeshBasicMaterial({color:0xffc873}),off=std(0x4b4a44,.4);
  const put=(g,geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o};

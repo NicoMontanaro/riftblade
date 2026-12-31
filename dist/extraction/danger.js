@@ -1,12 +1,12 @@
 // How hard a place is against how strong the operator has become. Danger
 // belongs to the place and never follows the player: what is too much today
 // is there to come back to.
-import {marksOf} from './excellence.js?v=157';
-import {zones,outside} from './expanse.js?v=157';
-import {levelAt} from './progression.js?v=157';
-import {total,skills} from './skills.js?v=157';
-import {gear,rarity} from './inventory.js?v=157';
-import {plusOf} from './upgrades.js?v=157';
+import {marksOf} from './excellence.js?v=161';
+import {zones,outside} from './expanse.js?v=161';
+import {levelAt} from './progression.js?v=161';
+import {total,skills} from './skills.js?v=161';
+import {gear,rarity} from './inventory.js?v=161';
+import {plusOf} from './upgrades.js?v=161';
 export const zoneDanger={estancia:4,barrio:4,pueblo:7,puerto:7,casco:7,cuartel:10,colonia:10,fuerte:14,fluvial:14,obraje:6,arrocera:8,astillero:10};
 export function dangerAt(x,z){
  const inside=zones.find(s=>x>=s.minX&&x<=s.maxX&&z>=s.minZ&&z<=s.maxZ);if(inside)return zoneDanger[inside.id];

@@ -1,7 +1,7 @@
 // Back doors with a real leaf. Kicked they swing in and floor whoever is
 // behind; crouched they open without a sound. The front stays an open way.
-import {nav} from './enemies.js?v=157';
-import {lineClear} from './world.js?v=157';
+import {nav} from './enemies.js?v=161';
+import {lineClear} from './world.js?v=161';
 export const DOOR={reach:1.45,side:.80,noise:14,blast:2.7,wide:1.15};
 export const shut=b=>!!b.leaf&&!b.leaf.open;
 const across=(b,p)=>b.leaf.hor?p.z-b.z:p.x-b.x,along=(b,p)=>b.leaf.hor?p.x-b.x:p.z-b.z;

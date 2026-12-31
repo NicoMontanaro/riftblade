@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,blocked,freshSave} from '../dist/extraction/world.js?v=157';import * as T from '../dist/extraction/town.js?v=157';import {places,normalizeWorld} from '../dist/extraction/territory.js?v=157';
-import {nav} from '../dist/extraction/enemies.js?v=157';import {folkSpot} from '../dist/extraction/neighbors.js?v=157';import {district} from '../dist/extraction/district.js?v=157';import {freeSpots} from '../dist/extraction/missions.js?v=157';import * as convoy from '../dist/extraction/convoy.js?v=157';import {seats as benches} from '../dist/extraction/mate.js?v=157';
+import {mapData,blocked,freshSave} from '../dist/extraction/world.js?v=161';import * as T from '../dist/extraction/town.js?v=161';import {places,normalizeWorld} from '../dist/extraction/territory.js?v=161';
+import {nav} from '../dist/extraction/enemies.js?v=161';import {folkSpot} from '../dist/extraction/neighbors.js?v=161';import {district} from '../dist/extraction/district.js?v=161';import {freeSpots} from '../dist/extraction/missions.js?v=161';import * as convoy from '../dist/extraction/convoy.js?v=161';import {seats as benches} from '../dist/extraction/mate.js?v=161';
 const data=mapData({}),S=data.solids,plans=Object.fromEntries(places.map(p=>{const f=folkSpot(S,p);return [p.id,T.plan(data,p,f?[[f.x,f.z],f.stall]:[])]}));
 const reach=(p,x,z)=>{const [a,b]=freeSpots(S,p.x,p.z,1,[1.8,2.6,3.4])[0];return nav.walkClear(S,a,b,x,z)||nav.route(S,a,b,x,z,60000).length>0};
 const posts=Object.fromEntries(places.map(p=>[p.id,district.foes.map(f=>Array.isArray(f)?f:[f.x,f.z]).filter(([x,z])=>x>p.zone.minX&&x<p.zone.maxX&&z>p.zone.minZ&&z<p.zone.maxZ&&!blocked(S,x,z,.1,.34)&&reach(p,x,z))]));

@@ -1,84 +1,86 @@
-import * as fort from './defences.js?v=157';
-import * as raids from './raids.js?v=157';
-import * as village from './community.js?v=157';
-import * as excel from './excellence.js?v=157';
-import * as habit from './habits.js?v=157';
-import {footstepGate} from './footstep-audio.js?v=157';
-import {mouseControls} from './mouse.js?v=157';
-import {updateNoise,alertLevel,unaware,beds} from './stealth.js?v=157';
-import * as mod from './mods.js?v=157';
-import * as rack from './armory.js?v=157';
-import * as wear from './outfits.js?v=157';
-import * as flame from './wildfire.js?v=157';
-import * as water from './tide.js?v=157';
-import {tide as estero} from './relief.js?v=157';
-import * as nade from './grenades.js?v=157';
-import * as quest from './missions.js?v=157';
-import {campSites,campAt,openCamps,campCrew} from './camps.js?v=157';
-import * as aims from './objectives.js?v=157';
-import {beginAim,endAim,slideTrigger,peekFire} from './cover.js?v=157';
-import {swordPose} from './sword-motion.js?v=157';
-import {tickReaction} from './reaction.js?v=157';
-import * as mortal from './mortality.js?v=157';
-import * as trait from './traits.js?v=157';
-import * as spec from './specialists.js?v=157';
-import {openUp,SHIELD} from './shield.js?v=157';
-import * as peril from './danger.js?v=157';
-import * as road from './trail.js?v=157';
-import {corpseLife,tickCorpse,beginFall} from './balance.js?v=157';
-import {rememberPose,visualPose,resetPose} from './presentation.js?v=157';
-import {rangeDamage,hitSnapshot,hitResult,spreadPose,scatter,reticleGap,addImpact,addStain,updateFeedback} from './feedback.js?v=157';
-import * as baseSys from './safehouse.js?v=157';
-import * as rpg from './progression.js?v=157';
-import * as inv from './inventory.js?v=157';
-import * as up from './upgrades.js?v=157';
-import * as combo from './combo.js?v=157';
-import * as hold from './holdout.js?v=157';
-import {applyEncounter,paceEncounter,rewardFor,applyCrew,paceCrew} from './encounters.js?v=157';
-import {strike,shock,launch,juggle,AMBUSH} from './combat.js?v=157';
-import {SLASH} from './timing.js?v=157';
-import {district,districtSector} from './district.js?v=157';
-import {bounds,regions} from './frontier.js?v=157';
-import {kick,climb,descend,freshRecoil,feelOf} from './gunfeel.js?v=157';
-import {freshWeight,land as weigh,tickWeight} from './weight.js?v=157';
-import {knockdown,tickDown,DOWN} from './knockdown.js?v=157';
-import {hitPart} from './reaction.js?v=157';
-import {ZONES,cameraPose,traceShot,joystick,aimFriction,followThumb,worldHit} from './camera.js?v=157';
-import {makeCaptive,tickCaptive,free,FREE_REACH} from './captive.js?v=157';
-import {sentryPosts,placeSentry,calmSentry,ACTIVE} from './sentries.js?v=157';
-import * as wall from './lean.js?v=157';
-import * as arms from './cadence.js?v=157';
-import * as lens from './scope.js?v=157';
-import * as sense from './instinct.js?v=157';
-import * as corpse from './bodies.js?v=157';
-import {against,hideaway} from './context.js?v=157';
-import {miss,tickAbsent,mate} from './absent.js?v=157';
-import * as under from './under.js?v=157';
-import * as chase from './chase.js?v=157';
-import * as cellar from './cellars.js?v=157';
-import * as home from './returned.js?v=157';
-import * as kids from './kids.js?v=157';
-import * as pub from './pulperia.js?v=157';
-import * as town from './town.js?v=157';
-import {forget,trail} from './burrow.js?v=157';
-import {discover} from './squad.js?v=157';
-import * as host from './hostage.js?v=157';
-import * as convoy from './convoy.js?v=157';
-import * as radio from './radio.js?v=157';
-import * as doors from './doors.js?v=157';
-import * as deed from './deeds.js?v=157';
-import * as act3 from './phases.js?v=157';
-import {chiefs,crown,chiefReward,chiefXP} from './chiefs.js?v=157';
-import {rattle as shotFrom,configureEnemy,updateEnemy,hearAt,route,rouse,nav as paths} from './enemies.js?v=157';
-import * as wild from './fauna.js?v=157';
-import {command,freshSquad} from './squad.js?v=157';
-import {underFire} from './tactics.js?v=157';
-import {DECK,windowFor,hitConfirmed,lowerBy,clamp,norm,modules,freshSave,canBuild,build,bank,canAct,phase,mapData,placeSolid,liftSolid,lineClear,floorAt,createActor,damage,tickActor,blocked} from './world.js?v=157';
-import {createRenderer} from './render.js?v=157';
-import {strip,createTacticalMap,heading} from './tactical-map.js?v=157';
-import {toggleGuard,cancelGuard,maintainGuard} from './guard.js?v=157';
-import {createLayoutEditor} from './control-layout.js?v=157';
-import {soundEngine} from './audio.js?v=157';
+import * as fort from './defences.js?v=161';
+import * as bul from './bulwark.js?v=161';
+import * as raids from './raids.js?v=161';
+import * as village from './community.js?v=161';
+import * as excel from './excellence.js?v=161';
+import * as habit from './habits.js?v=161';
+import {footstepGate} from './footstep-audio.js?v=161';
+import {mouseControls} from './mouse.js?v=161';
+import {updateNoise,alertLevel,unaware,beds} from './stealth.js?v=161';
+import * as mod from './mods.js?v=161';
+import * as rack from './armory.js?v=161';
+import * as wear from './outfits.js?v=161';
+import * as flame from './wildfire.js?v=161';
+import * as water from './tide.js?v=161';
+import {tide as estero} from './relief.js?v=161';
+import * as nade from './grenades.js?v=161';
+import * as toss from './toss.js?v=161';
+import * as quest from './missions.js?v=161';
+import {campSites,campAt,openCamps,campCrew} from './camps.js?v=161';
+import * as aims from './objectives.js?v=161';
+import {beginAim,endAim,slideTrigger,peekFire} from './cover.js?v=161';
+import {swordPose} from './sword-motion.js?v=161';
+import {tickReaction} from './reaction.js?v=161';
+import * as mortal from './mortality.js?v=161';
+import * as trait from './traits.js?v=161';
+import * as spec from './specialists.js?v=161';
+import {openUp,SHIELD} from './shield.js?v=161';
+import * as peril from './danger.js?v=161';
+import * as road from './trail.js?v=161';
+import {corpseLife,tickCorpse,beginFall} from './balance.js?v=161';
+import {rememberPose,visualPose,resetPose} from './presentation.js?v=161';
+import {rangeDamage,hitSnapshot,hitResult,spreadPose,scatter,reticleGap,addImpact,addStain,updateFeedback} from './feedback.js?v=161';
+import * as baseSys from './safehouse.js?v=161';
+import * as rpg from './progression.js?v=161';
+import * as inv from './inventory.js?v=161';
+import * as up from './upgrades.js?v=161';
+import * as combo from './combo.js?v=161';
+import * as hold from './holdout.js?v=161';
+import {applyEncounter,paceEncounter,rewardFor,applyCrew,paceCrew} from './encounters.js?v=161';
+import {strike,shock,launch,juggle,AMBUSH} from './combat.js?v=161';
+import {SLASH} from './timing.js?v=161';
+import {district,districtSector} from './district.js?v=161';
+import {bounds,regions} from './frontier.js?v=161';
+import {kick,climb,descend,freshRecoil,feelOf} from './gunfeel.js?v=161';
+import {freshWeight,land as weigh,tickWeight} from './weight.js?v=161';
+import {knockdown,tickDown,DOWN} from './knockdown.js?v=161';
+import {hitPart} from './reaction.js?v=161';
+import {ZONES,cameraPose,traceShot,joystick,aimFriction,followThumb,worldHit} from './camera.js?v=161';
+import {makeCaptive,tickCaptive,free,FREE_REACH} from './captive.js?v=161';
+import {sentryPosts,placeSentry,calmSentry,ACTIVE} from './sentries.js?v=161';
+import * as wall from './lean.js?v=161';
+import * as arms from './cadence.js?v=161';
+import * as lens from './scope.js?v=161';
+import * as sense from './instinct.js?v=161';
+import * as corpse from './bodies.js?v=161';
+import {against,hideaway} from './context.js?v=161';
+import {miss,tickAbsent,mate} from './absent.js?v=161';
+import * as under from './under.js?v=161';
+import * as chase from './chase.js?v=161';
+import * as cellar from './cellars.js?v=161';
+import * as home from './returned.js?v=161';
+import * as kids from './kids.js?v=161';
+import * as pub from './pulperia.js?v=161';
+import * as town from './town.js?v=161';
+import {forget,trail} from './burrow.js?v=161';
+import {discover} from './squad.js?v=161';
+import * as host from './hostage.js?v=161';
+import * as convoy from './convoy.js?v=161';
+import * as radio from './radio.js?v=161';
+import * as doors from './doors.js?v=161';
+import * as deed from './deeds.js?v=161';
+import * as act3 from './phases.js?v=161';
+import {chiefs,crown,chiefReward,chiefXP} from './chiefs.js?v=161';
+import {rattle as shotFrom,configureEnemy,updateEnemy,hearAt,route,rouse,nav as paths} from './enemies.js?v=161';
+import * as wild from './fauna.js?v=161';
+import {command,freshSquad} from './squad.js?v=161';
+import {underFire} from './tactics.js?v=161';
+import {DECK,windowFor,hitConfirmed,lowerBy,clamp,norm,modules,freshSave,canBuild,build,bank,canAct,phase,mapData,placeSolid,liftSolid,lineClear,floorAt,createActor,damage,tickActor,blocked} from './world.js?v=161';
+import {createRenderer} from './render.js?v=161';
+import {strip,createTacticalMap,heading} from './tactical-map.js?v=161';
+import {toggleGuard,cancelGuard,maintainGuard} from './guard.js?v=161';
+import {createLayoutEditor} from './control-layout.js?v=161';
+import {soundEngine} from './audio.js?v=161';
 const $=id=>document.getElementById(id), empty=()=>({metal:0,circuits:0,supplies:0}), key='riftExtractionV02';
 let save=freshSave();try{let old=JSON.parse(localStorage.getItem(key));if(old){save={...save,...old,stock:{...save.stock,...old.stock},built:{...save.built,...old.built}}}}catch{}
 inv.upgradeSave(save);baseSys.normalizeBase(save);rpg.normalizeProfile(save);up.normalizePlus(save);excel.normalizeMarks(save,inv.gear);mod.normalizeMods(save);camp.normalizeCampaign(save);land.normalizeWorld(save);town.normalizeFair(save.world);village.normalizeCamp(save);raids.normalizeRaids(save);tale.normalizeFolk(save);chore.normalizeErrands(save);way.normalizeWayside(save);asks.normalizeAsks(save);foe.normalizeRival(save);job.normalizeHeist(save);gang.normalizeCrew(save);pup.normalizeDog(save);craft.normalizeSkills(save);hide.normalizeLeather(save);ember.normalizeHearth(save);faith.normalizeFaith(save);bond.setTack(hide.bagsMore(save));coach.normalizeLessons(save);plans.normalizePlan(save);wear.normalizeLook(save);
@@ -88,7 +90,9 @@ function saveSettings(){try{localStorage.setItem('riftControlSettings',JSON.stri
 function store(){try{localStorage.setItem(key,JSON.stringify(save))}catch{}}
 function actor(x,z,enemy=false){let a=createActor(x,z,enemy);a.pitch=0;return a}
 function refugeSpawn(){let p=actor(...baseSys.refugeSpawn);p.yaw=0;return p}
-const state={jolt:freshWeight(),combo:combo.freshCombo(),p:refugeSpawn(),foes:[],fallen:[],friends:[],caches:[],shots:[],impacts:[],stains:[],marks:[],time:0,mode:'base',entered:false,data:mapData(save.levels),bag:empty(),run:null,report:null,camera:null,meds:2,grenades:2,grenadesOut:[],blasts:[],camps:[],missions:null};let running=false,fps=60,context=null,fireHeld=false,hitTime=0,hitKind='flesh';
+// The map with a stool wherever one of the garrison sits down.
+const groundwork=()=>{const d=mapData(save.levels);d.fittings.push(...chores.stools(d));return d};
+const state={jolt:freshWeight(),combo:combo.freshCombo(),p:refugeSpawn(),foes:[],fallen:[],friends:[],caches:[],shots:[],impacts:[],stains:[],marks:[],time:0,mode:'base',entered:false,data:groundwork(),bag:empty(),run:null,report:null,camera:null,meds:2,grenades:2,grenadesOut:[],blasts:[],camps:[],missions:null};let running=false,fps=60,context=null,fireHeld=false,hitTime=0,hitKind='flesh';
 inv.link(save,()=>state.mode==='raid'?state.run:null);
 const renderer=await createRenderer($('game'),settings);renderer.rebuild(state.data);$('loading').classList.add('hidden');
 const sound=soundEngine(),stepsAudio=footstepGate(),ambience=createAmbience(),sky=skyAt(save.world?.clock||0);function audio(){sound.start()}
@@ -131,7 +135,7 @@ function fittingRoom(){
  for(const t of [.42,-.42,.95,-.95,1.5,-1.5,2.2,-2.2]){const x=Math.sin(yaw+t),z=-Math.cos(yaw+t),d=Math.min(3.7,Math.max(1.5,worldHit(at,[x,.04,z],state.data.solids,3.9,.1)-.1));if(d>far+.05){far=d;fx=x;fz=z}if(far>=3.3)break}
  return {fitting:true,actor:null,eye:[p.x+fx*far,p.y+1.12,p.z+fz*far],dir:[-fx,-.045,-fz],fov:36};
 }
-function updateBaseWorld(){store();state.data=mapData(save.levels);fort.ready(state.data.barriers,save);syncTowns(true);renderer.rebuild(state.data);refreshBase();refreshInventory();sfx('loot')}
+function updateBaseWorld(){store();state.data=groundwork();fort.ready(state.data.barriers,save);syncTowns(true);renderer.rebuild(state.data);refreshBase();refreshInventory();sfx('loot')}
 function el(tag,className,value){let e=document.createElement(tag);if(className)e.className=className;if(value!==undefined)e.textContent=value;return e}
 function materials(loot){return Object.entries(loot||{}).filter(([,n])=>n>0).map(([k,n])=>n+' '+({metal:'metal',circuits:'circuitos',supplies:'suministros'}[k])).join(' · ')||'Sin materiales'}
 const foundWith={foreman:'el Capataz, en La Estancia',duet:'el Casero, en el Barrio Este',dockhand:'el Estibador, en el Puerto Seco',bellringer:'el jefe del Pueblo',deed:'el jefe de la Colonia del Agua',heiress:'la Administradora, en el Casco',ferryman:'el Lanchero, en el Destacamento',logger:'el Obrajero, en El Obraje',sower:'el Patrón, en La Arrocera',caulker:'la Calafate, en el Astillero Viejo',umbral:'el Guardián'};
@@ -544,10 +548,62 @@ function refreshCook(){
  if(state.cookAt){const b=el('button','secondary','APAGAR EL FUEGO');b.onclick=()=>{ember.quench(save.world,state.cookAt.id);campOf(state.cookAt).burning=false;store();sfx('ui');$('resume').click()};box.append(b)}
 }
 function cookMenu(at=null){state.cookAt=at;menu('',true);$('panelTitle').textContent='FOGÓN';$('baseTabs').hidden=true;$('raidReport').hidden=true;showPane('cookPane');refreshCook()}
-function throwGrenade(){
- const p=state.p;if(state.mode!=='raid'||state.grenades<=0||p.throwTime>0||p.dash||p.guard||p.reload)return;
- state.grenades--;p.throwTime=.38;p.combatLock=.5;state.grenadesOut.push(nade.throwFrom(p));sfx('dash');
+// Held, the button shows where it lands; let go, it flies. The same button
+// serves the grenade and the charge: whichever is in the hand.
+const stockOf=k=>k==='c4'?state.c4||0:state.grenades,lethal=()=>state.lethal==='c4'?'c4':'nade',laid=()=>(state.charges||[]).filter(c=>c.stuck);
+function pickLethal(k,tell=true){if(k==='c4'&&!stockOf('c4')&&!state.charges?.length||k==='nade'&&!state.grenades){if(tell)note(k==='c4'?'NO TE QUEDAN CARGAS':'NO TE QUEDAN GRANADAS',1.4);return false}state.lethal=k;sound.work('grab',settings.volume*.6,state.p,state.p,{rate:1.1});return true}
+function startToss(){
+ const p=state.p;if(state.mode!=='raid'||state.toss||p.throwTime>0||p.dash||p.guard||p.holding||p.drag||p.seat||p.health<=0)return;
+ if(!stockOf(lethal())&&!(lethal()==='c4'&&laid().length)&&stockOf(toss.other(lethal())))state.lethal=toss.other(lethal());
+ if(!stockOf(lethal())&&!(lethal()==='c4'&&laid().length)){note('NO TE QUEDAN GRANADAS NI CARGAS',1.4);return}
+ p.reload=0;endAim(p,true);state.toss={kind:lethal(),t:0,path:null,shown:false};
 }
+const tossHeld=()=>keys.has('KeyG')||padDown('grenade')||$('grenade').classList.contains('held');
+const truckWalls=()=>(state.trucks||[]).filter(t=>!t.halted).flatMap(t=>convoy.truckBoxes({...t,y:0}).map(b=>Object.assign(b,{truck:t})));
+// While it is in the hand the other buttons change it or put it away.
+function tossKeys(){
+ const t=state.toss;if(!t)return;let swap=false;for(const k of ['swap','other','lethal','gun1','gun2','gun3','blade'])if(queue.delete(k))swap=true;
+ if(swap&&pickLethal(toss.other(t.kind))){t.kind=state.lethal;t.path=null;t.t=Math.max(t.t,toss.TAP+.01)}
+ if(queue.delete('crouch')){state.toss=null;note('GUARDASTE LA '+(t.kind==='c4'?'CARGA':'GRANADA'),1)}
+ for(const k of ['fire','slash','aim','guard','reload'])queue.delete(k);
+}
+function updateToss(dt){
+ const p=state.p,t=state.toss;p.windup=Math.max(0,Math.min(1,(p.windup||0)+(t&&t.t>.08?dt/.14:-dt/.10)));if(!t)return;
+ if(p.dash||p.health<=0||p.down||p.stun>.2||p.ladder||state.mode!=='raid'){state.toss=null;return}
+ p.fireBuffer=0;p.combatLock=Math.max(p.combatLock||0,.2);t.t+=dt;
+ const cam=state.camera||cameraPose(p,state.data.solids),solids=state.data.solids,walls=truckWalls();t.shown=t.t>.12&&stockOf(t.kind)>0;
+ if(t.shown&&((t.beat=(t.beat||0)+1)%2||!t.path)){t.path=toss.flight(toss.throwAt(p,toss.pointed(cam,solids),t.kind),solids,walls);const [x,y,z]=t.path.end;t.near=Math.hypot(x-p.x,y-p.y,z-p.z)<(t.kind==='c4'?toss.BOOM.reach:nade.BLAST)*.8&&t.kind==='nade'}
+ if(tossHeld())return;
+ state.toss=null;if(t.kind==='c4'&&t.t<toss.TAP&&laid().length){fireCharges();return}
+ if(!stockOf(t.kind)){if(t.kind==='c4')note('NO TE QUEDAN CARGAS · TOCÁ PARA DETONAR',1.6);return}
+ const g=toss.throwAt(p,toss.pointed(cam,solids),t.kind);p.throwTime=.38;p.combatLock=.5;sfx('dash');
+ if(t.kind==='c4'){state.c4--;(state.charges||=[]).push({...g,yaw:p.yaw,dull:Math.random()})}else{state.grenades--;state.grenadesOut.push(g)}
+}
+function showToss(){
+ const t=state.toss,b=$('tossHud'),n=laid().length,key=(a,k)=>padHUD?buttonName(settings.padBindings,a):k,touch=!padHUD&&!matchMedia('(pointer:fine)').matches,far=n&&lethal()==='c4'&&!laid().some(c=>Math.hypot(c.x-state.p.x,c.z-state.p.z)<toss.RADIO);
+ const text=state.mode!=='raid'||lens.through(state.p)?'':t?.shown?'SOLTÁ: '+(t.kind==='c4'?'PEGAR LA CARGA':'LANZAR')+(touch?'':' · '+key('swap','X')+': '+(t.kind==='c4'?'GRANADA':'CARGA C4')+' · '+key('crouch','Z')+': GUARDAR'):!t&&n?far?'CARGAS FUERA DE ALCANCE':lethal()==='c4'?(touch?'TOCÁ EL BOTÓN':'TOCÁ '+key('grenade','G'))+': DETONAR '+n+(n>1?' CARGAS':' CARGA'):'':'';
+ if(b.textContent!==text)b.textContent=text;b.hidden=!text;
+}
+// All of them, one behind the other, as far as the signal reaches.
+function fireCharges(){
+ const p=state.p,near=laid().filter(c=>!c.boom&&Math.hypot(c.x-p.x,c.z-p.z)<toss.RADIO);if(!near.length){note('LAS CARGAS QUEDARON FUERA DE ALCANCE',1.6);return}
+ sound.work('lock',settings.volume*.8,p,p);near.sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z)).forEach((c,i)=>{c.boom=.12+i*.16});
+}
+function blowTruck(c){
+ const t=state.trek;if(!t?.truck||t.truck.burst)return;const [x,z]=[c.x-t.truck.x,c.z-t.truck.z],s=Math.sin(t.truck.yaw),k=Math.cos(t.truck.yaw),side=Math.abs(x*k+z*s),along=Math.abs(x*s-z*k);if(side>2.6||along>4.6)return;
+ t.truck.burst=true;if(!t.boxes)park(t);t.held=true;for(const e of t.crew)if(e.health>0){e.trail=null;e.stroll=0;e.ai.home=[e.x,e.z];e.ai.memory=Math.max(e.ai.memory||0,4);e.ai.last=[c.x,c.z]}
+ state.blasts.push({x:t.truck.x,y:1.2,z:t.truck.z,age:0,life:2.2,max:2.2});note('EL CAMIÓN NO CAMINA MÁS',2.6);
+}
+function updateCharges(dt){
+ const list=state.charges;if(!list?.length)return;const walls=list.some(c=>!c.stuck)?truckWalls():[];
+ for(const c of list){
+  if(!c.stuck){if(toss.tickCharge(c,dt,state.data.solids,walls)){if(c.box)toss.mount(c,c.box.truck);c.box=null;c.grass=beds.some(([x,z,w,d])=>Math.abs(c.x-x)<=w&&Math.abs(c.z-z)<=d);sound.work('grab',settings.volume*.8,c,state.p,{rate:.85})}}
+  else{c.age+=dt;toss.carry(c);if(c.boom>0&&(c.boom-=dt)<=0)c.gone=true}
+ }
+ const gone=list.filter(c=>c.gone);state.charges=list.filter(c=>!c.gone);for(const c of gone){explode({x:c.x+c.normal[0]*.1,y:c.y+c.normal[1]*.1,z:c.z+c.normal[2]*.1,...toss.BOOM});blowTruck(c);for(const o of state.charges)if(o.stuck&&!o.boom&&Math.hypot(o.x-c.x,o.y-c.y,o.z-c.z)<3)o.boom=.08}
+}
+// Those already fighting may notice one lying in the open.
+const dangers=()=>state.charges?.length?[...state.grenadesOut,...state.charges.filter(c=>toss.inSight(c,1-sky.day,c.grass)).map(c=>(c.fuse=9,c))]:state.grenadesOut;
 // The warning gives the player the whole fuse to move away.
 function enemyGrenade(e,[x,,z]){
  const g=nade.lobAt(e,x,z,state.data.solids);if(!g)return false;
@@ -568,6 +624,7 @@ function explode(g){
  hearAt(state.foes,g.x,g.z,34);if(!g.foe&&state.pressure)heat.addHeat(state.pressure,'blast');sound.boom(settings.volume,g,p)||sound.play('shot',Math.min(1,settings.volume*1.5),g,p,{rate:.42});
 }
 function updateGrenades(dt){
+ updateCharges(dt);
  state.p.throwTime=Math.max(0,(state.p.throwTime||0)-dt);
  for(const g of state.grenadesOut)if(nade.tickGrenade(g,dt,state.data.solids))sound.play('hit',settings.volume*.35,g,state.p,{rate:1.7});
  for(const g of state.grenadesOut.filter(g=>g.fuse<=0))explode(g);
@@ -672,7 +729,7 @@ function armUp(){
 }
 function saveSortie(){
  if(state.mode!=='raid'||!state.run||state.run.closed||state.p.health<=0)return;
- land.snapshot(save.world,state.p,state.run,{meds:state.meds,grenades:state.grenades,heat:state.pressure,boat:state.p.boat?.id||''});store();
+ land.snapshot(save.world,state.p,state.run,{meds:state.meds,grenades:state.grenades,c4:(state.c4||0)+(state.charges?.length||0),heat:state.pressure,boat:state.p.boat?.id||''});store();
 }
 addEventListener('pagehide',saveSortie);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSortie()});
 const clockText=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -690,7 +747,7 @@ function wave(s,post){
  if(spots.length<3)spots=quest.freeSpots(state.data.solids,post.x,post.z,6,[14,17,20]).filter(dry);
  const crew=missionWorld.squad(spots.slice(0,last?5:4),['elite','patrol','scout','patrol','elite'],'Oficial',level);
  crew.forEach((e,i)=>{if(last&&!i){const c=chiefs.find(c=>c.id===s.id);if(c){crown(e,c);peril.harden(e,peril.dangerAt(post.x,post.z),level);camp.reinforce(e,save.campaign.cycle+land.strength(save.world,s.id))}}e.siege=s.id;e.march=true;e.ai.home=[post.x,post.z];e.ai.rest=0;e.ai.memory=8;e.ai.last=[post.x,post.z]});
- s.rest=18;s.told=false;warn(last?'ÚLTIMA OLEADA · VIENE EL JEFE':'OLEADA '+s.wave+' DE '+s.waves,3);cue();return crew.length;
+ s.rest=bul.REST;s.told=s.got=false;s.quiet=0;bul.dismiss(state.friends);warn(last?'ÚLTIMA OLEADA · VIENE EL JEFE':'OLEADA '+s.wave+' DE '+s.waves,3);cue();return crew.length;
 }
 // ---- The roads: trucks between their places and columns that walk to ours ----
 const mapName=id=>id?radio.nice(land.placeOf(id).name):'';
@@ -701,7 +758,7 @@ function overRadio(kind,a,b,urgent=false){
 }
 function park(t){t.boxes=convoy.truckBoxes({...t.truck,y:0});for(const b of t.boxes)placeSolid(state.data.solids,b);paths.retouch(state.data.solids,t.boxes);t.truck.halted=true}
 function unpark(t){if(!t?.boxes)return;for(const b of t.boxes)liftSolid(state.data.solids,b);paths.retouch(state.data.solids,t.boxes);t.boxes=null;t.truck.halted=false}
-function clearRoads(){boat.leave(state.p||{});getDown(state.p);dropLaunch();state.boats=null;unpark(state.trek);unpark(state.wreck);state.trek=state.wreck=null;state.trucks=[];state.marches=[]}
+function clearRoads(){clearWorks();boat.leave(state.p||{});getDown(state.p);dropLaunch();state.boats=null;unpark(state.trek);unpark(state.wreck);state.trek=state.wreck=null;state.trucks=[];state.marches=[]}
 // Give bodies to what is about to come into view, never in plain sight.
 function embody(m){
  const p=state.p,solids=state.data.solids,truck=m.kind==='convoy',n=truck?5:4,spots=[];
@@ -734,7 +791,7 @@ function moveTrek(t,dt){
  if(truck&&!t.truck.halted&&p.health>0&&Math.hypot(t.x-p.x,t.z-p.z)<4.6&&p.y<2.2)for(const e of live){e.ai.memory=Math.max(e.ai.memory,3);e.ai.last=[p.x,p.z]}
  const hot=live.some(e=>e.ai.seen||e.ai.memory>0||e.stun>0||e.down);
  if(hot){t.quiet=0;if(!t.held){t.held=true;for(const e of live){e.trail=null;e.stroll=0;e.ai.home=[e.x,e.z]}if(truck)park(t)}}
- else if(t.held&&(t.quiet+=dt)>7){t.held=false;unpark(t)}
+ else if(t.held&&!t.truck?.burst&&(t.quiet+=dt)>7){t.held=false;unpark(t)}
  if(!truck)w.attack.until=Math.max(w.attack.until,w.clock+(t.way.len-t.s)/convoy.PACE+4);
  if(truck)w.road.convoy.s=t.s;
  if(t.held)return;
@@ -767,23 +824,64 @@ function updateRoads(dt){
  const c=state.marches.find(m=>m.kind==='column');if(c&&c.way.len-c.s<95&&!state.closeSaid){state.closeSaid=true;overRadio('close','',w.attack.id,true)}if(!w.attack)state.closeSaid=false;
 }
 // Between one lot and the next there is time to reload and look around.
-function breather(s){if(s.wave>0&&!s.told&&s.rest>8){s.told=true;note('UN RESPIRO · RECARGÁ, VIENEN MÁS',3.5)}}
+function breather(s){if(s.wave>0&&!s.told&&s.rest>8){s.told=true;note('UN RESPIRO · HAY QUE PREPARARSE PARA LA OTRA TANDA',3.5);for(const c of state.friends)if(c.hurt>6&&(c.villager===s.id||c.settler))c.hurt=6}}
+// ---- Getting ready: barricades, wires and the box, before and between waves
+function prepare(id,place,o={}){
+ if(state.works?.id===id)return;clearWorks();const keep=[...state.caches.map(c=>[c.x,c.z]),...state.friends.filter(c=>c.stand!==undefined||c.settler).map(c=>[c.x,c.z]),...tale.folk.map(f=>folkPoint(f.id)).filter(Boolean).map(q=>[q.x,q.z])];
+ for(const q of town.built(state.data,id))for(const k of [-1.6,0,1.6])keep.push(town.toWorld(q,k,0));
+ const list=bul.plan(state.data.solids,place,{dry:dryAt,keep,...o});for(const w of list)if(w.kind==='cajon')bul.raiseBox(state.data.solids,w);if(o.wires)list.push(...o.wires);state.works={id,x:place.x,z:place.z,list};
+}
+function clearWorks(){bul.clear(state.data?.solids,state.works?.list);state.works=null;state.prep=false;state.labor=null;bul.dismiss(state.friends)}
+const restOf=()=>state.siege||state.holdout;
+function workNear(p){
+ const q=state.works;if(!q||p.horse||p.boat||p.seat||p.holding||p.drag||!p.grounded||restOf()?.left)return null;
+ if(state.labor)return {type:'work',stop:true,name:bul.kinds[state.labor.w.kind].act+' · '+Math.round(100*state.labor.w.k)+' %'};
+ const w=bul.nearWork(q.list,p),s=restOf();if(!w||!state.prep)return null;if(w.kind!=='cajon')return {type:'work',work:w,name:bul.kinds[w.kind].act};
+ if(!q.got)return {type:'work',work:w,name:bul.kinds.cajon.act};return (s?s.rest:state.readyT)>bul.READY+2?{type:'work',ready:true,name:'DAR LA VOZ: ESTAMOS LISTOS'}:null;
+}
+function readyAction(c){
+ const p=state.p,q=state.works;if(c.stop){state.labor=null;p.tend=null;return}if(!q)return;
+ if(c.ready){if(restOf())restOf().rest=bul.READY;else state.readyT=0;for(const e of state.friends)if(e.villager===q.id||e.settler)e.crouched=true;warn('TODOS A SUS PUESTOS',2);cue();return}
+ if(c.work.kind==='cajon'){q.got=true;p.reserve=Math.min(Math.max(p.reserve,arms.carryOf(p)),p.reserve+p.mag*3);state.meds=Math.max(2,state.meds);state.grenades=Math.max(2,state.grenades);state.c4=Math.max(1,state.c4||0);sfx('loot');note('BALAS, VENDAS Y GRANADAS',1.8);return}
+ releaseMouseAim();endAim(p,true);cancelGuard(p);p.reload=0;state.labor={w:c.work,hp:p.health,beat:0};
+}
+const builders=()=>[state.p,...state.friends,...state.foes];
+function workDone(w){const [n,t]=bul.count(state.works?.list,w.kind);sound.play('hit',settings.volume*.5,w,state.p,{rate:.8});note((w.kind==='muro'?'BARRICADA LISTA':'ALAMBRE TENDIDO')+' · '+n+' DE '+t,1.6)}
+function updateWorks(dt){
+ const p=state.p,q=state.works;if(!q)return;const l=state.labor;
+ if(l){const w=l.w;if(!state.prep||p.health<l.hp||p.attack||p.aiming||(p.speed||0)>1.2||p.dash>0||!p.grounded||Math.hypot(p.x-w.x,p.z-w.z)>bul.REACH+2.2||w.built&&!w.sprung&&w.k>=1){state.labor=null;p.tend=null}
+  else{const t=w.k*bul.kinds[w.kind].time;p.crouched=true;p.yaw+=clamp(angleTo(p.yaw,Math.atan2(w.x-p.x,p.z-w.z)),-dt*5,dt*5);const d=Math.max(.01,Math.hypot(w.x-p.x,w.z-p.z)),r=Math.min(.55,d);p.tend={k:Math.min(1,t/.3),at:[p.x+(w.x-p.x)/d*r,p.y+.62+.13*Math.sin(t*8),p.z+(w.z-p.z)/d*r]};
+   if((l.beat-=dt)<=0){l.beat=w.kind==='muro'?.52:.7;w.kind==='muro'?sound.play('hit',settings.volume*.3,w,p,{rate:1.5}):sound.work('cases',settings.volume*.5,w,p,{rate:.8})}
+   if(bul.build(state.data.solids,w,dt,1,builders())){state.labor=null;p.tend=null;workDone(w)}}}
+ for(const [w,e] of bul.trip(q.list,state.foes,sky.day)){rattle(w);if(e.health>0&&!state.wireSaid){state.wireSaid=true;note('SUENAN LAS LATAS · UNO CAYÓ EN EL ALAMBRE',2.6)}}
+ if(!restOf()&&!state.prep&&Math.hypot(p.x-q.x,p.z-q.z)>48)clearWorks();
+}
+// Nobody waits for ever on one who got lost.
+function chaseLast(s,post,arrive){
+ const crew=state.foes.filter(e=>e.siege===s.id&&e.health>0);if(bul.chase(s,crew,state.p,post,state.data.solids,1/60,arrive)!=='leave')return;
+ for(const e of crew){e.siege='';e.march=false;if(e.ai){e.ai.memory=0;e.ai.seen=false;e.ai.home=[e.x,e.z]}}state.foes=state.foes.filter(e=>!crew.includes(e)||Math.hypot(e.x-state.p.x,e.z-state.p.z)<16);s.left=0;s.quiet=0;note(crew.length>1?'LOS ÚLTIMOS SE ESCAPARON POR EL MONTE':'EL ÚLTIMO SE ESCAPÓ POR EL MONTE',3);
+}
+const prepText=s=>{const q=state.works,[a,b]=bul.count(q?.list,'muro'),[c,d]=bul.count(q?.list,'alambre');return 'PREPARATE'+(s?' · '+(s.wave<s.waves?'TANDA '+(s.wave+1)+' DE '+s.waves+' EN '+clockText(Math.max(0,Math.ceil(s.rest))):''):'')+(b?' · BARRICADAS '+a+'/'+b:'')+(d?' · ALAMBRES '+c+'/'+d:'')};
+const lastOne=s=>{const p=state.p,l=state.foes.filter(e=>e.siege===s.id&&e.health>0);if(!l.length||l.length>2)return '';const e=l.sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];return ' A '+Math.round(Math.hypot(e.x-p.x,e.z-p.z))+' m'};
 function updateSiege(dt){
  const w=save.world,p=state.p,a=w.attack,post=a&&land.placeOf(a.id),d=post?Math.hypot(p.x-post.x,p.z-post.z):Infinity;
  if(a&&!state.siege&&d<70){
   // Waiting at the place: they come on foot and can be seen arriving.
   const t=state.trek?.kind==='column'?state.trek:null,begin=wave=>{state.siege={id:a.id,wave,waves:a.great?3:2,rest:4,away:0}};
-  if(state.readyFor!==a.id){state.readyFor=a.id;warn(post.name+' · PREPARATE, YA VIENEN',3.5)}
+  prepare(a.id,post);if(state.readyFor!==a.id){state.readyFor=a.id;state.wireSaid=false;state.works.got=false;state.readyT=Math.min(bul.FIRST,Math.max(10,a.until-w.clock));warn(post.name+' · PREPARATE, YA VIENEN',3.5)}
   if(t){if(t.way.len-t.s<46){begin(1);for(const e of t.crew)if(e.health>0){e.trail=null;e.stroll=0;e.marching='';Object.assign(e,{siege:a.id,march:true});e.ai.home=[post.x,post.z];e.ai.rest=0;e.ai.memory=8;e.ai.last=[post.x,post.z]}state.trek=null;warn('OLEADA 1 DE '+state.siege.waves,3);cue()}}
-  else{if(a.until-w.clock>12)a.until-=dt*5;if(a.until-w.clock<=12)begin(0)}
+  else{state.readyT-=dt;a.until=w.clock+12+Math.max(0,state.readyT);if(state.readyT<=0)begin(0)}
  }else if(!a)state.readyFor='';
+ state.prep=!!a&&d<70&&!state.siege&&!(state.trek?.held&&state.trek.kind==='column')||!!state.siege&&!state.siege.left&&state.siege.wave<state.siege.waves;
  const s=state.siege;if(!s)return;if(!a||a.id!==s.id){state.siege=null;return}
  s.away=d>115?s.away+dt:0;if(s.away>15){state.siege=null;for(const e of state.foes)if(e.siege===s.id)e.siege='';return}
  s.left=state.foes.filter(e=>e.siege===s.id&&e.health>0).length;
- if(s.left){const own=state.friends.filter(c=>c.villager===s.id&&!c.folk),was=s.lone||0;
+ if(s.left)chaseLast(s,post,()=>hold.arrivalPoints(state.data.solids,[post.x,post.z],p,1)[0]);
+ if(s.left){state.prep=false;const own=state.friends.filter(c=>c.villager===s.id&&!c.folk),was=s.lone||0;
   if(own.length&&militia.overrun(s,{left:s.left,standing:own.filter(c=>c.armed).length,player:d},dt)){state.siege=null;for(const e of state.foes)if(e.siege===s.id)e.siege='';worldEvent(land.settleAttack(w,false));return}
   if(!was&&s.lone)warn(post.name+' · SE QUEDA SIN DEFENSA: VOLVÉ A LA BANDERA',4);return}
- if(s.wave<s.waves){breather(s);if((s.rest-=dt)<=0&&!wave(s,post))s.rest=3;return}
+ if(s.wave<s.waves){if(!s.told&&s.wave>0&&state.works)state.works.got=false;breather(s);if((s.rest-=dt)<=0&&!wave(s,post))s.rest=3;return}
+ state.prep=false;
  state.siege=null;worldEvent(land.settleAttack(w,true));save.xp+=120;for(const [k,n] of Object.entries({metal:5,circuits:3,supplies:5}))save.stock[k]+=n;saveSortie();
 }
 // ---- The camp itself, when they find it ----
@@ -814,7 +912,7 @@ function raidWave(s){
  const p=state.p,spots=raids.arrivals(state.data.solids,++s.wave,raids.crew(save,s.wave),p);if(spots.length<2){s.wave--;return 0}
  const crew=missionWorld.squad(spots,['elite','patrol','scout','patrol','elite','patrol'],'Oficial',raids.level(save)),home=[baseSys.CAMP.x+1,baseSys.CAMP.z-4];
  for(const e of crew){e.siege=raids.ID;e.march=true;e.ai.home=[...home];e.ai.rest=0;e.ai.memory=8;e.ai.last=[...home]}
- s.rest=20;s.told=false;warn(s.waves>1&&s.wave>1?'VIENEN MÁS · POR EL CAMINO DEL MUELLE':'YA ESTÁN EN EL SENDERO'+(save.levels.mangrullo>0?' · DESDE EL MANGRULLO LOS MARCÁS':''),3.5);cue();return crew.length;
+ s.rest=bul.REST;s.told=false;s.quiet=0;bul.dismiss(state.friends);warn(s.waves>1&&s.wave>1?'VIENEN MÁS · POR EL CAMINO DEL MUELLE':'YA ESTÁN EN EL SENDERO'+(save.levels.mangrullo>0?' · DESDE EL MANGRULLO LOS MARCÁS':''),3.5);cue();return crew.length;
 }
 function endCampRaid(won){if(won)foe.hear(save,'campo');pace.tell(state.pace);state.cans=null;for(const e of state.foes)e.job=null;for(const e of state.foes)if(e.siege===raids.ID)e.siege='';tellRaid(raids.settleRaid(save,won));state.folkAt=0;if(state.mode==='raid')saveSortie();else store()}
 function updateCampRaid(dt){
@@ -824,17 +922,23 @@ function updateCampRaid(dt){
   if(ev==='spotted'){save.camp.raid.until+=tipOff();const t=save.levels.mangrullo>0;radio.say(state.radio??=radio.freshRadio(),tale.folk[0].name,raids.voices[t?'spotted':'blind'],{urgent:true});warn('VAN AL CAMPAMENTO · VOLVÉ A DEFENDERLO',5);cue();state.folkAt=0;return}
   if(ev==='away'){endCampRaid(Math.random()<raids.odds(save));return}
   if(home){if(p.seat)bench.rise(p);startRaid(true,true)}
-  state.holdout={id:raids.ID,wave:0,waves:raids.waves(save),rest:0,away:0,left:0,calm:0};{const b=fort.gateOf(state.data.barriers);if(b?.level>0&&!b.closed&&baseSys.insideRefuge(p.x,p.z)&&save.camp.people>0&&fort.gateClear(b,[p,...state.friends,...state.foes])&&moveGate(b,true))note('LOS VECINOS CERRARON LA TRANQUERA',3)}return;
+  state.holdout={id:raids.ID,wave:0,waves:raids.waves(save),rest:bul.REST,away:0,left:0,calm:0};{prepare(raids.ID,{x:baseSys.CAMP.x,z:baseSys.CAMP.z-4},{walls:2,near:[4.5,6,7.5,9],far:[],wires:[bul.wire(0,[2.4,71],[0,-1]),bul.wire(0,[10,74.6],[1,0])]});state.wireSaid=false;state.works.got=false;state.prep=true;warn('SE LOS OYE EN EL SENDERO · PREPARATE',3.5)}return;
  }
  if(s.calm){s.calm=Math.max(0,s.calm-dt);if(!s.calm||d>40||!state.caches.some(c=>c.dropped&&baseSys.insideRefuge(c.x,c.z,-6))&&s.calm<raids.CALM-6){if(baseSys.insideRefuge(p.x,p.z,.6)){s.calm=.2;s.done=!p.deed&&!p.attack}else{gatherLeft();state.holdout=null;fort.mend(state.data.barriers,state.data.solids);for(const c of state.friends)if(c.settler)militia.arm(c,'')}}return}
+ state.prep=!s.left&&s.wave<s.waves;
  if(state.cans&&state.cans.until<state.time){state.cans=null;state.folkAt=0}
  raids.hold(save);s.left=state.foes.filter(e=>e.siege===raids.ID&&e.health>0).length;
  s.away=d>115?s.away+dt:0;if(s.away>15){const won=Math.random()<raids.odds(save);state.foes=state.foes.filter(e=>e.siege!==raids.ID);state.holdout=null;endCampRaid(won);return}
  {const p0=state.foes.filter(e=>e.siege===raids.ID);if((s.jobAt=(s.jobAt||0)-dt)<=0){s.jobAt=.5;fort.assign(p0,state.data.barriers,s.wave)}const shut=fort.sealed(state.data.barriers);p0.forEach((e,i)=>{if(!e.job)raids.press(e,i,dt,shut&&!baseSys.insideRefuge(e.x,e.z))})}
- if(s.left){const was=s.lone||0,out=state.friends.filter(c=>c.settler&&c.armed).length;
+ if(s.left)chaseLast(s,raids.place,()=>raids.arrivals(state.data.solids,s.wave,1,p)[0]);
+ if(s.left){state.prep=false;const was=s.lone||0,out=state.friends.filter(c=>c.settler&&c.armed).length;
   if(militia.overrun(s,{left:s.left,standing:out,player:d},dt)){state.holdout=null;endCampRaid(false);return}
   if(!was&&s.lone)warn('EL CAMPAMENTO QUEDA SIN DEFENSA · VOLVÉ',4);return}
- if(s.wave<s.waves){breather(s);if((s.rest-=dt)<=0&&!raidWave(s))s.rest=2;return}
+ if(s.wave<s.waves){if(!s.told&&s.wave>0&&state.works)state.works.got=false;breather(s);if(s.wave>0&&save.camp.people>0&&fort.patch(state.data.barriers,dt,state.data.solids))note('LOS VECINOS LEVANTARON LO QUE TIRARON',2.4);
+  // They shut the gate at the last moment, with everybody inside.
+  if(s.rest<3&&s.shut!==s.wave){const b=fort.gateOf(state.data.barriers);s.shut=s.wave;if(b?.level>0&&!b.closed&&!b.broken&&baseSys.insideRefuge(p.x,p.z)&&save.camp.people>0&&fort.gateClear(b,[p,...state.friends,...state.foes])&&moveGate(b,true))note('LOS VECINOS CERRARON LA TRANQUERA',3)}
+  if((s.rest-=dt)<=0&&!raidWave(s))s.rest=2;return}
+ state.prep=false;
  endCampRaid(true);s.calm=raids.CALM;
 }
 // ---- Neighbours with a trade ----
@@ -892,7 +996,7 @@ function errandLine(id,line){
 }
 function updateFolk(dt,danger){
  if((state.folkAt=(state.folkAt||0)-dt)<=0){state.folkAt=1;refreshRumor();gatherAskers();gatherSaved();gatherFolk()}
- for(const c of state.friends)if(c.settler){if(state.mode==='base'&&c.hurt>0){militia.tickFighter(c,[],state.data.solids,dt,folkStrike);continue}if(state.mode==='base'&&c.armed)militia.arm(c,'');if(c.armed||c.hurt>0)continue;const spot=village.post(c.settler-1,save.levels);if(!danger&&walkBack(c,spot,state.data.solids,dt))continue;c.stand=spot.yaw;tickFolk(c,state.p,state.data.solids,dt,danger);if(c.near>.6&&c.near<1&&!(c.said>state.time)&&!state.p.seat){c.said=state.time+75;speak(c,village.words[state.campLine=((state.campLine??-1)+1)%village.words.length])}}
+ for(const c of state.friends)if(c.settler){if(state.mode==='base'&&c.hurt>0){militia.tickFighter(c,[],state.data.solids,dt,folkStrike);continue}if(state.mode==='base'&&c.armed)militia.arm(c,'');if(c.armed||c.hurt>0)continue;if(state.prep&&state.works?.id===raids.ID){const mates=state.friends.filter(m=>m.settler&&!m.armed&&!(m.hurt>0)),was=c.duty,r=bul.help(c,state.works.list,mates,state.data.solids,dt,builders());if(r){if(r==='done')workDone(c.duty||was);continue}}const spot=village.post(c.settler-1,save.levels);if(!danger&&walkBack(c,spot,state.data.solids,dt))continue;c.stand=spot.yaw;tickFolk(c,state.p,state.data.solids,dt,danger);if(c.near>.6&&c.near<1&&!(c.said>state.time)&&!state.p.seat){c.said=state.time+75;speak(c,village.words[state.campLine=((state.campLine??-1)+1)%village.words.length])}}
  for(const c of state.friends)if(c.asker||(c.saved||c.keeper&&!c.packing)&&!(c.hurt>0))tickFolk(c,state.p,state.data.solids,dt,danger);
  for(const c of state.friends)if(c.folk){
   if(c.guest){const host=state.p;if(!host.seat||host.seat.up||danger)c.guest.done=true;tickGuest(c,host,state.data.solids,dt)}
@@ -1543,7 +1647,7 @@ function folkMenu(id){
 function serveFolk(id){
  const p=state.p,b=tale.bond(save,id),got=tale.serve(save,id,p);if(!got)return;const s=tale.folkOf(id).service;
  if(s==='heal'){p.health=p.maxHP;state.meds=Math.max(state.meds,3+b)}
- if(s==='ammo'){arms.stow(p,30+20*b);state.grenades=nade.CARRY}
+ if(s==='ammo'){arms.stow(p,30+20*b);state.grenades=nade.CARRY;state.c4=toss.CHARGES}
  if(s==='pass'){state.pressure=heat.freshPressure();state.pace=pace.freshPace()}
  if(s==='meal'&&state.mode==='raid')p.maxHP=Math.max(p.maxHP,100+baseSys.baseBonus(save).hp+tale.mealBonus(save)),p.health=p.maxHP;
  state.folkSaid={marks:'Mirá el mapa: '+got+'. Los marqué en violeta.',heal:'Listo. Tratá de no volver tan pronto.',ammo:'Cargado. Contá los tiros, no los errores.',wall:got+' quedó con barricadas nuevas.',pass:'Con esto pasás. No levantes la vista y no corras.',train:'Otra vez. Bien. Mañana seguimos.',meal:'Comé tranquilo, que está caliente.',meeting:'Hablamos todos. La próxima los va a encontrar juntos.',lookout:'Desde arriba la veo. Mirá el mapa: te la marco mientras ande.',mill:'Ahí tenés. Las bolsas van para el campamento.',hull:'Le agregué cuadernas. Ahora carga más y sigue sin hacer ruido.'}[s]||'';sfx('loot');saveSortie();
@@ -1604,18 +1708,27 @@ function repopulate(){
   else if(!mine&&d<85)state.friends.push(...makeNeighbors({...v,level:w.places[v.id].level},Math.min(7,3+w.places[v.id].level),state.data.solids,actor));
  }
 }
+// Two neighbours talking near the player are overheard, from time to time.
+function updateTalk(){
+ if((state.townTalk||0)>state.time||state.bark?.life>0||(state.alert||0)>=1)return;const c=state.friends.find(c=>c.daily?.on&&c.daily.to?.act==='chat'&&c.daily.at>1&&Math.hypot(c.x-state.p.x,c.z-state.p.z)<9);if(!c)return;
+ state.townTalk=state.time+45;speak(c,daily.words[state.townLine=((state.townLine??-1)+1)%daily.words.length]);
+}
 function updateWorld(dt){
  if(!state.run)return;const w=save.world;
  updateRoads(dt);updateSiege(dt);worldEvent(land.tickWorld(w,dt,{fighting:!!state.siege||state.trek?.kind==='column'&&state.trek.held,room:pace.room(state.pace)&&!save.camp.raid.until,warning:240+baseSys.baseBonus(save).seconds}));updateRaise(dt);
- updateCampRaid(dt);const tense=state.alert>1||!!state.siege?.left||!!state.holdout?.left;village.grow(save,dt);updateFolk(dt,tense);updateScene(dt);updateRival(dt);updateMarsh(dt);tickPrisoner(dt);updateHeist(dt);if(!running)return;for(const c of state.friends)if(c.villager&&!c.folk&&!c.settler&&!c.asker&&!c.saved&&!c.pub&&!c.keeper&&!c.met&&!c.prisoner&&!c.preso&&!c.crew&&!c.leaving&&!c.guest)tickNeighbor(c,state.data.solids,dt,tense);updateTown(dt,tense);
+ updateCampRaid(dt);const tense=state.alert>1||!!state.siege?.left||!!state.holdout?.left;village.grow(save,dt);updateFolk(dt,tense);updateScene(dt);updateRival(dt);updateMarsh(dt);tickPrisoner(dt);updateHeist(dt);if(!running)return;const p=state.p;for(const c of state.friends)if(c.daily&&(c.armed||c.hurt>0||c.crew||c.leaving||c.guest||c.met||c.preso||state.prep&&state.works?.id===c.villager))daily.drop(c);for(const c of state.friends)if(c.villager&&!c.folk&&!c.settler&&!c.asker&&!c.saved&&!c.pub&&!c.keeper&&!c.met&&!c.prisoner&&!c.preso&&!c.crew&&!c.leaving&&!c.guest){
+  if(state.prep&&!tense&&state.works?.id===c.villager){const mates=state.friends.filter(m=>m.villager===c.villager&&!m.armed&&!(m.hurt>0)&&!m.guest),was=c.duty,r=bul.help(c,state.works.list,mates,state.data.solids,dt,builders());if(r){if(r==='done')workDone(c.duty||was);continue}}
+  if(daily.tick(c,land.placeOf(c.villager),state.data,state.friends.filter(m=>m.villager===c.villager),dt,{danger:tense,hour:hourAt(w.clock),rain:sky.rain,p}))continue;tickNeighbor(c,state.data.solids,dt,tense)}updateTalk();updateWorks(dt);updateTown(dt,tense||state.prep);
  if(state.radio&&radio.tickRadio(state.radio,dt,state.alert>1))sound.radio?.(settings.volume);{const far=t=>t?Math.hypot(t.x-state.p.x,t.z-state.p.z):Infinity,t=far((state.trucks||[]).find(t=>!t.halted)),l=state.launch&&!state.launch.adrift?far(state.launch):Infinity;t<48||t<l?sound.motor?.(settings.volume,t):sound.motor?.(settings.volume,l,true)}
  updateTrail(dt);if((state.worldAt=(state.worldAt||0)-dt)<=0){state.worldAt=1;syncTowns();repopulate();kitUp();warnDanger();introduce()}
  if((state.saveAt=(state.saveAt||0)-dt)<=0){state.saveAt=6;saveSortie()}
 }
 function placeLabel(){
  const w=save.world,p=state.p,a=w.attack,h=state.here,s=state.siege;
-{const c=state.holdout;if(c)return c.calm?'RECHAZADOS · REVISÁ LO QUE DEJARON · '+Math.ceil(c.calm):'DEFENDÉ EL CAMPAMENTO'+(c.wave&&c.waves>1?' · '+c.wave+'/'+c.waves:'')+(c.left?' · QUEDAN '+c.left:'')+(g=>g?.used&&g.closed?' · TRANQUERA '+Math.ceil(100*g.hp/g.max)+' %':'')(fort.gateOf(state.data.barriers));if(save.camp.raid.until)return 'VAN AL CAMPAMENTO · '+clockText(raids.left(save))+' · '+Math.round(Math.hypot(baseSys.CAMP.x-p.x,baseSys.CAMP.z-p.z))+' m'}
- if(s)return 'DEFENDÉ '+land.placeOf(s.id).name+' · OLEADA '+Math.max(1,s.wave)+'/'+s.waves+(s.left?' · QUEDAN '+s.left:'');
+{const c=state.holdout;if(c)return c.calm?'RECHAZADOS · REVISÁ LO QUE DEJARON · '+Math.ceil(c.calm):state.prep?prepText(c):'DEFENDÉ EL CAMPAMENTO'+(c.wave&&c.waves>1?' · '+c.wave+'/'+c.waves:'')+(c.left?' · QUEDAN '+c.left+lastOne(c):'')+(g=>g?.used&&g.closed?' · TRANQUERA '+Math.ceil(100*g.hp/g.max)+' %':'')(fort.gateOf(state.data.barriers));if(save.camp.raid.until)return 'VAN AL CAMPAMENTO · '+clockText(raids.left(save))+' · '+Math.round(Math.hypot(baseSys.CAMP.x-p.x,baseSys.CAMP.z-p.z))+' m'}
+ if(s&&state.prep)return prepText(s);
+ if(s)return 'DEFENDÉ '+land.placeOf(s.id).name+' · OLEADA '+Math.max(1,s.wave)+'/'+s.waves+(s.left?' · QUEDAN '+s.left+lastOne(s):'');
+ if(a&&state.prep&&state.trek?.kind!=='column')return prepText()+' · LLEGAN EN '+clockText(Math.max(0,a.until-w.clock));
  if(a){const v=land.placeOf(a.id);return 'VAN A '+v.name+' · '+clockText(a.until-w.clock)+' · '+Math.round(Math.hypot(v.x-p.x,v.z-p.z))+' m'}
  if(!h)return '';if(w.places[h.id].free)return h.name+' LIBRE · NIVEL '+w.places[h.id].level;
  const q=state.siegeInfo,r=state.raise;if(!q)return '';if(!q.ready)return h.name+' · '+[q.chief?'FALTA EL JEFE':'',q.left?'QUEDAN '+q.left:''].filter(Boolean).join(' · ');
@@ -1624,9 +1737,9 @@ function placeLabel(){
 const postOpen=()=>state.alert<2&&!state.siege&&!state.holdout?.left;
 // Banking closes the outing and opens the next one on the spot.
 function bankHere(){
- if(!postOpen())return;const p=state.p,bonus=baseSys.baseBonus(save),perks=rpg.perks(save);closeRun(true);
- state.run=inv.begin(save);state.run.before=plans.before(save.world);outfitRun();armUp();state.trail=road.freshTrail();state.bag=empty();state.pressure=heat.freshPressure();state.pace=pace.freshPace();state.coach=coach.freshCoach();state.opGoals=camp.pending(save,state.run);
- p.health=p.maxHP;p.armor=Math.max(p.armor,bonus.armor+perks.armor+state.run.armor);p.moreAmmo=bonus.ammo+p.kit.reserve;p.reserve=arms.carryOf(p);state.run.spare=undefined;state.meds=Math.max(2,state.meds);state.grenades=Math.max(2,state.grenades);
+ if(!postOpen())return;const p=state.p,bonus=baseSys.baseBonus(save),perks=rpg.perks(save),hand=state.run?.hand;closeRun(true);
+ state.run=inv.begin(save);if(hand)state.run.hand=hand;state.run.before=plans.before(save.world);outfitRun();armUp();state.trail=road.freshTrail();state.bag=empty();state.pressure=heat.freshPressure();state.pace=pace.freshPace();state.coach=coach.freshCoach();state.opGoals=camp.pending(save,state.run);
+ p.health=p.maxHP;p.armor=Math.max(p.armor,bonus.armor+perks.armor+state.run.armor);p.moreAmmo=bonus.ammo+p.kit.reserve;p.reserve=arms.carryOf(p);state.run.spare=undefined;state.meds=Math.max(2,state.meds);state.grenades=Math.max(2,state.grenades);state.c4=Math.max(2,state.c4||0);
  saveSortie();sfx('loot');
 }
 function travel(id){
@@ -1711,8 +1824,8 @@ function onGround(o){
  const {solids}=state.data;if(blocked(solids,o.x,o.z,o.y,.34)||o.y-floorAt(solids,o.x,o.z,o.y)>.6){const [x,z]=quest.freeSpots(solids,o.x,o.z,1,[.8,1.6,2.6,4,6,9])[0]||district.spawn;Object.assign(o,{x,z,y:0})}
  o.y=Math.min(o.y,floorAt(solids,o.x,o.z,o.y));
 }
-function startRaid(keepPosition=false,alarm=false){state.absent=[];state.hideAt=null;fort.ready(state.data.barriers,save);clearRoads();state.radio=radio.freshRadio();doors.resetDoors(state.data.doors,state.data.solids);state.fishing=null;state.rods??=rod.rods(state.data.solids);const back=save.world.sortie;save.world.watch=save.levels.mangrullo||0;state.scene=null;state.panel=null;state.captive=null;state.coming=0;resetHeist();job.fail(save);state.rivalAt=20;state.debtAt=30;save.wayside.next=Math.max(save.wayside.next,save.world.clock+60);state.siege=null;state.holdout=null;state.raise=null;state.here=null;state.worldAt=0;state.saveAt=1;context=null;hush();state.mode='raid';state.alert=0;state.combo=combo.freshCombo();state.p.styleBonus=0;if(!keepPosition)state.camera=null;state.fallen=[];state.friends=keepPosition?state.friends.filter(c=>c.folk||c.settler||c.crew):[];state.folkAt=0;state.report=null;state.run=back?.run||inv.begin(save);let run=state.run;inv.sortGuns(run.equipped);run.hand??=back?'rifle':state.hand||'rifle';run.before??=plans.before(save.world);outfitRun();let bonus=baseSys.baseBonus(save),perks=rpg.perks(save);if(!keepPosition)state.p=actor(...district.spawn);let p=state.p;p.maxHP=p.health=100+bonus.hp+tale.mealBonus(save);p.armor=bonus.armor+perks.armor+run.armor;p.maxEnergy=p.energy=100+bonus.energy+perks.energy;kitUp();p.energy=p.maxEnergy;p.mag=p.ammo=run.rifle.mag;p.rifleDamage=run.rifle.damage;p.rifleName=run.rifle.name;p.gun=run.rifle.gun||'carbine';p.fireGap=0;p.shotWait=0;p.rifleId=inv.gunOf(run.equipped,run.hand);p.gunSpread=run.rifle.spread;p.gunKick=run.rifle.kick;p.falloff=run.rifle.falloff;p.agile=!!run.rifle.agile;p.muzzleSide=undefined;refit();p.ammo=p.mag;p.reserve=arms.carryOf(p);p.look=save.look;state.grenades=2;state.grenadesOut=[];state.blasts=[];state.campSeen='';state.missions=quest.freshMissions();state.pressure=heat.freshPressure();state.pace=pace.freshPace();state.coach=coach.freshCoach();state.opGoals=camp.pending(save,run);state.camps=openCamps(land.epoch(save.world));for(const c of state.camps)c.cleared=save.world.camps[c.id]>save.world.clock;p.bladeName=run.blade.name;p.bladeId=run.equipped.blade;p.bladePlus=run.blade.plus;p.bladeDamage=run.blade.damage;p.moreAmmo=bonus.ammo+p.kit.reserve;state.trail=road.freshTrail();state.warned=new Map();state.streak=0;state.bag=empty();state.meds=2;state.shots=[];state.impacts=[];state.stains=[];state.marks=[];state.foes=people.filter(v=>!land.absent(save.world,v.key,v.zone)).map(enlist);{const b=save.world.boats.find(b=>b.id==='refugio'),m=boat.berths[0];if(b&&!back&&!b.items.length&&Math.hypot(b.x-m.x,b.z-m.z)>6)Object.assign(b,{x:m.x,z:m.z,yaw:m.yaw,moored:true})}state.boats=boat.moor(state.data.solids,save.world.boats);state.reeds=boat.reedMap(state.data.decor);{const crews=campCrews(state.camps.filter(c=>!c.cleared));for(const e of crews)camp.reinforce(e,save.campaign.cycle+save.world.tide);state.foes.push(...crews)}state.chiefSeen=new Set();state.caches=boxes().filter(c=>!run.cargo.some(v=>v.id===c.id));{if(save.world.pack)onGround(save.world.pack);const k=packBox();if(k)state.caches.push(k)}for(const s of save.world.stash)onGround(s);stashBoxes();{armUp();if(back){Object.assign(p,{x:back.x,y:back.y,z:back.z,yaw:back.yaw||0,health:Math.min(p.maxHP,back.health),armor:back.armor||0,ammo:Math.min(p.mag,back.ammo||0),reserve:Math.min(arms.carryOf(p),back.reserve||0),weapon:back.weapon==='katana'?'katana':'rifle'});state.meds=back.meds||0;state.grenades=back.grenades||0;if(back.heat)Object.assign(state.pressure,back.heat);state.bag=inv.totals(run);const b=back.boat&&state.boats.find(v=>v.id===back.boat);if(b){getAboard(p,b,true)}else onGround(p);resetPose(p)}store()}if(!keepPosition)play();else if(!alarm)note('SALISTE AL MONTE · DÍA '+land.day(save.world));beginPlan(!back)}
-function base(result,keepPosition=false){closeScene();getDown(state.p);homeward();const bodies=keepPosition&&state.holdout?state.fallen:[];state.holdout=null;state.cans=null;fort.mend(state.data.barriers,state.data.solids);clearRoads();state.radio=null;state.fishing=null;context=null;hush();state.mode='base';state.missions=null;state.camps=[];state.grenadesOut=[];state.blasts=[];state.zones=[];state.combo=combo.freshCombo();if(!keepPosition)state.camera=null;state.hand=state.run?.hand||state.hand;state.run=null;if(!keepPosition)state.p=refugeSpawn();else{state.p.health=state.p.maxHP;cancelGuard(state.p);state.p.attack='';state.p.reload=0;}state.foes=[];state.fallen=bodies;state.friends=keepPosition?state.friends.filter(c=>c.folk||c.settler||c.crew):[];state.folkAt=0;state.caches=[];state.shots=[];state.impacts=[];state.stains=[];state.marks=[];state.bag=empty();if(keepPosition){note(result);refreshBase();refreshInventory()}else menu(result,true)}
+function startRaid(keepPosition=false,alarm=false){state.toss=null;state.charges=[];state.absent=[];state.hideAt=null;fort.ready(state.data.barriers,save);clearRoads();state.radio=radio.freshRadio();doors.resetDoors(state.data.doors,state.data.solids);state.fishing=null;state.rods??=rod.rods(state.data.solids);const back=save.world.sortie;save.world.watch=save.levels.mangrullo||0;state.scene=null;state.panel=null;state.captive=null;state.coming=0;resetHeist();job.fail(save);state.rivalAt=20;state.debtAt=30;save.wayside.next=Math.max(save.wayside.next,save.world.clock+60);state.siege=null;state.holdout=null;state.raise=null;state.here=null;state.worldAt=0;state.saveAt=1;context=null;hush();state.mode='raid';state.alert=0;state.combo=combo.freshCombo();state.p.styleBonus=0;if(!keepPosition)state.camera=null;state.fallen=[];state.friends=keepPosition?state.friends.filter(c=>c.folk||c.settler||c.crew):[];state.folkAt=0;state.report=null;state.run=back?.run||inv.begin(save);let run=state.run;inv.sortGuns(run.equipped);run.hand??=back?'rifle':state.hand||'rifle';run.before??=plans.before(save.world);outfitRun();let bonus=baseSys.baseBonus(save),perks=rpg.perks(save);if(!keepPosition)state.p=actor(...district.spawn);let p=state.p;p.maxHP=p.health=100+bonus.hp+tale.mealBonus(save);p.armor=bonus.armor+perks.armor+run.armor;p.maxEnergy=p.energy=100+bonus.energy+perks.energy;kitUp();p.energy=p.maxEnergy;p.mag=p.ammo=run.rifle.mag;p.rifleDamage=run.rifle.damage;p.rifleName=run.rifle.name;p.gun=run.rifle.gun||'carbine';p.fireGap=0;p.shotWait=0;p.rifleId=inv.gunOf(run.equipped,run.hand);p.gunSpread=run.rifle.spread;p.gunKick=run.rifle.kick;p.falloff=run.rifle.falloff;p.agile=!!run.rifle.agile;p.muzzleSide=undefined;refit();p.ammo=p.mag;p.reserve=arms.carryOf(p);p.look=save.look;state.grenades=2;state.grenadesOut=[];state.blasts=[];state.campSeen='';state.missions=quest.freshMissions();state.pressure=heat.freshPressure();state.pace=pace.freshPace();state.coach=coach.freshCoach();state.opGoals=camp.pending(save,run);state.camps=openCamps(land.epoch(save.world));for(const c of state.camps)c.cleared=save.world.camps[c.id]>save.world.clock;p.bladeName=run.blade.name;p.bladeId=run.equipped.blade;p.bladePlus=run.blade.plus;p.bladeDamage=run.blade.damage;p.moreAmmo=bonus.ammo+p.kit.reserve;state.trail=road.freshTrail();state.warned=new Map();state.streak=0;state.bag=empty();state.meds=2;state.shots=[];state.impacts=[];state.stains=[];state.marks=[];state.foes=people.filter(v=>!land.absent(save.world,v.key,v.zone)).map(enlist);{const b=save.world.boats.find(b=>b.id==='refugio'),m=boat.berths[0];if(b&&!back&&!b.items.length&&Math.hypot(b.x-m.x,b.z-m.z)>6)Object.assign(b,{x:m.x,z:m.z,yaw:m.yaw,moored:true})}state.boats=boat.moor(state.data.solids,save.world.boats);state.reeds=boat.reedMap(state.data.decor);{const crews=campCrews(state.camps.filter(c=>!c.cleared));for(const e of crews)camp.reinforce(e,save.campaign.cycle+save.world.tide);state.foes.push(...crews)}state.chiefSeen=new Set();state.caches=boxes().filter(c=>!run.cargo.some(v=>v.id===c.id));{if(save.world.pack)onGround(save.world.pack);const k=packBox();if(k)state.caches.push(k)}for(const s of save.world.stash)onGround(s);stashBoxes();{armUp();if(back){Object.assign(p,{x:back.x,y:back.y,z:back.z,yaw:back.yaw||0,health:Math.min(p.maxHP,back.health),armor:back.armor||0,ammo:Math.min(p.mag,back.ammo||0),reserve:Math.min(arms.carryOf(p),back.reserve||0),weapon:back.weapon==='katana'?'katana':'rifle'});state.meds=back.meds||0;state.grenades=back.grenades||0;state.c4=Math.min(toss.CHARGES,back.c4??2);if(back.heat)Object.assign(state.pressure,back.heat);state.bag=inv.totals(run);const b=back.boat&&state.boats.find(v=>v.id===back.boat);if(b){getAboard(p,b,true)}else onGround(p);resetPose(p)}store()}if(!keepPosition)play();else if(!alarm)note('SALISTE AL MONTE · DÍA '+land.day(save.world));beginPlan(!back)}
+function base(result,keepPosition=false){closeScene();getDown(state.p);homeward();const bodies=keepPosition&&state.holdout?state.fallen:[];state.holdout=null;state.cans=null;fort.mend(state.data.barriers,state.data.solids);clearRoads();state.radio=null;state.fishing=null;context=null;hush();state.mode='base';state.missions=null;state.camps=[];state.grenadesOut=[];state.toss=null;if(keepPosition)state.c4=Math.min(toss.CHARGES,(state.c4||0)+(state.charges?.length||0));state.charges=[];state.blasts=[];state.zones=[];state.combo=combo.freshCombo();if(!keepPosition)state.camera=null;state.hand=state.run?.hand||state.hand;state.run=null;if(!keepPosition)state.p=refugeSpawn();else{state.p.health=state.p.maxHP;cancelGuard(state.p);state.p.attack='';state.p.reload=0;}state.foes=[];state.fallen=bodies;state.friends=keepPosition?state.friends.filter(c=>c.folk||c.settler||c.crew):[];state.folkAt=0;state.caches=[];state.shots=[];state.impacts=[];state.stains=[];state.marks=[];state.bag=empty();if(keepPosition){note(result);refreshBase();refreshInventory()}else menu(result,true)}
 // Pays or loses what this outing carried. Whoever falls leaves his pack there.
 function closeRun(success){if(success)unloadBoats();const haul=road.tierOf(road.worth(state.run));for(const e of state.foes){if(e.hunter&&e.health>0&&!e.settled){e.settled=true;road.settleHunter(save.world,e.hunter,false)}e.tracking=e.trail=null}const pack=success?null:land.leavePack(save.world,state.p,state.run,inv.gear);if(pack)excel.letGo(save,pack.items,inv.gear);const newMods=success?mod.keepMods(save,state.run):[];const operation=camp.settleCampaign(save,state.run,success),risk=state.pressure,plan=state.run&&!state.run.closed?plans.settlePlan(save,success):null,was=state.run?.before;state.report=inv.settle(save,state.run,success);if(state.report){state.report.operation=operation;state.report.risk=risk?.max||0;state.report.riskXP=success&&risk&&inv.productive(state.report)?heat.riskXP(risk):0;if(success&&risk?.max&&inv.productive(state.report))for(const [k,n] of Object.entries(heat.riskReward(risk)))save.stock[k]+=n;else state.report.risk=0;if(success&&haul&&inv.productive(state.report)){state.report.haul=haul;state.report.riskXP+=road.haulXP(haul)}}if(state.report){state.report.newMods=newMods;state.report.plan=plan;if(plan?.xp)state.report.riskXP+=plan.xp;state.report.changes=plans.changes(save.world,was,state.report);const crop=success?village.harvest(save):0;state.home=success?homecoming(plan,crop?['La huerta dio '+crop+' suministros',...state.report.changes]:state.report.changes):null}up.dropLost(save,state.run,success||!!pack);delete save.fielded;if(state.report){state.report.xp=rpg.earnXP(save,state.report)}if(state.report)state.report.left=!!pack;return pack}
 // What falling costs is settled and saved at the very moment of the blow, so
@@ -1751,7 +1864,7 @@ function tickWaking(dt){
 // The black tube round the picture, and the mark of that scope.
 function showLens(){
  const g=running&&!state.dying&&state.camera?.glass||'',box=$('scope');if(box.dataset.kind!==g){box.dataset.kind=g;box.hidden=!g;document.body.classList.toggle('peering',!!g)}
- if(!g)return;const p=state.p,s=p.sway||[0,0];box.style.setProperty('--dx',(s[0]*900).toFixed(1)+'px');box.style.setProperty('--dy',(-s[1]*900-(p.recoil||0)*16).toFixed(1)+'px');box.dataset.held=p.still>lens.BREATH.wait&&p.shake<.0022?1:0;
+ if(!g)return;const p=state.p,s=p.sway||[0,0];box.classList.toggle('flat',!renderer.portrait);box.style.setProperty('--r',(renderer.portrait?lens.RIM.r*100:43)+'vmin');box.style.setProperty('--air',(p.air??1).toFixed(3));box.dataset.air=p.airHeld?'held':p.gasp>0?'gasp':p.air<.999?'back':'';box.querySelector('small').textContent=(padHUD?buttonName(settings.padBindings,'torch'):'SHIFT')+' · CONTENER EL AIRE';box.style.setProperty('--dx',(s[0]*900).toFixed(1)+'px');box.style.setProperty('--dy',(-s[1]*900-(p.recoil||0)*16).toFixed(1)+'px');box.dataset.held=p.still>lens.BREATH.wait&&p.shake<.0022?1:0;
 }
 let woundSeen='';
 function showMortality(){
@@ -1765,7 +1878,7 @@ function showMortality(){
  sound.muffle?.(d?Math.min(1,d.age*1.6):wake?Math.max(0,1-wake.age/1.8):level*.42);
 }
 function finish(success,reason,keepPosition=false){const left=state.dying?state.dying.left:settleRun(success);state.dying=null;base(success?(inv.productive(state.report)||state.report.operation?'BOTÍN GUARDADO':'DE VUELTA EN EL CAMPAMENTO'):reason+(left?' · TU MOCHILA QUEDÓ EN EL LUGAR':''),keepPosition)}
-$('raid').onclick=()=>save.world.sortie?startRaid():play();$('outfit').onclick=()=>{pane='gearPane';menu('',true);$('baseTabs').scrollIntoView({block:'nearest'})};$('resume').onclick=play;$('pause').onclick=()=>menu();$('abandon').onclick=()=>finish(false,'VOLVISTE AL CAMPAMENTO');
+$('raid').onclick=()=>save.world.sortie?startRaid():play();$('outfit').onclick=()=>{pane='gunPane';menu('',true);$('baseTabs').scrollIntoView({block:'nearest'})};$('resume').onclick=play;$('pause').onclick=()=>menu();$('abandon').onclick=()=>finish(false,'VOLVISTE AL CAMPAMENTO');
 $('sensitivity').value=settings.sensitivity;$('invert').checked=settings.invert;
 $('senseValue').textContent=Math.round(settings.sensitivity*100)+'%';
 $('sensitivity').oninput=e=>{settings.sensitivity=Number(e.target.value);$('senseValue').textContent=Math.round(settings.sensitivity*100)+'%';saveSettings()};
@@ -1785,46 +1898,48 @@ $('settingsOpen').onclick=()=>{$('controlSettings').hidden=!$('controlSettings')
 const layoutEditor=createLayoutEditor({load:()=>settings.layout,save:v=>{settings.layout=v;saveSettings()},onOpen:()=>{running=false;resetInput();hud();$('overlay').classList.add('hidden');$('hud').classList.add('on');$('controls').classList.add('on')},onClose:()=>{running=false;$('hud').classList.remove('on');$('controls').classList.remove('on');$('overlay').classList.remove('hidden')}});
 const queue=new Set(),keys=new Set();let joy={x:0,y:0,id:null,sx:0,sy:0,r:44},aimId=null,aimX=0,aimY=0;
 function resetJoyVisual(){let j=$('joy');if(!layoutEditor.customJoy()){j.style.left=j.style.top=j.style.bottom=''}}
-import {controller,bindButtons,buttonName,actionMap,migrateBindings,evades} from './gamepad.js?v=157';
-import {chooseAction,canReload} from './action.js?v=157';
-import * as heat from './pressure.js?v=157';
-import * as camp from './campaign.js?v=157';
-import * as land from './territory.js?v=157';
-import * as militia from './militia.js?v=157';
-import * as bare from './bare.js?v=157';
-import * as gang from './crew.js?v=157';
-import {steer as steerTo} from './enemies.js?v=157';
-import {skyAt,senses,air,hourText,torchOn,shadeOf} from './weather.js?v=157';
-import {freshAwareness,tickAwareness,hear} from './awareness.js?v=157';
-import {createAmbience} from './ambience.js?v=157';
-import {treadOf,groundUnder,roofed} from './ground.js?v=157';
-import {makeNeighbors,tickNeighbor,makeFolk,makeAsker,makeTraveller,makeSaved,walkOff,makeSettler,walkBack,tickFolk,folkSpot,campSpot} from './neighbors.js?v=157';
-import * as tale from './folk.js?v=157';
-import * as craft from './skills.js?v=157';
-import * as rod from './fishing.js?v=157';
-import * as bench from './mate.js?v=157';
-import * as gossip from './rumor.js?v=157';
-import {invite,tickGuest} from './neighbors.js?v=157';
-import {outerLoot} from './expanse.js?v=157';
-import {zoneAt} from './expanse.js?v=157';
-import {depthAt} from './relief.js?v=157';
-import * as barn from './stables.js?v=157';import * as post from './watch.js?v=157';import * as chore from './errands.js?v=157';import * as bond from './bond.js?v=157';import * as blackbox from './blackbox.js?v=157';
-import * as stud from './horse.js?v=157';
-import * as boat from './canoe.js?v=157';
-import * as motor from './launch.js?v=157';
-import * as pup from './mutt.js?v=157';
-import {depthAt as waterAt} from './relief.js?v=157';
-import {SLAM} from './moves.js?v=157';
-import {createPadMenu,padNav,backPressed} from './pad-menu.js?v=157';
-import * as voice from './voice.js?v=157';
-import * as pace from './pacing.js?v=157';
-import * as over from './overwatch.js?v=157';
-import * as way from './wayside.js?v=157';import * as faith from './chapels.js?v=157';import * as ember from './hearth.js?v=157';import * as hide from './leather.js?v=157';import * as asks from './asks.js?v=157';import * as foe from './rival.js?v=157';import * as job from './heist.js?v=157';import {sheltered} from './expanse.js?v=157';import {enemyLook} from './uniforms.js?v=157';
-import * as coach from './coach.js?v=157';
-import * as plans from './plan.js?v=157';
-import * as gunSound from './gunsound.js?v=157';
-import {RUSH,rose} from './breacher.js?v=157';
-import {usePadHUD} from './pad-hud.js?v=157';
+import {controller,bindButtons,buttonName,actionMap,migrateBindings,evades} from './gamepad.js?v=161';
+import {chooseAction,canReload} from './action.js?v=161';
+import * as heat from './pressure.js?v=161';
+import * as camp from './campaign.js?v=161';
+import * as land from './territory.js?v=161';
+import * as militia from './militia.js?v=161';
+import * as bare from './bare.js?v=161';
+import * as chores from './chores.js?v=161';
+import * as daily from './daily.js?v=161';
+import * as gang from './crew.js?v=161';
+import {steer as steerTo} from './enemies.js?v=161';
+import {hourAt,skyAt,senses,air,hourText,torchOn,shadeOf} from './weather.js?v=161';
+import {freshAwareness,tickAwareness,hear} from './awareness.js?v=161';
+import {createAmbience} from './ambience.js?v=161';
+import {treadOf,groundUnder,roofed} from './ground.js?v=161';
+import {makeNeighbors,tickNeighbor,makeFolk,makeAsker,makeTraveller,makeSaved,walkOff,makeSettler,walkBack,tickFolk,folkSpot,campSpot} from './neighbors.js?v=161';
+import * as tale from './folk.js?v=161';
+import * as craft from './skills.js?v=161';
+import * as rod from './fishing.js?v=161';
+import * as bench from './mate.js?v=161';
+import * as gossip from './rumor.js?v=161';
+import {invite,tickGuest} from './neighbors.js?v=161';
+import {outerLoot} from './expanse.js?v=161';
+import {zoneAt} from './expanse.js?v=161';
+import {depthAt} from './relief.js?v=161';
+import * as barn from './stables.js?v=161';import * as post from './watch.js?v=161';import * as chore from './errands.js?v=161';import * as bond from './bond.js?v=161';import * as blackbox from './blackbox.js?v=161';
+import * as stud from './horse.js?v=161';
+import * as boat from './canoe.js?v=161';
+import * as motor from './launch.js?v=161';
+import * as pup from './mutt.js?v=161';
+import {depthAt as waterAt} from './relief.js?v=161';
+import {SLAM} from './moves.js?v=161';
+import {createPadMenu,padNav,backPressed} from './pad-menu.js?v=161';
+import * as voice from './voice.js?v=161';
+import * as pace from './pacing.js?v=161';
+import * as over from './overwatch.js?v=161';
+import * as way from './wayside.js?v=161';import * as faith from './chapels.js?v=161';import * as ember from './hearth.js?v=161';import * as hide from './leather.js?v=161';import * as asks from './asks.js?v=161';import * as foe from './rival.js?v=161';import * as job from './heist.js?v=161';import {sheltered} from './expanse.js?v=161';import {enemyLook} from './uniforms.js?v=161';
+import * as coach from './coach.js?v=161';
+import * as plans from './plan.js?v=161';
+import * as gunSound from './gunsound.js?v=161';
+import {RUSH,rose} from './breacher.js?v=161';
+import {usePadHUD} from './pad-hud.js?v=161';
 const samplePad=controller();let swapHold=-1,torchHold=-1,diveHold=-1,holdAt=0;
 const padDown=id=>pad.heldButtons.some(i=>actionMap(settings.padBindings)[i]===id);
 let padLearning=null,lastPadButtons=[];
@@ -1894,9 +2009,11 @@ function pollPad(){
  if(padAim&&(!pad.aim||padAim!==state.p.weapon))releasePad();
  const now=performance.now(),step=Math.min(.05,(now-holdAt)/1000||0);holdAt=now;
  // Tapped, Y changes weapon on release; held, it heals.
+ if(state.toss){if(hit.has('swap'))queue.add('swap');if(hit.has('crouch'))queue.add('crouch');for(const k of ['swap','crouch','aim'])hit.delete(k)}
  if(hit.has('swap')){hit.delete('swap');swapHold=0}
  if(swapHold>=0){swapHold+=step;if(!padDown('swap')){releasePad();queue.add('swap');swapHold=-1}else if(swapHold>.38){queue.add('med');swapHold=-1}}
  // Up: tapped, the torch; held, whatever is in the hands goes back to its place.
+ if(lens.through(state.p)){hit.delete('torch');torchHold=-1}
  if(hit.has('torch')){hit.delete('torch');torchHold=0}
  if(torchHold>=0){torchHold+=step;if(!padDown('torch')){queue.add('torch');torchHold=-1}else if(torchHold>.38){queue.add('bare');torchHold=-1}}
  // Running, B rolls; still held when the roll ends, the player stays down.
@@ -1970,7 +2087,7 @@ for(let id of ['crouch','med','grenade','loot','grab','swap','guard','fire','das
 };b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{if(e.pointerId!==owner)return;owner=null;b.classList.remove('held');if(id==='aimToggle')endAim(state.p,e.type!=='pointerup');if(id==='fire')fireHeld=false}}
 $('instinctHud').onclick=()=>{if(running)queue.add('instinct')};
 $('torchHud').onclick=()=>{if(running)queue.add('torch')};
-let binds={KeyZ:'crouch',Space:'jump',ShiftLeft:'dash',ShiftRight:'dash',KeyE:'slash',KeyF:'loot',KeyV:'grab',KeyT:'instinct',KeyH:'whistle',KeyX:'swap',KeyR:'reload',KeyM:'med',KeyG:'grenade',Digit1:'gun1',Digit2:'gun2',Digit3:'gun3',Digit4:'bare'};
+let binds={KeyZ:'crouch',Space:'jump',ShiftLeft:'dash',ShiftRight:'dash',KeyE:'slash',KeyF:'loot',KeyV:'grab',KeyT:'instinct',KeyH:'whistle',KeyX:'swap',KeyR:'reload',KeyM:'med',KeyG:'grenade',Digit5:'lethal',Digit1:'gun1',Digit2:'gun2',Digit3:'gun3',Digit4:'bare'};
 addEventListener('keydown',e=>{
  if(e.code==='Escape'){
   if(e.repeat)return;
@@ -2116,6 +2233,7 @@ function shoot(p){
   for(const [foe,hit] of struck)landShot(p,foe,hit,{full,last});if(!struck.size)state.streak=0;
   for(const [animal,b] of bitten)woundAnimal(animal,Math.round((p.rifleDamage||24)*b.n*(1+(p.styleBonus||0))),b.point,'punteria');
   for(const h of holes)hurtLaunch((p.rifleDamage||24)*(1+(p.styleBonus||0)),h.part);if(holes.length){hitKind='armor';hitTime=.2}
+  for(const c of laid())if(!c.boom&&toss.grazed(c,first.a,first.b))c.boom=.01;
   underFire(state.foes,first.a,first.b);if(lens.lensOf(p)&&state.mode==='raid')shotFrom(state.foes,p,first.b,state.data.solids,lens.nestShots(p),p.silenced);
   if(p.silenced||!sound.gunshot(gunSound.voiceOf(p),settings.volume,p,p,{roof:roofed(state.data.items,p)}))sound.play(p.silenced?'quiet':gunFeel.sound,settings.volume*(p.silenced?.55:gunFeel.gain),p,p,{rate:p.silenced?(p.gun==='carbine'?1:p.gun==='shotgun'||p.gun==='bolt'?.85:1.12):gunFeel.rate||1});
   if(last&&!arms.armOf(p).cycle)sound.work('lock',settings.volume*.8,p,p,{late:.05});const spent=gunSound.caseOf(p,groundUnder(state.data.items,p,sky.rain));if(spent)sound.work(spent,settings.volume*.6,p,p,{late:arms.armOf(p).cycle?.85:.48});return true
@@ -2449,7 +2567,7 @@ function moveGate(b,closed){
  if(closed&&!fort.gateClear(b,[state.p,...state.friends,...state.foes])){note('HAY ALGUIEN EN EL PASO',1.5);return false}
  if(!fort.shutGate(b,state.data.solids,closed))return false;sound.play('hit',settings.volume*.7,b,state.p,{rate:.62});return true;
 }
-function nearby(){let p=state.p;if(state.pray)return null;if(p.horse){if(p.horse.k<1)return null;const c=state.caches.filter(c=>!c.stash&&Math.hypot(c.x-p.x,c.z-p.z)<1.8&&Math.abs(c.y-p.horse.y)<1).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];return p.horse.v<2.6&&!p.horse.air?c||crewRide(p)||{type:'offhorse',name:'BAJAR DEL CABALLO'}:null}if(p.boat){if(p.boat.k<1)return null;const c=state.caches.filter(c=>!c.stash&&Math.hypot(c.x-p.x,c.z-p.z)<2.6&&Math.abs(c.y-p.y)<1.6).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];if(c)return c;const spot=boat.landing(state.data.solids,p.boat);return spot?{type:'land',spot,name:'BAJAR A TIERRA'}:null}if(p.seat)return p.seat.k<1||p.seat.up?null:{type:'seat',name:p.seat.mate?'GUARDAR EL MATE':'TOMAR MATE'};if(state.mode==='base'){const seat=talkNear(p)||prayNear(p)||freeSeat(p);if(seat)return seat}if(state.mode==='base'){let station=baseSys.refugeStationAt(p.x,p.z,p.y);if(station)return {type:'station',name:station.name,pane:station.pane};return folkNear(p)||talkNear(p)||crewNear(p)||dogDown(p)||dogNear(p)||gateHere(p)}{const g=crewDown(p)||dogDown(p)||gateHere(p);if(g&&!p.holding&&!p.drag)return g}if(p.grounded&&!p.holding&&!p.drag&&!p.deed){if(stud.near(state.horse,p))return {type:'horse',name:'MONTAR A '+state.horse.name+(state.care?'':' · '+(padHUD?buttonName(settings.padBindings,'grab'):'V')+' '+{feed:'DARLE DE COMER',brush:'CEPILLARLO',pat:'ACARICIARLO'}[bond.needs(save.world.horse,save.world.clock,state.run)])};const h=state.theft?null:(state.studs||[]).filter(h=>stud.near(h,p)).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];if(h)return {type:'steal',horse:h,name:(save.world.places[barn.placeOf(h.stall)]?.free?'LLEVARTE A ':'ROBAR A ')+h.name+' · '+h.trait+(state.horse?' · DEJÁS A '+state.horse.name:'')}}if(deed.ready(p)){const foe=deed.finishTarget(p,state.foes,state.data.solids);if(foe)return {type:'finish',foe,name:(deed.turned(p,foe)?'DEGOLLAR':'REMATAR')+''};const back=host.stealthTarget(p,state.foes,state.data.solids);if(back)return {type:'finish',foe:back,name:'DEGOLLAR'};const amb=host.ambushTarget(p,state.foes,state.data.solids);if(amb)return {type:'finish',foe:amb,name:'EMBOSCAR'}}if(p.holding)return {type:'held',name:'DEGOLLAR'};{const f=douseNear(p);if(f)return f}const mine=state.caches.find(c=>(c.pack||c.stash)&&Math.hypot(c.x-p.x,c.z-p.z)<2.2&&Math.abs(c.y-p.y)<1.5);if(mine)return mine;const talk=folkNear(p)||talkNear(p)||underNear(p)||heistNear(p);if(talk)return talk;const post=land.places.find(v=>save.world.places[v.id].free&&Math.hypot(v.x-p.x,v.z-p.z)<land.REACH);if(post){const c=crewNear(p);if(c&&Math.hypot(c.who.x-p.x,c.who.z-p.z)<Math.hypot(post.x-p.x,post.z-p.z))return c}if(post&&p.y<1.4)return {type:'post',id:post.id,name:post.name};if(state.fishing)return {type:'fish',spot:state.fishing.spot};const held=state.friends.find(c=>!c.freed&&Math.hypot(c.x-p.x,c.z-p.z)<FREE_REACH&&Math.abs(c.y-p.y)<1);if(held)return {type:'captive',name:'VECINO RETENIDO',held};let best=null,d=2.2;for(let c of state.caches){const away=Math.hypot(c.x-p.x,c.z-p.z);let dist=away-(c.mod||c.gear?1:0);if(away<2.2&&dist<d&&Math.abs(c.y-p.y)<1.15&&lineClear(state.data.solids,p.x,p.y+.65,p.z,c.x,c.y+.3,c.z)){best=c;d=dist}}if(best)return best;const hull=p.grounded&&!p.drag&&!p.attack&&state.mode==='raid'&&boat.boatAt(state.boats||[],p);if(hull)return {type:'boat',hull,name:'SUBIR A LA CANOA'+(hull.items.length?' · '+boat.holdUsed(hull,inv.used)+' DE CARGA':'')};const prey=wild.carcass(state.fauna||[],p);if(prey)return {type:'prey',prey,name:'FAENAR '+wild.kinds[prey.kind].name.toUpperCase()};if(deed.ready(p)){const leaf=doors.doorAhead(p,state.data.doors);if(leaf)return {type:'door',leaf,name:p.crouched?'ABRIR DESPACIO':'PATEAR LA PUERTA'}}const spot=state.alert<2&&!state.siege&&rod.rodAt(state.rods||[],p);return spot?{type:'fish',spot}:fireNear(p)||prayNear(p)||crewNear(p)||dogNear(p)||freeSeat(p)}
+function nearby(){let p=state.p;if(state.pray)return null;if(p.horse){if(p.horse.k<1)return null;const c=state.caches.filter(c=>!c.stash&&Math.hypot(c.x-p.x,c.z-p.z)<1.8&&Math.abs(c.y-p.horse.y)<1).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];return p.horse.v<2.6&&!p.horse.air?c||crewRide(p)||{type:'offhorse',name:'BAJAR DEL CABALLO'}:null}if(p.boat){if(p.boat.k<1)return null;const c=state.caches.filter(c=>!c.stash&&Math.hypot(c.x-p.x,c.z-p.z)<2.6&&Math.abs(c.y-p.y)<1.6).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];if(c)return c;const spot=boat.landing(state.data.solids,p.boat);return spot?{type:'land',spot,name:'BAJAR A TIERRA'}:null}if(p.seat)return p.seat.k<1||p.seat.up?null:{type:'seat',name:p.seat.mate?'GUARDAR EL MATE':'TOMAR MATE'};if(state.mode==='base'){const seat=talkNear(p)||prayNear(p)||freeSeat(p);if(seat)return seat}if(state.mode==='base'){let station=baseSys.refugeStationAt(p.x,p.z,p.y);if(station)return {type:'station',name:station.name,pane:station.pane};return folkNear(p)||talkNear(p)||crewNear(p)||dogDown(p)||dogNear(p)||gateHere(p)}{const g=crewDown(p)||dogDown(p)||gateHere(p);if(g&&!p.holding&&!p.drag)return g}if(p.grounded&&!p.holding&&!p.drag&&!p.deed){if(stud.near(state.horse,p))return {type:'horse',name:'MONTAR A '+state.horse.name+(state.care?'':' · '+(padHUD?buttonName(settings.padBindings,'grab'):'V')+' '+{feed:'DARLE DE COMER',brush:'CEPILLARLO',pat:'ACARICIARLO'}[bond.needs(save.world.horse,save.world.clock,state.run)])};const h=state.theft?null:(state.studs||[]).filter(h=>stud.near(h,p)).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];if(h)return {type:'steal',horse:h,name:(save.world.places[barn.placeOf(h.stall)]?.free?'LLEVARTE A ':'ROBAR A ')+h.name+' · '+h.trait+(state.horse?' · DEJÁS A '+state.horse.name:'')}}if(deed.ready(p)){const foe=deed.finishTarget(p,state.foes,state.data.solids);if(foe)return {type:'finish',foe,name:(deed.turned(p,foe)?'DEGOLLAR':'REMATAR')+''};const back=host.stealthTarget(p,state.foes,state.data.solids);if(back)return {type:'finish',foe:back,name:'DEGOLLAR'};const amb=host.ambushTarget(p,state.foes,state.data.solids);if(amb)return {type:'finish',foe:amb,name:'EMBOSCAR'}}if(p.holding)return {type:'held',name:'DEGOLLAR'};{const w=workNear(p);if(w)return w}{const f=douseNear(p);if(f)return f}const mine=state.caches.find(c=>(c.pack||c.stash)&&Math.hypot(c.x-p.x,c.z-p.z)<2.2&&Math.abs(c.y-p.y)<1.5);if(mine)return mine;const talk=folkNear(p)||talkNear(p)||underNear(p)||heistNear(p);if(talk)return talk;const post=land.places.find(v=>save.world.places[v.id].free&&Math.hypot(v.x-p.x,v.z-p.z)<land.REACH);if(post){const c=crewNear(p);if(c&&Math.hypot(c.who.x-p.x,c.who.z-p.z)<Math.hypot(post.x-p.x,post.z-p.z))return c}if(post&&p.y<1.4)return {type:'post',id:post.id,name:post.name};if(state.fishing)return {type:'fish',spot:state.fishing.spot};const held=state.friends.find(c=>!c.freed&&Math.hypot(c.x-p.x,c.z-p.z)<FREE_REACH&&Math.abs(c.y-p.y)<1);if(held)return {type:'captive',name:'VECINO RETENIDO',held};let best=null,d=2.2;for(let c of state.caches){const away=Math.hypot(c.x-p.x,c.z-p.z);let dist=away-(c.mod||c.gear?1:0);if(away<2.2&&dist<d&&Math.abs(c.y-p.y)<1.15&&lineClear(state.data.solids,p.x,p.y+.65,p.z,c.x,c.y+.3,c.z)){best=c;d=dist}}if(best)return best;{const c=laid().find(c=>!c.boom&&Math.hypot(c.x-p.x,c.z-p.z)<1.5&&Math.abs(c.y-p.y)<1.9);if(c&&(state.c4||0)<toss.CHARGES)return {type:'charge',charge:c,name:'LEVANTAR LA CARGA'}}const hull=p.grounded&&!p.drag&&!p.attack&&state.mode==='raid'&&boat.boatAt(state.boats||[],p);if(hull)return {type:'boat',hull,name:'SUBIR A LA CANOA'+(hull.items.length?' · '+boat.holdUsed(hull,inv.used)+' DE CARGA':'')};const prey=wild.carcass(state.fauna||[],p);if(prey)return {type:'prey',prey,name:'FAENAR '+wild.kinds[prey.kind].name.toUpperCase()};if(deed.ready(p)){const leaf=doors.doorAhead(p,state.data.doors);if(leaf)return {type:'door',leaf,name:p.crouched?'ABRIR DESPACIO':'PATEAR LA PUERTA'}}const spot=state.alert<2&&!state.siege&&rod.rodAt(state.rods||[],p);return spot?{type:'fish',spot}:fireNear(p)||prayNear(p)||crewNear(p)||dogNear(p)||freeSeat(p)}
 const actionNow=()=>chooseAction(state.p,context,{room:!context||!!context.type||!state.run||fitsSomewhere(context),busy:!!state.fishing||!!state.p.seat||!!state.p.boat||!!state.p.horse});
 // The hour and the weather, and what they do to eyes and ears.
 // One press puts it out or lights it. Out, the night hides whoever keeps his distance.
@@ -2480,12 +2598,12 @@ function updateWounds(p,dt){
 }
 function tick(dt){let p=state.p;updateSky();if(state.knock)tickKnock(p,dt);if(state.dying){tickDying(dt);return}if(state.waking){tickWaking(dt);return}if(pad.h||pad.v)aim(pad.h*620*dt,pad.v*480*dt,false,true);const firing=fireHeld||pad.fire;state.time+=dt;hitTime=Math.max(0,hitTime-dt);voice.tickVoice(talk,dt,{busy:state.mode==='raid'&&(state.alert||0)>=3,taken:!!state.radio?.now});if(state.bark)state.bark.life-=dt;let x=pad.x+joy.x+(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0),z=pad.z+joy.y+(keys.has('KeyS')?1:0)-(keys.has('KeyW')?1:0),wx=x*Math.cos(p.yaw)-z*Math.sin(p.yaw),wz=x*Math.sin(p.yaw)+z*Math.cos(p.yaw);updateSeat(p,dt,x,z,firing);updateBoat(p,dt,wx,wz);updateHorse(p,dt,wx,wz);bare.hold(p);
  if(take('bare'))putAway(p);else{const to=bare.wants(p,queue,firing,state.mode==='raid');if(to==='gun'){p.bare='';p.unarmed=false}else if(to){drawArm(p,to);for(const k of ['swap','other','gun3','blade','slash','guard','fire'])queue.delete(k)}}
- maintainGuard(p);const guardPress=take('guard');let hang=false;if(guardPress&&state.mode==='raid'&&!p.grounded&&p.weapon==='katana'){if(p.hang>0)p.hang=0;else hang=true}else if(guardPress&&state.mode==='raid'){let status=toggleGuard(p,canAct(p,'guard')&&(!p.attack||p.attack==='slash'&&(phase(p)==='recovery'||hitConfirmed(p)))&&(!firing||p.attack==='slash'));if(status==='on')p.attack='';if(status==='energy')note('ENERGÍA INSUFICIENTE');else if(status==='unavailable'&&p.weapon==='katana')note('BLOQUEO NO DISPONIBLE');}if(p.prone&&(queue.has('slash')||p.weapon==='katana'&&queue.has('fire')))p.prone=p.crouched=false;if(p.drag&&['swap','fire','slash','grenade','med'].some(k=>queue.has(k)))dropBody(p);let blade=false;{const g=['gun1','gun2','gun3','other','blade'].filter(k=>take(k))[0];if(g&&!p.holding&&!p.drag){state.swapAt=-9;if(g==='blade'||g==='gun3'){blade=g==='blade'||p.weapon==='rifle'}else changeGun(p,g==='gun1'?'rifle':g==='gun2'?'side':gunHand()==='side'?'rifle':'side')}}
+ tossKeys();maintainGuard(p);const guardPress=take('guard');let hang=false;if(guardPress&&state.mode==='raid'&&!p.grounded&&p.weapon==='katana'){if(p.hang>0)p.hang=0;else hang=true}else if(guardPress&&state.mode==='raid'){let status=toggleGuard(p,canAct(p,'guard')&&(!p.attack||p.attack==='slash'&&(phase(p)==='recovery'||hitConfirmed(p)))&&(!firing||p.attack==='slash'));if(status==='on')p.attack='';if(status==='energy')note('ENERGÍA INSUFICIENTE');else if(status==='unavailable'&&p.weapon==='katana')note('BLOQUEO NO DISPONIBLE');}if(p.prone&&(queue.has('slash')||p.weapon==='katana'&&queue.has('fire')))p.prone=p.crouched=false;if(p.drag&&['swap','fire','slash','grenade','med'].some(k=>queue.has(k)))dropBody(p);let blade=false;{const g=['gun1','gun2','gun3','other','blade'].filter(k=>take(k))[0];if(g&&!p.holding&&!p.drag){state.swapAt=-9;if(g==='blade'||g==='gun3'){blade=g==='blade'||p.weapon==='rifle'}else changeGun(p,g==='gun1'?'rifle':g==='gun2'?'side':gunHand()==='side'?'rifle':'side')}}
  // Y: the other gun. Twice, quickly: the machete. With the machete out, back to the gun.
  if(take('swap')&&!p.holding){const quick=state.time-(state.swapAt??-9)<.45;if(p.weapon==='rifle'&&!quick&&p.spareGun){state.swapFrom=gunHand();state.swapAt=state.time;changeGun(p,gunHand()==='side'?'rifle':'side')}else{if(p.weapon==='rifle'){if(state.swapFrom)toGun(p,state.swapFrom);state.swapAt=-9}else state.swapAt=state.time;state.swapFrom=null;blade=true}}
- if(blade){const link=p.attack==='slash'&&(phase(p)==='recovery'||hitConfirmed(p));releaseMouseAim();endAim(p,true);cancelGuard(p);p.weapon=p.weapon==='rifle'?'katana':'rifle';p.aiming=false;p.reload=0;p.swapTime=p.grounded&&!link?.15:.095;if(link){p.attack='';if(state.mode==='raid')combo.addMove(state.combo,'swap',state.time)}unsling(p)}if(take('torch')&&state.mode==='raid')switchTorch();if(take('med'))useMed();if(take('grenade'))throwGrenade();if(take('slash')&&p.weapon==='katana'&&state.mode==='raid'){if(p.guard&&p.grounded)p.riseBuffer=.18;cancelGuard(p);slash(p)}if(take('fire')){p.riseBuffer=p.guard&&p.grounded?.18:0;cancelGuard(p);p.fireBuffer=.18}p.riseBuffer=Math.max(0,(p.riseBuffer||0)-dt);p.fireBuffer=Math.max(0,(p.fireBuffer||0)-dt);
+ if(blade){const link=p.attack==='slash'&&(phase(p)==='recovery'||hitConfirmed(p));releaseMouseAim();endAim(p,true);cancelGuard(p);p.weapon=p.weapon==='rifle'?'katana':'rifle';p.aiming=false;p.reload=0;p.swapTime=p.grounded&&!link?.15:.095;if(link){p.attack='';if(state.mode==='raid')combo.addMove(state.combo,'swap',state.time)}unsling(p)}if(take('torch')&&state.mode==='raid')switchTorch();if(take('med'))useMed();if(take('lethal')&&state.mode==='raid'&&!state.toss&&pickLethal(toss.other(lethal())))note(toss.LETHAL[lethal()].name.toUpperCase()+' EN LA MANO',1.2);if(take('grenade'))startToss();updateToss(dt);if(take('slash')&&p.weapon==='katana'&&state.mode==='raid'){if(p.guard&&p.grounded)p.riseBuffer=.18;cancelGuard(p);slash(p)}if(take('fire')){p.riseBuffer=p.guard&&p.grounded?.18:0;cancelGuard(p);p.fireBuffer=.18}p.riseBuffer=Math.max(0,(p.riseBuffer||0)-dt);p.fireBuffer=Math.max(0,(p.fireBuffer||0)-dt);
  const continuing=p.weapon==='katana'&&(firing||p.fireBuffer>0);
- p.followThrough=(p.followThrough||0)+((continuing?1:0)-(p.followThrough||0))*(1-Math.exp(-dt*16));workAction(p);lens.peer(p,dt);if((p.fireBuffer>0||firing||peekFire(p))&&state.mode==='raid'&&!p.seat&&(under=>!under||under.gun>=1&&under.reach||!p.ammo&&under.k>=1)(p.boat||p.horse)){if(p.weapon==='katana'){if(canAct(p,'slash')){slash(p);p.fireBuffer=0}}else if(!p.ammo&&!p.reload&&p.reserve){p.reload=p.reloadSpan=arms.reloadTime(p)}else if(!p.ammo&&!p.reload&&p.fireBuffer>0){p.fireBuffer=0;sound.work('dry',settings.volume,p,p);tellDry(p)}else if(wall.hidden(p))p.fireBuffer=Math.max(p.fireBuffer,.03);else if(shoot(p))p.fireBuffer=0}
+ p.followThrough=(p.followThrough||0)+((continuing?1:0)-(p.followThrough||0))*(1-Math.exp(-dt*16));workAction(p);p.breath=lens.through(p)&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||padDown('torch'));if(p.breath)queue.delete('dash');lens.peer(p,dt);if((p.fireBuffer>0||firing||peekFire(p))&&state.mode==='raid'&&!p.seat&&(under=>!under||under.gun>=1&&under.reach||!p.ammo&&under.k>=1)(p.boat||p.horse)){if(p.weapon==='katana'){if(canAct(p,'slash')){slash(p);p.fireBuffer=0}}else if(!p.ammo&&!p.reload&&p.reserve){p.reload=p.reloadSpan=arms.reloadTime(p)}else if(!p.ammo&&!p.reload&&p.fireBuffer>0){p.fireBuffer=0;sound.work('dry',settings.volume,p,p);tellDry(p)}else if(wall.hidden(p))p.fireBuffer=Math.max(p.fireBuffer,.03);else if(shoot(p))p.fireBuffer=0}
  let oldDash=p.dash,oldKick=p.kick,oldWall=p.wall,before={dash:p.dash,kick:p.kick,wall:p.wall,jumps:p.jumps,hang:p.hang},oldSlam=p.slam,jump=take('jump'),dash=take('dash');if(jump||dash)cancelGuard(p);if(p.reload>0&&p.kit?.reload)p.reload=Math.max(.001,p.reload-dt*p.kit.reload/(1-Math.min(.6,p.kit.reload)));if(p.ladder){const L=p.ladder,n=L.beats;tickActor(p,dt,state.data.solids,{x:wx,z:wz,jump,slide:dash||!!take('crouch')||!!L.slide&&L.v<-1&&(padDown('crouch')||holding('crouch')||keys.has('ShiftLeft'))});if(L.beats!==n&&!(L.slide&&L.beats%3))sound.steps?.(settings.volume*.55,p,p,{ground:'wood',run:false});jump=dash=false;take('dive')}else{const busy=p.deed,crouch=updateStance(p,dt,take('crouch')&&!p.holding&&!p.drag);const had=!!p.cover,leaned=state.mode==='raid'&&!jump&&!dash&&!((p.shoved=Math.max(0,(p.shoved||0)-dt))>0)?wall.lean(p,{x:wx,z:wz},p.weapon==='rifle'&&(p.aiming||firing||p.fireBuffer>0),state.data.solids,dt):(p.cover&&wall.leave(p),{x:wx,z:wz});if(!had&&p.cover&&!state.toldLean){state.toldLean=true;note(p.cover.low?'A CUBIERTO · APUNTÁ PARA ASOMARTE POR ARRIBA':'APOYADO EN LA PARED · APUNTÁ PARA ASOMARTE',3)}if(p.prone&&jump){p.prone=p.crouched=false;jump=false}if(p.drag&&(jump||dash)){dropBody(p);jump=false}if(p.holding&&(jump||dash)){pushAway(p);jump=dash=false}if(!p.seat&&!p.boat&&!p.horse)tickActor(p,dt,state.data.solids,state.care?.step&&!busy?{...state.care.step,dash:false}:p.shoved>.22&&!busy?{x:p.thrown[0],z:p.thrown[1],dash}:busy?{x:0,z:0,dash:dash&&busy.done}:{...leaned,jump,dash,hang,crouch});if(p.ladder&&!state.toldLadder){state.toldLadder=true;note(padHUD?'ADELANTE SUBE · ATRÁS BAJA · B: DESLIZARSE · A: SOLTARSE':'W SUBE · S BAJA · SHIFT DESLIZARSE · ESPACIO SOLTARSE',3.5)}}{const d=deed.tickDeed(p,dt,state.data.solids);if(d)landDeed(p,d)}for(const b of state.data.doors)if(b.leaf.open)b.leaf.age+=dt;if(p.hang>0&&!before.hang)sfx('clash');if(p.slam&&!oldSlam)sfx('slash');if(p.slammed)resolveSlam(p);maintainGuard(p);if(!oldDash&&p.dash&&p.kit?.dodgeLoad&&state.mode==='raid'&&trait.load(p,p.kit.dodgeLoad))sfx('reload');if((!oldDash&&p.dash)||(!oldKick&&p.kick)||(!oldWall&&p.wall)){sfx('dash')}if(state.mode==='raid')combo.observe(state.combo,p,before,state.time);combo.tickCombo(state.combo,dt);resolveSlash(p);applySkills(p);
  if(state.mode==='base'){if(!baseSys.insideRefuge(p.x,p.z,-.5)){startRaid(true);return}updateFolk(dt,false);updateCrew(dt);updateDogs(dt);updateCampRaid(dt);if(state.mode!=='base')return;
   for(const e of state.fallen)tickCorpse(e,dt,(x,z,y)=>floorAt(state.data.solids,x,z,y),(x,z,y,r)=>blocked(state.data.solids,x,z,y,r));state.fallen=state.fallen.filter(e=>e.deathAge<corpseLife(e));
@@ -2501,8 +2619,8 @@ function tick(dt){let p=state.p;updateSky();if(state.knock)tickKnock(p,dt);if(st
  if(state.dry>.45&&p.reserve>0&&canAct(p,'reload')){p.reload=p.reloadSpan=arms.reloadTime(p);p.attack=''}
  if(wants&&!context)tellDry(p);
  if(acted&&act==='use'&&context?.type==='pray'){prayAction(context);acted=false;context=null}
- if(acted&&act==='use'&&context?.type==='fire'){const f=context.fire;acted=false;context=null;if(fireAction(f))return}if(acted&&act==='use'&&context?.type==='seat'){seatAction(p,context.spot);acted=false;context=null}if(acted&&act==='reload'){if(canAct(p,'reload')){p.reload=p.reloadSpan=arms.reloadTime(p);p.attack=''}}else if(act==='use'&&acted){if(context.type==='horse'){state.care=null;p.tend=null;getUp(p);context=null}else if(context.type==='steal'){state.theft={h:context.horse,t:0,x:p.x,z:p.z,hp:p.health};note('SOLTANDO EL CABESTRO · QUEDATE QUIETO',1.4);sound.work('snort',settings.volume*.7,context.horse,p);context=null}else if(context.type==='offhorse'){getDown(p);sfx('step');context=null;saveSortie()}else if(context.type==='boat'){getAboard(p,context.hull);context=null}else if(context.type==='land'){boat.leave(p,context.spot);resetPose(p);sfx('step');context=null;saveSortie()}else if(context.type==='held'){const e=host.letGo(p);startDeed(p,{type:'finish',foe:e});context=null}else if(context.type==='finish'||context.type==='door'){startDeed(p,context);context=null}else if(context.type==='gate'){moveGate(context.gate,!context.gate.closed);context=null}else if(context.type==='fish')fishAction();else if(context.type==='prey'){carveAnimal(context.prey);context=null}else if(context.type==='folk'){folkMenu(context.id);return}else if(context.type==='talk'){talkTo(context.who);return}else if(context.type==='crew'){if(crewAction(context))return;context=null}else if(context.type==='dog'){if(dogAction(context))return;context=null}else if(context.type==='job'){if(heistAction(context.id))return;context=null}else if(context.type==='captive'){free(context.held);context=null;sfx('loot')}else if(context.type==='post'){postMenu(context.id);return}else if(context.stash){const got=road.unhide(save.world,context.id,state.run,inv.room);stashBoxes();state.bag=inv.totals(state.run);refit();sfx('loot');note(!got?.n?'NO ENTRA NADA MÁS · HACÉ LUGAR':got.left?'RECUPERASTE UNA PARTE · EL RESTO SIGUE ESCONDIDO':'RECUPERASTE LO QUE ESCONDISTE',3);saveSortie()}else if(context.pack){const n=land.takePack(save.world,state.run,inv.room);state.bag=inv.totals(state.run);if(!save.world.pack)state.caches.splice(state.caches.indexOf(context),1);sfx('loot');note(save.world.pack?'RECUPERASTE '+n+' OBJETOS · NO ENTRA MÁS':'RECUPERASTE TU MOCHILA',3);saveSortie()}else if(context.type==='station'&&context.pane==='cookPane'){cookMenu();return}else if(context.type==='station'){pane=context.pane;menu('',true);if(pane==='missionPane')document.querySelector('.planCard')?.scrollIntoView({block:'start'});return}else if(context.heist){const k=context.heist;job.find(save,k);state.caches=state.caches.filter(c=>c!==context);state.folkAt=0;note(context.name.toUpperCase()+' · '+job.tools[k].way.toUpperCase(),4);radio.say(state.radio??=radio.freshRadio(),tale.folk[0].name,job.tools[k].fact,{urgent:true});sfx('loot');context=null;saveSortie()}else if(context.quest){state.caches.splice(state.caches.indexOf(context),1);note(context.name.toUpperCase()+' · RECUPERADO',3);favour('find',1,context.quest);state.folkAt=0;store();sfx('loot')}else{const bagged=!inv.room(state.run,context)&&mineNear()&&bond.bagIt(save.world.horse,state.run,context);if(bagged||inv.collect(state.run,context)){const extra=findMore(context);state.bag=inv.totals(state.run);takeRounds(context,false);if(context.mod)refit();state.caches.splice(state.caches.indexOf(context),1);if(context.id==='rumor')endRumor('entierro','');if(/^cache-/.test(context.id))save.world.taken[context.id]=save.world.clock+land.BACK.cache;sfx('loot');if(!train('rebusque',/^cache-/.test(context.id)?12:6))note(lootText(context).toUpperCase()+(context.mod&&!bagged?' · INSTALADO':extra?' · Y ALGO MÁS: '+extra.toUpperCase():bagged?' · A LAS ALFORJAS':context.gear?' · EN LA MOCHILA':' · '+inv.used(state.run)+'/'+state.run.capacity),context.mod||extra?2.5:1.5)}else note(context.gear?'NO ENTRA '+context.name.toUpperCase()+' · ABRÍ LA PAUSA PARA HACER LUGAR':'MOCHILA LLENA · DEJÁ LA CARGA CON UN VECINO',3)}}
- updatePrayer(p,dt);descend(p,dt);if(state.mode==='raid'){updateFishing(dt);updateLaunch(p,dt);updateNoise(p,dt);if(p.guise&&p.noise<=10)p.noise=0;updateFauna(dt);updateGrenades(dt);updateMissions(dt);updateOperation(dt);updatePlan(dt);updateWorld(dt);updateWatch(p,dt);{const c=campAt(p.x,p.z),here=c&&state.camps.find(v=>v.id===c.id);if(here?.occupied&&!here.cleared&&state.campSeen!==c.id){state.campSeen=c.id;note(c.name+' · '+c.scene.toUpperCase(),3)}}const around=state.foes.filter(e=>e.health>0&&!e.lurk&&Math.hypot(e.x-p.x,e.z-p.z)<(e.marching||e.stirred>0?150:72));command(state.squad??=freshSquad(),around.filter(e=>Math.hypot(e.x-p.x,e.z-p.z)<39),p,dt,{solids:state.data.solids,nav:paths,fallen:state.fallen,say:shout,rouse});tickMilitia(dt);updateCrew(dt);updateDogs(dt);const defenders=[...militia.fighters(state.friends).filter(c=>!c.crew||(state.alert||0)>=3||c.foe),...dogTarget(),...(state.jail?.chase?.on?runaway():[])];for(let e of state.foes){if(e.health<=0||e.held)continue;if(e.stirred>0)e.stirred-=dt;if(e.lurk){e.crouched=true;e.vx=e.vz=0;tickActor(e,dt,state.data.solids,{x:0,z:0});continue}if(e.job&&fort.work(e,p,state.data.solids,dt,tickActor,(e,b)=>batter(e,b,dt)))continue;if(Math.hypot(e.x-p.x,e.z-p.z)<(e.perch||e.craft==='sniper'?ACTIVE+4:e.stirred>0||lens.watched(p,e)?150:e.marching?140:e.tracking?115:e.march||e.quarry?64:39)){updateEnemy(e,e.perch||e.craft==='sniper'?p:militia.quarry(e,p,defenders,state.data.solids,dt),state.data.solids,around,dt,{shoot,slash,grenade:enemyGrenade,grenades:state.grenadesOut,warn:sentryWarning,say:shout,bite,bark,raise,fallen:state.fallen});resolveSlash(e)}else{e.vx=e.vz=e.speed=0;e.ai.memory=0;e.ai.seen=false;e.ai.last=e.ai.flank=e.ai.coverGoal=null;e.ai.windup=e.ai.coverTimer=0;e.crouched=false;e.duck=e.low=0;e.ai.tac=e.ai.hunt=e.ai.climb=null;e.ai.storm=e.ai.engaged=e.ai.ring=false;if(e.perch)calmSentry(e)}}updateChiefs();state.alert=alertLevel(p,state.foes.filter(e=>!e.quarry));tickAwareness(state.aware??=freshAwareness(),p,around,state.data.solids,dt,stepHeard);
+ if(acted&&act==='use'&&context?.type==='charge'){state.charges=state.charges.filter(c=>c!==context.charge);state.c4=(state.c4||0)+1;sound.work('grab',settings.volume,p,p);acted=false;context=null}if(acted&&act==='use'&&context?.type==='fire'){const f=context.fire;acted=false;context=null;if(fireAction(f))return}if(acted&&act==='use'&&context?.type==='seat'){seatAction(p,context.spot);acted=false;context=null}if(acted&&act==='reload'){if(canAct(p,'reload')){p.reload=p.reloadSpan=arms.reloadTime(p);p.attack=''}}else if(act==='use'&&acted){if(context.type==='horse'){state.care=null;p.tend=null;getUp(p);context=null}else if(context.type==='steal'){state.theft={h:context.horse,t:0,x:p.x,z:p.z,hp:p.health};note('SOLTANDO EL CABESTRO · QUEDATE QUIETO',1.4);sound.work('snort',settings.volume*.7,context.horse,p);context=null}else if(context.type==='offhorse'){getDown(p);sfx('step');context=null;saveSortie()}else if(context.type==='boat'){getAboard(p,context.hull);context=null}else if(context.type==='land'){boat.leave(p,context.spot);resetPose(p);sfx('step');context=null;saveSortie()}else if(context.type==='work'){readyAction(context);context=null}else if(context.type==='held'){const e=host.letGo(p);startDeed(p,{type:'finish',foe:e});context=null}else if(context.type==='finish'||context.type==='door'){startDeed(p,context);context=null}else if(context.type==='gate'){moveGate(context.gate,!context.gate.closed);context=null}else if(context.type==='fish')fishAction();else if(context.type==='prey'){carveAnimal(context.prey);context=null}else if(context.type==='folk'){folkMenu(context.id);return}else if(context.type==='talk'){talkTo(context.who);return}else if(context.type==='crew'){if(crewAction(context))return;context=null}else if(context.type==='dog'){if(dogAction(context))return;context=null}else if(context.type==='job'){if(heistAction(context.id))return;context=null}else if(context.type==='captive'){free(context.held);context=null;sfx('loot')}else if(context.type==='post'){postMenu(context.id);return}else if(context.stash){const got=road.unhide(save.world,context.id,state.run,inv.room);stashBoxes();state.bag=inv.totals(state.run);refit();sfx('loot');note(!got?.n?'NO ENTRA NADA MÁS · HACÉ LUGAR':got.left?'RECUPERASTE UNA PARTE · EL RESTO SIGUE ESCONDIDO':'RECUPERASTE LO QUE ESCONDISTE',3);saveSortie()}else if(context.pack){const n=land.takePack(save.world,state.run,inv.room);state.bag=inv.totals(state.run);if(!save.world.pack)state.caches.splice(state.caches.indexOf(context),1);sfx('loot');note(save.world.pack?'RECUPERASTE '+n+' OBJETOS · NO ENTRA MÁS':'RECUPERASTE TU MOCHILA',3);saveSortie()}else if(context.type==='station'&&context.pane==='cookPane'){cookMenu();return}else if(context.type==='station'){pane=context.pane;menu('',true);if(pane==='missionPane')document.querySelector('.planCard')?.scrollIntoView({block:'start'});return}else if(context.heist){const k=context.heist;job.find(save,k);state.caches=state.caches.filter(c=>c!==context);state.folkAt=0;note(context.name.toUpperCase()+' · '+job.tools[k].way.toUpperCase(),4);radio.say(state.radio??=radio.freshRadio(),tale.folk[0].name,job.tools[k].fact,{urgent:true});sfx('loot');context=null;saveSortie()}else if(context.quest){state.caches.splice(state.caches.indexOf(context),1);note(context.name.toUpperCase()+' · RECUPERADO',3);favour('find',1,context.quest);state.folkAt=0;store();sfx('loot')}else{const bagged=!inv.room(state.run,context)&&mineNear()&&bond.bagIt(save.world.horse,state.run,context);if(bagged||inv.collect(state.run,context)){const extra=findMore(context);state.bag=inv.totals(state.run);takeRounds(context,false);if(context.mod)refit();state.caches.splice(state.caches.indexOf(context),1);if(context.id==='rumor')endRumor('entierro','');if(/^cache-/.test(context.id))save.world.taken[context.id]=save.world.clock+land.BACK.cache;sfx('loot');if(!train('rebusque',/^cache-/.test(context.id)?12:6))note(lootText(context).toUpperCase()+(context.mod&&!bagged?' · INSTALADO':extra?' · Y ALGO MÁS: '+extra.toUpperCase():bagged?' · A LAS ALFORJAS':context.gear?' · EN LA MOCHILA':' · '+inv.used(state.run)+'/'+state.run.capacity),context.mod||extra?2.5:1.5)}else note(context.gear?'NO ENTRA '+context.name.toUpperCase()+' · ABRÍ LA PAUSA PARA HACER LUGAR':'MOCHILA LLENA · DEJÁ LA CARGA CON UN VECINO',3)}}
+ updatePrayer(p,dt);descend(p,dt);if(state.mode==='raid'){updateFishing(dt);updateLaunch(p,dt);updateNoise(p,dt);if(p.guise&&p.noise<=10)p.noise=0;updateFauna(dt);updateGrenades(dt);updateMissions(dt);updateOperation(dt);updatePlan(dt);updateWorld(dt);chores.employ(state.foes,state.data,p);chores.tickChores(state.foes,dt);updateWatch(p,dt);{const c=campAt(p.x,p.z),here=c&&state.camps.find(v=>v.id===c.id);if(here?.occupied&&!here.cleared&&state.campSeen!==c.id){state.campSeen=c.id;note(c.name+' · '+c.scene.toUpperCase(),3)}}const around=state.foes.filter(e=>e.health>0&&!e.lurk&&Math.hypot(e.x-p.x,e.z-p.z)<(e.marching||e.stirred>0?150:72));command(state.squad??=freshSquad(),around.filter(e=>Math.hypot(e.x-p.x,e.z-p.z)<39),p,dt,{solids:state.data.solids,nav:paths,fallen:state.fallen,say:shout,rouse});tickMilitia(dt);updateCrew(dt);updateDogs(dt);const defenders=[...militia.fighters(state.friends).filter(c=>!c.crew||(state.alert||0)>=3||c.foe),...dogTarget(),...(state.jail?.chase?.on?runaway():[])];for(let e of state.foes){if(e.health<=0||e.held)continue;if(e.stirred>0)e.stirred-=dt;if(e.lurk){e.crouched=true;e.vx=e.vz=0;tickActor(e,dt,state.data.solids,{x:0,z:0});continue}if(e.job&&fort.work(e,p,state.data.solids,dt,tickActor,(e,b)=>batter(e,b,dt)))continue;if(Math.hypot(e.x-p.x,e.z-p.z)<(e.perch||e.craft==='sniper'?ACTIVE+4:e.stirred>0||lens.watched(p,e)?150:e.marching?140:e.tracking?115:e.march||e.quarry?64:39)){updateEnemy(e,e.perch||e.craft==='sniper'?p:militia.quarry(e,p,defenders,state.data.solids,dt),state.data.solids,around,dt,{shoot,slash,grenade:enemyGrenade,grenades:dangers(),warn:sentryWarning,say:shout,bite,bark,raise,fallen:state.fallen});resolveSlash(e)}else{e.vx=e.vz=e.speed=0;e.ai.memory=0;e.ai.seen=false;e.ai.last=e.ai.flank=e.ai.coverGoal=null;e.ai.windup=e.ai.coverTimer=0;e.crouched=false;e.duck=e.low=0;e.ai.tac=e.ai.hunt=e.ai.climb=null;e.ai.storm=e.ai.engaged=e.ai.ring=false;if(e.perch)calmSentry(e)}}updateChiefs();state.alert=alertLevel(p,state.foes.filter(e=>!e.quarry));tickAwareness(state.aware??=freshAwareness(),p,around,state.data.solids,dt,stepHeard);
  rivalFalls();brokenMachines();for(let e of state.foes.filter(e=>e.health<=0)){beginFall(e,(x,z,y,r)=>blocked(state.data.solids,x,z,y,r));state.fallen.push(e);if(!e.revived){state.run.kills++;witnessed(e,p);favour('kill');if(state.alert<2){e.quiet=true;favour('silent');train('sigilo',16);if(miss(state.absent??=[],e,state.foes)&&!p.hiddenInGrass)note('LO VAN A EXTRAÑAR · ESCONDÉ EL CUERPO',3)}if(e.chief){favour('chief');if(gossip.chiefAway(save.world,e.chief))endRumor('jefe','EL RUMOR ERA CIERTO · '+land.placeOf(e.chief).name+' QUEDÓ SIN JEFE')}if(e.hunter){road.settleHunter(save.world,e.hunter,true);note(e.title.toUpperCase()+' NO TE SIGUE MÁS · DEJÓ SU EQUIPO',4);sfx('loot')}if(e.spawnKey)save.world.dead[e.spawnKey]=save.world.clock+(e.chief?land.BACK.chief:land.BACK.foe);heat.addHeat(state.pressure,e.chief?'chief':state.alert<2?'silent':'kill');if(e.chief){foe.hear(save,'jefe',e.title);state.run.chiefs.push(e.chief);note(e.title.toUpperCase()+' DERROTADO · RECOGÉ SU EQUIPO',4);sfx('loot')}const drop='enemy-'+Math.round(save.world.clock*60)+'-'+(state.dropSerial=(state.dropSerial||0)+1);if(e.craft==='dog')continue;const danger=peril.dangerAt(e.x,e.z),extra=e.chief||e.hunter?null:peril.spoil(danger);state.caches.push({...spoils(e,e.chief?chiefReward(e,drop,inv.gear):e.hunter?road.hunterReward(e,drop):peril.enrich(rewardFor(e,drop),danger),danger),dropped:true,x:e.x,z:e.z,y:e.y});if(extra)state.caches.push({...extra,id:drop+'-b',ammo:0,dropped:true,x:e.x+.5,z:e.z+.3,y:e.y});if(e.role==='boss')note('GUARDIÁN DERROTADO · RECOGÉ SU RELIQUIA')}}clearedCamps();for(let e of state.fallen){tickCorpse(e,dt,(x,z,y)=>floorAt(state.data.solids,x,z,y),(x,z,y,r)=>blocked(state.data.solids,x,z,y,r));if(e.corpseGrounded&&!e.bloodPool&&e.fallAge>=e.deathProfile.duration*.8){e.bloodPool=true;let d=e.deathProfile.direction??e.hitDirection??e.yaw;addStain(state,e.x+Math.sin(d)*.19,e.y+.035,e.z-Math.cos(d)*.19,Math.random,{pool:true})}}state.fallen=state.fallen.filter(e=>e.deathAge<corpseLife(e)||p.drag?.body===e).slice(-16);state.foes=state.foes.filter(e=>e.health>0);if(!p.health&&!crewSaves(p)){startDying(p);return}}
  updateWounds(p,dt);if(state.mode==='raid')updateCoach(p,dt);
  state.shots=state.shots.filter(s=>(s.life-=dt)>0);updateFeedback(state,dt);
@@ -2586,10 +2704,10 @@ function hud(){let p=state.p;comboHUD();tell();
  document.body.classList.toggle('safe-zone',state.mode==='base');$('health').textContent=Math.ceil(p.health);$('health').setAttribute('aria-label','Vida '+Math.ceil(p.health)+' de '+p.maxHP);$('hpBar').style.width=p.health/p.maxHP*100+'%';$('energyBar').style.width=(p.horse?p.horse.wind/p.horse.lungs*100:p.energy/(p.maxEnergy||100)*100)+'%';$('armor').textContent=Math.ceil(p.armor);$('armor').setAttribute('aria-label','Armadura '+Math.ceil(p.armor));$('sector').textContent=state.mode==='raid'?(sectorName(p)):'CAMPAMENTO';$('raidTime').textContent=state.mode==='raid'?'DÍA '+land.day(save.world)+' · '+hourText(sky.hour)+' · '+sky.name+' · ⚑ '+land.freed(save.world).length+'/'+land.places.length:'SEGURO';$('weapon').textContent=p.weapon==='none'?'MANOS LIBRES':p.weapon==='katana'?(p.bladeName||'MACHETE').toUpperCase():p.reload?'RECARGANDO':(p.rifleName||'CARABINA').toUpperCase();let blade=p.weapon==='katana'||p.weapon==='none'&&p.bare==='katana',gunIcon=['smg','twins','shotgun','bolt','revolver'].includes(p.gun)?p.gun:'rifle',active=blade?'blade':gunIcon,secondary=blade?gunIcon:'blade';
 if($('weaponIcon').dataset.weapon!==active+secondary){$('weaponIcon').src='./extraction/hud/'+active+'.png?v=145';$('weaponIcon').dataset.weapon=active+secondary;$('swapIcon').src='./extraction/hud/'+secondary+'.png?v=145';$('fire').querySelector('img').src='./extraction/hud/'+(blade?'blade':'bullet')+'.png?v=81';$('fire').setAttribute('aria-label',blade?'Cortar con machete':'Disparar');}
 {const o=p.spareGun,b=$('spareHud');b.hidden=!o;if(o){const icon=['smg','twins','shotgun','bolt','revolver'].includes(o.gun)?o.gun:'rifle';if(b.dataset.icon!==icon){b.dataset.icon=icon;b.querySelector('img').src='./extraction/hud/'+icon+'.png?v=145'}b.querySelector('b').textContent=(state.mode==='raid'&&state.run?.spare?.ammo)??inv.gear[o.rifleId].mag;b.dataset.key=padHUD?buttonName(settings.padBindings,'swap'):gunHand()==='side'?'1':'2'}$('swap').dataset.key=blade?padHUD?buttonName(settings.padBindings,'swap'):gunHand()==='side'?'2':'1':padHUD?buttonName(settings.padBindings,'blade'):'3'}$('ammoCount').textContent=p.weapon==='none'?'—':blade?(p.attack==='slash'&&p.plunge?'CAÍDA':'LISTA'):p.ammo;$('reserveCount').textContent='/ '+p.reserve;$('reserveCount').title=Math.ceil(p.reserve/p.mag)+' cargadores';$('ammo').dataset.blade=blade||p.weapon==='none';$('ammo').dataset.bare=p.weapon==='none'?1:0;$('ammo').dataset.low=!blade&&p.ammo<=3;
-let h=heading(p.yaw);$('bearing').textContent=h.label+'  '+String(h.deg).padStart(3,'0')+'°';{const night=state.mode==='raid'&&(sky.day<.5||(state.gloom||0)>.5),t=$('torchHud');t.hidden=!night;if(night){t.dataset.on=p.beam?1:0;t.textContent=(p.beam?'LINTERNA ENCENDIDA · TE VEN DE LEJOS':p.shade>.5?'A OSCURAS · DE LEJOS NO TE VEN':'LINTERNA APAGADA · ESTÁS A LA VISTA')+' · '+(padHUD?buttonName(settings.padBindings,'torch'):'L')}}$('medCount').textContent=state.meds;$('grenadeCount').textContent=state.grenades;for(const [id,n,act,key] of [['nadeHud',state.grenades,'grenade','G'],['medHud',state.meds,'swap','M']]){const e=$(id);e.dataset.none=n?0:1;e.children[1].textContent=n;e.children[2].textContent=padHUD?buttonName(settings.padBindings,act):key}$('grenade').classList.toggle('unneeded',!state.grenades||state.mode==='base');$('bag').textContent='MET '+state.bag.metal+'   CIR '+state.bag.circuits+'   SUM '+state.bag.supplies+(state.run?' · '+inv.used(state.run)+'/'+state.run.capacity:'');$('perf').textContent=renderer.backend+' · '+fps+' FPS · '+renderer.stats().scale+'%';$('hitmark').style.opacity=hitTime>0?'1':'0';$('hitmark').dataset.kind=hitKind;$('flash').style.opacity=p.hit*2;$('flash').classList.toggle('blockedHit',(p.blockPulse||0)>0);showAction();$('med').classList.toggle('unneeded',state.meds===0&&!craft.portions(save)||p.health>=p.maxHP||state.mode==='base');$('aimToggle').classList.toggle('unneeded',p.weapon!=='rifle'||state.mode==='base');$('fire').classList.toggle('unneeded',state.mode==='base');$('guard').classList.toggle('unneeded',state.mode==='base'||p.weapon!=='katana');$('guard').classList.toggle('guardActive',!!p.guard);$('guard').setAttribute('aria-pressed',String(!!p.guard));$('guard').setAttribute('aria-label',p.guard?'Desactivar bloqueo':'Activar bloqueo con machete');$('guardText').textContent=p.guard?'ACTIVO':'BLOQUEO';$('guardStatus').hidden=!p.guard&&!(p.blockPulse>0);$('guardStatus').textContent=p.blockPulse>0?(p.blockPerfect?'PARADA PERFECTA':'IMPACTO BLOQUEADO'):p.guard?'BLOQUEO ACTIVO · '+Math.ceil(p.energy/(p.maxEnergy||100)*100)+'%':'';$('attackLabel').textContent=p.weapon==='katana'?'CORTAR':'FUEGO';$('swapLabel').textContent=p.weapon==='katana'?(p.gun==='smg'?'SMG':p.gun==='twins'?'PISTOLAS':'RIFLE'):'MACHETE';$('aimToggle').classList.toggle('activeAim',!!p.aiming);$('crosshair').classList.toggle('aimed',!!p.aiming);$('aimToggle').classList.toggle('peeking',!!p.peeking);$('fire').classList.toggle('peek-fire',peekFire(p));
+let h=heading(p.yaw);$('bearing').textContent=h.label+'  '+String(h.deg).padStart(3,'0')+'°';{const night=state.mode==='raid'&&(sky.day<.5||(state.gloom||0)>.5),t=$('torchHud');t.hidden=!night;if(night){t.dataset.on=p.beam?1:0;t.textContent=(p.beam?'LINTERNA ENCENDIDA · TE VEN DE LEJOS':p.shade>.5?'A OSCURAS · DE LEJOS NO TE VEN':'LINTERNA APAGADA · ESTÁS A LA VISTA')+' · '+(padHUD?buttonName(settings.padBindings,'torch'):'L')}}$('medCount').textContent=state.meds;$('grenadeCount').textContent=stockOf(lethal());$('nadeHud').dataset.kind=lethal();$('nadeHud').dataset.laid=laid().length||'';showToss();for(const [id,n,act,key] of [['nadeHud',stockOf(lethal()),'grenade','G'],['medHud',state.meds,'swap','M']]){const e=$(id);e.dataset.none=n?0:1;e.children[1].textContent=n;e.children[2].textContent=padHUD?buttonName(settings.padBindings,act):key}$('grenade').classList.toggle('unneeded',!state.grenades&&!state.c4&&!laid().length||state.mode==='base');$('bag').textContent='MET '+state.bag.metal+'   CIR '+state.bag.circuits+'   SUM '+state.bag.supplies+(state.run?' · '+inv.used(state.run)+'/'+state.run.capacity:'');$('perf').textContent=renderer.backend+' · '+fps+' FPS · '+renderer.stats().scale+'%';$('hitmark').style.opacity=hitTime>0?'1':'0';$('hitmark').dataset.kind=hitKind;$('flash').style.opacity=p.hit*2;$('flash').classList.toggle('blockedHit',(p.blockPulse||0)>0);showAction();$('med').classList.toggle('unneeded',state.meds===0&&!craft.portions(save)||p.health>=p.maxHP||state.mode==='base');$('aimToggle').classList.toggle('unneeded',p.weapon!=='rifle'||state.mode==='base');$('fire').classList.toggle('unneeded',state.mode==='base');$('guard').classList.toggle('unneeded',state.mode==='base'||p.weapon!=='katana');$('guard').classList.toggle('guardActive',!!p.guard);$('guard').setAttribute('aria-pressed',String(!!p.guard));$('guard').setAttribute('aria-label',p.guard?'Desactivar bloqueo':'Activar bloqueo con machete');$('guardText').textContent=p.guard?'ACTIVO':'BLOQUEO';$('guardStatus').hidden=!p.guard&&!(p.blockPulse>0);$('guardStatus').textContent=p.blockPulse>0?(p.blockPerfect?'PARADA PERFECTA':'IMPACTO BLOQUEADO'):p.guard?'BLOQUEO ACTIVO · '+Math.ceil(p.energy/(p.maxEnergy||100)*100)+'%':'';$('attackLabel').textContent=p.weapon==='katana'?'CORTAR':'FUEGO';$('swapLabel').textContent=p.weapon==='katana'?(p.gun==='smg'?'SMG':p.gun==='twins'?'PISTOLAS':'RIFLE'):'MACHETE';$('aimToggle').classList.toggle('activeAim',!!p.aiming);$('crosshair').classList.toggle('aimed',!!p.aiming);$('aimToggle').classList.toggle('peeking',!!p.peeking);$('fire').classList.toggle('peek-fire',peekFire(p));
  $('aimToggle').setAttribute('aria-pressed',String(!!p.aiming));
  const ray=state.mode==='raid'&&p.weapon==='rifle'&&state.sight;
- let target=ray?.actor||state.foes.find(e=>(e.role==='boss'||e.chief||e.hunter)&&Math.hypot(e.x-p.x,e.z-p.z)<(e.chief||e.hunter?22:12)&&lineClear(state.data.solids,p.x,p.y+1.1,p.z,e.x,e.y+1.1-lowerBy(e),e.z));$('enemyInfo').hidden=!target;if(target){const rank=target.rank||target.level||1;{const box=$('enemyInfo'),acts=!!act3.fightOf(target);box.dataset.gap=peril.verdict(rank,p.rank||1);box.dataset.acts=acts?1:0;box.dataset.state=target.exposed>0?'open':target.turning>0?'set':'';$('enemyTitle').textContent=(target.title||'Hostil')+' · NV '+rank+(target.exposed>0?' · ABIERTO':target.turning>0?' · SE REPONE':'')}$('enemyBar').style.width=(target.health/target.maxHP*100)+'%'}const lead=state.targets?.[0],radioing=quest.missionLabel(state.missions,p),more=(state.targets?.length||0)-1,task=!lead||state.mode!=='raid'?(state.mode==='raid'?radioing:''):lead.id==='radio'?radioing||aims.line(lead,p):lead.who==='OPERACIÓN'&&save.loose||lead.id==='camp'&&state.holdout?'':aims.line(lead,p),mission=task&&lead&&state.mode==='raid'?aims.arrow(lead,p)+' '+task:task;{const extra=state.mode==='raid'?[radioing&&lead?.id!=='radio'?radioing:'',more>0?'+'+more+' EN EL MAPA':''].filter(Boolean).join(' · '):'';$('moreHud').hidden=!extra;$('moreHud').textContent=extra}$('missionHud').hidden=!mission;$('missionHud').textContent=mission;{const live=state.mode==='raid'&&state.run,op=$('operationHud'),al=$('pressureHud');op.hidden=al.hidden=!live;if(live){{const place=placeLabel();op.classList.toggle('danger',!!save.world.attack);op.textContent=place?'⚑ '+place:'◆ '+camp.campaignLabel(save,state.run,p)}const h=state.pressure;al.dataset.level=h.level;al.textContent='ALERTA '+'▮'.repeat(h.level)+'▯'.repeat(4-h.level)+' '+heat.names[h.level]}}{const t=state.trail,c=$('cargoHud'),d=$('dangerHud'),on=state.mode==='raid'&&!!t;c.hidden=!on||!t.tier&&!t.chase;d.hidden=!on;if(on){c.dataset.level=t.tier;c.dataset.chase=t.chase?1:0;c.textContent='CARGA '+road.names[t.tier]+(t.chase?t.found?' · TE ALCANZARON':' · TE SIGUEN EL RASTRO · '+Math.round(t.chase)+' m':'');const v=peril.verdict(state.danger||1,p.rank||1);d.dataset.level=v;d.textContent='PELIGRO '+(state.danger||1)+' · TU FUERZA '+(p.rank||1)}}$('objectiveHud').hidden=state.mode!=='base';$('objectiveHud').textContent='TRANQUERA · '+Math.round(Math.hypot(p.x-baseSys.refugeGate.x,p.z-baseSys.refugeGate.z))+' m';{const b=$('crewHud'),t=[wardLine(),crewLine(),dogLine()].filter(Boolean).join('\n');b.hidden=!t;if(b.textContent!==t)b.textContent=t}$('extractDistance').textContent=state.mode==='raid'?'CAMPAMENTO '+Math.round(Math.hypot(p.x-baseSys.refugeGate.x,p.z-baseSys.refugeGate.z))+' m':'';let msg=state.kindle?'PRENDIENDO EL FUEGO · '+Math.round(100*state.kindle.t/state.kindle.time)+' %':state.lift?'LEVANTANDO A '+nameUp(state.lift.who)+' · '+Math.round(100*state.lift.t/gang.LIFT)+' %':state.job?jobText():context?.type==='job'||context?.type==='crew'?context.name:context?.type==='fish'?(state.fishing?state.fishing.biting?'¡PICÓ! · TIRÁ AHORA':'ESPERANDO EL PIQUE…':'PESCAR'):context?.type==='folk'?'HABLAR CON '+context.name:context?.type==='talk'?context.who?.keeper?context.who.pub?'HABLAR CON EL PULPERO':context.who.keeper.startsWith('huerta')?'VER EL PUESTO DE LA HUERTA':'VER EL ALMACÉN':'HABLAR'+(context.name&&' CON '+context.name):context?.quest?'RECOGER '+context.name.toUpperCase():context?.type==='captive'?context.name+' · LIBERAR':context?.type==='boat'||context?.type==='land'||context?.type==='seat'||context?.type==='prey'||context?.type==='finish'||context?.type==='held'||context?.type==='tow'||context?.type==='door'?context.name:context?.type==='post'?context.name+' · PUESTO VECINAL':context?.stash?bond.isBag(context)?'JUNTAR LO DE LAS ALFORJAS':'DESENTERRAR LO QUE ESCONDISTE':context?.pack?'RECUPERAR TU MOCHILA':context?.type==='station'?context.name+' · INTERACTUAR':['gate','horse','offhorse','steal','dog','fire','pray'].includes(context?.type)?context.name:context?(fitsSomewhere(context)?context.name.toUpperCase()+' · '+context.size+' ESP.':'MOCHILA LLENA · '+context.name.toUpperCase()):talk.echoTime?talk.echo:'';if(!msg&&state.mode==='raid'&&p.grounded&&!p.passing&&!p.aiming){const w=windowFor(p,state.data.solids);if(w)msg=w.bars?'VENTANA CON REJAS · BUSCÁ OTRA ENTRADA':(padHUD?buttonName(settings.padBindings,'jump'):'ESPACIO')+'  ·  '+(floorAt(state.data.solids,w.cx-w.ux*.5,w.cz-w.uz*.5,p.y+.2)>w.y1+1.2?'SALTAR':'PASAR')+' POR LA VENTANA'}$('prompt').textContent=context?(padHUD?buttonName(settings.padBindings,'loot')+'  ·  ':matchMedia('(pointer:fine)').matches?'F  ·  ':'')+msg:msg;{const key=padHUD?buttonName(settings.padBindings,'grab'):matchMedia('(pointer:fine)').matches?'V':'',c=state.grabbable,b=$('prompt'),also=p.holding?'EMPUJAR':c?.foe?'AGARRAR':c?.body?'ARRASTRAR':p.cover&&!p.cover.out&&state.alert<2&&!context?'SILBAR':'';if(also&&key)b.textContent+=(b.textContent?'     ':'')+key+'  ·  '+also;if(also&&!msg)msg=also;$('grab').classList.toggle('unneeded',!also&&!p.drag);
+ let target=ray?.actor||state.foes.find(e=>(e.role==='boss'||e.chief||e.hunter)&&Math.hypot(e.x-p.x,e.z-p.z)<(e.chief||e.hunter?22:12)&&lineClear(state.data.solids,p.x,p.y+1.1,p.z,e.x,e.y+1.1-lowerBy(e),e.z));$('enemyInfo').hidden=!target;if(target){const rank=target.rank||target.level||1;{const box=$('enemyInfo'),acts=!!act3.fightOf(target);box.dataset.gap=peril.verdict(rank,p.rank||1);box.dataset.acts=acts?1:0;box.dataset.state=target.exposed>0?'open':target.turning>0?'set':'';$('enemyTitle').textContent=(target.title||'Hostil')+' · NV '+rank+(target.exposed>0?' · ABIERTO':target.turning>0?' · SE REPONE':'')}$('enemyBar').style.width=(target.health/target.maxHP*100)+'%'}const lead=state.targets?.[0],radioing=quest.missionLabel(state.missions,p),more=(state.targets?.length||0)-1,task=!lead||state.mode!=='raid'?(state.mode==='raid'?radioing:''):lead.id==='radio'?radioing||aims.line(lead,p):lead.who==='OPERACIÓN'&&save.loose||lead.id==='camp'&&state.holdout?'':aims.line(lead,p),mission=task&&lead&&state.mode==='raid'?aims.arrow(lead,p)+' '+task:task;{const extra=state.mode==='raid'?[radioing&&lead?.id!=='radio'?radioing:'',more>0?'+'+more+' EN EL MAPA':''].filter(Boolean).join(' · '):'';$('moreHud').hidden=!extra;$('moreHud').textContent=extra}$('missionHud').hidden=!mission;$('missionHud').textContent=mission;{const live=state.mode==='raid'&&state.run,op=$('operationHud'),al=$('pressureHud');op.hidden=al.hidden=!live;if(live){{const place=placeLabel();op.classList.toggle('danger',!!save.world.attack);op.textContent=place?'⚑ '+place:'◆ '+camp.campaignLabel(save,state.run,p)}const h=state.pressure;al.dataset.level=h.level;al.textContent='ALERTA '+'▮'.repeat(h.level)+'▯'.repeat(4-h.level)+' '+heat.names[h.level]}}{const t=state.trail,c=$('cargoHud'),d=$('dangerHud'),on=state.mode==='raid'&&!!t;c.hidden=!on||!t.tier&&!t.chase;d.hidden=!on;if(on){c.dataset.level=t.tier;c.dataset.chase=t.chase?1:0;c.textContent='CARGA '+road.names[t.tier]+(t.chase?t.found?' · TE ALCANZARON':' · TE SIGUEN EL RASTRO · '+Math.round(t.chase)+' m':'');const v=peril.verdict(state.danger||1,p.rank||1);d.dataset.level=v;d.textContent='PELIGRO '+(state.danger||1)+' · TU FUERZA '+(p.rank||1)}}$('objectiveHud').hidden=state.mode!=='base';$('objectiveHud').textContent='TRANQUERA · '+Math.round(Math.hypot(p.x-baseSys.refugeGate.x,p.z-baseSys.refugeGate.z))+' m';{const b=$('crewHud'),t=[wardLine(),crewLine(),dogLine()].filter(Boolean).join('\n');b.hidden=!t;if(b.textContent!==t)b.textContent=t}$('extractDistance').textContent=state.mode==='raid'?'CAMPAMENTO '+Math.round(Math.hypot(p.x-baseSys.refugeGate.x,p.z-baseSys.refugeGate.z))+' m':'';let msg=state.kindle?'PRENDIENDO EL FUEGO · '+Math.round(100*state.kindle.t/state.kindle.time)+' %':state.lift?'LEVANTANDO A '+nameUp(state.lift.who)+' · '+Math.round(100*state.lift.t/gang.LIFT)+' %':state.job?jobText():context?.type==='job'||context?.type==='crew'?context.name:context?.type==='fish'?(state.fishing?state.fishing.biting?'¡PICÓ! · TIRÁ AHORA':'ESPERANDO EL PIQUE…':'PESCAR'):context?.type==='folk'?'HABLAR CON '+context.name:context?.type==='talk'?context.who?.keeper?context.who.pub?'HABLAR CON EL PULPERO':context.who.keeper.startsWith('huerta')?'VER EL PUESTO DE LA HUERTA':'VER EL ALMACÉN':'HABLAR'+(context.name&&' CON '+context.name):context?.quest?'RECOGER '+context.name.toUpperCase():context?.type==='captive'?context.name+' · LIBERAR':context?.type==='boat'||context?.type==='land'||context?.type==='seat'||context?.type==='prey'||context?.type==='finish'||context?.type==='held'||context?.type==='tow'||context?.type==='door'?context.name:context?.type==='post'?context.name+' · PUESTO VECINAL':context?.stash?bond.isBag(context)?'JUNTAR LO DE LAS ALFORJAS':'DESENTERRAR LO QUE ESCONDISTE':context?.pack?'RECUPERAR TU MOCHILA':context?.type==='station'?context.name+' · INTERACTUAR':['gate','horse','offhorse','steal','dog','fire','pray','work'].includes(context?.type)?context.name:context?(fitsSomewhere(context)?context.name.toUpperCase()+' · '+context.size+' ESP.':'MOCHILA LLENA · '+context.name.toUpperCase()):talk.echoTime?talk.echo:'';if(!msg&&state.mode==='raid'&&p.grounded&&!p.passing&&!p.aiming){const w=windowFor(p,state.data.solids);if(w)msg=w.bars?'VENTANA CON REJAS · BUSCÁ OTRA ENTRADA':(padHUD?buttonName(settings.padBindings,'jump'):'ESPACIO')+'  ·  '+(floorAt(state.data.solids,w.cx-w.ux*.5,w.cz-w.uz*.5,p.y+.2)>w.y1+1.2?'SALTAR':'PASAR')+' POR LA VENTANA'}$('prompt').textContent=context?(padHUD?buttonName(settings.padBindings,'loot')+'  ·  ':matchMedia('(pointer:fine)').matches?'F  ·  ':'')+msg:msg;{const key=padHUD?buttonName(settings.padBindings,'grab'):matchMedia('(pointer:fine)').matches?'V':'',c=state.grabbable,b=$('prompt'),also=p.holding?'EMPUJAR':c?.foe?'AGARRAR':c?.body?'ARRASTRAR':p.cover&&!p.cover.out&&state.alert<2&&!context?'SILBAR':'';if(also&&key)b.textContent+=(b.textContent?'     ':'')+key+'  ·  '+also;if(also&&!msg)msg=also;$('grab').classList.toggle('unneeded',!also&&!p.drag);
   const s=state.instinct,h=$('instinctHud');h.hidden=state.mode!=='raid';if(s&&!h.hidden){h.dataset.on=s.on?1:0;h.style.setProperty('--charge',s.charge.toFixed(3));h.firstChild.textContent='INSTINTO'+(s.on?' ACTIVO':s.charge<sense.INSTINCT.least?' · RECARGANDO':'')+' · '+(padHUD?buttonName(settings.padBindings,'instinct'):'T')}$('instinctVeil').style.opacity=state.mode==='raid'?(s?.shown||0).toFixed(2):0}
  $('padEvade').dataset.key=buttonName(settings.padBindings,'dash');$('padEvade').textContent=p.horse?p.horse.tired?'SIN ALIENTO':p.horse.v>.5?'GALOPE':p.horse.pace==='walk'?'AL TROTE':'AL PASO':p.energy<16?'SIN ENERGÍA':evade.classList.contains('recovering')?'RECUPERANDO':p.weapon==='rifle'&&p.grounded&&!evades(p,{x:1,z:0})?p.crouched?'PARARSE':'AGACHARSE':action.toUpperCase();
  $('padEvade').classList.toggle('cooling',evade.classList.contains('recovering'));$('prompt').classList.toggle('show',!!msg)}

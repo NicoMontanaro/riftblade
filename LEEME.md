@@ -1,4 +1,4 @@
-# Riftblade · V157 local para MacBook Pro
+# Riftblade · V161 local para MacBook Pro
 
 Descomprimí el ZIP y abrí la carpeta Riftblade-Mac en tu editor. Necesitás Python 3.9 o posterior. Hacé doble clic en Iniciar.command o abrí Terminal en esta carpeta y ejecutá `python3 servidor.py`. El juego se abre en http://127.0.0.1:8787/ y sólo se sirve en esta Mac. Dejá la terminal abierta y usá Ctrl+C para cerrar. Si el puerto está ocupado, cerrá la instancia anterior.
 
@@ -616,3 +616,47 @@ Mapa: lo que te piden queda marcado con una línea hasta el lugar; en el radar, 
 - **Ficha:** daño, cadencia, alcance, control, cartuchos y ruido, ya contando los accesorios puestos.
 - **Desde ahí** la elegís para salir, la mejorás o fabricás otra. La ropa, el chaleco y la mochila están en la pestaña **Ropa**.
 - La mejora del campamento que se llamaba "Armería" ahora es **Placas y blindaje**, que es lo que da. Conservás los niveles.
+
+## V158 · La mira, la granada y el C4
+
+- **Mira del Mosin, de nuevo:** ahora se mira por un tubo de verdad. El aumento está sólo dentro del lente; alrededor seguís viendo el fusil, la mano y el monte, desenfocados. El borde oscurece y se corre con el movimiento, el disparo sacude la mira y la mano trabaja el cerrojo.
+- **Contener el aire:** Shift, o ↑ en la cruceta (también L3), mientras mirás por la mira. La deja quieta unos segundos; si te quedás sin aire, tiembla más hasta que lo recuperás.
+- **Granada dirigida:** mantené R1 (G en el teclado) y se ve la curva y el lugar donde va a caer. Apuntás, soltás y sale. B (Z en el teclado) la guarda sin tirarla.
+- **C4:** con R1 sostenido, X o Y cambia entre granada y C4 (tecla 5 sin mantener nada). Se pega al suelo, a una pared o a un camión. Un toque corto de R1 la hace explotar cuando vos quieras. Podés levantarla con acción si no la usaste. Llevás hasta 3.
+- **Un camión del convoy** con una carga encima se frena y queda quemado.
+- **Guardar en un puesto** ya no te cambia las armas: seguís con lo que tenías puesto, y lo mismo al volver al campamento.
+- **Agarre de las pistolas:** el pulgar abraza la cacha, debajo de la corredera, y los dos índices van al gatillo. También el revólver.
+- **Vigías de las atalayas:** si subís agachado, llegás arriba agachado. Y si te oye pero no te vio, primero escucha y después gira despacio: mientras siga de espaldas, lo podés degollar.
+- **Con las manos libres,** corre y salta con los codos recogidos.
+
+## V159 · Lugares con sentido y tiempo para prepararse
+
+- **Cada edificio tiene un oficio:** cuadra, rancho, comandancia, arsenal, enfermería, panadería, almacén, correo, fonda, carpintería, aserradero, arrocera, astillero, estación y casas de familia. Los muebles nunca tapan puertas, ventanas ni escaleras.
+- **Los faroles alumbran:** adentro hay luz cálida y los techos ya no se ven negros.
+- **Patios ordenados:** garitas, aljibes, leñeras, gallineros, carros, tanques, letrinas y redes, puestos a mano en cada lugar. Los cajones repetidos pasaron a ser bultos propios del sitio: bolsas en la arrocera, tablas en el aserradero, equipaje en la estación.
+- **El golpe de Fuerte del Paso:** en el patio la marca lleva a la puerta del torreón; adentro, a los cajones de fusiles.
+- **Antes de cada tanda te preparás:** los vecinos levantan barricadas y tienden alambres con latas, vos podés ayudar, y hay un cajón con balas y vendas. Si ya está todo, das la voz y la tanda viene enseguida.
+- **La segunda tanda no se demora:** llega a los 32 segundos de terminar la primera, y al último enemigo de cada tanda se le ve la distancia.
+- **Brazos:** al caminar cuelgan sueltos y al correr se doblan en ángulo recto, al compás de los pasos.
+
+## V160 · Lugares vivos
+
+- **Galpones con trabajo adentro:** botes en reparación, bancos de sierra, tolvas de arroz, motores colgados, estanterías, parvas y grupos electrógenos, con lámparas que alumbran.
+- **Escaleras nuevas:** zancas, peldaños, pasamanos y balaustres, de madera, hierro o piedra según el edificio. Se probaron las 36 fijas una por una.
+- **Fachadas:** zócalo de piedra, esquinas, canaletas con sus bajadas, chimeneas, aleros, faroles y macetas. Los portones de los galpones cuelgan de su riel.
+- **Marcos y metales** con pintura lisa; antes tenían unas rayas que no iban.
+- **Afuera de cada casa** está lo de su dueño: bicicletas, leña, redes, gomas, tachos, bancos, enredaderas y los bandos de la ocupación.
+- **Humo en las chimeneas** donde se cocina y ventanas encendidas de noche.
+- **La guarnición vive en el lugar:** cocina, revisa mapas, arregla motores, ordena depósitos, descansa sentada o cuida una puerta, y cambia de tarea. Con las manos ocupadas ve menos y lleva el arma en la espalda; si te descubre, la agarra.
+- **Campamentos del monte** según su oficio: hornos y leña en los carboneros, redes y remos en la costa, garita en los controles, un carro en la parada del cruce.
+- **Ataque al campamento:** diez segundos más para prepararse antes de la primera tanda.
+
+## V161 · La gente vuelve a su vida
+
+- **Los vecinos de los pueblos liberados trabajan** con lo que hay: cocinan, sacan agua del aljibe, juntan leña, arreglan motores y botes, cosen redes. Cada uno tiene su oficio y va cambiando de tarea.
+- **Llevan cosas en la mano** de un lugar a otro: balde, leña, canasta, cajón o caja de herramientas.
+- **Tienen horarios:** después de comer descansan sentados, al atardecer vuelven al fogón y de noche se quedan adentro.
+- **Se arriman a charlar** entre ellos, y a veces se los escucha. Si te acercás, dejan lo que hacen y te miran.
+- **Con tiros buscan techo** en vez de agacharse en la calle.
+- **Al liberar un pueblo desaparecen los bandos** de la ocupación; si se pierde, vuelven.
+- **Los soldados y los vecinos llegan bien a su puesto:** antes algunos se frenaban a un metro.

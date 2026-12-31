@@ -1,9 +1,9 @@
 // Permanent weapon levels, stored per weapon. Up to +6 the work never fails.
 // From +7 on it may: the materials are gone, the weapon and its level stay, and
 // what the smith learnt raises the chance of the next try. Losing the last copy of a scarce weapon loses its level too.
-import {marksOf} from './excellence.js?v=157';
-import {level,thrift} from './skills.js?v=157';
-import {gear} from './inventory.js?v=157';
+import {marksOf} from './excellence.js?v=161';
+import {level,thrift} from './skills.js?v=161';
+import {gear} from './inventory.js?v=161';
 export const MAX_PLUS=9;
 export const upgradable=id=>['rifle','blade'].includes(gear[id]?.slot);
 export const plusOf=(s,id)=>upgradable(id)?Math.max(0,Math.min(MAX_PLUS,Math.floor(Number(s?.plus?.[id])||0))):0;

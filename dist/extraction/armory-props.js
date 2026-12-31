@@ -1,9 +1,9 @@
 // The armoury as it is seen: battens on the container with everything he owns
 // hanging from them, and the piece being looked at turning over the bench.
 import * as T from 'three';
-import {newGun,newBlade,fitParts} from './field-design.js?v=157';
-import {gear} from './inventory.js?v=157';
-import {WALL,BENCH,places} from './armory.js?v=157';
+import {newGun,newBlade,fitParts} from './field-design.js?v=161';
+import {gear} from './inventory.js?v=161';
+import {WALL,BENCH,places} from './armory.js?v=161';
 const box=new T.Box3(),mid=new T.Vector3();
 export function pieceModel(v){
  const g=gear[v.id],p={gun:g.gun||'carbine',rifleId:v.id,riflePlus:v.plus,rifleEx:v.ex,modKey:v.mods||''},m=g.slot==='blade'?newBlade({bladeId:v.id,bladePlus:v.plus,bladeEx:v.ex}):fitParts(newGun(p),p);if(!m)return null;

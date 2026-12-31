@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,createActor,tickActor,floorAt,blocked,freshSave} from '../dist/extraction/world.js?v=157';
-import {zones,outerExits} from '../dist/extraction/expanse.js?v=157';
-import {campSites,openCamps} from '../dist/extraction/camps.js?v=157';
-import {spot} from '../dist/extraction/layout.js?v=157';
-import {folk,normalizeFolk,accept} from '../dist/extraction/folk.js?v=157';
-import {normalizeWorld,places} from '../dist/extraction/territory.js?v=157';
-import {assignments,arrow} from '../dist/extraction/objectives.js?v=157';
-import * as inv from '../dist/extraction/inventory.js?v=157';
+import {mapData,createActor,tickActor,floorAt,blocked,freshSave} from '../dist/extraction/world.js?v=161';
+import {zones,outerExits} from '../dist/extraction/expanse.js?v=161';
+import {campSites,openCamps} from '../dist/extraction/camps.js?v=161';
+import {spot} from '../dist/extraction/layout.js?v=161';
+import {folk,normalizeFolk,accept} from '../dist/extraction/folk.js?v=161';
+import {normalizeWorld,places} from '../dist/extraction/territory.js?v=161';
+import {assignments,arrow} from '../dist/extraction/objectives.js?v=161';
+import * as inv from '../dist/extraction/inventory.js?v=161';
 import {registerHooks} from 'node:module';
 registerHooks({resolve(s,c,n){return s==='three'?{url:new URL('../dist/vendor/three.module.js',import.meta.url).href,shortCircuit:true}:n(s,c)}});
-const {lootKind,lootWords}=await import('../dist/extraction/loot-props.js?v=157'),{gunLooks,gunKey}=await import('../dist/extraction/field-design.js?v=157');
+const {lootKind,lootWords}=await import('../dist/extraction/loot-props.js?v=161'),{gunLooks,gunKey}=await import('../dist/extraction/field-design.js?v=161');
 const {solids:S,items,decor}=mapData(),top=b=>b.y+b.h/2;
 // Every run of steps in the world, found by its shape rather than by who built it.
 const steps=S.filter(b=>Math.min(b.w,b.d)<=.62&&Math.max(b.w,b.d)<=6&&Math.max(b.w,b.d)>=.8&&top(b)>.1);

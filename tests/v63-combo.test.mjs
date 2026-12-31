@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createActor,tickActor,canAct,phase} from '../dist/extraction/world.js?v=157';
-import {strike} from '../dist/extraction/combat.js?v=157';
-import * as combo from '../dist/extraction/combo.js?v=157';
+import {createActor,tickActor,canAct,phase} from '../dist/extraction/world.js?v=161';
+import {strike} from '../dist/extraction/combat.js?v=161';
+import * as combo from '../dist/extraction/combo.js?v=161';
 import {earnXP} from '../dist/extraction/progression.js';
 const dt=1/60;
 const cut=p=>Object.assign(p,{weapon:'katana',attack:'slash',attackAge:0,slashHits:new Set(),lastSlashAge:.13,slashSide:-(p.slashSide||-1)});

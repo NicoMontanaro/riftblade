@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import * as craft from '../dist/extraction/skills.js?v=157';import * as rod from '../dist/extraction/fishing.js?v=157';
-import {mapData,blocked,freshSave} from '../dist/extraction/world.js?v=157';import {depthAt} from '../dist/extraction/relief.js?v=157';
-import {chooseAction} from '../dist/extraction/action.js?v=157';import {plusPrice} from '../dist/extraction/upgrades.js?v=157';import {folk} from '../dist/extraction/folk.js?v=157';
-import {dress} from '../dist/extraction/outfits.js?v=157';import {shotSpread} from '../dist/extraction/feedback.js?v=157';
+import * as craft from '../dist/extraction/skills.js?v=161';import * as rod from '../dist/extraction/fishing.js?v=161';
+import {mapData,blocked,freshSave} from '../dist/extraction/world.js?v=161';import {depthAt} from '../dist/extraction/relief.js?v=161';
+import {chooseAction} from '../dist/extraction/action.js?v=161';import {plusPrice} from '../dist/extraction/upgrades.js?v=161';import {folk} from '../dist/extraction/folk.js?v=161';
+import {dress} from '../dist/extraction/outfits.js?v=161';import {shotSpread} from '../dist/extraction/feedback.js?v=161';
 const fresh=()=>craft.normalizeSkills({world:{clock:100},help:{meal:0,mealUntil:0}});
 test('practice raises levels, one report per level, and stops at the top',()=>{
  const s=fresh();assert.equal(craft.level(s,'pesca'),1);assert.equal(craft.practise(s,'pesca',craft.need(2)-1),0);assert.equal(craft.practise(s,'pesca',1),2);

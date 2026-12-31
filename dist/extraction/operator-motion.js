@@ -1,30 +1,31 @@
-import {guitar} from './guitar.js?v=157';
-import {paddle} from './boat-props.js?v=157';
-import {gait as mountGait} from './horse.js?v=157';
-import {actionShape,openShape} from './firearms.js?v=157';
-import {armOf,gapOf} from './cadence.js?v=157';
-import {LAID,TOW,restSpot} from './bodies.js?v=157';
-import {woundOf} from './mortality.js?v=157';
-import {stanceFor,jointLimits,minReach} from './stance.js?v=157';
-import {applyAcrobatics,resetAcrobatics} from './acrobatics.js?v=157';
-import {reactionPose} from './reaction.js?v=157';
-import {hasMotion,makePose,sampleClip,wearPose,idleLife,clipLength,standOn} from './performance.js?v=157';
-import {flatness,DOWN} from './knockdown.js?v=157';
-import {swordPose,cutBody} from './sword-motion.js?v=157';
+import {gaitArm} from './bare.js?v=161';
+import {guitar} from './guitar.js?v=161';
+import {paddle} from './boat-props.js?v=161';
+import {gait as mountGait} from './horse.js?v=161';
+import {actionShape,openShape} from './firearms.js?v=161';
+import {armOf,gapOf} from './cadence.js?v=161';
+import {LAID,TOW,restSpot} from './bodies.js?v=161';
+import {woundOf} from './mortality.js?v=161';
+import {stanceFor,jointLimits,minReach} from './stance.js?v=161';
+import {applyAcrobatics,resetAcrobatics} from './acrobatics.js?v=161';
+import {reactionPose} from './reaction.js?v=161';
+import {hasMotion,makePose,sampleClip,wearPose,idleLife,clipLength,standOn} from './performance.js?v=161';
+import {flatness,DOWN} from './knockdown.js?v=161';
+import {swordPose,cutBody} from './sword-motion.js?v=161';
 import * as T from 'three';
-import {balancePose,fallPose} from './balance.js?v=157';
-import {settle} from './gunfeel.js?v=157';
-import {updateStride,playerBody,bodyOf} from './stride.js?v=157';
-import {bootShape,finishShape,throatShape} from './deeds.js?v=157';
-import {solveLeg} from './leg-ik.js?v=157';
-import {hold as climbHold} from './ladders.js?v=157';
-import {solveHand,fistAround} from './agent.js?v=157';
-import {mateShape} from './mate.js?v=157';
-import {holdKit,theKit} from './mate-props.js?v=157';
-import {handPoses,onMagazine,setFingers,grips,gripsFor,onTrigger} from './hands.js?v=157';
-import {floorAt,lowerBy,blocked} from './world.js?v=157';
-import {bodyFacing,angleDelta} from './mobility.js?v=157';
-import {strideSignal,animationPlan,joints as motionJoints} from './animation.js?v=157';
+import {balancePose,fallPose} from './balance.js?v=161';
+import {settle} from './gunfeel.js?v=161';
+import {updateStride,playerBody,bodyOf} from './stride.js?v=161';
+import {bootShape,finishShape,throatShape} from './deeds.js?v=161';
+import {solveLeg} from './leg-ik.js?v=161';
+import {hold as climbHold} from './ladders.js?v=161';
+import {solveHand,fistAround} from './agent.js?v=161';
+import {mateShape} from './mate.js?v=161';
+import {holdKit,theKit} from './mate-props.js?v=161';
+import {handPoses,onMagazine,setFingers,grips,gripsFor,onTrigger} from './hands.js?v=161';
+import {floorAt,lowerBy,blocked} from './world.js?v=161';
+import {bodyFacing,angleDelta} from './mobility.js?v=161';
+import {strideSignal,animationPlan,joints as motionJoints} from './animation.js?v=161';
  const qA=new T.Quaternion(),qB=new T.Quaternion(),qC=new T.Quaternion(),qD=new T.Quaternion(),qE=new T.Quaternion();
  function jointSample(out,plan,k){out.fromArray(plan.a,k*4).normalize();qD.fromArray(plan.b,k*4).normalize();out.slerp(qD,plan.alpha);return out}
  function gaitJoint(out,samples,k){let total=0;for(let s of samples){jointSample(qE,s,k);if(!total)out.copy(qE);else out.slerp(qE,s.weight/(total+s.weight));total+=s.weight}return out}
@@ -55,6 +56,15 @@ function easeArm(p,side,beat){
  const m=(a,b,t)=>({hand:mixed(a.hand,b.hand,t),dir:mixed(a.dir,b.dir,t)});
  return m(m(calm,fast,run),knee,low);
 }
+function swingArm(o,side,q,k){
+ const s=side==='L'?-1:1,upper=o.joints['arm'+side],lower=o.joints['fore'+side],L=lower.position.length(),M=o.palm?o.joints['hand'+side].position.clone().add(o.palm[side]).length():.266;
+ const co=Math.cos(q.out),u=V(s*Math.sin(q.out),-Math.cos(q.shoulder)*co,Math.sin(q.shoulder)*co),a=q.shoulder+q.elbow,w=V(-s*Math.sin(q.inward),-Math.cos(a)*Math.cos(q.inward),Math.sin(a)*Math.cos(q.inward));
+ const elbow=u.clone().multiplyScalar(L),hand=elbow.clone().addScaledVector(w,M),dir=hand.clone().normalize(),pole=elbow.clone().addScaledVector(dir,-elbow.dot(dir));
+ armIK(o,side,hand.add(upper.position),k,null,pole.lengthSq()>1e-6?[s*pole.x,pole.y,pole.z]:null);
+}
+// Empty hands in the air: the arm opposite to the leading leg goes ahead, the
+// elbows stay bent and close, and both come out a little to meet the ground.
+export function leapArm(side,ahead,fall){return mixed(ahead?[side*.205,1.150,.285]:[side*.285,.985,.010],[side*.315,1.040,.150],Math.max(0,Math.min(1,fall)))}
 const reachVector=V();
 function fitGrip(o,side,grip){
  const delta=reachVector.copy(grip).applyQuaternion(o.rifle.quaternion)
@@ -518,10 +528,11 @@ function poseOperator(o,p,time,solids,frameDt){
   state.quiet=(state.quiet||0)+(quiet-(state.quiet||0))*(1-Math.exp(-dt*5));idleLife(time*.9+(p.phase||0)*1.7,life);const calm=state.quiet;
   let momentum=balancePose(p,state.balance??(state.balance={}),dt);
   let rifleIK=o.rifle&&!blade&&!p.unarmed&&p.health>0,guardIK=p.guard&&p.health>0,swordIK=blade&&o.sword;
+  const freeArms=!!p.bare&&p.unarmed&&p.health>0&&!acro&&!sliding&&!vault&&!p.guard&&!p.attack&&!p.climbing&&!(p.wall>0)&&!(p.hang>0)&&!p.launched&&!p.kick&&!p.deed&&(airborne||(p.speed||0)>.35);
   for(let k=0;k<motionJoints.length;k++){
    // Aiming arms are driven by IK once, rather than pulling them toward
    // a competing animation target before snapping them back each frame.
-   if(k>=4&&(guardIK||rifleIK||swordIK))continue;
+   if(k>=4&&(guardIK||rifleIK||swordIK||freeArms))continue;
    if(k<4&&feet)continue;
    if(k<4&&rolling){
     // Draw the knees in before inversion. Offset the legs for the exit step.
@@ -608,6 +619,14 @@ function poseOperator(o,p,time,solids,frameDt){
   let fingersL=null,fingersR=null;
   if(p.craft==='shield'&&p.plate>0&&p.health>0&&!(p.open>0)&&!p.passing)armIK(o,'R',V(.06,1.08,.29),1);
   if(guardIK&&!swordIK){for(let side of ['L','R']){let s=side==='L'?-1:1;armIK(o,side,V(s*.12,1.37,.38),mix)}}
+  if(freeArms){
+   if(o.rifle)o.rifle.visible=false;
+   // The beat is read from the feet themselves, so it never drifts from them.
+   let beat=0;if(feet){const [a,b]=feet.points,fx=Math.sin(p.visualYaw??p.yaw),fz=-Math.cos(p.visualYaw??p.yaw),span=.26+.085*Math.min(7,p.speed||0);beat=((b.x-a.x)*fx+(b.z-a.z)*fz)/span}
+   const sway=state.armBeat=(state.armBeat||0)+(Math.max(-1,Math.min(1,beat))-(state.armBeat||0))*(1-Math.exp(-dt*22)),k=1-Math.exp(-dt*(airborne?11:24));
+   for(const n of ['L','R']){const s=n==='L'?-1:1,ahead=((state.lead??0)===0)===(n==='R');if(airborne)armIK(o,n,V(...leapArm(s,ahead,-(p.vy||0)/7)),k);else swingArm(o,n,gaitArm(p.speed||0,-s*sway,p.duck||0),k)}
+   if((p.speed||0)>2.2)fingersL=fingersR=handPoses.run;
+  }
   if(o.rifle){
    o.rifle.visible=!blade&&!p.unarmed;
    if(o.mag===undefined){
@@ -691,7 +710,7 @@ function poseOperator(o,p,time,solids,frameDt){
     }
     o.rifle.updateMatrix();
     const facing=(wrist,hand)=>{const q=o.rifle.quaternion.clone();if(wrist)q.multiply(wrist);return q.multiply(hand)},holdL=o.palm&&facing(wristL,near.L.turn),holdR=o.palm&&facing(wristR,near.R.turn);
-    if(near){fingersL=p.aiming||p.attack==='shot'||p.combatLock>0&&!lowered?onTrigger(near.L.pose):near.L.pose;fingersR=grip>.02&&!pair?grip>.6?onMagazine.pose:handPoses.open:near.R.pose}
+    if(near){fingersL=p.aiming||p.attack==='shot'||p.combatLock>0&&!lowered?onTrigger(near.L.pose):near.L.pose;fingersR=grip>.02&&!pair?grip>.6?onMagazine.pose:handPoses.open:pair&&fingersL!==near.L.pose?onTrigger(near.R.pose):near.R.pose}
     // Worked by hand: the front hand pumps, or the trigger hand goes to the
     // bolt, lifts it, draws it back and leaves it home.
     const arm=o.boltPiece&&armOf(p),act=arm?.cycle?actionShape((p.shotWait||0)/gapOf(arm)):null;
@@ -748,7 +767,7 @@ function poseOperator(o,p,time,solids,frameDt){
     }
    }else o.sword.quaternion.slerp(qA.setFromEuler(new T.Euler(1.15,0,.16)),mix);
   }
-  if(o.palm){const k=1-Math.exp(-dt*18);setFingers(o,'L',fingersL||handPoses.relaxed,k);setFingers(o,'R',p.throwTime>0?handPoses.relaxed:fingersR||handPoses.relaxed,k)}
+  if(o.palm){const k=1-Math.exp(-dt*18);setFingers(o,'L',fingersL||handPoses.relaxed,k);setFingers(o,'R',p.throwTime>0||p.windup>0?handPoses.relaxed:fingersR||handPoses.relaxed,k)}
   // The free hand holds him by the vest; he keeps his own up.
   if(p.drag?.grip&&p.health>0){o.root.updateMatrixWorld(true);armIK(o,'R',o.torso.worldToLocal(V(...p.drag.grip)),Math.min(1,p.drag.t*5));if(o.palm)setFingers(o,'R',handPoses.fist,1)}
   if(p.holding&&p.health>0){armIK(o,'R',V(.22,1.45,.25),1);if(o.palm)setFingers(o,'R',handPoses.fist||handPoses.run,1)}
@@ -761,7 +780,8 @@ function poseOperator(o,p,time,solids,frameDt){
   if(p.choked&&p.health>0&&o.joints.head){o.root.updateMatrixWorld(true);const h=o.joints.head,m=h.localToWorld(V(0,.045,.115)),f=V(0,0,1).transformDirection(h.matrixWorld);mouth={x:m.x,y:m.y,z:m.z,yaw:Math.atan2(f.x,-f.z)}}
   if(p.choked&&p.health>0){const s=Math.sin(time*13)*.012;armIK(o,'L',V(-.24,1.36+s,.24),1);armIK(o,'R',V(.24,1.52-s,.20),1);if(o.rifle)o.rifle.visible=false;if(o.sword)o.sword.visible=false}
   else if(p.held&&p.health>0){if(o.palm){setFingers(o,'L',handPoses.open,1);setFingers(o,'R',handPoses.open,1)}const s=Math.sin(time*9+(p.phase||0))*.018;armIK(o,'L',V(-.31,1.63+s,.15),1);armIK(o,'R',V(.32,1.60-s,.13),1);if(o.rifle)o.rifle.visible=false;if(o.sword)o.sword.visible=false}
-  if(p.throwTime>0&&!rolling){const t=1-p.throwTime/.38,w=Math.sin(Math.PI*Math.min(1,t*1.05));armIK(o,'R',V(.30-.14*t,1.62+.18*Math.sin(t*3.1),-.16+.72*t),Math.min(1,w*1.6))}
+  if(p.windup>0&&!(p.throwTime>0)&&!rolling)armIK(o,'R',V(.30,1.64,-.12),Math.min(1,p.windup*1.4));
+  if(p.throwTime>0&&!rolling){const t=1-p.throwTime/.38,w=Math.max(p.windup||0,Math.sin(Math.PI*Math.min(1,t*1.05)))*(t>.85?(1-t)/.15:1);armIK(o,'R',V(.30-.14*t,1.62+.18*Math.sin(t*3.1),-.16+.72*t),Math.min(1,w*1.6))}
   applyAcrobatics(o,p,rollPhase,tuck,dt);
   return feet?.walkSteps||0;
  }

@@ -1,6 +1,6 @@
 // The camp fills up. Whoever is set free may stay if there is a roof for them;
 // they work the garden, mend and carry, and the place stops being a hideout.
-import {CAMP,modules} from './safehouse.js?v=157';
+import {CAMP,modules} from './safehouse.js?v=161';
 export const WAITING=4,DAY=1800,YIELD=4,ROOF=2;
 export const freshCamp=()=>({people:0,waiting:0,store:0});
 const int=(v,hi)=>Math.max(0,Math.min(hi,Math.floor(Number(v)||0)));

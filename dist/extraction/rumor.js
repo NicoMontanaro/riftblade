@@ -1,10 +1,10 @@
 // What people tell each other over a mate. Every rumour is true: it is made
 // from what the province holds at that moment, and it changes something real.
 // One at a time; the next one takes a while.
-import {places,placeOf} from './territory.js?v=157';
-import {chiefs} from './chiefs.js?v=157';
-import {JAIL,FUEL,held,fuelOut} from './cellars.js?v=157';
-import {campSites} from './camps.js?v=157';
+import {places,placeOf} from './territory.js?v=161';
+import {chiefs} from './chiefs.js?v=161';
+import {JAIL,FUEL,held,fuelOut} from './cellars.js?v=161';
+import {campSites} from './camps.js?v=161';
 export const LAST={entierro:1500,jefe:1200,convoy:260,preso:1500,nafta:1800},PAUSE=480,LEAD=110,kinds=Object.keys(LAST);
 const dirs=['al norte','al noreste','al este','al sudeste','al sur','al sudoeste','al oeste','al noroeste'];
 export const toward=(a,b)=>dirs[(Math.round(Math.atan2(b.x-a.x,a.z-b.z)/(Math.PI/4))+8)%8];

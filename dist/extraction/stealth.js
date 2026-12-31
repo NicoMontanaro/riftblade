@@ -1,6 +1,6 @@
 // Same footprints drive the rendered reeds, map and concealment checks.
-import {air} from './weather.js?v=157';
-import {crops} from './expanse.js?v=157';
+import {air} from './weather.js?v=161';
+import {crops} from './expanse.js?v=161';
 export const beds=[[-48,-3,1.18,11],[-52,-13,5,1.25],[-56,-9,1.15,4.2],[-58,-5.6,2.4,1.17],[-59.5,-3,1.4,2.7],[40,-6,1.3,15],[49,-15,1.15,9],[52,-19,3.1,1.22],...crops];
 export function plantBeds(decor,list=beds){
  for(const [x,z,w,d] of list){
@@ -41,6 +41,9 @@ export function updateNoise(p,dt){
  p.noise=radius;p.hiddenInGrass=concealed(p);
 }
 // Neither watching nor searching: open to a silent takedown.
+// Heard something but has seen nobody and is not in a fight: his back is still
+// open to whoever is already behind him.
+export const offGuard=e=>unaware(e)||!!(e.enemy&&e.ai&&e.health>0&&!e.ai.seen&&e.ai.heardOnly&&!e.ai.engaged);
 export const unaware=e=>!!(e.enemy&&e.ai&&e.health>0&&!e.ai.seen&&!(e.ai.memory>0));
 export function alertLevel(p,foes){
  let level=0;

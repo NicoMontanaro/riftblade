@@ -1,11 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor,tickActor,canAct} from '../dist/extraction/world.js?v=157';
-import {configureEnemy} from '../dist/extraction/enemies.js?v=157';
-import {beginFall} from '../dist/extraction/balance.js?v=157';
-import {actionMap} from '../dist/extraction/gamepad.js?v=157';
-import {shotSpread} from '../dist/extraction/feedback.js?v=157';
-import * as S from '../dist/extraction/instinct.js?v=157';
-import * as B from '../dist/extraction/bodies.js?v=157';
+import {createActor,tickActor,canAct} from '../dist/extraction/world.js?v=161';
+import {configureEnemy} from '../dist/extraction/enemies.js?v=161';
+import {beginFall} from '../dist/extraction/balance.js?v=161';
+import {actionMap} from '../dist/extraction/gamepad.js?v=161';
+import {shotSpread} from '../dist/extraction/feedback.js?v=161';
+import * as S from '../dist/extraction/instinct.js?v=161';
+import * as B from '../dist/extraction/bodies.js?v=161';
 const run=(s,t)=>{let e=null;for(let i=0;i<t*60&&!e;i++)e=S.tickInstinct(s,1/60);return e};
 test('el instinto dura unos segundos, se recarga y sólo frena el mundo si no te vieron',()=>{
  const s=S.freshInstinct();assert.equal(S.press(s),'on');assert.ok(S.worldPace(s,0)<1);assert.equal(S.worldPace(s,3),1);assert.equal(run(s,5),null);assert.equal(run(s,3),'spent');assert.equal(S.press(s),'empty');run(s,10);assert.equal(S.press(s),'on');assert.equal(S.press(s),'off');

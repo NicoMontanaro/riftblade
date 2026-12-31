@@ -3,8 +3,8 @@
 // value per metre says where it may grow.
 import * as T from 'three';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {X0,Z0,NX,NZ,sample,noise} from './relief.js?v=157';
-import {weatherUniforms,sway} from './environment.js?v=157';
+import {X0,Z0,NX,NZ,sample,noise} from './relief.js?v=161';
+import {weatherUniforms,sway} from './environment.js?v=161';
 export function meadowMask(items){
  const m=new Uint8Array(NX*NZ*2);
  for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=X0+i,z=Z0+j,h=sample(i,j),k=(j*NX+i)*2,n=noise(x/23+3,z/23+3),b=noise(x/6+50,z/6);

@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {registerHooks} from 'node:module';
 registerHooks({resolve(n,c,x){return n==='three'?{url:new URL('../dist/vendor/three.module.js',import.meta.url).href,shortCircuit:true}:x(n,c)}});
-import {createActor,tickActor,freshSave} from '../dist/extraction/world.js?v=157';import * as inv from '../dist/extraction/inventory.js?v=157';import * as up from '../dist/extraction/upgrades.js?v=157';
-import {arms,armOf,reloadTime,text} from '../dist/extraction/cadence.js?v=157';import {kitOf,shotBonus} from '../dist/extraction/traits.js?v=157';import {scatter} from '../dist/extraction/feedback.js?v=157';import {fitWeapon} from '../dist/extraction/mods.js?v=157';import {feelOf} from '../dist/extraction/gunfeel.js?v=157';
-const T=await import('three'),F=await import('../dist/extraction/field-design.js?v=157'),G=await import('../dist/extraction/firearms.js?v=157'),H=await import('../dist/extraction/hands.js?v=157');
+import {createActor,tickActor,freshSave} from '../dist/extraction/world.js?v=161';import * as inv from '../dist/extraction/inventory.js?v=161';import * as up from '../dist/extraction/upgrades.js?v=161';
+import {arms,armOf,reloadTime,text} from '../dist/extraction/cadence.js?v=161';import {kitOf,shotBonus} from '../dist/extraction/traits.js?v=161';import {scatter} from '../dist/extraction/feedback.js?v=161';import {fitWeapon} from '../dist/extraction/mods.js?v=161';import {feelOf} from '../dist/extraction/gunfeel.js?v=161';
+const T=await import('three'),F=await import('../dist/extraction/field-design.js?v=161'),G=await import('../dist/extraction/firearms.js?v=161'),H=await import('../dist/extraction/hands.js?v=161');
 await (await import('./ayuda/armas.mjs')).loadGuns(F);
 const save=()=>{const s=freshSave();inv.upgradeSave(s);s.levels={workshop:3};s.stock={metal:9999,circuits:9999,supplies:9999};return up.normalizePlus(s)};
 test('cada arma nueva tiene modelo, agarres, retroceso y boca en su lugar',()=>{for(const k of ['smg','shotgun','bolt','revolver']){

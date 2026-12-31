@@ -1,16 +1,16 @@
 // V95: what a load attracts, what equipment does and how hard each place is.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as inv from '../dist/extraction/inventory.js?v=157';
-import * as T from '../dist/extraction/traits.js?v=157';
-import * as D from '../dist/extraction/danger.js?v=157';
-import * as R from '../dist/extraction/trail.js?v=157';
-import {normalizeWorld,places} from '../dist/extraction/territory.js?v=157';
-import {createActor,damage,mapData,lineClear} from '../dist/extraction/world.js?v=157';
-import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=157';
-import {freeSpots} from '../dist/extraction/missions.js?v=157';
-import {depthAt} from '../dist/extraction/relief.js?v=157';
-import {normalizePlus} from '../dist/extraction/upgrades.js?v=157';
+import * as inv from '../dist/extraction/inventory.js?v=161';
+import * as T from '../dist/extraction/traits.js?v=161';
+import * as D from '../dist/extraction/danger.js?v=161';
+import * as R from '../dist/extraction/trail.js?v=161';
+import {normalizeWorld,places} from '../dist/extraction/territory.js?v=161';
+import {createActor,damage,mapData,lineClear} from '../dist/extraction/world.js?v=161';
+import {configureEnemy,updateEnemy} from '../dist/extraction/enemies.js?v=161';
+import {freeSpots} from '../dist/extraction/missions.js?v=161';
+import {depthAt} from '../dist/extraction/relief.js?v=161';
+import {normalizePlus} from '../dist/extraction/upgrades.js?v=161';
 const solids=mapData({}).solids,none={metal:0,circuits:0,supplies:0};
 const save=()=>{const s={stock:{metal:0,circuits:0,supplies:0},xp:0,skills:{},levels:{}};inv.upgradeSave(s,{});normalizeWorld(s);return s};
 const heap=n=>({id:'materiales',name:'Materiales',size:Math.ceil(n/12),rarity:'common',ammo:0,loot:{...none,metal:n}});

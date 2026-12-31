@@ -1,11 +1,11 @@
-import {waiting} from './stables.js?v=157';
-import {places} from './territory.js?v=157';
-import {verdict,hues,zoneDanger} from './danger.js?v=157';
-import {campSites} from './camps.js?v=157';
-import {beds} from './stealth.js?v=157';
-import {bounds} from './frontier.js?v=157';
-import {sample,NX,NZ,X0,Z0,DEEP} from './relief.js?v=157';
-import {refugeStations,refugeGate} from './safehouse.js?v=157';
+import {waiting} from './stables.js?v=161';
+import {places} from './territory.js?v=161';
+import {verdict,hues,zoneDanger} from './danger.js?v=161';
+import {campSites} from './camps.js?v=161';
+import {beds} from './stealth.js?v=161';
+import {bounds} from './frontier.js?v=161';
+import {sample,NX,NZ,X0,Z0,DEEP} from './relief.js?v=161';
+import {refugeStations,refugeGate} from './safehouse.js?v=161';
 // The radar turns with the player, like a compass in the hand; the big map stays
 // north-up. Tactical atlas: one cached raster for static geometry, then live markers.
 const groundColors={earth:'#3a4039',trail:'#77715f',paving:'#626963',asphalt:'#393f43',concrete:'#87908b',wood:'#6d6556',marble:'#8b8a7d',roadPaint:'#a6a7a0',ochre:'#b2a17b',cobble:'#7d7a72',gravel:'#6f6d64',soil:'#5a4a39',water:'#4a7286'};
@@ -77,6 +77,7 @@ export function createTacticalMap(){
    for(const c of state.friends||[]){const m=mapMarker(c.x,c.z,p.x,p.z,scale,W,H);if(m.off)continue;ctx.fillStyle='#7fd6ff';ctx.strokeStyle='#142126';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(m.x,m.y,4.5,0,Math.PI*2);ctx.fill();ctx.stroke()}
    if(state.horse&&!p.horse){const m=mapMarker(state.horse.x,state.horse.z,p.x,p.z,scale,W,H,12);if(!m.off)shoe(ctx,m.x,m.y,1)}
    if(state.launch?.heard){const l=state.launch,m=mapMarker(l.x,l.z,p.x,p.z,scale,W,H,12);hull(ctx,m.x,m.y,l.yaw-p.yaw,m.off?.7:1.1,'#ff6a4a')}
+   for(const v of state.works?.list||[]){if(v.kind==='cajon'||v.built&&!v.sprung)continue;const m=mapMarker(v.x,v.z,p.x,p.z,scale,W,H);if(!m.off)gem(ctx,m.x,m.y,3,'#f2e3b3')}
    for(const [x,z] of state.folkMarks||[]){const m=mapMarker(x,z,p.x,p.z,scale,W,H);if(!m.off)gem(ctx,m.x,m.y,4,'#c6a3f7')}
    let all=[...(state.missions?.active?.captive?.freed?extracts:[]),[refugeGate.x,refugeGate.z]];let near=all.reduce((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)<Math.hypot(b[0]-p.x,b[1]-p.z)?a:b);for(let e of all){let m=mapMarker(...e,p.x,p.z,scale,W,H);if(!m.off||e===near&&!state.targets?.length)extract(ctx,m,8)}
   }

@@ -1,12 +1,12 @@
 // Five kinds of enemy that cannot be beaten in the same way: the shield asks
 // for an angle, the marksman for a rush, the medic for priorities and the dog
 // for timing; the shotgun, for space (breacher.js). Rules only; bodies are in specialist-props.js.
-import {blocked,clamp,lineClear,lowerBy,norm,tickActor} from './world.js?v=157';
-import {updateSentry,SIGHT} from './sentries.js?v=157';
-import {nightReach} from './weather.js?v=157';
-import {study} from './guise.js?v=157';
-import {depthAt} from './relief.js?v=157';
-import {CORPSE_TIME} from './balance.js?v=157';
+import {blocked,clamp,lineClear,lowerBy,norm,tickActor} from './world.js?v=161';
+import {updateSentry,SIGHT} from './sentries.js?v=161';
+import {nightReach} from './weather.js?v=161';
+import {study} from './guise.js?v=161';
+import {depthAt} from './relief.js?v=161';
+import {CORPSE_TIME} from './balance.js?v=161';
 const TAU=2*Math.PI,range=(a,b,r)=>a+(b-a)*r(),turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)),direction=(dx,dz)=>Math.atan2(dx,-dz);
 export const crafts={
  shield:{name:'Escudero',hint:'ESCUDO · RODEALO, TIRÁ A LOS PIES O ABRILO CON EL CORTE ASCENDENTE'},

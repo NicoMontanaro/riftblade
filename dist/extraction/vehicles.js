@@ -3,7 +3,7 @@
 // Original geometry: no maker's shape or badge is copied. Front looks to -z.
 import * as T from 'three';
 import {mergeGeometries,toCreasedNormals} from '../vendor/BufferGeometryUtils.js';
-import {makeCar,models,reflect} from './bodywork.js?v=157';
+import {makeCar,models,reflect} from './bodywork.js?v=161';
 export function kit(){
  let sink=null;const parts=new Map(),q=new T.Quaternion(),up=new T.Vector3(0,1,0);
  const o={

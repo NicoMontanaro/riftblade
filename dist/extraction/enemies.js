@@ -1,19 +1,19 @@
 // Enemy locomotion and perception are separate from the player's arcade controller.
-import {floorAt,lowerBy,blocked,clamp,norm,lineClear,tickActor,canAct,windowFor} from './world.js?v=157';
-import {knockdown,tickDown} from './knockdown.js?v=157';
-import {worldHit} from './camera.js?v=157';
-import {basin,DEEP} from './relief.js?v=157';
-import {pitAt,below,storey} from './under.js?v=157';
-import {burrow,guide} from './burrow.js?v=157';
-import {bounds} from './frontier.js?v=157';
-import {study} from './guise.js?v=157';
-import {bladeGuard,lunge} from './chiefs.js?v=157';
-import {updateSentry} from './sentries.js?v=157';
-import {fight,REACH,reachOf} from './tactics.js?v=157';
-import {climb,indoors,hunting} from './squad.js?v=157';
-import {updateDog,updateSniper,tend} from './specialists.js?v=157';
-import {raised,SHIELD} from './shield.js?v=157';
-import {press} from './breacher.js?v=157';
+import {floorAt,lowerBy,blocked,clamp,norm,lineClear,tickActor,canAct,windowFor} from './world.js?v=161';
+import {knockdown,tickDown} from './knockdown.js?v=161';
+import {worldHit} from './camera.js?v=161';
+import {basin,DEEP} from './relief.js?v=161';
+import {pitAt,below,storey} from './under.js?v=161';
+import {burrow,guide} from './burrow.js?v=161';
+import {bounds} from './frontier.js?v=161';
+import {study} from './guise.js?v=161';
+import {bladeGuard,lunge} from './chiefs.js?v=161';
+import {updateSentry} from './sentries.js?v=161';
+import {fight,REACH,reachOf} from './tactics.js?v=161';
+import {climb,indoors,hunting} from './squad.js?v=161';
+import {updateDog,updateSniper,tend} from './specialists.js?v=161';
+import {raised,SHIELD} from './shield.js?v=161';
+import {press} from './breacher.js?v=161';
 const TAU=2*Math.PI,range=(a,b,r)=>a+(b-a)*r(),angle=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 const direction=(dx,dz)=>Math.atan2(dx,-dz);
 export function turnToward(yaw,target,max){return yaw+clamp(angle(yaw,target),-max,max)}
@@ -22,24 +22,28 @@ export function configureEnemy(e,i=0,r=Math.random){
  return e;
 }
 // Ground-level navigation grid shared by all enemies, rebuilt only when the map changes.
-import {air,carriesLight,nightReach} from './weather.js?v=157';
+import {air,carriesLight,nightReach} from './weather.js?v=161';
 const navCache=new WeakMap(),X0=bounds.minX+1,X1=bounds.maxX-1,Z0=bounds.minZ+1,Z1=bounds.maxZ-1,W=X1-X0+1,H=Z1-Z0+1,key=(x,z)=>(z-Z0)*W+x-X0,coord=k=>[k%W+X0,Math.floor(k/W)+Z0];
 // Soldiers wade, but nobody crosses a lagoon on foot unless something bridges it.
 const sunk=(solids,x,z)=>(basin(x,z)>DEEP||pitAt(x,z)>0)&&floorAt(solids,x,z,.1)<-DEEP;
-function grid(solids){if(navCache.has(solids))return navCache.get(solids);let a=new Uint8Array(W*H);for(let z=Z0;z<=Z1;z++)for(let x=X0;x<=X1;x++)a[key(x,z)]=!sunk(solids,x,z)&&!blocked(solids,x,z,.12,.44);for(const b of solids)if(b.leaf&&!b.leaf.open)leafCells(b,k=>a[k]=0);navCache.set(solids,a);return a}
+// A board or a fence can stand between two free cells without touching either:
+// those steps are kept apart, one bit towards +x and another towards +z.
+const cutCache=new WeakMap(),thin=b=>Math.min(b.w,b.d)<.24;
+function cutEdges(c,solids,b){for(let z=Math.floor(b.z-b.d/2-1);z<=b.z+b.d/2+1;z++)for(let x=Math.floor(b.x-b.w/2-1);x<=b.x+b.w/2+1;x++)if(x>=X0&&x<=X1&&z>=Z0&&z<=Z1)c[key(x,z)]=(x<X1&&blocked(solids,x+.5,z,.12,.44)?1:0)|(z<Z1&&blocked(solids,x,z+.5,.12,.44)?2:0)}
+function grid(solids){if(navCache.has(solids))return navCache.get(solids);let a=new Uint8Array(W*H);const c=new Uint8Array(W*H);for(const b of solids)if(thin(b)&&!b.leaf&&b.y-b.h/2<1.6)cutEdges(c,solids,b);cutCache.set(solids,c);for(let z=Z0;z<=Z1;z++)for(let x=X0;x<=X1;x++)a[key(x,z)]=!sunk(solids,x,z)&&!blocked(solids,x,z,.12,.44);for(const b of solids)if(b.leaf&&!b.leaf.open)leafCells(b,k=>a[k]=0);navCache.set(solids,a);return a}
 // A leaf is thinner than a cell: both sides of a shut door count as closed.
 function leafCells(b,f){const L=b.leaf,X=L.hor?.8:.56,Z=L.hor?.56:.8;for(let z=Math.ceil(b.z-Z);z<=b.z+Z;z++)for(let x=Math.ceil(b.x-X);x<=b.x+X;x++)if(x>=X0&&x<=X1&&z>=Z0&&z<=Z1)f(key(x,z),x,z)}
 // Something large stops, or drives off: look again at the cells under it.
-function retouch(solids,boxes){const a=navCache.get(solids);if(a)for(const b of boxes)for(let z=Math.ceil(b.z-b.d/2-1);z<=b.z+b.d/2+1;z++)for(let x=Math.ceil(b.x-b.w/2-1);x<=b.x+b.w/2+1;x++)if(x>=X0&&x<=X1&&z>=Z0&&z<=Z1)a[key(x,z)]=!sunk(solids,x,z)&&!blocked(solids,x,z,.12,.44)?1:0}
+function retouch(solids,boxes){const a=navCache.get(solids),c=cutCache.get(solids);if(c)for(const b of boxes)cutEdges(c,solids,b);if(a)for(const b of boxes)for(let z=Math.ceil(b.z-b.d/2-1);z<=b.z+b.d/2+1;z++)for(let x=Math.ceil(b.x-b.w/2-1);x<=b.x+b.w/2+1;x++)if(x>=X0&&x<=X1&&z>=Z0&&z<=Z1)a[key(x,z)]=!sunk(solids,x,z)&&!blocked(solids,x,z,.12,.44)?1:0}
 function refresh(solids,b){const a=navCache.get(solids);if(a)leafCells(b,(k,x,z)=>a[k]=b.leaf.open&&!sunk(solids,x,z)&&!blocked(solids,x,z,.12,.44)?1:0)}
 function cell(g,x,z){let a=clamp(Math.round(x),X0,X1),b=clamp(Math.round(z),Z0,Z1),best=-1,d=Infinity;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){let xx=a+i,zz=b+j;if(xx<X0||xx>X1||zz<Z0||zz>Z1)continue;let k=key(xx,zz),n=Math.hypot(x-xx,z-zz);if(g[k]&&n<d){d=n;best=k}}return best}
 const parent=new Int32Array(W*H),queue=new Int32Array(W*H),seen=new Int32Array(W*H);let stamp=0;
 export function route(solids,sx,sz,tx,tz,limit=Infinity){
- let g=grid(solids),start=cell(g,sx,sz),end=cell(g,tx,tz);if(start<0||end<0||start===end)return [];
+ let g=grid(solids),cuts=cutCache.get(solids),start=cell(g,sx,sz),end=cell(g,tx,tz);if(start<0||end<0||start===end)return [];
  // The big map shares its buffers between searches; a stamp marks this one.
  if(++stamp>2e9){seen.fill(0);stamp=1}
  const q=queue;let head=0,tail=0;q[tail++]=start;parent[start]=start;seen[start]=stamp;
- while(head<tail&&head<limit){let id=q[head++];if(id===end)break;let [x,z]=coord(id);for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){let xx=x+dx,zz=z+dz;if(xx<X0||xx>X1||zz<Z0||zz>Z1)continue;let k=key(xx,zz);if(g[k]&&seen[k]!==stamp){seen[k]=stamp;parent[k]=id;q[tail++]=k}}}
+ while(head<tail&&head<limit){let id=q[head++];if(id===end)break;let [x,z]=coord(id);for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){let xx=x+dx,zz=z+dz;if(xx<X0||xx>X1||zz<Z0||zz>Z1)continue;let k=key(xx,zz);if(g[k]&&seen[k]!==stamp&&!(cuts[dx<0||dz<0?k:id]&(dx?1:2))){seen[k]=stamp;parent[k]=id;q[tail++]=k}}}
  if(seen[end]!==stamp)return [];let out=[];for(let k=end;k!==start;k=parent[k])out.push(coord(k));return out.reverse();
 }
 function walkClear(solids,x,z,tx,tz){let d=Math.hypot(tx-x,tz-z);for(let t=.35;t<=d;t+=.35){let f=t/d;const X=x+(tx-x)*f,Z=z+(tz-z)*f;if(sunk(solids,X,Z)||blocked(solids,X,Z,.12,.44))return false}return !sunk(solids,tx,tz)&&!blocked(solids,tx,tz,.12,.44)}
@@ -48,7 +52,9 @@ export function steer(e,goal,solids,dt){
  const v=headFor(e,goal,solids,dt),q=air.heat&&(v[0]||v[1])?air.heat(e.x,e.z):null;if(!q)return v;const into=v[0]*q[0]+v[1]*q[1];if(into>.2)return v;
  const s=v[0]*-q[1]+v[1]*q[0]<0?-1:1;return norm(q[0]*.8-q[1]*s,q[1]*.8+q[0]*s);
 }
-function headFor(e,goal,solids,dt){let a=e.ai;if(!goal)return [0,0];let [tx,tz]=goal;a.nextPath-=dt;if(walkClear(solids,e.x,e.z,tx,tz)){a.path=[];return norm(tx-e.x,tz-e.z)}if(a.nextPath<=0){a.path=route(solids,e.x,e.z,tx,tz,26000);a.nextPath=.85+a.index*.09}while(a.path.length&&Math.hypot(a.path[0][0]-e.x,a.path[0][1]-e.z)<.55)a.path.shift();if(a.path.length){let far=0;for(let i=1;i<Math.min(a.path.length,5);i++)if(walkClear(solids,e.x,e.z,...a.path[i]))far=i;return norm(a.path[far][0]-e.x,a.path[far][1]-e.z)}return [0,0]}
+// The last steps up to a table or a stove, where there is just room to stand.
+function beside(solids,x,z,tx,tz){const d=Math.hypot(tx-x,tz-z);if(d>2.6)return false;for(let t=.15;t<d;t+=.15){const X=x+(tx-x)*t/d,Z=z+(tz-z)*t/d;if(sunk(solids,X,Z)||blocked(solids,X,Z,.14,.27))return false}return true}
+function headFor(e,goal,solids,dt){let a=e.ai;if(!goal)return [0,0];let [tx,tz]=goal;a.nextPath-=dt;if(walkClear(solids,e.x,e.z,tx,tz)){a.path=[];return norm(tx-e.x,tz-e.z)}if((e.daily||a.chores)&&beside(solids,e.x,e.z,tx,tz))return norm(tx-e.x,tz-e.z);if(a.nextPath<=0){a.path=route(solids,e.x,e.z,tx,tz,26000);a.nextPath=.85+a.index*.09}while(a.path.length&&Math.hypot(a.path[0][0]-e.x,a.path[0][1]-e.z)<.55)a.path.shift();if(a.path.length){let far=0;for(let i=1;i<Math.min(a.path.length,5);i++)if(walkClear(solids,e.x,e.z,...a.path[i]))far=i;return norm(a.path[far][0]-e.x,a.path[far][1]-e.z)}return [0,0]}
 export const nav={walkClear,route,refresh,retouch,inside:(x,z)=>x>X0&&x<X1&&z>Z0&&z<Z1};
 function patrolPoint(e,solids,r){let a=e.ai;for(let i=0;i<9;i++){let th=TAU*r(),d=range(2.4,6,r),x=clamp(a.home[0]+Math.cos(th)*d,X0,X1),z=clamp(a.home[1]+Math.sin(th)*d,Z0,Z1);if(!blocked(solids,x,z,.1,.55))return [x,z]}return a.home}
 // Look for a nearby reachable place with a real obstacle between the agent
@@ -90,7 +96,7 @@ export function searchAngle(e,solids,others){
  return best;
 }
 // What someone is doing decides how much they notice.
-const attention=e=>e.rest==='sleep'?{sight:0,cone:0,ear:.45}:e.rest==='sit'?{sight:13,cone:.78,ear:.8}:e.ai.post?.act==='drill'&&!e.ai.memory?{sight:14,cone:.72,ear:.7}:{sight:22,cone:1,ear:1};
+const attention=e=>e.rest==='sleep'?{sight:0,cone:0,ear:.45}:e.rest==='sit'?{sight:13,cone:.78,ear:.8}:e.ai.post?.act==='drill'&&!e.ai.memory?{sight:14,cone:.72,ear:.7}:e.busyHands?{sight:15,cone:.7,ear:.75}:{sight:22,cone:1,ear:1};
 // Seconds in plain view before a calm man is sure of what he sees. Close up,
 // none; far off he needs a moment, less if it runs and more if it keeps low.
 // Flat against a wall he is harder to make out, down to arm's length.

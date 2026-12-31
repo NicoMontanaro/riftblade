@@ -1,4 +1,4 @@
-import {voices,works,isHeavy,carry} from './gunsound.js?v=157';
+import {voices,works,isHeavy,carry} from './gunsound.js?v=161';
 // Project effects decoded after a browser user gesture. Footsteps are short
 // contacts; long clips, repeated events and overlapping voices are bounded.
 export function soundEngine(){

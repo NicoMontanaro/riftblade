@@ -1,9 +1,9 @@
 // Neighbours who come along, and only because he walked up and asked them.
 // They are people, not soldiers: old guns, slow hands. Rules only, so that it
 // can be tested without the game.
-import {tickActor,lineClear,clamp} from './world.js?v=157';
-import {steer,findCover} from './enemies.js?v=157';
-import {HULL,TWIST,PLANKS,landing,gapTo} from './canoe.js?v=157';
+import {tickActor,lineClear,clamp} from './world.js?v=161';
+import {steer,findCover} from './enemies.js?v=161';
+import {HULL,TWIST,PLANKS,landing,gapTo} from './canoe.js?v=161';
 export const MOST=3,DOWN=75,REST=900,LIFT=2.6,REACH=2.1,SAVE={reach:20,rest:600,time:3.4};
 export const guns={
  bolt:{name:'fusil de monte',damage:30,gap:2.7,mag:5,load:3.4,range:34,aim:.80},

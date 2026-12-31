@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';import test from 'node:test';
-import {hourAt,hourText,skyAt,spell,boltAt,senses,DAY,SPELL} from '../dist/extraction/weather.js?v=157';
-import {freshAwareness,tickAwareness,hear} from '../dist/extraction/awareness.js?v=157';
-import {createActor} from '../dist/extraction/world.js?v=157';
+import {hourAt,hourText,skyAt,spell,boltAt,senses,DAY,SPELL} from '../dist/extraction/weather.js?v=161';
+import {freshAwareness,tickAwareness,hear} from '../dist/extraction/awareness.js?v=161';
+import {createActor} from '../dist/extraction/world.js?v=161';
 import {mixOf} from '../dist/extraction/ambience.js';
 import {groundUnder,roofed} from '../dist/extraction/ground.js';
-import {stableShadowCenter} from '../dist/extraction/presentation.js?v=157';
+import {stableShadowCenter} from '../dist/extraction/presentation.js?v=161';
 test('el día avanza sin saltos y la noche es corta',()=>{
  let night=0;for(let c=0;c<DAY;c++){const a=hourAt(c),b=hourAt(c+1),d=(b-a+24)%24;assert.ok(d>0&&d<.05);if(a<5.5||a>20.5)night++}
  assert.ok(night>300&&night<560,'noche '+night);assert.equal(hourText(7),'07:00');assert.equal(hourText(13.5),'13:30');

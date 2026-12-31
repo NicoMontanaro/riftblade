@@ -1,7 +1,7 @@
 // What grows between rider and horse, and what the horse carries. The bond
 // belongs to that horse: losing him starts it over with the next. Pure rules.
-import {stableOf} from './stables.js?v=157';
-import {used,room,collect,blank,gear} from './inventory.js?v=157';
+import {stableOf} from './stables.js?v=161';
+import {used,room,collect,blank,gear} from './inventory.js?v=161';
 export const ranks=[{at:0,name:'ARISCO'},{at:60,name:'MANSO'},{at:180,name:'COMPAÑERO'},{at:400,name:'LEAL'}];
 export const TOP=ranks.at(-1).at,METRES=45,REST=240,CARE={feed:{gain:14,time:2.2,heal:45},brush:{gain:8,time:2.6,heal:0},pat:{gain:0,time:1.3,heal:0}};
 const num=(v,a,b,d)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):d;

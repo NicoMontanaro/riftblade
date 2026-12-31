@@ -11,7 +11,7 @@ export function catchLadder(p,ax,az){
  for(const l of ladders.values()){
   if(Math.abs(p.x-l.x)>.5)continue;const out=(p.z-l.z)*l.dir,push=az*l.dir/(Math.hypot(ax,az)||1);
   const low=Math.abs(p.y)<.5&&out>.05&&out<.95&&push<-.6,high=Math.abs(p.y-l.y1)<.3&&out<=.05&&out>-.55&&push>.6;if(!low&&!high)continue;
-  Object.assign(p,{ladder:{l,mode:'on',t:0,from:[p.x,p.y,p.z],up:low,v:0,rung:0,beats:0},reload:0,attack:'',guard:false,aiming:false,peeking:false,cover:null,crouched:false,duck:0,vx:0,vy:0,vz:0});return true}
+  Object.assign(p,{ladder:{l,mode:'on',t:0,from:[p.x,p.y,p.z],up:low,sneak:!!p.crouched,v:0,rung:0,beats:0},reload:0,attack:'',guard:false,aiming:false,peeking:false,cover:null,crouched:false,duck:0,vx:0,vy:0,vz:0});return true}
  return false}
 export function letGo(p,push=0){const L=p.ladder;if(!L)return;p.ladder=null;p.ladderRest=.5;p.grounded=false;p.vx=0;p.vz=push*L.l.dir;p.vy=push?1.4:0}
 export function tickLadder(p,input,dt){
@@ -20,7 +20,7 @@ export function tickLadder(p,input,dt){
  if(L.mode==='on'){
   const low=L.up;L.t=Math.min(1,L.t+dt/(low?.26:.60));const k=sm(L.t),f=L.from;p.x=f[0]+(l.x-f[0])*k;p.z=f[2]+(z-f[2])*k;p.y=low?f[1]*(1-k):f[1]-.12*Math.max(0,(L.t-.5)*2);p.speed=0;if(L.t>=1)L.mode='climb';return}
  if(L.mode==='off'){
-  L.t=Math.min(1,L.t+dt/.52);const k=sm(L.t);p.x=l.x;p.z=z+(l.z-l.dir*.75-z)*k;p.y=l.y1+.05*Math.sin(Math.PI*k);p.speed=0;if(L.t>=1){p.y=l.y1;p.ladder=null;p.ladderRest=.25}return}
+  L.t=Math.min(1,L.t+dt/.52);const k=sm(L.t);p.x=l.x;p.z=z+(l.z-l.dir*.75-z)*k;p.y=l.y1+.05*Math.sin(Math.PI*k);p.speed=0;if(L.t>=1){p.y=l.y1;p.ladder=null;p.ladderRest=.25;if(L.sneak)p.crouched=true}return}
  if(input.jump){letGo(p,2.4);return}
  const want=-(input.z||0)*l.dir,go=Math.abs(want)<.25?0:Math.max(-1,Math.min(1,want)),aim=input.slide?-SLIDE:go>0?go*UP:go*DOWN;L.slide=!!input.slide;
  L.v+=(aim-L.v)*(1-Math.exp(-dt*(L.slide?6:14)));p.x=l.x;p.z=z;p.y+=L.v*dt;p.speed=Math.min(2,Math.abs(L.v));

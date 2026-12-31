@@ -1,4 +1,4 @@
-import {jointLimits,minReach} from './stance.js?v=157';
+import {jointLimits,minReach} from './stance.js?v=161';
 // Two-link analytic IK, applied to the existing weighted mesh. The ankle has
 // its own bone so sole orientation does not inherit knee pitch.
 import * as T from 'three';

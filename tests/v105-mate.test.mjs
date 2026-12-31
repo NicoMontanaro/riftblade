@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mapData,createActor} from '../dist/extraction/world.js?v=157';
-import {chooseAction} from '../dist/extraction/action.js?v=157';
-import * as M from '../dist/extraction/mate.js?v=157';
+import {mapData,createActor} from '../dist/extraction/world.js?v=161';
+import {chooseAction} from '../dist/extraction/action.js?v=161';
+import * as M from '../dist/extraction/mate.js?v=161';
 const {solids,decor}=mapData({}),list=M.seats(solids,decor),dt=1/60;
 const log=list.find(s=>s.fire&&Math.hypot(s.x-4.4,s.z-94.7)<.1);
 const run=(p,t,o)=>{const seen=[];for(let i=0;i<t*60;i++){const r=M.tickSeat(p,dt,o);if(r)seen.push(r)}return seen};

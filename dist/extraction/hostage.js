@@ -1,14 +1,14 @@
 // A living shield: hold the action button on somebody helpless, or on
 // somebody who has not noticed, and keep him between you and the rest.
-import {blocked,lineClear} from './world.js?v=157';
-import {helpless,FINISH,ready} from './deeds.js?v=157';
-import {unaware} from './stealth.js?v=157';
-import {knockdown} from './knockdown.js?v=157';
+import {blocked,lineClear} from './world.js?v=161';
+import {helpless,FINISH,ready} from './deeds.js?v=161';
+import {unaware,offGuard} from './stealth.js?v=161';
+import {knockdown} from './knockdown.js?v=161';
 export const GRAB={time:7.5,pace:.50,soak:.55,side:.24,ahead:.40,shove:2.6};
 const human=e=>e.enemy&&e.health>0&&!e.chief&&!e.hunter&&e.role!=='boss'&&e.role!=='machine'&&e.craft!=='dog'&&!e.afloat&&!e.launched&&!e.passing&&!e.ladder;
 // Standing behind a man who suspects nothing.
 export function fromBehind(p,e){
- if(!human(e)||!unaware(e))return false;const d=Math.max(.01,Math.hypot(e.x-p.x,e.z-p.z));return (Math.sin(e.yaw)*(e.x-p.x)-Math.cos(e.yaw)*(e.z-p.z))/d>.35;
+ if(!human(e)||!offGuard(e))return false;const d=Math.max(.01,Math.hypot(e.x-p.x,e.z-p.z));return (Math.sin(e.yaw)*(e.x-p.x)-Math.cos(e.yaw)*(e.z-p.z))/d>.35;
 }
 export function stealthTarget(p,foes,solids){
  const fx=Math.sin(p.yaw),fz=-Math.cos(p.yaw);let best=null,score=Infinity;

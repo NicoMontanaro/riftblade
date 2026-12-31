@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';
-import {voices,works,voiceOf,working,caseOf,carry,stepsOf} from '../dist/extraction/gunsound.js?v=157';import {arms,armOf,fired} from '../dist/extraction/cadence.js?v=157';import {gear} from '../dist/extraction/inventory.js?v=157';
+import {voices,works,voiceOf,working,caseOf,carry,stepsOf} from '../dist/extraction/gunsound.js?v=161';import {arms,armOf,fired} from '../dist/extraction/cadence.js?v=161';import {gear} from '../dist/extraction/inventory.js?v=161';
 const file=n=>new URL('../dist/extraction/audio/'+n+'.wav',import.meta.url);
 const read=n=>{const b=readFileSync(file(n)),r=b.readUInt32LE(24),at=b.indexOf(Buffer.from('data'))+8,x=[];for(let i=at;i+1<b.length;i+=2)x.push(b.readInt16LE(i)/32768);return {r,x}};
 const shape=n=>{const {r,x}=read(n),k=Math.floor(r*.05);let peak=0,loud=0,run=0,cross=0,low=0,l=0,all=0;for(let i=0;i<x.length;i++){peak=Math.max(peak,Math.abs(x[i]));run+=x[i]**2-(i>=k?x[i-k]**2:0);loud=Math.max(loud,Math.sqrt(run/k));l+=(x[i]-l)*.035;low+=l*l;all+=x[i]**2;if(i&&x[i]*x[i-1]<0)cross++}return {peak,loud,len:x.length/r,low:low/all,bright:cross/x.length}};

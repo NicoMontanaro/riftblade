@@ -1,9 +1,9 @@
 // The motor launch of the occupiers: up and down the riacho with one
 // at the helm and one at the bow. It is heard long before it is seen; reeds, islands and a still canoe
 // are the answer. Pure rules: game.js gives it bodies.
-import {tide} from './relief.js?v=157';
-import {patrolRoute} from './river.js?v=157';
-import {clamp,DECK} from './world.js?v=157';
+import {tide} from './relief.js?v=161';
+import {patrolRoute} from './river.js?v=161';
+import {clamp,DECK} from './world.js?v=161';
 export const LAUNCH={cruise:5.2,near:26,hear:115,back:900,dry:2700,linger:11};
 const at=[0];for(let i=1;i<patrolRoute.length;i++)at.push(at[i-1]+Math.hypot(patrolRoute[i][0]-patrolRoute[i-1][0],patrolRoute[i][1]-patrolRoute[i-1][1]));
 export const LENGTH=at.at(-1);

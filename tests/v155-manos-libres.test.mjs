@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as B from '../dist/extraction/bare.js?v=157';import {createActor,canAct} from '../dist/extraction/world.js?v=157';
-import {buttonName,actionMap} from '../dist/extraction/gamepad.js?v=157';import {closest} from '../dist/extraction/guise.js?v=157';import {movementProfile} from '../dist/extraction/mobility.js?v=157';
+import * as B from '../dist/extraction/bare.js?v=161';import {createActor,canAct} from '../dist/extraction/world.js?v=161';
+import {buttonName,actionMap} from '../dist/extraction/gamepad.js?v=161';import {closest} from '../dist/extraction/guise.js?v=161';import {movementProfile} from '../dist/extraction/mobility.js?v=161';
 const q=(...k)=>new Set(k);
 test('guarda lo que tiene y saca lo mismo',()=>{for(const w of ['rifle','katana']){const p=createActor(0,0);p.weapon=w;p.aiming=true;assert.ok(B.stow(p));assert.equal(p.weapon,'none');assert.ok(p.unarmed&&!p.aiming);assert.ok(!B.stow(p));assert.ok(B.draw(p));assert.equal(p.weapon,w);assert.ok(!p.unarmed&&!p.bare);assert.equal(canAct(p,'shot'),false,'el primer toque sólo la saca')}});
 test('no se guarda en medio de otra cosa',()=>{for(const k of ['holding','drag','deed','ladder','boat','horse','seat','attack','down']){const p=createActor(0,0);p[k]={};assert.equal(B.stow(p),false,k)}});

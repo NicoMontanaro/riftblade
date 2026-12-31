@@ -1,12 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import * as lens from '../dist/extraction/scope.js?v=157';
-import {cameraPose,traceShot,aimFriction} from '../dist/extraction/camera.js?v=157';
-import {createActor} from '../dist/extraction/world.js?v=157';
-import {fitWeapon} from '../dist/extraction/mods.js?v=157';
-import {gear} from '../dist/extraction/inventory.js?v=157';
-import {restSpot,LAID,BESIDE} from '../dist/extraction/bodies.js?v=157';
-import {rattle,configureEnemy} from '../dist/extraction/enemies.js?v=157';
-import {shotSpread} from '../dist/extraction/feedback.js?v=157';
+import * as lens from '../dist/extraction/scope.js?v=161';
+import {cameraPose,traceShot,aimFriction} from '../dist/extraction/camera.js?v=161';
+import {createActor} from '../dist/extraction/world.js?v=161';
+import {fitWeapon} from '../dist/extraction/mods.js?v=161';
+import {gear} from '../dist/extraction/inventory.js?v=161';
+import {restSpot,LAID,BESIDE} from '../dist/extraction/bodies.js?v=161';
+import {rattle,configureEnemy} from '../dist/extraction/enemies.js?v=161';
+import {shotSpread} from '../dist/extraction/feedback.js?v=161';
 const D=1/60,armed=(id='yaguarete')=>{const p=createActor(0,0);p.weapon='rifle';p.rifleId=id;p.gun=gear[id].gun||'carbine';p.ammo=5;fitWeapon(p,gear[id],new Set());return p},look=(p,n=60)=>{p.aiming=true;for(let i=0;i<n;i++)lens.peer(p,D);return p};
 test('sólo los fusiles de precisión llevan mira telescópica; la doble caño y el revólver, no',()=>{
  assert.deepEqual(Object.keys(gear).filter(k=>gear[k].glass).sort(),['sentinel','yaguarete']);

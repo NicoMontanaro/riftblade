@@ -1,6 +1,6 @@
 // Being hurt, dying and waking up: what the player has to notice, and when.
 // Pure rules here; the page only paints what these functions return.
-import {worldHit} from './camera.js?v=157';
+import {worldHit} from './camera.js?v=161';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 const mix=(a,b,t)=>a+(b-a)*t;

@@ -1,13 +1,13 @@
 // Nothing lies in the middle of nowhere. What can be found leans on something
 // that explains it, or gets a small scene of its own; and wherever a camp is
 // watched there is tall grass to come close through. Pure placement.
-import {beds,plantBeds} from './stealth.js?v=157';
-import {roads,cuts,piers,zoneAt} from './expanse.js?v=157';
-import {campSites} from './camps.js?v=157';
-import {places} from './missions.js?v=157';
-import {basin,depthAt} from './relief.js?v=157';
-import {insideRefuge} from './safehouse.js?v=157';
-import {bodies} from './war.js?v=157';
+import {beds,plantBeds} from './stealth.js?v=161';
+import {roads,cuts,piers,zoneAt} from './expanse.js?v=161';
+import {campSites} from './camps.js?v=161';
+import {places} from './missions.js?v=161';
+import {basin,depthAt} from './relief.js?v=161';
+import {insideRefuge} from './safehouse.js?v=161';
+import {bodies} from './war.js?v=161';
 export const NEAR=1.1,REACH=7;
 const gap=(b,x,z)=>Math.hypot(Math.max(0,Math.abs(x-b.x)-b.w/2),Math.max(0,Math.abs(z-b.z)-b.d/2));
 const stands=b=>b.y+b.h/2>.45&&b.y-b.h/2<1.3;
@@ -75,7 +75,9 @@ export function settleLoot(points,{B,decor,solids,items,keep=[]}){
 let authored=0;
 export function growGrass({decor,solids,items,keep=[]}){
  authored||=beds.length;beds.length=authored;
- const clear=(x,z,w,d)=>basin(x,z)<.02&&depthAt(x,z)<.02&&!insideRefuge(x,z,-4)&&
+ // Nothing grows through a paved yard.
+ const paved=items.filter(b=>b.h<.12&&b.y<.12&&/^(cobble|asphalt|gravel|concrete|paving)$/.test(b.m)&&b.w*b.d>4);
+ const clear=(x,z,w,d)=>!paved.some(b=>Math.abs(x-b.x)<b.w/2+w&&Math.abs(z-b.z)<b.d/2+d)&&basin(x,z)<.02&&depthAt(x,z)<.02&&!insideRefuge(x,z,-4)&&
   ![...roads,...piers].some(([a,b,p,q])=>Math.abs(x-a)<p/2+w+.3&&Math.abs(z-b)<q/2+d+.3)&&!cuts.some(([a,b,p,q])=>Math.abs(x-a)<p/2+w+1.4&&Math.abs(z-b)<q/2+d+1.4)&&
   !solids.some(b=>b.y+b.h/2>.1&&b.y-b.h/2<1.6&&Math.abs(x-b.x)<b.w/2+w+.1&&Math.abs(z-b.z)<b.d/2+d+.1)&&
   !items.some(b=>b.y>1.8&&Math.abs(x-b.x)<b.w/2+w&&Math.abs(z-b.z)<b.d/2+d)&&!keep.some(([a,b])=>Math.abs(x-a)<w+1.2&&Math.abs(z-b)<d+1.2)&&

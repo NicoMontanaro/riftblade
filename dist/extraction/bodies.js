@@ -1,7 +1,7 @@
 // Whoever falls without a sound can be taken out of sight: take hold
 // beside him and he comes along by the vest, feet trailing.
-import {blocked,floorAt,lineClear} from './world.js?v=157';
-import {beds} from './stealth.js?v=157';
+import {blocked,floorAt,lineClear} from './world.js?v=161';
+import {beds} from './stealth.js?v=161';
 export const TOW={near:1.35,span:1.25,slack:.85,lift:.50};
 // Along the facing of the fallen, from his root: shoulders and feet.
 export const LAID={fold:[1.55,.30],die:[-1.0,.25],fall_back:[-.36,.89],knock:[-.68,.57]};

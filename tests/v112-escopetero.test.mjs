@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createActor,mapData,blocked,lineClear} from '../dist/extraction/world.js?v=157';import {updateEnemy,configureEnemy} from '../dist/extraction/enemies.js?v=157';import {specialize,craftFor,craftIn,crafts} from '../dist/extraction/specialists.js?v=157';
-import {arriving,rose,RUSH} from '../dist/extraction/breacher.js?v=157';import {fired,armOf} from '../dist/extraction/cadence.js?v=157';
+import {createActor,mapData,blocked,lineClear} from '../dist/extraction/world.js?v=161';import {updateEnemy,configureEnemy} from '../dist/extraction/enemies.js?v=161';import {specialize,craftFor,craftIn,crafts} from '../dist/extraction/specialists.js?v=161';
+import {arriving,rose,RUSH} from '../dist/extraction/breacher.js?v=161';import {fired,armOf} from '../dist/extraction/cadence.js?v=161';
 const make=(x,z,o={})=>{const e=configureEnemy(createActor(x,z,true),0,()=>.5);Object.assign(e,{weapon:'rifle',role:'raider',level:1,yaw:Math.PI},o);specialize(e,'breacher');e.ai.last=[0,0];e.ai.memory=6;e.ai.seen=true;return e};
 const sim=(e,p,t,solids=[],{on=()=>{},others=[e]}={})=>{const log=[],said=[],racks=[];let k=0;for(let i=0;i<t*60;i++){on(i/60);updateEnemy(e,p,solids,others,1/60,{shoot:e=>{if((e.shotWait||0)>1e-6||e.ammo<=0)return false;fired(e);e.ammo--;log.push({t:i/60,d:Math.hypot(e.x-p.x,e.z-p.z),v:e.speed});return true},say:(e,t)=>said.push(t),rack:(e,r)=>racks.push(r)},()=>.5)}return {log,said,racks}};
 test('los perdigones llegan casi todos de cerca y casi ninguno de lejos',()=>{assert.equal(rose.length,8);const n=[3,6,10,15].map(d=>arriving(d,0));assert.ok(n[0]===8&&n[1]>=6&&n[2]<=6&&n[3]<=4,n.join());assert.ok(n[0]>=n[1]&&n[1]>=n[2]&&n[2]>=n[3]);assert.equal(arriving(4,.9),0)});

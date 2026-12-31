@@ -2,9 +2,9 @@
 // the marks and the shots come from, some of the attackers stay back and shoot
 // at the deck while the rest get on with it. The rail hides whoever ducks.
 // Pure rules; game.js puts in the words.
-import {lineClear} from './world.js?v=157';
-import {nightReach} from './weather.js?v=157';
-import {deckOf} from './watch.js?v=157';
+import {lineClear} from './world.js?v=161';
+import {nightReach} from './weather.js?v=161';
+import {deckOf} from './watch.js?v=161';
 // lift: over the rail they aim at the head and shoulders, not at the belt.
 export const ALOFT={reach:46,lift:.35,notice:2.2,shot:1.3,forget:9,least:14};
 export const freshOverwatch=()=>({known:0,lost:0,on:false,scan:0,crew:[]});

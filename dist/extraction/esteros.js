@@ -1,10 +1,10 @@
 // The new outskirts: a settlement beyond the lagoon, a ranch house and a river
 // post, plus what grows and stands in the flooded land between them.
-import {kit} from './buildings.js?v=157';
-import {spot,movedTools} from './layout.js?v=157';
-import {bridge,cuts,crops} from './expanse.js?v=157';
-import {basin,trench,X0,Z0,NX,NZ,noise} from './relief.js?v=157';
-import {midstream} from './river.js?v=157';
+import {kit} from './buildings.js?v=161';
+import {spot,movedTools} from './layout.js?v=161';
+import {bridge,cuts,crops} from './expanse.js?v=161';
+import {basin,trench,X0,Z0,NX,NZ,noise} from './relief.js?v=161';
+import {midstream} from './river.js?v=161';
 // Boats keep a clean channel, and the landing at the refuge stays usable.
 const clear=(x,z)=>midstream(x,z)||Math.hypot(x-10,z-131)<5.5;
 const open=(x,z,rnd)=>{if(!clear(x,z))return true;for(let i=0;i<3;i++)rnd();return false};
@@ -31,22 +31,22 @@ export function populateEsteros(rawB,cover,decor,signs){
  S('COLONIA DEL AGUA',-224.5,2.0,-94.6,Math.PI/2);
  for(const [x,z,w,d,o] of [[-247,-79,12,8,{front:1}],[-230,-79,11,8,{front:1,mat:'stuccoSand'}],[-247,-101.5,12,8.5,{front:-1,mat:'stuccoSand'}],[-230,-101.5,11,8.5,{front:-1}],[-246,-118.5,13,9,{front:1,floors:2}],[-229,-118.5,11,8,{front:1,mat:'stuccoGreen'}]]){
   const f=o.front;K.building({x,z,w,d,mat:'stucco',rise:1.7,...o});if(!o.floors)gallery(x,z+f*d/2,w,f);
-  table(x+w*.24,z-d*.2);bed(o.floors?x+w/2-1:x-w/2+.9,z+d/2-1.5);if(o.floors)table(x+3.6,z-2.5,3)}
+  }
  ground(-238.5,-110,34,7,'trail',.034);
  for(const [x,z] of [[-255,-86],[-255.5,-94],[-238.6,-79],[-238.5,-104],[-223,-110],[-254,-113]])tree(x,z,1.1,x<-250?'Lapacho':'Frontier_Tree');palm(-223.5,-84);palm(-240,-126);
  pier(-216.5,-111,11,2.2);D('Bote',-211.5,-.12,-113.6,1.2);D('Bote',-214.5,-.12,-108.4,1.75);
  wire('x',-69.4,-257,-224);wire('x',-128.6,-257,-224);
- cover(-238.6,-88);cover(-236,-113);
+ cover(-238.6,-88);cover(-233,-110.6);
  // ------------------------------------------------- ranch house
  S('CASCO DEL ESTERO',177.5,2.0,-52,-Math.PI/2);ground(188,-56,28,5,'trail',.034);ground(199,-47.5,22,5,'trail',.034);
- K.building({x:199,z:-57,w:19,d:10,mat:'stucco',rise:2.1,rooms:true,side:true});gallery(199,-52,19,1);gallery(199,-62,19,-1);table(204,-59.5);table(194,-59.5);bed(206.6,-54.6);
+ K.building({x:199,z:-57,w:19,d:10,mat:'stucco',rise:2.1,rooms:true,side:true});gallery(199,-52,19,1);gallery(199,-62,19,-1);
  K.hall({x:187,z:-42,w:15,d:14,h:5.2,mat:'siding',base:'rubble',roof:'corrug',gate:3.6});K.watchtower(216.5,-73,1);
  D('Landmark_Tank',217,.05,-40,0,1,1.2,1);hide(217,2.4,-40,2.7,4.8,1.9);hide(217,2.4,-40,1.9,4.8,2.7);
  wire('z',222.6,-78,-34);wire('x',-33.2,176,222);wire('x',-78.8,176,210);wire('z',174.2,-78,-62);
  for(const [x,z,k] of [[182,-68,'Lapacho'],[193,-70,'Frontier_Tree'],[210,-45,'Lapacho'],[219,-58,'Frontier_Tree'],[205,-73,'Frontier_Tree']])tree(x,z,1.25,k);palm(178,-49,1.1);palm(212,-66.5,1.2);cover(192,-49.6);cover(205,-43);
  // ------------------------------------------------- river post
  S('DESTACAMENTO FLUVIAL',177.5,2.0,-150,-Math.PI/2);ground(195,-155,41,42,'gravel',.03);
- K.building({x:185,z:-143,w:15,d:9.5,floors:2,mat:'concrete',trim:'metal',roof:'flat',access:true,shutter:null,bars:true,inner:'paving',front:-1});table(187,-145.4);table(181,-141,3);
+ K.building({x:185,z:-143,w:15,d:9.5,floors:2,mat:'concrete',trim:'metal',roof:'flat',access:true,shutter:null,bars:true,inner:'paving',front:-1});
  K.hall({x:205,z:-145,w:19,d:18,mat:'corrug',gate:5});K.watchtower(214,-172.5,1);
  [[179,-160,'z',1],[182,-160,'z'],[205,-168,'x',1,1],[211,-164,'z']].forEach(([x,z,a,two,open],i)=>{K.container(x,z,a,0,i+1,!!open);if(two)K.container(x,z,a,1,i+2)});
  pier(190.4,-185,2.6,17);pier(196,-192.2,9,2.4);D('Lancha',198,-.18,-188.6,Math.PI/2);hide(198,.2,-188.6,6,1.3,2.2,'metal');D('Bote',186.6,-.12,-187,.2);

@@ -1,9 +1,9 @@
 // The outer territory: six authored places around the first frontier, joined
 // by roads. Pure data and collision; no import, so any module can ask for it.
-import {carAt} from './cars.js?v=157';
-import {kit} from './buildings.js?v=157';
-import {spot,moved,movedTools} from './layout.js?v=157';
-import {southZones,southRoads,southFoes,southLoot,southExits,southPiers,southSector,populateSouth} from './south.js?v=157';
+import {carAt} from './cars.js?v=161';
+import {kit} from './buildings.js?v=161';
+import {spot,moved,movedTools} from './layout.js?v=161';
+import {southZones,southRoads,southFoes,southLoot,southExits,southPiers,southSector,populateSouth} from './south.js?v=161';
 export const world={minX:-296,maxX:276,minZ:-272,maxZ:300};
 export const inner={minX:-72,maxX:72,minZ:-84,maxZ:116};
 export const zones=[
@@ -81,7 +81,7 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
   [-13,-137.5,0,0],[-28,-137.5,12,9.5,{floors:2,mat:'stuccoOchre',front:-1}],[28,-137.5,12,9.5,{floors:2,mat:'stucco',front:-1}],
   [-28,-164,12,9.5,{floors:2,mat:'stuccoRose'}],[28,-164,12,9.5,{floors:1,mat:'stuccoOchre'}],[-29,-180,11,9,{floors:1,mat:'stuccoBlue',side:true}],[29,-180,11,9,{floors:2,mat:'stuccoRose'}]]){
   if(!w)continue;const b=K.building({x,z,w,d,rise:2.1,...o});
-  table(x+w*.22,z-d*.22);shelf(x+w/2-1.4,z0(b)+.45);if(o.floors>1){bed(x+w/2-.9,z+d/2-1.5,3);table(x-w*.05,z-d*.3,3,1.2,.7);shelf(x+w*.1,b.z0+.45,3)}else bed(x-w/2+.8,z+d/2-1.45);
+  
  }
  function z0(b){return b.z0}
  // Fountain and market in the square.
@@ -106,10 +106,10 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
  const X0=-127.5,X1=-71.5,Z0=-184.5,Z1=-113.5,W=(axis,f,a,b,holes)=>{K.wall(axis,f,a,b,0,2.7,.34,'concrete',holes.map(c=>({c,w:6.5,lo:0,hi:2.7,plain:true})));};
  W('x',Z1,X0,X1,[-98]);W('x',Z0,X0,X1,[-98]);W('z',X1,Z0+.2,Z1-.2,[-150]);W('z',X0,Z0+.2,Z1-.2,[]);
  for(let k=X0+1;k<X1;k+=4)if(Math.abs(k+98)>4)for(const z of [Z0,Z1])B(k,2.78,z,.5,.16,.5,'metal');
- for(const z of [-121,-143.5]){K.building({x:-114.5,z,w:16,d:6.6,mat:'stuccoGreen',trim:'metal',shutter:null,bars:true,tiles:'corrug',rise:1.3,inner:'concrete',front:1,leaf:false});for(let i=0;i<4;i++)bed(-121.1+i*3.2+(i>1?1.6:0),z-1.9);shelf(-109,z+1.7)}
- K.building({x:-85,z:-126,w:15,d:11,floors:2,mat:'concrete',trim:'metal',roof:'flat',access:true,shutter:null,bars:true,rooms:true,inner:'paving',front:-1});table(-82,-128,0,2.2,1.1);table(-85,-128,3,2.4,1.2);shelf(-79,-121.2,3);D('Landmark_RadioTower',-75.4,.03,-118.5);for(const a of [-1.2,1.2])for(const b of [-1.2,1.2])solid(-75.4+a,.95,-118.5+b,.2,1.9,.2,'metal').hidden=true;
+ for(const z of [-121,-143.5]){K.building({x:-114.5,z,w:16,d:6.6,mat:'stuccoGreen',trim:'metal',shutter:null,bars:true,tiles:'corrug',rise:1.3,inner:'concrete',front:1,leaf:false});}
+ K.building({x:-85,z:-126,w:15,d:11,floors:2,mat:'concrete',trim:'metal',roof:'flat',access:true,shutter:null,bars:true,rooms:true,inner:'paving',front:-1});D('Landmark_RadioTower',-75.4,.03,-118.5);for(const a of [-1.2,1.2])for(const b of [-1.2,1.2])solid(-75.4+a,.95,-118.5+b,.2,1.9,.2,'metal').hidden=true;
  K.hall({x:-111,z:-170,w:22,d:19,mat:'corrug',gate:7});car(-111,-170,.3);car(-104,-164.5,Math.PI/2);crate(-119,-178);crate(-118,-163.8);
- K.building({x:-85,z:-175,w:15,d:9.5,floors:2,mat:'stuccoGreen',trim:'metal',roof:'flat',access:true,shutter:null,bars:true,inner:'paving'});for(let i=0;i<3;i++)bed(-83+i*2.2,-178.3,3);table(-84,-177);
+ K.building({x:-85,z:-175,w:15,d:9.5,floors:2,mat:'stuccoGreen',trim:'metal',roof:'flat',access:true,shutter:null,bars:true,inner:'paving'});
  K.watchtower(-125.5,-117.2,-1);K.watchtower(-74.8,-181,1);K.watchtower(-124,-153.5,-1);
  for(const [x,z] of [[-101.5,-117],[-94.5,-117],[-94,-145],[-103,-150],[-90,-154],[-76,-146]])D('Camp_Sandbags',x,.03,z,0),solid(x,.46,z,2.1,.92,.62,'wood').hidden=true;
  B(-98,3.6,-160,.1,7.2,.1,'metal');for(const [x,z] of [[-88,-143],[-106,-156],[-80,-161]])cover(x,z);S('CUARTEL / 04',-90,2.05,Z1+.18,0);
@@ -125,7 +125,7 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
  // ---------------------------------------------------------------- farm
  ground(-101,-16,24,26,'trail',.03);ground(-86.5,-18,14,5,'trail',.034);ground(-113,-56.5,30,18,'soil',.026);
  K.hall({x:-115,z:-30,w:15,d:20,h:5.6,mat:'siding',base:'rubble',roof:'tile',gate:3.6});crate(-110,-24);crate(-110,-36.5);for(const [x,z] of [[-118.6,-36.6],[-109.6,-31]])solid(x,.5,z,1.6,1,1.1,'straw');for(const [x,z,y] of [[-120.8,-37,3],[-120.8,-34.8,3]])solid(x,y+.5,z,1.6,1,1.1,'straw');
- K.building({x:-97,z:-14,w:13,d:9.5,floors:2,mat:'stucco',rise:2.4,rooms:false,side:true});K.building({x:-119,z:-6,w:9,d:6,mat:'siding',shutter:null,tiles:'corrug',rise:1.2});table(-95,-16.5);shelf(-92,-18.2);bed(-92.2,-10.8,3);bed(-95,-10.8,3);table(-118,-7.4);
+ K.building({x:-97,z:-14,w:13,d:9.5,floors:2,mat:'stucco',rise:2.4,rooms:false,side:true});K.building({x:-119,z:-6,w:9,d:6,mat:'siding',shutter:null,tiles:'corrug',rise:1.2});
  B(-101.5,2.82,-8.1,0,0,0,'wood').hidden=true;for(const k of [-102.6,-97,-91.4])solid(k,1.35,-7.4,.18,2.7,.18,'wood');{const r=B(-97,2.76,-8.3,13.2,.12,2.2,'siding');r.roof=true}
  for(const [x,z] of [[-104.6,-37],[-104.6,-33.4]]){D('Landmark_Tank',x,.05,z,0,1.05,1.5,1.05);solid(x,3,z,2.8,6,1.9,'metal').hidden=true;solid(x,3,z,1.9,6,2.8,'metal').hidden=true}
  fence('x',-66.8,-128,-84);fence('z',-128.4,-66,2);fence('x',2.8,-128,-92);fence('z',-83,-66,-46);fence('z',-83,-36,-24);fence('x',-46.6,-128,-104);
@@ -134,8 +134,8 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
  ground(95,-32,6.4,62,'cobble',.045);ground(110,-19.5,30,3.4,'trail',.036);ground(110,-43,30,3.4,'trail',.034);
  for(const [x,z,w,d,o] of [[107,-10,13,9,{floors:2,mat:'stuccoOchre',balcony:true}],[121,-10,10,8.5,{mat:'stucco'}],[112,-29,12,9,{floors:2,mat:'stuccoRose',balcony:true}],[124,-29,8.5,8.5,{mat:'stuccoSand',tiles:'corrug',rise:1.5}],
   [108,-54,11,8.6,{mat:'stuccoBlue'}],[121.5,-54.5,10,9,{mat:'stuccoGreen',leaf:false}],[91,-66,12,8,{mat:'brick',tiles:'corrug',rise:1.5,shutter:null,bars:true}]]){
-  const b=K.building({x,z,w,d,rise:2,...o});table(x+w*.22,z-d*.2);shelf(x+w/2-1.4,b.z0+.45);
-  if(o.floors>1){bed(x+w/2-.9,z+d/2-1.5,3);table(x+1.6,z-2.6,3,1.2,.7)}else{if(!o.bars)bed(x-w/2+.8,z+d/2-1.45);
+  const b=K.building({x,z,w,d,rise:2,...o});
+  if(!(o.floors>1)){
    // Shaded front, as in every house of the province.
    if(!o.bars){B(x,2.62,z+d/2+1.05,w+.3,.10,2.2,'corrug').roof=true;for(const k of [-1,-.36,.36,1])solid(x+k*(w/2-.12),1.28,z+d/2+2,.15,2.56,.15,'wood');ground(x,z+d/2+1.05,w,2.1,'cobble',.035)}}}
  K.watchtower(101.2,-67.6,1);
@@ -158,9 +158,9 @@ export function populateExpanse(rawB,rawCover,rawDecor,rawSigns,campClear=()=>tr
   // Two flights up to the walkway and short ones onto the corner towers.
   for(const s of [-1,1]){K.flight('z',s*(x1-t-.62),-212.5+s*3,0,12,s,1.2,'stone');
    // A landing at the head of the flight: straight on there was only air.
-   const X=s*(x1-t-.62),Z=-212.5+s*(3+11.5*.46+.7);solid(X,h-.1,Z,1.3,.2,1.42,'stone');solid(X,h+.45,Z+s*.75,1.3,.9,.1,'wood');solid(X-s*.62,h+.45,Z,.1,.9,1.5,'wood');for(const k of [-1,1])B(X-s*.5,h/2-.1,Z+k*.55,.16,h-.2,.16,'wood')}
-  for(const s of [-1,1]){const z=s>0?z1:z2;for(let i=0;i<5;i++)solid(s*(x1-2.3-.23-(4-i)*.46),h+(i+1)*.15+.0,z,.48,(i+1)*.3,1.2,'stone')}
-  K.building({x:0,z:-216,w:11,d:10,floors:2,mat:'rubble',roof:'flat',access:true,shutter:null,bars:true,inner:'wood',side:true});table(1.5,-219);bed(3.8,-213,3);shelf(-1,-220.4);
+   const X=s*(x1-t-.62),Z=-212.5+s*(3+11.5*.46+.7);solid(X,h-.1,Z,1.3,.2,1.42,'stone');K.rail(X,h+.45,Z+s*.75,1.3,.9,.1,'metal');K.rail(X-s*.62,h+.45,Z,.1,.9,1.5,'metal');for(const k of [-1,1])B(X-s*.5,h/2-.1,Z+k*.55,.16,h-.2,.16,'wood')}
+  for(const s of [-1,1]){const z=s>0?z1:z2;K.flight('x',s*(x1-2.3-.23-4*.46),z,h,5,s,1.2,'stone')}
+  K.building({x:0,z:-216,w:11,d:10,floors:2,mat:'rubble',roof:'flat',access:true,shutter:null,bars:true,inner:'wood',side:true});
   for(const [x,z] of [[-9,-206],[9,-206],[-12,-218],[13,-220],[-8,-222]])cover(x,z);for(const [x,z] of [[-5,-207.5],[5,-207.5]])D('Camp_Sandbags',x,.03,z,0),solid(x,.46,z,2.1,.92,.62,'wood').hidden=true;
   S('FUERTE DEL PASO',-6,2.4,z1+1.13,0);}
  // ------------------------------------------------------------------ wild

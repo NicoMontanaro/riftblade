@@ -12,12 +12,12 @@ export const lessons=[
  {id:'roll',act:'dash',title:'Rodá',text:'Te saca de la línea de tiro. Gasta energía.',when:c=>c.hit&&c.alert>=3&&c.energy>=16},
  {id:'cover',act:'aim',title:'Usá la pared',text:'Caminá contra una pared para apoyarte y apuntá para asomarte.',when:c=>c.gun&&c.alert>=3&&c.near>8&&c.near<34&&c.wall&&!c.cover},
  {id:'guns',act:'swap',title:'Llevás dos armas de fuego',text:'Una vez cambia entre la larga y la corta. Dos veces rápido: el machete.',when:c=>c.spare&&c.gun&&c.alert<2&&!c.crouched},
- {id:'grenade',act:'grenade',title:'Están juntos',text:'Una granada los saca de la cubierta.',when:c=>c.grenades>0&&c.alert>=3&&c.bunch},
+ {id:'grenade',act:'grenade',title:'Están juntos',text:'Sostené para ver dónde cae la granada. Soltá para lanzarla.',when:c=>c.grenades>0&&c.alert>=3&&c.bunch},
  {id:'hide',act:'grab',title:'Escondé el cuerpo',text:'Agarralo y llevalo al pasto alto. Si lo ven, dan la alarma.',when:c=>c.alert<2&&c.body},
  {id:'grass',act:'crouch',title:'Metete en el pasto alto',text:'Agachado ahí no te ven. Esperá a que uno pase cerca y agarralo.',when:c=>c.alert<1&&c.bed&&!c.grass&&c.blind>7&&c.blind<30},
  {id:'throat',act:'crouch',title:'No te vio',text:'Agachate, llegá por la espalda y usá el botón de acción.',when:c=>c.alert<1&&c.blind<17&&!c.crouched},
  {id:'torch',act:'torch',title:'Apagá la linterna',text:'De noche te ven de lejos por la luz.',when:c=>c.night&&c.beam&&c.alert<3&&c.blind<42},
- {id:'scope',act:'aim',title:'Mirá por el telescopio',text:'Quieto, el pulso se calma. Acostado casi no tiembla.',when:c=>c.glass&&c.alert<3},
+ {id:'scope',act:'aim',title:'Mirá por el telescopio',text:'Quieto se calma el pulso. Conteniendo el aire, no tiembla.',when:c=>c.glass&&c.alert<3},
  {id:'instinct',act:'instinct',title:'Usá el instinto',text:'Por unos segundos sabés dónde está cada uno.',when:c=>c.alert<2&&c.charge>=1&&c.blind<34},
  {id:'prone',act:'crouch',hold:true,title:'Cuerpo a tierra',text:'Mantené apretado: de lejos casi no te ven ni te aciertan.',when:c=>c.gun&&c.crouched&&!c.prone&&c.alert>0&&c.near>17&&c.near<40}
 ];

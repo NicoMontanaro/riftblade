@@ -7,7 +7,7 @@ registerHooks({resolve(specifier,context,next){return specifier==='three'?{url:n
 globalThis.self=globalThis;globalThis.createImageBitmap=async blob=>{const a=new Uint8Array(await blob.arrayBuffer());assert.equal(a[0],255);assert.equal(a[1],216);return {width:512,height:512,close(){}}};
 const T=await import('three'),{GLTFLoader}=await import('../dist/vendor/GLTFLoader.js'),{buildOperator,skinPartsFrom}=await import('../dist/extraction/operator.js'),{animateOperator}=await import('../dist/extraction/operator-motion.js'),{cutAnchor}=await import('../dist/extraction/blade-effects.js');
 async function load(name,limit){let b=readFileSync(new URL('../dist/extraction/'+name+'.glb',import.meta.url));assert.ok(b.length<limit);return (await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene}
-await (await import('./ayuda/armas.mjs')).loadGuns(await import('../dist/extraction/field-design.js?v=157'));
+await (await import('./ayuda/armas.mjs')).loadGuns(await import('../dist/extraction/field-design.js?v=161'));
 const old=await load('operative',600000),field=await load('field-operator',1400000),gun=await load('field-carbine',650000);
 const skin=skinPartsFrom(field),fallback=skinPartsFrom(old);assert.equal(skin.length,1);let source=skin[0];
 assert.ok(source.geometry.index.count/3>=10000&&source.geometry.index.count/3<16500);assert.ok(source.material.map&&source.material.normalMap&&source.material.roughnessMap);

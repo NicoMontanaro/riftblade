@@ -1,5 +1,5 @@
 // Fragmentation grenades: a fixed-step ballistic body with real bounces.
-import {localSolids,floorAt,lineClear,clamp,lowerBy} from './world.js?v=157';
+import {localSolids,floorAt,lineClear,clamp,lowerBy} from './world.js?v=161';
 export const FUSE=2.1,BLAST=5.6,DAMAGE=135,CARRY=4;
 const R=.07,G=15;
 export function throwFrom(p){
@@ -27,7 +27,7 @@ export function tickGrenade(g,dt,solids){
 }
 // Solid cover protects: the blast needs a clear line to the chest or the legs.
 export function blastDamage(g,a,solids){
- const y=a.y+.95-lowerBy(a),d=Math.hypot(a.x-g.x,y-g.y,a.z-g.z);if(d>BLAST)return 0;
+ const y=a.y+.95-lowerBy(a),d=Math.hypot(a.x-g.x,y-g.y,a.z-g.z);const far=g.reach||BLAST;if(d>far)return 0;
  const o=g.y+.25;if(!lineClear(solids,g.x,o,g.z,a.x,y,a.z)&&!lineClear(solids,g.x,o,g.z,a.x,a.y+.45,a.z))return 0;
- return Math.round(DAMAGE*Math.min(1,1.18*(1-d/BLAST)));
+ return Math.round((g.force||DAMAGE)*Math.min(1,1.18*(1-d/far)));
 }

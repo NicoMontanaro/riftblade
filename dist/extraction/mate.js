@@ -1,7 +1,7 @@
 // Sitting down and drinking mate. Logs, pews and benches are found in the map
 // itself; whoever sits faces the fire if there is one. Pure rules: game.js
 // feeds them and operator-motion.js draws them.
-import {sites} from './chapels.js?v=157';
+import {sites} from './chapels.js?v=161';
 // In a chapel everybody sits facing the altar, whichever side he came from.
 export function altarSide(x,z,n){for(const s of Object.values(sites)){const [a,b,yaw]=s.pray;if(Math.abs(x-a)<5.5&&Math.abs(z-b)<15)return Math.sign(Math.sin(yaw)*n[0]-Math.cos(yaw)*n[1])||null}return null}
 export const SEAT={reach:.80,down:.60,up:.45};

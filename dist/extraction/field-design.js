@@ -1,10 +1,10 @@
 // Original ORIÓN field equipment. Materials and geometry are shared per role.
 // Sources are ordinary indexed buffers; art/export_field_design.mjs exports
 // them as glTF so they can also be used in a full game engine.
-import {TINT} from './excellence.js?v=157';
-import {machete,edgeGlow,macheteStyles} from './machete.js?v=157';
-import {engraving} from './firearms.js?v=157';
-import {farmTool} from './farm-tools.js?v=157';
+import {TINT} from './excellence.js?v=161';
+import {machete,edgeGlow,macheteStyles} from './machete.js?v=161';
+import {engraving} from './firearms.js?v=161';
+import {farmTool} from './farm-tools.js?v=161';
 import * as T from 'three';
 import {toCreasedNormals,mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 
@@ -197,7 +197,7 @@ function finish(m,tint){const id=m.uuid+tint;if(!finishes.has(id)){const c=m.clo
 function dressGun(group,p){
  const look=!p.enemy&&gunLooks[p.rifleId];if(!look)return group;
  if(look.tint)group.traverse(n=>{if(n.isMesh)n.material=Array.isArray(n.material)?n.material.map(m=>finish(m,look.tint)):finish(n.material,look.tint)});
- const kind=group.userData.kind,own=(p.modKey||'').split('+');for(const id of look.parts||[]){const at=id==='barrel'||id==='wrap'?[0,holds[kind].muzzle.y,holds[kind].muzzle.z-.05]:rails[kind]?.[id];if(at&&!own.includes(id)){const m=part(id);m.position.set(...at);group.add(m);if(id==='barrel')group.userData.reach=.132}}
+ const kind=group.userData.kind,own=(p.modKey||'').split('+');for(const id of look.parts||[]){const at=id==='barrel'||id==='wrap'?[0,holds[kind].muzzle.y,holds[kind].muzzle.z-.05]:rails[kind]?.[id];if(at&&!own.includes(id)){const m=part(id);if(id==='scope')m.name='telescopio';m.position.set(...at);group.add(m);if(id==='barrel')group.userData.reach=.132}}
  return group;
 }
 export const modPart=id=>part(id==='extmag'?'grip':id);
@@ -213,6 +213,10 @@ function part(name){
   const Y=.0315;tube(.0128,.118,.004,Y);tube(.0128,.030,.076,Y,'black',.0195);tube(.0195,.034,.108,Y);tube(.0206,.004,.124,Y);tube(.0165,.034,-.070,Y);tube(.0128,.012,-.047,Y,'black',.0128);tube(.0176,.006,-.086,Y);tube(.0172,.0015,.1262,Y,'glass');tube(.0140,.0015,-.0893,Y,'glass');
   for(const z of [-.030,.044]){tube(.0156,.014,z,Y);box(.013,.018,.014,0,.011,z);box(.024,.006,.018,0,.003,z)}
   const drum=(x,y,side)=>{const c=new T.CylinderGeometry(.0072,.0080,.013,18);if(side)c.rotateZ(Math.PI/2);c.translate(x,y,.008);g.add(new T.Mesh(c,partMats.black))};drum(0,Y+.0175);drum(-.0175,Y,true)}
+ // The PU of the thirties: a short plain tube and two big drums.
+ if(name==='pu'){
+  const Y=.0315,tube=(r,l,z,y,m='black')=>{const c=new T.CylinderGeometry(r,r,l,40);c.rotateX(Math.PI/2);c.translate(0,y,z);g.add(new T.Mesh(c,partMats[m]))};tube(.0133,.150,0,Y);tube(.0146,.022,-.074,Y);tube(.0150,.004,-.086,Y);tube(.0144,.016,.078,Y);tube(.0149,.003,.0865,Y);tube(.0120,.0015,.0875,Y,'glass');tube(.0118,.0015,-.0882,Y,'glass');
+  const drum=(x,y,side)=>{const add=(r,h,o)=>{const c=new T.CylinderGeometry(r,r,h,32);if(side)c.rotateZ(Math.PI/2);c.translate(side?x-o:x,side?y:y+o,.004);g.add(new T.Mesh(c,partMats.black))};add(.0125,.006,0);add(.0108,.009,.006);add(.0118,.003,.0115);add(.0035,.003,.014)};drum(0,Y+.0155);drum(-.0155,Y,true)}
  if(name==='barrel'){tube(.0125,.17,.085);tube(.018,.035,.165)}
  if(name==='wrap')for(let i=0;i<5;i++)tube(.0215,.012,i*.017);
  if(name==='grip'){const c=new T.CapsuleGeometry(.0135,.046,6,16);c.rotateX(.10);c.translate(0,-.043,.002);g.add(new T.Mesh(c,partMats.black));for(let i=0;i<4;i++){const r=new T.TorusGeometry(.0138,.0011,6,18);r.rotateX(Math.PI/2+.10);r.translate(0,-.032-i*.009,.003-i*.0009);g.add(new T.Mesh(r,partMats.black))}box(.027,.010,.044,0,-.004,0)}
@@ -220,7 +224,7 @@ function part(name){
 }
 let plate=null;
 function mountPlate(){
- if(!plate){part('grip');const box=(w,h,d,x,y,z)=>{const b=new T.BoxGeometry(w,h,d);b.translate(x,y,z);return b};plate=new T.Mesh(mergeGeometries([box(.006,.046,.062,.0205,.036,.065),box(.022,.007,.016,.010,.0555,.043),box(.022,.007,.016,.010,.0555,.087)]),partMats.black);plate.castShadow=true}
+ if(!plate){part('grip');const box=(w,h,d,x,y,z)=>{const b=new T.BoxGeometry(w,h,d);b.translate(x,y,z);return b};plate=new T.Mesh(mergeGeometries([box(.006,.046,.062,.0205,.036,.065),box(.022,.007,.016,.010,.0555,.043),box(.022,.007,.016,.010,.0555,.087)]),partMats.black);plate.castShadow=true;plate.userData.mount=true}
  return plate.clone();
 }
 const rails={carbine:{scope:[0,.0655,.085],grip:[0,.004,.290]},akm:{scope:[0,.0525,.050],grip:null},smg:{scope:[0,.060,.070],grip:null},bolt:{scope:null,grip:null}};
@@ -233,7 +237,7 @@ export function fitParts(group,p){
  }
  // A longer magazine: the same one, stretched downwards.
  if(on.includes('extmag'))group.getObjectByName('magazine')?.traverse(m=>{if(!m.isMesh)return;m.geometry.boundingBox||m.geometry.computeBoundingBox();const k=1.24,top=m.geometry.boundingBox.max.y;m.scale.y=k;m.position.y+=top*(1-k)});
- for(const id of ['scope','grip']){const at=on.includes(id)&&rails[kind]?.[id];if(at){const m=part(id);m.position.set(...at);group.add(m)}}
+ for(const id of ['scope','grip']){const at=on.includes(id)&&rails[kind]?.[id];if(at){const m=part(id);if(id==='scope')m.name='telescopio';m.position.set(...at);group.add(m)}}
  return group;
 }
 // Weapons made by other artists (art/FREE-ASSETS.md, V145): one node each, laid
@@ -258,7 +262,7 @@ function bareGun(p,fallback=null){
  for(const x of kind==='twins'?[0,.384]:[0]){const c=m.clone(true);c.position.set(x,0,0);group.add(c)}
  // The marksman's rifle comes with its telescope, on a steel mount fixed to
  // the left of the receiver, high enough for the bolt to work under it.
- if(kind==='bolt'){const g=new T.Group(),lens=part('scope');g.name='telescopio';lens.position.set(0,.052,.065);g.add(lens,mountPlate());group.add(g)}
+ if(kind==='bolt'){const g=new T.Group(),lens=part('pu');g.name='telescopio';g.userData.axis=[0,.0835];lens.position.set(0,.052,.065);g.add(lens,mountPlate());group.add(g)}
  return group;
 }
 export function newGun(p,fallback=null){const g=bareGun(p,fallback);return g?.userData.kind?etch(dressGun(g,p),p):g}

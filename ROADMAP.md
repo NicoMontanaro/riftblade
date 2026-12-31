@@ -774,6 +774,14 @@ Siguiente propuesto: V93, máquinas grandes con partes que se rompen, zonas por 
 - Referencias: Jaguar (Rexio) figura en registros oficiales argentinos; que ARCA hiciera yuxtapuestas sale sólo de foros. Los modelos son inspirados, no réplicas medidas.
 - Pendiente: balance de los dos tiros con partidas reales.
 
+## V158 (entregada)
+
+- `scope-view.js`: dos pasadas (lente con aumento y arma/entorno desenfocado) y un compuesto; `scope.js` suma `breathe` y `tremble`. Cada pasada adelanta `render.frame`.
+- `toss.js` (lógica pura) y `toss-props.js`: curva prevista con el mismo paso que `grenades.js`, C4 pegado, detonación, cargas sobre camiones. La partida guardada suma las cargas puestas a `c4`: al retomar vuelven a la mochila.
+- `inv.settle` pasa a `save.loadout` lo que se trae puesto; `bankHere` conserva qué arma iba en la mano.
+- `stealth.js`: `offGuard` (oyó pero no vio) habilita el ataque por la espalda; `ladders.js` conserva `sneak`; `sentries.js` escucha .9 s antes de girar.
+- `hands.js`: pulgares de `twins` y `revolver`. `operator-motion.js`: `leapArm` y brazos propios con las manos libres.
+
 ## V157 (entregada)
 
 - `armory.js` (sin `three`): qué hay en la pared, dónde cuelga, cámara de la mesa según el espacio libre y ficha del arma. `armory-props.js`: tablas, armas colgadas y la pieza sobre la mesa; lee `state.armory`.
@@ -1019,3 +1027,28 @@ Daño por zona, tiro y recarga desde la canoa, marcas del mapa revisadas, B cier
 - Límite de agua honda en `world.move`; `DECK` da piso a quien va en la lancha.
 - Pendiente: tirar desde la canoa; prueba con el Nimbus físico; multijugador (no hay servidor).
 
+## V159 (entregada)
+
+- `rooms.js`: oficios por edificio y piso, tabla `roster`; `furnish` descarta todo mueble que corte un paso (relleno por área y grilla de un metro de los soldados). `asked` reserva los puntos de encargos y vigías.
+- `yards.js`: patios a mano y `loadAt` para los bultos; respeta umbrales, mástiles y pasto alto. `fitting-props.js`: modelos y dos luces que siguen a los faroles más cercanos.
+- `bulwark.js`, `works-props.js`: planes de barricada, alambres y cajón; `prepare`, `updateWorks` y descanso de 32 s en `game.js`.
+- `enemies.js`: la grilla de navegación corta las paredes finas.
+- `heist.js`: `keepDoors`, `inKeep`. `bare.js`: `gaitArm`.
+- Pruebas: `v159-preparacion`, `v159-lugares`. El mando se probó sólo simulado.
+
+## V160 (entregada)
+
+- `rooms.js`: lado `centro` (filas a los costados del paso entre portones), `lampara`, exterior de casas (`farol_pared`, `macetero`). `yards.js`: `against` y `dressWalls`.
+- `buildings.js`: `dress`, `gutters`, `rail`, registros `runs`, `rails`, `chimneys`; las cajas de escaleras y barandas quedan sólo como colisión. `stairwork.js` decide pasamanos; modelos `tramo` y `baranda` en `fitting-props.js`.
+- `render.js`: `cream` y `metal` dejan las láminas de molduras `T_Trim` y `T_MetalConcrete`.
+- `yards.js`: `wild` y `dressCamps` para los campamentos del monte.
+- `chores.js`: puestos sacados de los muebles, `employ` y `tickChores`. `smoke.js`: humo y ventanas encendidas.
+- `world.js`: se quitan plantas y árboles que atraviesan edificios.
+- Decisión del usuario (31/12/2026): el juego no tiene final; el rumbo es un MMORPG.
+- Pruebas: `v160-vida`. El mando se probó sólo simulado.
+
+## V161 (entregada)
+
+- `daily.js`: `around`, `choose`, `tick`, `drop`; usa los puestos de `chores.js`. `load-props.js`: objetos en la mano. `enemies.js`: `beside`, último tramo hasta el puesto, sólo para quien va a trabajar.
+- Bandos con `order` (zona) en `yards.js`; `fitting-props.js` los oculta con la zona libre.
+- Pruebas: `v161-vecinos`.

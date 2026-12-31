@@ -411,6 +411,7 @@ body.layout-edit #newsHud,body.layout-edit #coachHud{visibility:hidden}
 /* The telescope: a dark tube, the light falling off at its rim, and the mark. */
 #scope{position:fixed;inset:0;pointer-events:none;overflow:hidden;--r:43vmin}
 #scope[hidden]{display:none}
+#scope:not(.flat)>i{display:none}
 #scope>i{position:absolute;inset:-60px;transform:translate(var(--dx,0),var(--dy,0));background:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(var(--r)*.80),#0009 calc(var(--r)*.94),#040504 var(--r))}
 #scope svg{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);stroke:#0b0c0b;fill:none}
 #scope g.poste,#scope g.mil{display:none}
@@ -425,3 +426,14 @@ body.layout-edit #newsHud,body.layout-edit #coachHud{visibility:hidden}
 .rackItem.seen{border-color:#dfe8df;box-shadow:inset 0 0 0 1px #dfe8df}
 #baseTabs{flex-wrap:wrap}
 .gunTurn{display:flex;gap:8px;margin:0 0 10px}.gunTurn button{flex:1;margin:0;text-align:center}.gunCard .primary.worn{background:#33422f;color:#f1c477}
+/* Under the eyepiece: the air he has left. */
+#scope b,#scope small{position:absolute;left:50%;transform:translateX(-50%);transition:opacity .25s}
+#scope b{top:calc(50% + var(--r)*.80);width:88px;height:3px;border-radius:2px;background:linear-gradient(90deg,#eef2ea calc(var(--air)*100%),#0008 0);opacity:0}
+#scope[data-air=held] b,#scope[data-air=back] b,#scope[data-air=gasp] b{opacity:.85}#scope[data-air=gasp] b{background:linear-gradient(90deg,#d9694f calc(var(--air)*100%),#0008 0)}
+#scope small{top:calc(50% + var(--r)*1.055);font-size:11px;letter-spacing:.6px;color:#dfe8dfcc;text-shadow:0 1px 3px #000}#scope[data-air=held] small,#scope[data-air=gasp] small{opacity:0}
+/* With the eye at the glass only what matters for the shot stays. */
+.peering :is(#hud>.timer,#radioHud,#bag,#enemyInfo,#combo,#newsHud,#homeHud,#radar,#mapButton,#pause,#missionHud,#operationHud,#objectiveHud,#carry,#cargoHud,#instinctHud,#moreHud,#torchHud,#nadeHud,#medHud,#spareHud,#swap){visibility:hidden}
+
+/* What the throwing button has in store. */
+#nadeHud g.c4{display:none}#nadeHud[data-kind=c4] svg>:not(.c4){display:none}#nadeHud[data-kind=c4] g.c4{display:block}
+#tossHud{position:absolute;left:50%;top:calc(50% + 92px);transform:translateX(-50%);font-size:12px;font-weight:650;letter-spacing:.4px;color:#f6e7c4;text-shadow:0 1px 3px #000,0 0 8px #0009;white-space:nowrap}#tossHud[hidden]{display:none}

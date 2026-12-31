@@ -1,6 +1,6 @@
 // All gear is fictional, and scarce equipment is committed when a raid starts.
 // State is deliberately local and compatible with the existing save format.
-import {imprint} from './excellence.js?v=157';
+import {imprint} from './excellence.js?v=161';
 export const gear={
  blade:{name:'Machete de campo',slot:'blade',rarity:'common',damage:43,desc:'Daño de hoja 43',free:true},
  ashblade:{name:'Machete Ceniza',slot:'blade',rarity:'rare',damage:57,desc:'Daño de hoja 57'},
@@ -120,7 +120,10 @@ export function settle(s,run,success){
  let loot=totals(run),found=run.cargo.filter(c=>c.gear).map(c=>c.gear),equipped=Object.values(run.equipped).filter(id=>id&&!gear[id].free);
  if(success){for(let k of Object.keys(loot))s.stock[k]=(s.stock[k]||0)+loot[k];
   for(const c of run.cargo)if(c.gear&&c.ex&&gear[c.gear])imprint(s,c.gear,gear[c.gear].slot,c.ex);
-  for(let id of [...found,...equipped])if(!gear[id]?.free)s.gear[id]=Math.min(99,(s.gear[id]||0)+1);if(run.kills>0||run.cargo.length||run.sent)s.extractions=(s.extractions||0)+1;
+  for(let id of [...found,...equipped])if(!gear[id]?.free)s.gear[id]=Math.min(99,(s.gear[id]||0)+1);
+  // What he came back wearing is what he goes on wearing.
+  for(const slot of Object.keys(slots)){const id=run.equipped[slot];if(gear[id]&&slotOf(gear[id])===slot&&(gear[id].free||s.gear[id]>0))s.loadout[slot]=id}
+ if(run.kills>0||run.cargo.length||run.sent)s.extractions=(s.extractions||0)+1;
  }else{s.losses++;for(let slot of Object.keys(slots))if(s.loadout[slot]&&!gear[s.loadout[slot]]?.free&&!s.gear[s.loadout[slot]])s.loadout[slot]=defaults[slot]||null}
  return {success,camps:run.camps||0,missions:run.missions||0,chiefs:[...(run.chiefs||[])],style:run.bestRank||0,loot,found,equipped,kills:run.kills,used:used(run)+(run.sent||0)};
 }

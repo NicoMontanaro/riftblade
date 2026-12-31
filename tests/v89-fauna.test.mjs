@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mapData,createActor,blocked} from '../dist/extraction/world.js?v=157';
-import * as wild from '../dist/extraction/fauna.js?v=157';
-import * as craft from '../dist/extraction/skills.js?v=157';
-import {zoneAt} from '../dist/extraction/expanse.js?v=157';
-import {depthAt} from '../dist/extraction/relief.js?v=157';
+import {mapData,createActor,blocked} from '../dist/extraction/world.js?v=161';
+import * as wild from '../dist/extraction/fauna.js?v=161';
+import * as craft from '../dist/extraction/skills.js?v=161';
+import {zoneAt} from '../dist/extraction/expanse.js?v=161';
+import {depthAt} from '../dist/extraction/relief.js?v=161';
 const {solids}=mapData(),dt=1/60,run=(l,p,n,o={},each)=>{for(let i=0;i<n;i++){each?.(i*dt);wild.tickFauna(l,p,solids,dt,o)}};
 test('hay manadas de los tres animales, en lugares libres y fuera de los poblados',()=>{
  const l=wild.populateFauna(solids),n=k=>l.filter(a=>a.kind===k).length;console.log(n('carpincho'),n('nandu'),n('yacare'));

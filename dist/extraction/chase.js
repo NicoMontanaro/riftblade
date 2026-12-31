@@ -1,8 +1,8 @@
 // The neighbour taken out of the cell is wanted. Somebody has to see him first;
 // then a few go after him while the rest keep to their posts, and whoever is
 // shot at turns on the shooter: that is what covering him means. Rules only.
-import {lineClear,lowerBy} from './world.js?v=157';
-import {rouse,findCover,steer} from './enemies.js?v=157';
+import {lineClear,lowerBy} from './world.js?v=161';
+import {rouse,findCover,steer} from './enemies.js?v=161';
 export const CHASE={sight:20,low:10,cone:.30,most:3,call:36,calm:13,pull:4.5,down:45,again:9,life:110};
 export const fresh=()=>({on:false,calm:0,call:0,beat:0});
 export const wanted=j=>j?.who&&j.loose&&!j.off&&j.who.health>0&&!(j.who.hurt>0)?j.who:null;
